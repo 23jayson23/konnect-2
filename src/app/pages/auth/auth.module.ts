@@ -16,6 +16,7 @@ import { SuccessComponent } from './forgot-password/success/success.component'
 import { Error500Page } from './500/500.component'
 import { Error404Page } from './404/404.component'
 import { Error403Page } from './403/403.component'
+import { FooterComponent } from 'src/app/components/cleanui/layout/Auth/Footer/footer.component'
 
 const COMPONENTS = [
   LoginPage,
@@ -28,6 +29,7 @@ const COMPONENTS = [
   Error500Page,
   Error404Page,
   Error403Page,
+  FooterComponent,
 ]
 
 @NgModule({

@@ -28,12 +28,6 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
-  .footer,
-  .ant-layout-footer {
-    // padding: 2rem;
-    background: none !important; //var(--kit-color-pagebg) !important;
-  }
 }
 
 @media screen and (max-width: $md-max-width) {
@@ -52,7 +46,7 @@
 }
 
 .form-container {
-  height: 80vh;
+  height: 87vh;
 
   .logo {
     margin: $logo-margin;
