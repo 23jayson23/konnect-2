@@ -38,7 +38,7 @@ button {
     span {
       display: block;
       color: $dark;
-      font-weight: 500;
+      font-weight: 400;
       font-size: 13px;
       word-wrap: break-word;
       white-space: pre-wrap;
@@ -97,12 +97,18 @@ button {
     border-left-color: $primary-color !important;
     border-right-color: $primary-color !important;
   }
+  .ant-radio-button-wrapper:first-child {
+    border-radius: 5px 0 0 5px;
+  }
+  .ant-radio-button-wrapper:last-child {
+    border-radius: 0 5px 5px 0;
+  }
 }
 
 .grid {
   .row-item {
-    flex: 0 0 16.666667%;
-    max-width: 16.666667%;
+    flex: 0 0 20%;
+    max-width: 20%;
     padding: 1rem;
   }
 }
@@ -115,10 +121,12 @@ button {
       &[nz-button]:not([nzType='link']) {
         height: 80px;
         width: 50%;
+        margin: 0.2rem 1rem;
         display: flex;
         flex-direction: row;
         align-items: center;
         border-radius: 6px !important;
+        justify-content: flex-start;
       }
     }
   }

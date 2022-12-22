@@ -9,7 +9,6 @@
 nz-range-picker {
   padding: 10px !important;
 }
-
 button {
   &[nz-button]:not([nzType='link']) {
     height: 120px;
@@ -38,6 +37,12 @@ button {
   }
 }
 
+.button-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .show {
   display: block !important;
 }
@@ -50,4 +55,8 @@ button {
 
 button.ant-btn-link {
   color: $primary-color !important;
+}
+
+button.btn-back {
+  color: $dark !important;
 }

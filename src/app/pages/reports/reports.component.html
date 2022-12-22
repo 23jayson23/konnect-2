@@ -9,7 +9,7 @@
         <input nz-input placeholder="Search" nzSize="large" [(ngModel)]="keyword" [ngModelOptions]="{standalone: true}" placeholder="Search" (ngModelChange)="filterList()" />
       </nz-input-group>
       <nz-radio-group class="sort-radio-group" [(ngModel)]="listType" nzButtonStyle="solid" nzSize="large" >
-        <label nz-radio-button nzValue="grid"><i nz-icon nzType="table" nzTheme="outline"></i></label>
+        <label nz-radio-button nzValue="grid"><i nz-icon nzType="appstore" nzTheme="outline"></i></label>
         <label nz-radio-button nzValue="list"><i nz-icon nzType="bars" nzTheme="outline"></i></label>
       </nz-radio-group>  
   
@@ -128,10 +128,41 @@
       <ng-container *ngFor="let r of filteredTable">
         <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
           <button nz-button (click)="setTab(r.key)">
-            <img src="./assets/icons/icon-report.svg">
+            <img src="./assets/icons/icon-note.svg">
             <span>{{r.name}}</span>
           </button>
         </div>
+        <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div>
+        <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div>
+
+        <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div> <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div> <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div>
+
+
       </ng-container>
     </div>
   </div>

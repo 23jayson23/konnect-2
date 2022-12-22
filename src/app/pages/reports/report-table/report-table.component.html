@@ -4,29 +4,40 @@
     </div>
     <!-- PLAYER ACTIVTY -->
     <div *ngIf="tabSelected=='1' && permission.hasAccessTo('report_player_activity','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Customer Activity</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_player_activity','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Customer Activity')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Customer Activity',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Customer Activity</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_player_activity','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                  </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Customer Activity')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Customer Activity',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+          
           <div class="row justify-content-between">
             <div class="col-xl-7">
               <div class="row">
@@ -47,7 +58,7 @@
               <div class="row">
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
                   <nz-form-item class="table-search">
-                    <nz-input-group nzSuffixIcon="search">
+                    <nz-input-group nzPrefixIcon="search">
                       <input nz-input [(ngModel)]="keyword" 
                         [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;getReportPlayerActivity()" nzSize="large" />
                     </nz-input-group>
@@ -95,31 +106,42 @@
       </div>
     </div>
     <!-- LIMIT ACTIVTY -->
-    <div *ngIf="tabSelected == '2' && permission.hasAccessTo('report_limit_activity','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Line Activity</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_limit_activity','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Line Activity')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Line Activity',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
-  
+    <div *ngIf="tabSelected == '2' && permission.hasAccessTo('report_limit_activity','R')">  
       <div class="card">
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Line Activity</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_limit_activity','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+    
+              </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Line Activity')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Line Activity',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+    
           <div class="row justify-content-between">
             <div class="col-xl-7">
               <div class="row">
@@ -194,29 +216,40 @@
   
     <!-- Payments -->
     <div *ngIf="tabSelected == '3' && permission.hasAccessTo('report_payment','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Payments</div>
-        </div>
-        <div class="col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_payment','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Payments')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Payments',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card">
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Payments</div>
+            </div>
+            <div class="col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_payment','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Payments')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Payments',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+    
           <!-- <div class="row justify-content-between">
             <div class="col-xl-4">
               <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large"
@@ -362,29 +395,40 @@
   
     <!-- Player Fees -->
     <div *ngIf="tabSelected == '4' && permission.hasAccessTo('report_player_fee','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Player Fees</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_player_fee','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Player Fees')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Player Fees',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card">
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Player Fees</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_player_fee','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Player Fees')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Player Fees',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+    
           <div class="row justify-content-between">
             <div class="col-xl-4">
               <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large"
@@ -453,14 +497,14 @@
   
     <!-- Operator Fees -->
     <div *ngIf="(tabSelected == '5' && permission.hasAccessTo('report_operator_fee','R')) || ( tabSelected == '6' && permission.hasAccessTo('report_program_fee','R'))">
-      <div class="d-flex align-items-center mb-3">
-        <button nz-button nzType="link" routerLink="/reports"><i nz-icon nzType="arrow-left"
-            nzTheme="outline"></i></button>
-        <div class="page-title fw-500 text-dark">Operator Fees</div>
-      </div>
       <div class="card">
         <div class="card-body">
-          <div>
+          <div class="d-flex align-items-center mb-3">
+            <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon nzType="arrow-left"
+                nzTheme="outline"></i></button>
+            <div class="page-title fw-500 text-dark">Operator Fees</div>
+          </div>
+          <div>                
             <nz-tabset>
               <nz-tab *ngFor="let tab of subTabsWithPermissions" [nzTitle]="tab.name" (nzClick)="changeTab(tab.key)">
                 <div *ngIf="tabSelected=='5' && permission.hasAccessTo('report_scoring_fee','R')">
@@ -490,7 +534,17 @@
                     </div>
                     <div *ngIf="permission.hasAccessTo('report_scoring_fee','R')" class="col-xl-3 text-right">
                       <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-                        [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
+                        [nzDropdownMenu]="menu">
+                        <div class="button-inner">
+                          Export
+                          <!-- <i nz-icon nzType="export"></i> -->
+                          <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>                      
+                      </button>
                       <nz-dropdown-menu #menu="nzDropdownMenu">
                         <ul nz-menu>
                           <!-- <li nz-menu-item>
@@ -558,7 +612,17 @@
                     </div>
                     <div class="col-xl-3 text-right" *ngIf="permission.hasAccessTo('report_program_fee','R')">
                       <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-                        [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
+                        [nzDropdownMenu]="menu">
+                        <div class="button-inner">
+                          Export
+                          <!-- <i nz-icon nzType="export"></i> -->
+                          <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>                      
+                      </button>
                       <nz-dropdown-menu #menu="nzDropdownMenu">
                         <ul nz-menu>
                           <!-- <li nz-menu-item>
@@ -609,14 +673,15 @@
     </div>
     <!--  -->
     <div *ngIf="tabSelected == '7' && permission.hasAccessTo('aging_report','R') ">
-      <div class="d-flex align-items-center mb-3">
-        <button nz-button nzType="link" routerLink="/reports"><i nz-icon nzType="arrow-left"
-          nzTheme="outline"></i></button>
-        <div class="page-title fw-500 text-dark">Aging Report</div>
-      </div>
-    
       <div class="card">
         <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon nzType="arrow-left"
+              nzTheme="outline"></i></button>
+            <div class="page-title fw-500 text-dark">Aging Report</div>
+          </div>
+        
+    
           <div class="row mb-4">
             <div class="col-xl-2">
               <nz-date-picker [nzShowToday]="false" [nzDisabledDate]="disabledDate" [(ngModel)]="agingDate" [ngModelOptions]="{standalone: true}" nzPlaceHolder="As of" (nzOnCalendarChange)="onCalendarChange($event)" nzFormat="yyyy-MM-dd" nzSize="large"></nz-date-picker>
@@ -642,7 +707,17 @@
             <!--  -->
             <div class="col-xl-2 text-right" *ngIf="permission.hasAccessTo('aging_report','R')" >
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-                [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                          Export
+                          <!-- <i nz-icon nzType="export"></i> -->
+                          <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>              
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSVAging()">
@@ -951,30 +1026,41 @@
 
       <!-- MTX Enable Disable -->
       <div *ngIf="tabSelected=='8' && permission.hasAccessTo('cwa_enable_disable','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">MTX Enable-Disable Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_enable_disable','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('MTX Enable Disable Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('MTX Enable Disable Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">MTX Enable-Disable Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_enable_disable','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('MTX Enable Disable Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('MTX Enable Disable Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1049,30 +1135,41 @@
 
       <!-- Limit Adjustment -->
       <div *ngIf="tabSelected=='9' && permission.hasAccessTo('limit_adjustment','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Limit Adjustment Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('limit_adjustment','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Limit Adjustment Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Limit Adjustment Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Limit Adjustment Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('limit_adjustment','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Limit Adjustment Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Limit Adjustment Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1143,30 +1240,41 @@
       </div>
       <!-- Patron MTX Detail Report -->
       <div *ngIf="tabSelected=='10' && permission.hasAccessTo('patron_cwa_detail_rpt','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Patron MTX Detail Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('patron_cwa_detail_rpt','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Patron MTX Detail Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Patron MTX Detail Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Patron MTX Detail Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('patron_cwa_detail_rpt','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Patron MTX Detail Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Patron MTX Detail Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1246,30 +1354,41 @@
       
       <!-- Actvity Summary Report -->
       <div *ngIf="tabSelected=='11' && permission.hasAccessTo('activity_summary','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Activity Summary</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('activity_summary','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Actvity Summary Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Actvity Summary Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Activity Summary</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('activity_summary','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Actvity Summary Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Actvity Summary Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1341,30 +1460,41 @@
 
        <!-- History Report -->
        <div *ngIf="tabSelected=='12' && permission.hasAccessTo('history_rpt','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">History Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('history_rpt','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('History Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('History Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
-    
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">History Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('history_rpt','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('History Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('History Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+        
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1435,30 +1565,41 @@
       
       <!-- Fee Report -->
       <div *ngIf="tabSelected=='13' && permission.hasAccessTo('cwa_fee','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Fee Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_fee','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Fee Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Fee Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Fee Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_fee','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Fee Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Fee Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1531,30 +1672,41 @@
       
        <!-- MTX Liability Report -->
        <div *ngIf="tabSelected=='14' && permission.hasAccessTo('cwa_liability_rpt','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">MTX Liability Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_liability_rpt','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('MTX Liability Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('MTX Liability Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">MTX Liability Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_liability_rpt','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('MTX Liability Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('MTX Liability Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1626,30 +1778,41 @@
 
       <!-- MTX Detail Report -->
       <div *ngIf="tabSelected=='15' && permission.hasAccessTo('cwa_detail_rpt','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">MTX Detail Report</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_detail_rpt','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('MTX Detail Report')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('MTX Detail Report',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
   
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">MTX Detail Report</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_detail_rpt','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>          
+              </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('MTX Detail Report')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('MTX Detail Report',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+    
           <div class="row justify-content-between">
             <div class="col-xl-7">
               <div class="row">
@@ -1723,30 +1886,41 @@
       </div>
       <!-- Cashier MTX Adjustment Report -->
       <div *ngIf="tabSelected=='16' && permission.hasAccessTo('cwa_adjustment','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Cashier MTX Adjustment Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_adjustment','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Cashier MTX Adjustment')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Cashier MTX Adjustment',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Cashier MTX Adjustment Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_adjustment','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Cashier MTX Adjustment')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Cashier MTX Adjustment',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1823,30 +1997,41 @@
       </div>
       <!-- MT Summary Report -->
       <div *ngIf="tabSelected=='17' && permission.hasAccessTo('cwa_summary','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">MT Summary Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_summary','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('MT Summary Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('MT Summary Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">MT Summary Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('cwa_summary','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('MT Summary Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('MT Summary Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -1920,30 +2105,41 @@
       </div>
       <!-- Underwriting Report -->
       <div *ngIf="tabSelected=='18' && permission.hasAccessTo('underwriting_rpt','R')">
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Underwriting Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('underwriting_rpt','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Underwriting Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-                <li nz-menu-item (click)="JsonToCSV('Underwriting Report',true)" *ngIf="hasPdf">
-                  <a><i nz-icon nzType="file"></i> PDF</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
     
         <div class="card" >
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Underwriting Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('underwriting_rpt','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Underwriting Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                    <li nz-menu-item (click)="JsonToCSV('Underwriting Report',true)" *ngIf="hasPdf">
+                      <a><i nz-icon nzType="file"></i> PDF</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -2031,16 +2227,17 @@
 
       <div *ngIf="tabSelected == '19' && permission.hasAccessTo('pmf','R') ">
 
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Program Management Fees</div>
-          </div>
-         
-        </div>    
         <div class="card">
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Program Management Fees</div>
+              </div>
+             
+            </div>    
+    
             <div class="row">
               <div class="col-xl-3">
                 <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large"
@@ -2066,7 +2263,17 @@
               </div>
               <div class="col-xl-2 text-right" *ngIf="permission.hasAccessTo('pmf','R')">
                 <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-                  [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                          Export
+                          <!-- <i nz-icon nzType="export"></i> -->
+                          <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>                
+                </button>
                 <nz-dropdown-menu #menu="nzDropdownMenu">
                   <ul nz-menu>
                     <!-- <li nz-menu-item (click)="JsonToCSV('MTSummaryReport')">
@@ -2164,26 +2371,37 @@
       <!-- Player Status Report -->
       <div *ngIf="tabSelected == '21' && permission.hasAccessTo('psr','R') ">
 
-        <div class="row align-items-center mb-3">
-          <div class="d-flex col-md-9 col-xl-10">
-            <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-              nzType="arrow-left" nzTheme="outline"></i></button>
-            <div class="page-title fw-500 text-dark">Player Summary Report</div>
-          </div>
-          <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('psr','R')">
-            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-              [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-            <nz-dropdown-menu #menu="nzDropdownMenu">
-              <ul nz-menu>
-                <li nz-menu-item (click)="JsonToCSV('Player Summary Report')">
-                  <a><i nz-icon nzType="file"></i> CSV</a>
-                </li>
-              </ul>
-            </nz-dropdown-menu>
-          </div>
-        </div>
         <div class="card">
           <div class="card-body">
+            <div class="row align-items-center mb-3">
+              <div class="d-flex col-md-9 col-xl-10">
+                <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                  nzType="arrow-left" nzTheme="outline"></i></button>
+                <div class="page-title fw-500 text-dark">Player Summary Report</div>
+              </div>
+              <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('psr','R')">
+                <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                  [nzDropdownMenu]="menu">
+                  <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>            
+                </button>
+                <nz-dropdown-menu #menu="nzDropdownMenu">
+                  <ul nz-menu>
+                    <li nz-menu-item (click)="JsonToCSV('Player Summary Report')">
+                      <a><i nz-icon nzType="file"></i> CSV</a>
+                    </li>
+                  </ul>
+                </nz-dropdown-menu>
+              </div>
+            </div>
+    
             <div class="row justify-content-between">
               <div class="col-xl-7">
                 <div class="row">
@@ -2263,29 +2481,40 @@
 
       <!-- PLAYER SETTLEMENT -->
     <div *ngIf="tabSelected=='22' && permission.hasAccessTo('report_settlement','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Report Settlement</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_settlement','R')">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Report Settlement')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Report Settlement',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Report Settlement</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right" *ngIf="permission.hasAccessTo('report_settlement','R')">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                              Export
+                              <!-- <i nz-icon nzType="export"></i> -->
+                              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            </div>          
+              </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Report Settlement')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Report Settlement',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+    
           <div class="row justify-content-between">
             <div class="col-xl-7">
               <div class="row">
