@@ -32,7 +32,7 @@
             [nzInlineCollapsed]="isMenuCollapsed && !isMobileView">
             <div class="menuInner">
               <!-- upper menu item -->
-              <div class="logo"></div>
+              <!-- <div class="logo"></div> -->
         
               <!-- <div>
                 <li (click)="showSearchModal()" class="ant-menu-item">
@@ -43,11 +43,11 @@
                 </li>
               </div>
  -->
-              <!-- <div class="logoContainer">
+              <div class="logoContainer">
                 <div class="logo">
-                  <img src="assets/images/{{isMenuCollapsed && !isMobileView ? 'logo' :  'logo-long' }}.webp" class="menu-logo" />
+                  <img src="assets/images/logo/{{isMenuCollapsed && !isMobileView ? 'squared-logo' :  'logo-long' }}.png" class="menu-logo" />
                 </div>
-              </div> -->
+              </div>
             <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: menuDataActivated, level: 0}"></ng-container>
             <ng-template #menuTpl let-menuDataActivated let-level="level">
               <!-- main menu items -->

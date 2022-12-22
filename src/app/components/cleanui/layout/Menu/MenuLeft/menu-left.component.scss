@@ -8,7 +8,6 @@
 /////////////////////////////////////////////////////////////////////////////////////////
 /* MENU COMPONENT */
 .menu {
-  background: $menu-bg !important;
   color: $text;
   transition: none;
   display: block;
@@ -58,7 +57,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f8f9fa;
+    background-color: #fff;
     margin-bottom: 20px;
 
     .logo {
@@ -67,10 +66,15 @@
       align-items: center;
       height: rem(24);
       white-space: nowrap;
-      justify-content: center;
+      justify-content: flex-start;
       width: 100%;
+      max-width: 100%;
+      padding-left: 33px;
       img {
-        height: 50px;
+        // height: 50px;
+        max-width: 130px;
+        height: auto;
+        transition: width 0.0001s !important; // collapsed state ant-menu fix
       }
     }
     .name {
@@ -90,6 +94,16 @@
       line-height: rem(38);
       border-left: 1px solid $gray-2;
       font-size: rem(14);
+    }
+  }
+
+  .ant-menu-inline-collapsed {
+    .logo {
+      padding-left: 0;
+
+      img {
+        height: 40px;
+      }
     }
   }
 
@@ -114,12 +128,12 @@
       top: 22px;
     }
     .logo {
-      background-image: var(--inner-logo);
+      // background-image: var(--inner-logo);
       background-repeat: no-repeat;
       background-size: contain;
       height: var(--kit-logo-side-max-height);
       width: 50px;
-      margin: 0.5rem 0rem 0rem 0.3rem;
+      // margin: 0.5rem 0rem 0rem 0.3rem;
       background-position: center;
     }
   }
@@ -128,7 +142,7 @@
   /* COLLAPSE TRIGGER BUTTON */
   ::ng-deep {
     .ant-layout-sider-trigger {
-      background: $gray-1;
+      background: $primary;
       color: $text;
       transition: none;
     }
@@ -509,14 +523,14 @@
 // }
 
 .logo {
-  background-image: var(--inner-logo);
+  // background-image: var(--inner-logo);
   background-repeat: no-repeat;
   background-size: contain;
   height: var(--kit-logo-side-max-height);
   max-width: 150px;
   background-position: center;
-  margin-left: 1rem;
-  margin-top: 0.5rem;
+  // margin-left: 1rem;
+  // margin-top: 0.5rem;
 }
 
 .name {
