@@ -1,11 +1,11 @@
 export const getBreadCrumbData: any[] = [
   {
-    title: 'Customers',
+    title: 'Players',
     key: 'players',
     url: '/customer-management/customers',
     children: [
       {
-        title: 'Customer Details',
+        title: 'Player Details',
         key: 'player-details',
         url: '/customer-management/customer-details/',
         hasWildCard: true,
