@@ -45,7 +45,9 @@
  -->
               <div class="logoContainer">
                 <div class="logo">
-                  <img src="assets/images/logo/{{isMenuCollapsed && !isMobileView ? 'squared-logo' :  'logo-long' }}.png" class="menu-logo" />
+                  <img
+                    src="./assets/images/logo/{{isMenuCollapsed && !isMobileView ? 'squared-logo' :  'logo-long' }}.png"
+                    class="menu-logo" />
                 </div>
               </div>
             <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: menuDataActivated, level: 0}"></ng-container>

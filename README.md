@@ -4,7 +4,7 @@
 - Install latest yarn package manager: https://yarnpkg.com/​
 - Install angular cli: `npm install -g @angular/cli`
 - Install node modules by running terminal command `yarn install`
-- Run the app `yarn start` or `ng serve --open`
+- Run the app `yarn mt konnect-kontrol` or `ng serve --open`
 - Or build production app `yarn build` or `ng build`
 
 ### Environment Config
