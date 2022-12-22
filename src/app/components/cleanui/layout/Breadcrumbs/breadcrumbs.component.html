@@ -1,6 +1,6 @@
 <div class="breadcrumbs">
   <div class="path">
-    <a href routerLink="/dashboard" [class.current]="breadcrumbs[0]==false">Home</a>
+    <a href routerLink="/dashboard" [class.current]="breadcrumbs[0]==false">Dashboard</a>
     <ng-container *ngFor="let item of breadcrumbs; let last = last;">
       <span *ngIf="!last">
         <span> / </span>
