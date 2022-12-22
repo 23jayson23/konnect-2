@@ -1,0 +1,75 @@
+<div class="page-title fw-500 mb-3 text-dark">Customers</div>
+<div class="card" *ngIf="permission.hasAccessTo('players','R')">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-xl-3">
+        <nz-select
+          style="width: '100%'"
+          [nzMaxTagCount]="2"
+          nzMode="multiple"
+          nzPlaceHolder="Filter by:"
+          [(ngModel)]="keyword"
+          nzSize="large"
+        >
+          <nz-option *ngFor="let item of listOfColumn" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+        </nz-select>
+      </div>
+      <div class="col-xl-3">
+        <nz-form-item >
+          <nz-input-group nzPrefixIcon="search" >
+            <input nz-input [(ngModel)]="playerFilter" [ngModelOptions]="{standalone: true}" placeholder="Search" (ngModelChange)="filterPlayer()" nzSize="large"/>
+          </nz-input-group>
+        </nz-form-item>
+      </div>
+    <div class="col text-right">
+      <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+          [nzDropdownMenu]="menu">Export<i nz-icon nzType="export"></i></button>
+      <nz-dropdown-menu #menu="nzDropdownMenu">
+        <ul nz-menu>
+          <li nz-menu-item (click)="JsonToCSV('PlayerList')">
+            <a><i nz-icon nzType="file"></i> CSV</a>
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+    </div> 
+    
+    </div>
+    <nz-table
+      class="table"
+      #sortTable
+      [nzData]="filteredPlayerList"
+      [nzFrontPagination]="false"
+      nzSize="small"
+      nzShowSizeChanger="true"
+      [nzPageSizeOptions] = "[10, 20, 50, 100]"
+      [nzTotal]="pageTotal"
+      [nzPageSize]="pageSize"
+      [nzPageIndex]="pageIndex"
+      (nzQueryParams)="onQueryParamsChange($event)">
+      <thead>
+        <tr>
+          <th *ngFor="let column of listOfColumn"  [class]="column.class"  [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn"  >{{ column.title }}</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of sortTable.data">
+          <td>{{ data.CWA_PATRON_ID }}</td>
+          <td>{{ data.FirstName }}</td>
+          <td>{{ data.LastName }}</td>
+          <!-- <td class="text-right">{{ data.LineAccepted | currency }}</td> -->
+          <td>{{ data.created }}</td>
+          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.Status }}</td>
+          <td>
+             <nz-space>
+              <a nz-button nzType="link" class="text-dark" [routerLink]="['/customer-management/customer-details', data.CUSTOMER_ID]"><i nz-icon nzType="eye" nzTheme="outline"></i></a>
+              <!-- [routerLink]="['/player-management/player-details', data.patronId]" -->
+              <!-- <nz-divider nzType="vertical"></nz-divider>
+              <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

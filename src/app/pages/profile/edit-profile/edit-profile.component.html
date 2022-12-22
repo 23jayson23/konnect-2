@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-xl-12 col-lg-12">
+    <div class="card m-auto">
+      <div class="card-body">
+        <div class="d-flex flex-wrap flex-column align-items-center">
+          <div class="kit__utils__avatar kit__utils__avatar--size64 my-3">
+            <img src="assets/images/default-user.webp" alt="Tom jones" />
+          </div>
+          <div class="text-center">
+            <div class="text-dark font-size-20">
+              {{userInfo.firstName ? userInfo.firstName : labelDisplay.firstName}} {{userInfo.lastName ? userInfo.lastName : labelDisplay.lastName}}
+            </div>
+            <div class="text-uppercase font-size-12 mb-3 text-grey-7">
+              {{userInfo.title ? userInfo.title : labelDisplay.title}}
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-12 p-0">
+            <form nz-form [nzLayout]="'vertical'" class="profileForm" role="form" [formGroup]="form">
+              <div>
+                <div class="text-primary font-size-18">About</div>
+                <nz-form-item>
+                    <nz-form-label class="label" >First Name</nz-form-label>
+                    <nz-form-control nzErrorTip="First Name is required">
+                      <input type="text" nz-input [(ngModel)]="userInfo.firstName" (keydown)="misc.lettersOnly($event)"  nzSize="large"  placeholder="First Name" formControlName="fname" nzBorderless/>
+                    </nz-form-control>
+                </nz-form-item>
+
+                <nz-form-item>
+                    <nz-form-label class="label" >Last Name</nz-form-label>
+                    <nz-form-control nzErrorTip="Last Name is required">
+                      <input type="text" nz-input [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)" nzBorderless/>
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >{{settings['USERNAME_LABEL']}}</nz-form-label>
+                  <input type="text" nz-input readonly class='disabled' [(ngModel)]="userInfo.username"   nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname" nzBorderless/>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Date of Birth</nz-form-label>
+                  <nz-form-control nzErrorTip="Date of Birth is required">
+                    <nz-date-picker nz-input maxlength='10' (keydown)="misc.numbersOnly($event)" nzPlaceHolder="yyyy-mm-dd" (keyup)="misc.dateFormat($event)" [nzDisabledDate]="disabledDate"  class='field-style-1' [(ngModel)]="userInfo.dob"  nzSize="large" formControlName="dob" ></nz-date-picker>
+                  </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Title</nz-form-label>
+                  <!-- <nz-form-control nzErrorTip="Please input your title"> -->
+                    <input type="text" nz-input [(ngModel)]="userInfo.title"   nzSize="large" placeholder="Title" formControlName="title" (keydown)="misc.lettersOnly($event)" nzBorderless/>
+                  <!-- </nz-form-control> -->
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Role</nz-form-label>
+                  <nz-select nzSize="large" disabled nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
+                  [ngModelOptions]="{standalone: true}" nzBorderless>
+                  <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
+                </nz-select>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Badge Number</nz-form-label>
+                  <!-- <nz-form-control nzErrorTip="Please input your badge number"> -->
+                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge" nzBorderless/>
+                  <!-- </nz-form-control> -->
+                </nz-form-item>
+
+              </div>
+
+              <hr/>
+
+              <div>
+                <div class="text-primary font-size-18">Contact</div>
+
+                <nz-form-item>
+                    <nz-form-label class="label" >Phone Number</nz-form-label>
+                    <nz-form-control nzErrorTip="Please input your phone number">
+                      <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event)" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone" nzBorderless/>
+                    </nz-form-control>
+                </nz-form-item>
+              </div>
+              <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Update Profile</button>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

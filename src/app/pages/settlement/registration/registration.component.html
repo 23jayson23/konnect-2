@@ -1,0 +1,195 @@
+<div class="row">
+  <div class="col-xl-5 offset-xl-3 col-lg-6 offset-lg-3">
+    <div class="form-progress">
+      <ul>
+        <li class="form-item" [class.done]="step>1" [class.active]="step==1">
+          <div class="form-number">1</div>
+          <div class="form-label">Customer Profile</div>
+        </li>
+        <li class="form-item"  [class.done]="step>2" [class.active]="step==2">
+          <div class="form-number">2</div>
+          <div class="form-label">Upload Document</div>
+        </li>
+        <li class="form-item" [class.done]="step>3" [class.active]="step==3">
+          <div class="form-number">3</div>
+          <div class="form-label">Add Bank Account</div>
+        </li>
+        <li class="form-item" [class.done]="step>4" [class.active]="step==4">
+          <div class="form-number">4</div>
+          <div class="form-label">Confirm</div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <!-- CUSTOMER PROFILE -->
+      <div class="card" *ngIf="step==1">
+        <div class="card-body">
+          <div class="page-title fw-500 mb-3 text-dark">Customer Profile</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+          <nz-divider></nz-divider>
+          <form nz-form>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="email" class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-6">
+                <div>
+                  <label for="fname" class="form-label">First Name</label>
+                  <input type="text" class="form-control" id="fname" placeholder="First Name">
+                </div>
+              </div>
+              <div class="col-6">
+                <div>
+                  <label for="lname" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lname" placeholder="Last Name">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="address1" class="form-label">Address 1</label>
+                  <input type="text" class="form-control" id="address1" placeholder="Address 1">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="address1" class="form-label">Address 2</label>
+                  <input type="text" class="form-control" id="address1" placeholder="Address 2">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-6">
+                <div>
+                  <label for="city" class="form-label">City</label>
+                  <input type="text" class="form-control" id="city" placeholder="City">
+                </div>
+              </div>
+              <div class="col-6">
+                <div>
+                  <label for="state" class="form-label">State</label>
+                  <input type="text" class="form-control" id="state" placeholder="State">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-6">
+                <div>
+                  <label for="postalCode" class="form-label">Postal Code</label>
+                  <input type="text" class="form-control" id="postalCode" placeholder="Postal Code">
+                </div>
+              </div>
+            </div>
+            <label nz-checkbox class="mb-4">By checking this box you agree to <a href="#">Terms of Service</a>
+              and <a href="#">Privacy Policy</a>.</label>
+            <button nz-button nzType="primary" nzSize="large" (click)="setTab(2)" nzBlock>Agree and
+              Continue</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- UPLOAD DOCUMENT -->
+      <div class="card" *ngIf="step==2">
+        <div class="card-body">
+          <div class="page-title fw-500 mb-3 text-dark">Upload Document</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+          <nz-divider></nz-divider>
+          <form nz-form>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="document" class="form-label">Document Type</label>
+                  <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Select" nzSize="large">
+                    <nz-option nzLabel="Option 1" nzValue="opt1"></nz-option>
+                    <nz-option nzLabel="Option 2" nzValue="opt2"></nz-option>
+                    <nz-option nzLabel="Option 3" nzValue="opt3"></nz-option>
+                  </nz-select>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="formFile" class="form-label">File</label>
+                  <input class="form-control" type="file" id="formFile">
+                  <small class="form-text">Upload jpg, png or pdf. File size can't be over 20MB.</small>
+                </div>
+              </div>
+            </div>
+            <button nz-button nzType="primary" nzSize="large" (click)="setTab(3)" nzBlock>
+              Continue</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ADD BANK ACCOUNT -->
+      <div class="card" *ngIf="step==3">
+        <div class="card-body">
+          <div class="page-title fw-500 mb-3 text-dark">Add Bank Account</div>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+          <nz-divider></nz-divider>
+          <form nz-form>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="routingNumber" class="form-label">Routing Number</label>
+                  <input type="email" class="form-control" id="text" placeholder="000000000">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="type" class="form-label">Type</label>
+                  <nz-select nzShowSearch nzAllowClear nzPlaceHolder="Select" nzSize="large">
+                    <nz-option nzLabel="Option 1" nzValue="opt1"></nz-option>
+                    <nz-option nzLabel="Option 2" nzValue="opt2"></nz-option>
+                    <nz-option nzLabel="Option 3" nzValue="opt3"></nz-option>
+                  </nz-select>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="accountNumber" class="form-label">Account Number</label>
+                  <input type="text" class="form-control" id="accountNumber" placeholder="000000000">
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-12">
+                <div>
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="name" placeholder="Name">
+                </div>
+              </div>
+            </div>
+            <button nz-button nzType="primary" nzSize="large" (click)="setTab(4)" nzBlock>Submit</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CONFIRM -->
+      <div class="card" *ngIf="step==4">
+        <div class="card-body">
+          <div class="text-center confirmation-message">
+            <img src="../../../../assets/icons/icon-check-circle-fill.svg">
+            <!-- <div>Thank you!</div> -->
+            <p>Congratulations you have successfully established your ACH receiving account. All future ACH payments
+              will be deposited directly into this account.</p>
+            <button nz-button nzType="primary" nzSize="large" (click)="setTab(5)" nzBlock>Completed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

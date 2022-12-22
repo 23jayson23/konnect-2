@@ -1,0 +1,996 @@
+import { Observable } from 'rxjs'
+import { MapLoaderService } from './../../services/map.loader'
+import { NzNotificationService } from 'ng-zorro-antd'
+import { settingsService } from './../../services/settings/index'
+import { AfterViewInit, Component, OnInit } from '@angular/core'
+import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'
+import * as moment from 'moment'
+import Fuse from 'fuse.js'
+import { Permission } from 'src/app/services/permission/index'
+import { MiscFunctions } from 'src/app/misc/index'
+import { MapsAPILoader } from '@agm/core'
+import store from 'store'
+import { ConfigService } from 'src/app/services/config.service'
+import { parse } from 'path'
+import { LocalService } from 'src/app/services/local.service'
+
+declare const google
+@Component({
+  selector: 'app-settings',
+  templateUrl: './settings.component.html',
+  styleUrls: ['./settings.component.scss'],
+})
+export class SettingsComponent implements OnInit {
+  approval: boolean = false
+  approval_num = '2'
+  viewUnderwriting: boolean = false
+  map: any
+  drawingManager: any
+  _myPolygon: any
+  timezone: any
+  all_overlays = []
+  current_overlays = []
+  timezoneList = []
+  ipAddress = []
+  filteredIpAddress = []
+  versionList = []
+  addIPModal = false
+  newIPAddress: any
+  newIPDesc: any
+  newIPStat: any
+  ipEdit: any
+  enableIP = false
+  enableSelfIP = false
+  enableGeo = false
+  notifSettings = {
+    NOTIFICATION_SENDER_KEY: '',
+    NOTIFICATION_SENDER_EMAIL_ADDRESS: '',
+    NOTIFICATION_NEW_TEMPLATE_ID: '',
+    NOTIFICATION_FORGOT_PASSWORD_ID: '',
+    NOTIFICATION_FORGOT_PASSWORD_URL: '',
+  }
+  existingDraw: any
+  disabled = {
+    AtleastLowerCase: false,
+    AtleastUpperCase: false,
+    AtleastNumber: false,
+    AtleastSpecialCharacter: false,
+  }
+  makePaymentForm: any = {
+    amount: '0.00',
+    whole: '',
+    decimal: '',
+  }
+  loginSettings = {}
+  patronId = ''
+  version: any = ''
+  uwg: any = {
+    isBankLinked: '',
+    isOFAC: '',
+    hotAddress: '',
+    cardTier: '',
+    age: '',
+    THEO: '',
+    vantageScore: '',
+    incomePerMonth: '',
+    verifiedModeledIncome: '',
+    monthsInPlayersClub: '',
+  }
+  card_tier_opt = []
+  required_uwg: boolean = true
+  simulate_response: any = {
+    Response: '',
+    RuleName: '',
+    Message: '',
+  }
+  origAuthSettings = {}
+  perimeters = []
+  perimeterShapes = []
+  authSettings = {
+    LoginType: '',
+    USERNAME_LABEL: '',
+    PASSWORD_LABEL: '',
+    PASSWORD_TYPE: '',
+    PASSWORD_MIN_CHAR: '',
+    PASSWORD_MAX_CHAR: '',
+    PASSWORD_AL_NUMBER: 0,
+    PASSWORD_AL_SML_LETTER: 0,
+    PASSWORD_AL_CAP_LETTER: 0,
+    PASSWORD_AL_SPL_CHAR: 0,
+    MULTI_SESSION: '',
+    SESSION_TIMEOUT: '',
+    MAX_ATTEMP: '',
+    USER_LOCK_TIMEOUT: '',
+    DAYS_LAST_PASSWORD: '',
+  }
+  selectMap: any
+  keyword: any = ''
+  ipCols = [
+    {
+      title: 'IP Address',
+      dataIndex: 'IPAddress',
+      sortFn: (a, b) => a.IPAddress.localeCompare(b.IPAddress),
+    },
+    {
+      title: 'Description',
+      dataIndex: 'Description',
+      sortFn: (a, b) => a.Description.localeCompare(b.Description),
+    },
+    {
+      title: 'Date Transaction',
+      dataIndex: 'CreateDate',
+      sortFn: (a, b) => a.CreateDate.localeCompare(b.CreateDate),
+    },
+    {
+      title: 'Processed By',
+      dataIndex: 'CreateBy',
+      sortFn: (a, b) => a.CreateBy.localeCompare(b.CreateBy),
+    },
+  ]
+
+  message = ''
+  showAlert = false
+  showLocationUpdate = false
+  zoom = 15
+  lat: number
+  long: number
+  pointList: {
+    lat: number
+    lng: number
+    long: number
+    coordinates: number
+  }[] = []
+  selectedArea = 0
+  selectedShape: any
+  edit = false
+  days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY']
+  cutoff = {
+    TimeStart: '',
+    TimeEnd: '',
+    WeekDayStart: '',
+    WeekTimeStart: '',
+    WeekDayEnd: '',
+    WeekTimeEnd: '',
+  }
+  pageSize = 10
+  pageTotal = 0
+  pageIndex = 1
+  loading: boolean = false
+
+  filtered_version = []
+  filtered_uwg_fields = []
+  versionHistory = [
+    {
+      title: 'Version Name',
+      dataIndex: 'uD_VERSION_NAME',
+      sortFn: (a, b) => a.uD_VERSION_NAME - b.uD_VERSION_NAME,
+    },
+    {
+      title: 'Description',
+      dataIndex: 'uD_DESCRIPTION',
+      sortFn: (a, b) => a.uD_DESCRIPTION.localeCompare(b.uD_DESCRIPTION),
+    },
+    {
+      title: 'Date of Approval',
+      dataIndex: 'uD_DATE_APPROVAL',
+      sortFn: (a, b) =>
+        new Date(a.uD_DATE_APPROVAL).getTime() - new Date(b.uD_DATE_APPROVAL).getTime(),
+    },
+    {
+      title: 'Date of Implementation',
+      dataIndex: 'uD_DATE_IMPLEMENTATION',
+      sortFn: (a, b) =>
+        new Date(a.uD_DATE_IMPLEMENTATION).getTime() - new Date(b.uD_DATE_IMPLEMENTATION).getTime(),
+    },
+    {
+      title: 'Date Created',
+      dataIndex: 'uD_DATE_CREATED',
+      sortOrder: 'ascend',
+      sortFn: (a, b) =>
+        new Date(a.uD_DATE_CREATED).getTime() - new Date(b.uD_DATE_CREATED).getTime(),
+      sortDirections: ['ascend', null],
+    },
+    {
+      title: 'Date Updated',
+      dataIndex: 'uD_DATE_UPDATED',
+      sortFn: (a, b) =>
+        new Date(a.uD_DATE_UPDATED).getTime() - new Date(b.uD_DATE_UPDATED).getTime(),
+    },
+    {
+      title: 'Status',
+      dataIndex: 'uD_STATUS',
+      sortFn: (a, b) => a.uD_STATUS.localeCompare(b.uD_STATUS),
+    },
+  ]
+  underwritingSimulator: boolean = false
+  underwritingSimulatorResult: boolean = false
+  linelimit_read: boolean = false
+  linelimit_edit: boolean = false
+  metadata
+  constructor(
+    private settings: settingsService,
+    private notification: NzNotificationService,
+    private modal: NzModalService,
+    public permission: Permission,
+    public misc: MiscFunctions,
+    private loader: MapsAPILoader,
+    private config: ConfigService,
+    private localService: LocalService,
+  ) {}
+
+  ngOnInit(): void {
+    this.linelimit_read = this.permission.hasAccessTo('sett_line_activity', 'R')
+    this.linelimit_edit = this.permission.hasAccessTo('sett_line_activity', 'E')
+    this.clickTab(1)
+    // this.setCurrentPosition()
+    this.metadata = this.config.getMetadataConfig()
+    this.card_tier_opt =
+      this.metadata.client == 'emerald'
+        ? ['Emerald', 'Sapphire', 'Ruby', 'Jade', 'Jade+']
+        : ['Select', 'Infinite', 'Iconic', 'Legend', 'Elite', 'Premier']
+  }
+
+  clickTab(id) {
+    this.edit = false
+    switch (id) {
+      case 1:
+        this.getCurrentTimezone()
+        this.getTimezoneList()
+        break
+      case 2:
+        this.loginSettings = this.permission.loginSettings()
+        this.enableSelfIP = this.loginSettings['ALLOW_SELF_WHITELIST'] == 'true' ? true : false
+        this.getCurrentIP()
+        this.getIPAddress()
+        break
+      case 3:
+        this.getAuthSettings()
+        break
+      case 4:
+        this.getNotificationSettings()
+        break
+      case 5:
+        this.getCurrentGeo()
+        break
+      case 6:
+        this.getCurrentCutoff()
+        break
+      case 7:
+        this.getUnderwritingVersions()
+        break
+      case 8:
+        this.getCurrentCheckPayment()
+        break
+      case 9:
+        this.getApprovalSetting()
+        break
+    }
+  }
+
+  // googleMap(){
+  //   this.loader.load().then(() => {
+  //     this.theRanchPolygon = new google.maps.Polygon({ paths: this.polygon });
+  //   });
+  // }
+  getApprovalSetting() {
+    return this.settings.getApprovalSettings().subscribe(async (data: any) => {
+      this.approval_num = data.message
+      this.approval = parseFloat(this.approval_num) > 1 ? true : false
+    })
+  }
+  updateApproval() {
+    this.approval_num = this.approval == false ? '1' : this.approval_num
+    return this.settings
+      .updateApprovalSettings({
+        approvercount: this.approval_num.toString(),
+      })
+      .subscribe(
+        async (data: any) => {
+          this.notification.success('Success', data.message)
+        },
+        err => {
+          this.notification.success('Error', err.message)
+        },
+      )
+  }
+  approvalChange(event) {
+    this.approval = event
+    this.approval_num = this.approval == true ? '2' : '1'
+  }
+  updateIP() {
+    this.enableIP = !this.enableIP
+    let status = this.enableIP ? 'enable' : 'disable'
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Confirm',
+      nzContent: `Are you sure you want to <b>${status}</b> IP Whitelisting?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.processIPSwitch()
+      },
+      nzOnCancel: () => {
+        this.enableIP = !this.enableIP
+      },
+    })
+  }
+  processIPSwitch() {
+    return this.settings.updateIP().subscribe(async (data: any) => {
+      this.notification.success(
+        'Success',
+        'IP Whitelisting successfully ' + (this.enableIP ? 'enabled' : 'disabled'),
+      )
+      this.getCurrentIP()
+    })
+  }
+
+  updateSelfIP() {
+    this.enableSelfIP = !this.enableSelfIP
+    let status = this.enableSelfIP ? 'enable' : 'disable'
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Confirm',
+      nzContent: `Are you sure you want to <b>${status}</b> Self Whitelisting?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.processSelfIPSwitch()
+      },
+      nzOnCancel: () => {
+        this.enableSelfIP = !this.enableSelfIP
+      },
+    })
+  }
+  processSelfIPSwitch() {
+    return this.settings.updateSelfIP().subscribe(async (data: any) => {
+      this.notification.success(
+        'Success',
+        'Self Whitelisting successfully ' + (this.enableSelfIP ? 'enabled' : 'disabled'),
+      )
+
+      this.enableSelfIP = this.enableSelfIP
+    })
+  }
+
+  updateGeo() {
+    this.enableGeo = !this.enableGeo
+    let status = this.enableGeo ? 'enable' : 'disable'
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: `Do you want to <b>${status}</b> Geofence ?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.processGeofence()
+      },
+      nzOnCancel: () => {
+        this.enableGeo = !this.enableGeo
+      },
+    })
+  }
+
+  processGeofence() {
+    return this.settings.updateGeo().subscribe(async (data: any) => {
+      this.notification.success('Success', `${data.message}`)
+      this.getCurrentGeo()
+    })
+  }
+
+  getCurrentGeo() {
+    return this.settings.getGeoStat().subscribe(async (data: any) => {
+      this.enableGeo = data.data.settinG_VALUE == 'true' ? true : false
+    })
+  }
+
+  getCurrentCutoff() {
+    return this.settings.getCutOff().subscribe(async (data: any) => {
+      this.cutoff = data.data
+      let def = moment(new Date()).format('YYYY-MM-DD')
+      this.cutoff.TimeStart =
+        this.cutoff.TimeStart != '00:00:00' &&
+        this.cutoff.TimeStart != '' &&
+        this.cutoff.TimeStart != 'Invalid date'
+          ? def + 'T' + this.cutoff[3].pas_value
+          : def + 'T00:00:00'
+      this.cutoff.TimeEnd =
+        this.cutoff.TimeEnd != '00:00:00' &&
+        this.cutoff.TimeEnd != '' &&
+        this.cutoff.TimeEnd != 'Invalid date'
+          ? def + 'T' + this.cutoff[4].pas_value
+          : def + 'T00:00:00'
+      this.cutoff.WeekTimeStart =
+        this.cutoff.WeekTimeStart != '00:00:00' &&
+        this.cutoff.WeekTimeStart != '' &&
+        this.cutoff.WeekTimeStart != 'Invalid date'
+          ? def + 'T' + this.cutoff[7].pas_value
+          : def + 'T00:00:00'
+      this.cutoff.WeekTimeEnd =
+        this.cutoff.WeekTimeEnd != '00:00:00' &&
+        this.cutoff.WeekTimeEnd != '' &&
+        this.cutoff.WeekTimeEnd != 'Invalid date'
+          ? def + 'T' + this.cutoff[8].pas_value
+          : def + 'T00:00:00'
+      this.cutoff.WeekDayStart = this.cutoff.WeekDayStart != '' ? this.cutoff[5].pas_value : ''
+      this.cutoff.WeekDayEnd = this.cutoff.WeekDayEnd != '' ? this.cutoff[6].pas_value : ''
+    })
+  }
+
+  updateCutoff() {
+    this.cutoff.TimeStart =
+      this.cutoff.TimeStart != '00:00:00' &&
+      this.cutoff.TimeStart != '' &&
+      this.cutoff.TimeStart != 'Invalid date'
+        ? moment(this.cutoff.TimeStart).format('HH:mm:ss')
+        : '00:00:00'
+    this.cutoff.TimeEnd =
+      this.cutoff.TimeEnd != '00:00:00' &&
+      this.cutoff.TimeEnd != '' &&
+      this.cutoff.TimeEnd != 'Invalid date'
+        ? moment(this.cutoff.TimeEnd).format('HH:mm:ss')
+        : '00:00:00'
+    this.cutoff.WeekTimeStart =
+      this.cutoff.WeekTimeStart != '00:00:00' &&
+      this.cutoff.WeekTimeStart != '' &&
+      this.cutoff.WeekTimeStart != 'Invalid date'
+        ? moment(this.cutoff.WeekTimeStart).format('HH:mm:ss')
+        : '00:00:00'
+    this.cutoff.WeekTimeEnd =
+      this.cutoff.WeekTimeEnd != '00:00:00' &&
+      this.cutoff.WeekTimeEnd != '' &&
+      this.cutoff.WeekTimeEnd != 'Invalid date'
+        ? moment(this.cutoff.WeekTimeEnd).format('HH:mm:ss')
+        : '00:00:00'
+    return this.settings.updatetCutOff(this.cutoff).subscribe(async (data: any) => {
+      this.notification.success('Success', `${data.message}`)
+      this.getCurrentCutoff()
+    })
+  }
+
+  filterIpAddress() {
+    if (this.keyword !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: ['iP_ADDRESS', 'description', 'status', 'CreateDate', 'processeD_BY'],
+      }
+
+      const lists = this.ipAddress
+      const fuse = new Fuse(lists, options)
+      this.filteredIpAddress = this.keyword
+        ? fuse.search(this.keyword).map(item => {
+            return item.item
+          })
+        : lists
+    }
+  }
+
+  filterUnderwritingVersion() {
+    if (this.keyword !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: [
+          'VersionName',
+          'VersionDescription',
+          'DateOfApproval',
+          'DateOfImplementation',
+          'VersionCreateDate',
+          'VersionUpdateDate',
+          'VersionStatus',
+        ],
+      }
+
+      const lists = this.versionList
+      const fuse = new Fuse(lists, options)
+      this.filtered_version = this.keyword
+        ? fuse.search(this.keyword).map(item => {
+            return item.item
+          })
+        : lists
+    }
+  }
+
+  getUnderwritingFields(data) {
+    this.filtered_uwg_fields = []
+    return this.settings.getUnderwritingFields(data).subscribe(async (data: any) => {
+      let fields = data.Data
+      fields.map(d => {
+        this.filtered_uwg_fields.push(d.ParameterName)
+      })
+    })
+    // this.filtered_uwg_fields = ['isBankLinked', 'monthsInPlayersClub', 'vantageScore']
+  }
+
+  getUnderwritingVersions() {
+    return this.settings.getUnderwritingVersions().subscribe(async (data: any) => {
+      this.versionList = data.data
+      this.filtered_version = this.versionList
+    })
+  }
+  getTimezoneList() {
+    return this.settings.getTimezoneList().subscribe(async (data: any) => {
+      this.timezoneList = data.data
+    })
+  }
+
+  getCurrentTimezone() {
+    return this.settings.getCurrentTimezone().subscribe(async (data: any) => {
+      this.timezone = data.data
+    })
+  }
+
+  updateTimezone() {
+    return this.settings.updateTimezone(this.timezone).subscribe(async (data: any) => {
+      this.notification.success('Success', `${data.message}`)
+      this.getCurrentTimezone()
+    })
+  }
+
+  getCurrentIP() {
+    return this.settings.getCurrentIP().subscribe(async (data: any) => {
+      this.enableIP = data.data.settinG_VALUE == 'true' ? true : false
+    })
+  }
+
+  getIPAddress() {
+    return this.settings.getIPAddress().subscribe(async (data: any) => {
+      this.ipAddress = data.data.map(v => {
+        v.CreateDate = moment(v.transactioN_DATE).format('YYYY-MM-DD hh:mm A')
+        v.status = v.status == 'A' ? 'Active' : 'Inactive'
+        return v
+      })
+      this.ipAddress.reverse()
+      this.filteredIpAddress = this.ipAddress
+    })
+  }
+
+  addIPAddress() {
+    if (this.ipEdit) {
+      return this.settings
+        .updateIPAddress({
+          ip: this.newIPAddress,
+          desc: this.newIPDesc,
+          id: this.ipEdit,
+          stat: this.newIPStat == true ? 'A' : 'I',
+        })
+        .subscribe(
+          async (data: any) => {
+            this.notification.success('Success', `${data.message}`)
+            this.getIPAddress()
+            this.addIPModal = false
+            this.newIPAddress = ''
+            this.newIPDesc = ''
+          },
+          error => {
+            this.notification.error('Error', `${error.error.message}`)
+          },
+        )
+    } else {
+      return this.settings
+        .addIPAddress({
+          ip: this.newIPAddress,
+          desc: this.newIPDesc,
+          date: new Date()
+            .toLocaleString()
+            .split(',')
+            .join(''),
+          processed_by: JSON.parse(this.localService.getJsonValue('userInfo')).data.username,
+        })
+        .subscribe(
+          async (data: any) => {
+            this.notification.success('Success', `${data.message}`)
+            this.getIPAddress()
+            this.addIPModal = false
+            this.newIPAddress = ''
+            this.newIPDesc = ''
+          },
+          error => {
+            let err = error.error.message
+            err =
+              err == 'IPAddress already exist.' ? 'IP Address already exist.' : error.error.message
+            this.notification.error('Error', `${err}`)
+          },
+        )
+    }
+  }
+
+  deleteIPAddress(id) {
+    return this.settings.deleteIPAddress(id).subscribe(async (data: any) => {
+      this.notification.success('Success', `${data.message}`)
+      this.getIPAddress()
+    })
+  }
+
+  getNotificationSettings() {
+    return this.settings.getNotificationSettings().subscribe(async (data: any) => {
+      data.data.map(val => {
+        this.notifSettings[val['settinG_CODE']] = val['settinG_VALUE']
+      })
+    })
+  }
+
+  updateNotification() {
+    return this.settings
+      .updateNotificationSettings(this.notifSettings)
+      .subscribe(async (data: any) => {
+        this.notification.success('Success', `${data.message}`)
+        this.getNotificationSettings()
+      })
+  }
+
+  getAuthSettings() {
+    this.settings.getLoginType().subscribe(async (data: any) => {
+      data.data.map(d => {
+        if (d['pas_code'] == 'LOGIN') {
+          this.authSettings.LoginType = d.pas_value
+        }
+      })
+    })
+
+    return this.settings.getAuthSettings().subscribe(async (data: any) => {
+      data.data.map(d => {
+        this.authSettings.LoginType == d.lS_LOGIN_TYPE
+          ? (this.origAuthSettings[d.lS_CODE] = d.lS_VALUE)
+          : ''
+      })
+      this.authSettings.PASSWORD_AL_SML_LETTER = this.origAuthSettings['PASSWORD_AL_SML_LETTER']
+      this.authSettings.PASSWORD_AL_NUMBER = this.origAuthSettings['PASSWORD_AL_NUMBER']
+      this.authSettings.PASSWORD_AL_SPL_CHAR = this.origAuthSettings['PASSWORD_AL_SPL_CHAR']
+      this.authSettings.PASSWORD_AL_CAP_LETTER = this.origAuthSettings['PASSWORD_AL_CAP_LETTER']
+      this.authSettings.PASSWORD_TYPE = this.origAuthSettings['PASSWORD_TYPE']
+      this.authSettings.MAX_ATTEMP = this.origAuthSettings['MAX_ATTEMP']
+      this.authSettings.MULTI_SESSION = this.origAuthSettings['MULTI_SESSION']
+      this.authSettings.SESSION_TIMEOUT = this.origAuthSettings['SESSION_TIMEOUT']
+      this.authSettings.USERNAME_LABEL = this.origAuthSettings['USERNAME_LABEL']
+      this.authSettings.PASSWORD_LABEL = this.origAuthSettings['PASSWORD_LABEL']
+      this.authSettings.USER_LOCK_TIMEOUT = this.origAuthSettings['USER_LOCK_TIMEOUT']
+      this.authSettings.DAYS_LAST_PASSWORD = this.origAuthSettings['DAYS_LAST_PASSWORD']
+      this.authSettings.PASSWORD_MIN_CHAR = this.origAuthSettings['PASSWORD_MIN_CHAR']
+      this.authSettings.PASSWORD_MAX_CHAR = this.origAuthSettings['PASSWORD_MAX_CHAR']
+      this.authSettings.MULTI_SESSION = this.origAuthSettings['MULTI_SESSION']
+    })
+  }
+
+  updateAuthSettings() {
+    return this.settings.updateLoginType(this.authSettings.LoginType).subscribe(async (x: any) => {
+      this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
+        this.notification.success('Success', `${data.message}`)
+        if (this.authSettings.SESSION_TIMEOUT) {
+          this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
+        }
+        this.getAuthSettings()
+      })
+    })
+  }
+
+  confirmIPDelete(id, ip): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: `Do you want to delete this IP Address: <b>${ip}</b> ?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.deleteIPAddress(id)
+      },
+    })
+  }
+
+  showAddIP(data?) {
+    this.newIPAddress = this.newIPDesc = this.newIPStat = ''
+
+    if (data) {
+      this.newIPAddress = data.iP_ADDRESS
+      this.newIPDesc = data.description
+      this.newIPStat = data.status == 'Active' ? true : false
+      this.ipEdit = data.id
+    } else {
+      this.ipEdit = ''
+    }
+    this.addIPModal = true
+  }
+
+  onMapReady(map) {
+    this.setCurrentPosition(map)
+  }
+
+  setCurrentPosition(map) {
+    this.pointList = []
+    return
+    // return this.settings.getPointLits().subscribe(
+    //   async (data: any) => {
+    //     this.lat = parseFloat(data.List[0].Lat)
+    //     this.long = parseFloat(data.List[0].Long)
+    //     this.pointList = data.List.map(item => {
+    //       item.lat = parseFloat(item.Lat)
+    //       item.lng = parseFloat(item.Long)
+    //       item.coordinates = parseFloat(item.Coordinates)
+    //       return item
+    //     })
+    //     this.initDrawingManager(map, 1)
+    //   },
+    //   err => {
+    //     this.initDrawingManager(map, 2)
+    //   },
+    // )
+  }
+
+  updatePointList(path) {
+    const len = path.getLength()
+    for (let i = 0; i < len; i++) {
+      this.pointList.push(path.getAt(i).toJSON())
+    }
+    this.selectedArea = google.maps.geometry.spherical.computeArea(path)
+    let newPoint = []
+    newPoint = this.pointList
+    this.pointList = newPoint.map(item => {
+      item.lat = item.lat.toString()
+      item.long = item.lng.toString()
+      item.coordinates = item.coordinates
+        ? item.coordinates.toString()
+        : this.selectedArea.toString()
+      return item
+    })
+  }
+  savePointList() {
+    return this.settings.savePointLits(this.pointList).subscribe(
+      async (data: any) => {
+        this.notification.success('Success', `${data.message}`)
+      },
+      error => {
+        if (error) {
+          let err_msg = error.error ? error.error : error.errors.title
+          this.notification.warning('Error', `${err_msg}`)
+        }
+      },
+    )
+  }
+
+  initDrawingManager = (map: any, num) => {
+    const self = this
+    this.selectMap = map
+
+    this.pointList.forEach(({ coordinates, ...rest }) => {
+      this.perimeterShapes[coordinates] = this.perimeterShapes[coordinates] || {
+        coordinates,
+        series: [],
+      }
+      this.perimeterShapes[coordinates].series.push(rest)
+    })
+    for (var key in this.perimeterShapes) {
+      this.existingDraw = new google.maps.Polygon({
+        paths: this.perimeterShapes[key].series,
+      })
+      this.existingDraw.setMap(map)
+      this.current_overlays.push(this.existingDraw)
+    }
+    const options = {
+      drawingControl: true,
+      drawingControlOptions: {
+        drawingModes: ['polygon'],
+      },
+      // polygonOptions: {
+      //   draggable: true,
+      //   editable: true,
+      // },
+      // drawingMode: google.maps.drawing.OverlayType.POLYGON,
+    }
+    this.drawingManager = new google.maps.drawing.DrawingManager(options)
+    this.drawingManager.setMap(map)
+    google.maps.event.addListener(this.drawingManager, 'overlaycomplete', event => {
+      if (event.type === google.maps.drawing.OverlayType.POLYGON) {
+        this.all_overlays.push(event)
+        this._myPolygon = event.overlay
+        const paths = event.overlay.getPaths()
+        for (let p = 0; p < paths.getLength(); p++) {
+          google.maps.event.addListener(paths.getAt(p), 'set_at', () => {
+            if (!event.overlay.drag) {
+              self.updatePointList(event.overlay.getPath())
+            }
+          })
+          google.maps.event.addListener(paths.getAt(p), 'insert_at', () => {
+            self.updatePointList(event.overlay.getPath())
+          })
+          google.maps.event.addListener(paths.getAt(p), 'remove_at', () => {
+            self.updatePointList(event.overlay.getPath())
+          })
+        }
+        self.updatePointList(event.overlay.getPath())
+      }
+      if (event.type !== google.maps.drawing.OverlayType.MARKER) {
+        self.drawingManager.setDrawingMode(null)
+        // self.drawingManager.setOptions({
+        //   drawingControl: false,
+        // });
+      }
+    })
+  }
+
+  deletePerimeter() {
+    if (this.pointList) {
+      return this.settings.deletePerimeter().subscribe(
+        async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          this.pointList = []
+          for (var i = 0; i < this.all_overlays.length; i++) {
+            if (this.all_overlays[i].overlay) {
+              this.all_overlays[i].overlay.setMap(null)
+            }
+          }
+          this.all_overlays = []
+          this.current_overlays.map(item => {
+            item.setMap(null)
+          })
+        },
+        error => {
+          if (error) {
+            let err_msg = error.error ? error.error : error.errors.title
+            this.notification.warning('Error', `${err_msg}`)
+          }
+        },
+      )
+    }
+  }
+  changeStatus(e, data) {
+    return this.settings
+      .updateIPStatus({
+        ID: data.id,
+        IP_ADDRESS: data.iP_ADDRESS,
+        DESCRIPTION: data.description,
+        STATUS: e ? 'A' : 'I',
+      })
+      .subscribe(
+        async (data: any) => {
+          this.notification.success(
+            'Success',
+            e ? 'IP Address successfully whitelisted' : 'IP Address successfully blocked ',
+          )
+        },
+        error => {
+          if (error) {
+            let err_msg = error.error ? error.error.message : error.errors.title
+            this.notification.warning('Error', `${err_msg}`)
+          }
+        },
+      )
+  }
+  versionData: any = {
+    VersionName: '',
+    Base64Document: '',
+  }
+  openUnderwriting(data) {
+    this.viewUnderwriting = true
+    this.versionData = data
+  }
+  checkpayment_stat: any = 'false'
+
+  updateCheckpayment(event) {
+    this.checkpayment_stat = event
+    let status = event == true ? 'enable' : 'disable'
+    let tooltiptitle =
+      event == true
+        ? 'Transactions will be posted to Synkros. Post check page will be disabled.'
+        : 'Transactions will be completed through the Post Check page.'
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Confirm',
+      nzContent: `Are you sure you want to <b>${status}</b> Check Payment? <br><br><b>${tooltiptitle}</b>`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.processCheckPayment()
+      },
+      nzOnCancel: () => {
+        this.getCurrentCheckPayment()
+      },
+    })
+  }
+  processCheckPayment() {
+    return this.settings
+      .updateCheckPayment(this.checkpayment_stat)
+      .subscribe(async (event: any) => {
+        this.notification.success('Success', event.message)
+        // console.log(this.notification)
+        this.getCurrentCheckPayment()
+      })
+  }
+  getCurrentCheckPayment() {
+    return this.settings.getCurrentCheckPayment().subscribe(
+      async (event: any) => {
+        this.checkpayment_stat = event.isSuccess
+      },
+      err => {
+        this.checkpayment_stat = err.error.isSuccess
+      },
+    )
+  }
+  simulateUnderwriting() {
+    if (this.uwg.incomePerMonth)
+      this.uwg.incomePerMonth = this.uwg.incomePerMonth.replace(/,/gi, '')
+    let params = {
+      VersionName: this.version,
+      PatronID: this.uwg.PatronID ? this.uwg.PatronID : 0,
+      Request: this.uwg,
+    }
+    return this.settings.underwriteSimulator(params).subscribe(
+      async (data: any) => {
+        this.underwritingSimulator = false
+        this.underwritingSimulatorResult = true
+        this.simulate_response.Response = data.Response
+        this.simulate_response.RuleName = data.RuleName
+        this.simulate_response.message = data.message
+      },
+      err => {
+        let data = err.error
+        this.underwritingSimulator = false
+        this.underwritingSimulatorResult = true
+        this.simulate_response.Response = data.Response
+        this.simulate_response.RuleName = data.RuleName
+        this.simulate_response.message = data.message
+      },
+    )
+  }
+
+  openSimulate(data) {
+    this.uwg = {
+      isBankLinked: '',
+      isOFAC: '',
+      hotAddress: '',
+      cardTier: '',
+      age: '',
+      THEO: '',
+      vantageScore: '',
+      incomePerMonth: '',
+      verifiedModeledIncome: '',
+      monthsInPlayersClub: '',
+    }
+    this.underwritingSimulator = true
+    this.required_uwg = true
+    this.version = data
+    this.getUnderwritingFields(data)
+  }
+  validateSimulator() {
+    let required = []
+    if (this.uwg) {
+      this.filtered_uwg_fields.map(a => {
+        required.push(!this.uwg[a])
+      })
+    }
+    this.required_uwg = required.includes(true)
+  }
+  async validateAmount(event, pass?) {
+    if (event.target.value.charAt(0) == '0' && event.target.value.length >= 5) {
+      event.target.value = event.target.value.slice(1)
+    }
+
+    if (event.target.value != '' && event.target.value != '.') {
+      let value = event.target.value.replace('.', '')
+      let length = value.length
+      let decimal = value.slice(-2)
+      let whole = value.substring(0, length - 2).replace(/,/gi, '')
+
+      whole = whole.split(/(?=(?:\d{3})+$)/).join(',')
+      this.makePaymentForm.whole = whole.replace(/,/gi, '')
+      this.makePaymentForm.decimal = decimal
+      this.makePaymentForm.amount = whole + '.' + decimal
+    }
+    if (event.target.value == '' || event.target.value == '.' || event.target.value == '0.0') {
+      this.makePaymentForm.amount = '0.00'
+    } else if (event.target.value.length == 3) {
+      this.makePaymentForm.amount = '0' + this.makePaymentForm.amount
+    }
+    this.uwg[pass] = this.makePaymentForm.amount
+  }
+
+  approvalUpdate(e) {
+    this.approval = e
+  }
+}

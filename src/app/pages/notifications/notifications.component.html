@@ -1,0 +1,397 @@
+<div class="page-title fw-500 mb-3 text-dark">
+    User Notifications
+</div>
+
+  <div class="card boxContainer">
+    <div class="card-body">
+      <nz-tabset>
+        <nz-tab nzTitle="Email">
+          <form nz-form [nzLayout]="'inline'" class="mb-3 py-1 table-header">
+            <nz-form-item class="table-search">
+              <nz-input-group nzSuffixIcon="search">
+                <input nz-input placeholder="Search" nzSize="large" />
+              </nz-input-group>
+            </nz-form-item>
+          </form>
+          <nz-table #emailSettings>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th class="text-center">Enable/Disable</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Send Email for Account Transfer Received</td>
+                <td>This email contains information on money transfer recipient</td>
+                <td class="text-center"><nz-switch [ngModel]="true" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch></td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="editEmail()"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                  <!-- <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
+                </td>
+              </tr>
+            </tbody>
+          </nz-table> 
+        </nz-tab>
+        <nz-tab nzTitle="SMS">
+          <form nz-form [nzLayout]="'inline'" class="mb-3 py-1 table-header">
+            <nz-form-item class="table-search">
+              <nz-input-group nzSuffixIcon="search">
+                <input nz-input placeholder="Search" nzSize="large" />
+              </nz-input-group>
+            </nz-form-item>
+          </form>
+          <nz-table #smsSettings>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th class="text-center">Enable/Disable</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Receive SMS once completed</td>
+                <td>This sms contains information for Rokit PayBlue customer's</td>
+                <td class="text-center"><nz-switch [ngModel]="true" nzCheckedChildren="On" nzUnCheckedChildren="Off"></nz-switch></td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="editSms()"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                  <!-- <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
+                </td>
+              </tr>
+            </tbody>
+          </nz-table> 
+        </nz-tab>
+        <nz-tab nzTitle="Tags" >
+        <!-- <nz-tab nzTitle="Tags" (nzClick)="changeTable('Tags')"> -->
+          <form nz-form [nzLayout]="'inline'" class="mb-3 py-1 table-header">
+            <nz-form-item class="table-search">
+              <nz-input-group nzSuffixIcon="search">
+                <input nz-input placeholder="Search" nzSize="large" />
+                <!-- <input [(ngModel)]="tag_keyword" (keyup)="_filterTags()" nz-input placeholder="Search" nzSize="large" [ngModelOptions]="{standalone: true}" /> -->
+              </nz-input-group>
+            </nz-form-item>
+            <button nz-button nzType="primary" nzSize="large" class="ml-auto" type="button" (click)="addNewTags()"><i nz-icon nzType="plus" nzTheme="outline"></i> Add Tag</button>
+            <!-- <button nz-button nzType="primary" nzSize="large" class="ml-auto" type="button" (click)="addNewTags()"><i nz-icon nzType="plus" nzTheme="outline"></i> Add Tag</button> -->
+          </form>
+  
+          <!-- <nz-table #tags [nzShowSizeChanger]="true" >
+            <thead>
+              <tr>
+                <th *ngFor="let column of tagColumns"
+                  [(nzSortOrder)]="column.sortOrder"
+                  [nzSortFn]="column.sortFn">
+                  {{ column.name }}
+                </th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tag of tags.data">
+                <td>{{ tag.TagCode }}</td>
+                <td>{{ tag.TagName }}</td>
+                <td>{{ tag.TagDescription }}</td>
+                <td>{{ tag.CreateDate }}</td>
+                <td>{{ tag.UpdateDate }}</td>
+                <td><span class="font-size-12"> {{ tag.TransactionTypeCode }} </span></td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="addNewTags(tag,'1')" ><i nz-icon nzType="eye" nzTheme="outline"></i></a>
+                  <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" (click)="tagShowConfirm(tag.TagId)" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table> -->
+          <nz-table #tags [nzShowSizeChanger]="true" >
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Date Transaction</th>
+                <th>Date Updated</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>123</td>
+                <td>ABC</td>
+                <td>Lorem ipsum dolor sit amet</td>
+                <td>01/01/2020</td>
+                <td>01/01/2021</td>
+                <td>TYpe</td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="addNewTags()"><i nz-icon nzType="eye" nzTheme="outline"></i></a>
+                  <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-tab>
+        <nz-tab nzTitle="Templates">
+        <!-- <nz-tab nzTitle="Templates" (nzClick)="changeTable('Templates')" > -->
+          <form nz-form [nzLayout]="'inline'" class="mb-3 py-1 table-header">
+            <nz-form-item class="table-search">
+              <nz-input-group nzSuffixIcon="search">
+                <input nz-input placeholder="Search" nzSize="large" />
+                <!-- <input [(ngModel)]="template_keyword" (keyup)="_filterTemplates()" nz-input placeholder="Search" nzSize="large" [ngModelOptions]="{standalone: true}" /> -->
+              </nz-input-group>
+            </nz-form-item>
+            <button nz-button nzType="primary" nzSize="large" class="ml-auto" type="button" (click)="addNewTemplate()"><i nz-icon nzType="plus" nzTheme="outline"></i> Add template</button>
+          </form>
+  
+          <!-- <nz-table #templates [nzShowSizeChanger]="true" [nzData]="filteredTemplates" >
+            <thead>
+              <tr>
+                <th *ngFor="let column of templateColumns"
+                  [(nzSortOrder)]="column.sortOrder"
+                  [nzSortFn]="column.sortFn">
+                  {{ column.name }}
+                </th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let template of templates.data">
+                <td>{{ template.TemplateCode }}</td>
+                <td>{{ template.TemplateName }}</td>
+                <td>{{ template.TemplateDescription }}</td>
+                <td>{{ template.CreateDate }}</td>
+                <td>{{ template.UpdateDate }}</td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="addNewTemplate(template,'1')"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                  <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" (click)="templateShowConfirm(template.TemplateId)" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table> -->
+          <nz-table #templates [nzShowSizeChanger]="true" >
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Date Transaction</th>
+                <th>Date Updated</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>123</td>
+                <td>ABC</td>
+                <td>Lorem ipsum dolor sit amet</td>
+                <td>01/01/2020</td>
+                <td>01/01/2021</td>
+                <td>
+                  <a nz-button nzType="link" class="text-primary" (click)="addNewTemplate()"><i nz-icon nzType="eye" nzTheme="outline"></i></a>
+                  <nz-divider nzType="vertical"></nz-divider>
+                  <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-tab>
+      </nz-tabset>
+    </div>
+  </div>
+  <nz-modal [(nzVisible)]="isEditEmailVisible" nzTitle="Edit Email Notifications" (nzOnCancel)="handleCancel()"  (nzOnOk)="handleOk()" nzWidth="900">
+    <ng-container >
+
+      <form nz-form [nzLayout]="'vertical'">
+       <p>Fill the information needed.</p>
+        <div class="row">
+          <div class="col-xl-12">
+            <nz-form-item>
+              <nz-form-label nzFor="subject">Subject</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="subject" type="text" id="subject" placeholder="Email Subject" nzSize="large">
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xl-8">
+            <nz-form-item>
+              <nz-form-label>Email Body</nz-form-label>
+              <nz-form-control>
+                <div id="email_editor" class="toastui-editor"></div>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-xl-4">
+            <nz-form-item>
+              <nz-form-label>Available Tags</nz-form-label>
+              <nz-form-control>
+                <textarea rows="3" nz-input class="available-tags no-resize" placeholder="Available Tags"></textarea>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+    <div *nzModalFooter>
+      <button nz-button nzType="text" (click)="handleCancel()" nzSize="large">Cancel</button>
+      <button nz-button nzType="primary" nzSize="large">Save</button> 
+    </div>
+  </nz-modal>
+  <nz-modal [(nzVisible)]="isEditSmsVisible" nzTitle="Edit SMS Notifications" (nzOnCancel)="handleCancel()"  (nzOnOk)="handleOk()" nzWidth="900">
+    <ng-container >
+      <form nz-form [nzLayout]="'vertical'">
+       <p>Fill the information needed.</p>
+        <div class="row">
+          <div class="col-xl-8">
+            <nz-form-item>
+              <nz-form-label nzFor="emilBody">Message Body</nz-form-label>
+              <nz-form-control>
+                <textarea rows="13" nz-input placeholder="Message Body"></textarea>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-xl-4">
+            <nz-form-item>
+              <nz-form-label nzFor="emilBody">Available Tags</nz-form-label>
+              <nz-form-control>
+                <textarea rows="13" nz-input placeholder="Available Tags"></textarea>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div> 
+      </form>
+    </ng-container>
+    <div *nzModalFooter>
+      <button nz-button nzType="text" (click)="handleCancel()" nzSize="large">Cancel</button>
+      <button nz-button nzType="primary" nzSize="large">Save</button> 
+    </div>
+  </nz-modal>
+  <nz-modal [(nzVisible)]="addTag" nzTitle="Add Tag" (nzOnCancel)="handleCancel()">
+  <!-- <nz-modal [(nzVisible)]="addTag" [nzTitle]="(isEdit?'Edit':'Add')+' Tag'" (nzOnCancel)="handleCancel()"> -->
+    <ng-container >
+      <form nz-form [nzLayout]="'vertical'">
+      <!-- <form nz-form [formGroup]="tag_fg"  [nzLayout]="'vertical'"> -->
+        <p>Fill the information needed.</p>
+        <div class="row">
+          <div class="col-xl-5">
+            <nz-form-item>
+              <nz-form-label>Code</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="code" type="text" id="code" placeholder="Code" nzSize="large">
+                <!-- <input nz-input name="code" type="text" id="code" formControlName="code" [(ngModel)]="tag_form.TagCode" placeholder="Code" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-xl-7">
+            <nz-form-item>
+              <nz-form-label>Name</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="name" type="text" id="code" placeholder="Name" nzSize="large">
+                <!-- <input nz-input name="name" type="text" id="code" formControlName="name" [(ngModel)]="tag_form.TagName" placeholder="Name" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xl-12">
+            <nz-form-item>
+              <nz-form-label>Description</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="description" type="text" id="description" placeholder="Description" nzSize="large">
+                <!-- <input nz-input name="description" type="text" id="description" formControlName="description" [(ngModel)]="tag_form.TagDescription" placeholder="Description" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+    <div *nzModalFooter>
+      <button nz-button nzType="text" (click)="handleCancel()" nzSize="large">Cancel</button>
+      <button nz-button nzType="primary" nzSize="large">Save</button> 
+      <!-- <button nz-button nzType="primary" (click)="submitTagForm()" nzSize="large">Save</button>  -->
+    </div>
+  </nz-modal>
+
+  <nz-modal [(nzVisible)]="addTemplate" nzTitle="Add Template" (nzOnCancel)="handleCancel()" nzWidth="700">
+  <!-- <nz-modal [(nzVisible)]="addTemplate" [nzTitle]="(isEdit?'Edit':'Add')+' Template'" (nzOnCancel)="handleCancel()" nzWidth="700"> -->
+    <ng-container >
+      <form nz-form [nzLayout]="'vertical'">
+      <!-- <form nz-form [formGroup]="template_fg"  [nzLayout]="'vertical'"> -->
+        <p>Fill the information needed.</p>
+        <div class="row">
+          <div class="col-xl-5">
+            <nz-form-item>
+              <nz-form-label>Code</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="code" type="text" id="code" placeholder="Code" nzSize="large">
+                <!-- <input nz-input name="code" type="text" id="code" formControlName="code" [(ngModel)]="template_form.TemplateCode" placeholder="Code" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-xl-7">
+            <nz-form-item>
+              <nz-form-label>Name</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="name" type="text" id="code" placeholder="Name" nzSize="large">
+                <!-- <input nz-input name="name" type="text" id="code" formControlName="name" [(ngModel)]="template_form.TemplateName" placeholder="Name" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xl-12">
+            <nz-form-item>
+              <nz-form-label>Description</nz-form-label>
+              <nz-form-control>
+                <input nz-input name="description" type="text" id="description" placeholder="Description" nzSize="large">
+                <!-- <input nz-input name="description" type="text" id="description" formControlName="description" [(ngModel)]="template_form.TemplateDescription" placeholder="Description" nzSize="large"> -->
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <nz-form-item>
+          <nz-form-label nzFor="subject">Subject</nz-form-label>
+          <nz-form-control>
+            <input nz-input name="description" type="text" id="subject" placeholder="Subject" nzSize="large">
+            <!-- <input nz-input name="description" type="text" id="subject" formControlName="subject" [(ngModel)]="template_form.SUBJECT" placeholder="Subject" nzSize="large"> -->
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label nzFor="header">Header</nz-form-label>
+          <nz-form-control>
+            <input nz-input name="header" type="text" id="header" placeholder="Header" nzSize="large">
+            <!-- <input nz-input name="header" type="text" id="header" formControlName="header" [(ngModel)]="template_form.Header" placeholder="Header" nzSize="large"> -->
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label nzFor="content">Content</nz-form-label>
+          <nz-form-control>
+            <!-- <div class="badge badge-primary badge-tag" *ngFor="let tag of tblTagsList" style="margin: 5px" (click)="selectTag(tag.TagCode)"> {{tag.TagCode}} </div> 
+            <textarea #content_field (click)="getCaretPos(content_field)" (keyup)="getCaretPos(content_field)"  nz-input name="content" id="content" formControlName="content" [(ngModel)]="template_form.Content" placeholder="Content" [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea> -->
+            <div class="badge badge-primary badge-tag" style="margin: 5px">Tag 1</div> 
+            <div class="badge badge-primary badge-tag" style="margin: 5px">Tag 2</div> 
+            <textarea #content_field nz-input name="content" id="content" placeholder="Content" [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label nzFor="footer">Footer</nz-form-label>
+          <nz-form-control>
+            <input nz-input name="footer" type="text" id="footer" placeholder="Footer" nzSize="large">
+            <!-- <input nz-input name="footer" type="text" id="footer" formControlName="footer" [(ngModel)]="template_form.Footer" placeholder="Footer" nzSize="large"> -->
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </ng-container>
+    <div *nzModalFooter>
+      <button nz-button nzType="text" (click)="handleCancel()" nzSize="large">Cancel</button>
+      <button nz-button nzType="primary" nzSize="large">Save</button> 
+      <!-- <button nz-button nzType="primary" (click)="submitTemplateForm()" nzSize="large">Save</button>  -->
+    </div>
+  </nz-modal>

@@ -1,0 +1,73 @@
+// Import mixins
+@import 'src/app/components/mixins.scss';
+
+.ant-btn {
+  &:hover,
+  &:active,
+  &:focus {
+    border-color: $blue-light-tint;
+    color: $blue-light-tint;
+  }
+  &-primary {
+    background: $primary !important;
+    border-color: $primary !important;
+
+    &:hover,
+    &:active,
+    &:focus {
+      background: $blue-light-tint !important;
+      border-color: $blue-light-tint !important;
+      color: $white;
+    }
+  }
+  &-danger {
+    &:hover,
+    &:active,
+    &:focus {
+      background: $danger-tint;
+      border-color: $danger-tint;
+      color: $white;
+    }
+  }
+  &-primary,
+  &-danger {
+    &[disabled],
+    &[disabled]:hover {
+      background: $gray-2 !important;
+      border-color: $gray-2 !important;
+    }
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////
+// DARK THEME STYLES
+[data-kit-theme='dark'] {
+  .ant-btn {
+    &-primary {
+      &:hover,
+      &:active,
+      &:focus {
+        background: $blue-light-tint !important;
+        border-color: $blue-light-tint !important;
+        color: $white;
+      }
+    }
+    &-danger {
+      &:hover,
+      &:active,
+      &:focus {
+        background: $danger-tint;
+        border-color: $danger-tint;
+        color: $white;
+      }
+    }
+    &-primary,
+    &-danger {
+      &[disabled],
+      &[disabled]:hover {
+        background: #1d1b2c !important;
+        border-color: #232135 !important;
+      }
+    }
+  }
+}

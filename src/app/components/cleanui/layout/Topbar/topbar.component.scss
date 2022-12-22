@@ -1,0 +1,86 @@
+@import 'src/app/components/mixins.scss';
+
+.topbar {
+  padding: 0 rem(30);
+  min-height: 64px;
+  height: 64px;
+  border-bottom: 1px solid $border;
+  color: $text;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  @media (max-width: $sm-max-width) {
+    padding: 0 rem(16);
+  }
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // background-color: #f8f9fa;
+  .logo {
+    background-image: var(--inner-logo);
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: var(--kit-logo-side-max-height);
+    width: 200px;
+  }
+
+  .name {
+    font-size: rem(20);
+    font-weight: 700;
+    color: $black;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 90%;
+    display: block;
+  }
+  .descr {
+    margin-left: rem(11);
+    padding-left: rem(11);
+    height: rem(38);
+    line-height: rem(38);
+    border-left: 1px solid $gray-2;
+    font-size: rem(14);
+  }
+}
+
+// dark theme
+:host-context([data-kit-theme='dark']) {
+  .topbar {
+    background: $dark-gray-6;
+    color: $dark-gray-1;
+    border-bottom: 1px solid $dark-gray-4;
+  }
+}
+
+.environment-badge {
+  min-width: 70px;
+  font-size: 14px;
+  border-radius: 4px;
+  background-color: $gray-4;
+  color: #fff;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 0 1rem;
+
+  &.test {
+    background-color: #0000ff;
+  }
+
+  &.dev {
+    background-color: #ff931e;
+  }
+
+  &.uat {
+    background-color: #39b54a;
+  }
+}

@@ -1,0 +1,111 @@
+// Colors
+$white: var(--kit-color-white);
+$black: var(--kit-color-black);
+$blue: var(--kit-color-blue);
+$blue-light: var(--kit-color-blue-light);
+$blue-light-tint: var(--kit-color-blue-light-tint);
+$blue-dark: var(--kit-color-blue-dark);
+$gray-1: var(--kit-color-gray-1);
+$gray-2: var(--kit-color-gray-2);
+$gray-3: var(--kit-color-gray-3);
+$gray-4: var(--kit-color-gray-4);
+$gray-5: var(--kit-color-gray-5);
+$gray-6: var(--kit-color-gray-6);
+$gray-7: var(--kit-color-gray-7);
+$yellow: var(--kit-color-yellow);
+$orange: var(--kit-color-orange);
+$red: var(--kit-color-red);
+$pink: var(--kit-color-pink);
+$purple: var(--kit-color-purple);
+$green: var(--kit-color-green);
+
+$text: var(--kit-text);
+$border: var(--kit-border);
+
+// Accent colors
+$default: var(--kit-default);
+$primary: var(--kit-color-primary);
+$primary-tint: var(--kit-color-primary-tint);
+$secondary: var(--kit-color-secondary);
+$secondary-tint: var(--kit-color-secondary-tint);
+$success: var(--kit-color-success);
+$success-tint: var(--kit-color-success-tint);
+$info: var(--kit-color-info);
+$info-tint: var(--kit-color-info-tint);
+$warning: var(--kit-color-warning);
+$warning-tint: var(--kit-color-warning-tint);
+$danger: var(--kit-color-danger);
+$danger-tint: var(--kit-color-danger-tint);
+$light: var(--kit-color-light);
+$light-tint: var(--kit-color-light-tint);
+$dark: var(--kit-color-dark);
+$dark-tint: var(--kit-color-dark-tint);
+
+$menu-bg: var(--kit-color-menu-bg);
+$menu-icon-default: var(--kit-color-menu-icon-default);
+$menu-submenu-icon-active: var(--kit-color-menu-submenu-icon-active);
+$menu-submenu-item-active: var(--kit-color-menu-submenu-item-active);
+$menu-submenu-selected: var(--kit-color-menu-submenu-selected);
+$menu-submenu-text-active: var(--kit-color-menu-submenu-text-active);
+
+// dark theme
+$dark-gray-1: #aeaee0;
+$dark-gray-2: #7575a3;
+$dark-gray-3: #4f4f7a;
+$dark-gray-4: #232135;
+$dark-gray-5: #141322;
+$dark-gray-6: #0c0c1b;
+
+// Font Family
+$base-font-family: var(--kit-font-family);
+
+// Font Size
+$base-font-size: 15 !default;
+
+// Shadows
+$shadow: 0 0 40px -10px rgba($black, 0.2);
+$shadow-2: 0 4px 38px 0 rgba($black, 0.11), 0 0 21px 0 rgba($black, 0.05);
+$shadow-3: 0 0 100px -30px rgba(57, 55, 73, 0.3);
+$shadow-4: 0 4px 10px 0 rgba($black, 0.03), 0 0 10px 0 rgba($black, 0.02);
+$shadow-5: 0 0 40px -10px rgba($black, 0.4);
+$shadow-ant: 0 10px 35px -5px rgba(0, 0, 0, 0.15);
+
+// Convert value of rem() sass mixin function
+@function rem($px, $base: $base-font-size) {
+  @return #{floor(($px/$base) * 100) / 100}rem; // to REMs
+  // @return #{$px}px; // to PX's
+}
+
+// Transitions
+@mixin transition-bg() {
+  transition: background 0.2s ease-in-out;
+}
+@mixin transition-color() {
+  transition: color 0.2s ease-in-out;
+}
+@mixin transition-fast() {
+  transition: all 0.05s ease-in-out;
+}
+@mixin transition-middle() {
+  transition: all 0.1s ease-in-out;
+}
+@mixin transition-slow() {
+  transition: all 0.2s ease-in-out;
+}
+
+// Responsive utils
+$xxl-min-width: 1600px;
+$xxl-max-width: 1599px;
+$xl-min-width: 1200px;
+$xl-max-width: 1199px;
+$lg-min-width: 992px;
+$lg-max-width: 991px;
+$md-min-width: 768px;
+$md-max-width: 767px;
+$sm-min-width: 576px;
+$sm-max-width: 575px;
+
+//logo
+$logo-margin: var(--kit-logo-margin);
+$logo-width: var(--kit-logo-max-width);
+$logo-side-height: var(--kit-logo-side-max-height);

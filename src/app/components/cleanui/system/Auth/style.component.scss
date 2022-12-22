@@ -1,0 +1,70 @@
+@import 'src/app/components/mixins.scss';
+
+//////////////////////////////////////////////////////////////////////////////////////////
+/* LOGIN */
+
+.boxContainer {
+  padding: rem(30);
+  margin: 0 !important;
+  background: none;
+  width: calc(400px + 4rem);
+}
+
+.form {
+  max-width: 400px;
+  width: 100%;
+}
+
+.image-container {
+  height: 100vh;
+  width: 100%;
+  background-image: var(--login-bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: block;
+}
+
+.side-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .footer,
+  .ant-layout-footer {
+    // padding: 2rem;
+    background: none !important; //var(--kit-color-pagebg) !important;
+  }
+}
+
+@media screen and (max-width: $md-max-width) {
+  .image-container {
+    display: none;
+  }
+}
+
+.wrapper {
+  height: 100vh;
+  width: 100%;
+
+  .row {
+    height: 100%;
+  }
+}
+
+.form-container {
+  height: 80vh;
+
+  .logo {
+    margin: $logo-margin;
+    max-width: $logo-width;
+    background-image: var(--logo);
+    background-repeat: no-repeat;
+    background-size: contain;
+    min-height: var(--logo-height);
+  }
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}

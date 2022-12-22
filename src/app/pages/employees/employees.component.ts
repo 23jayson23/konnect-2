@@ -1,0 +1,945 @@
+import { userManagementService } from './../../services/userManagement/index'
+import { Component, OnInit } from '@angular/core'
+import { select, Store } from '@ngrx/store'
+import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'
+import * as UserManagementActions from 'src/app/store/userManagement/actions'
+import * as Reducers from 'src/app/store/reducers'
+import Fuse from 'fuse.js'
+import { Permission } from 'src/app/services/permission'
+import * as moment from 'moment'
+import { FormGroup, FormBuilder, Validators } from '@angular/forms'
+import { MiscFunctions } from 'src/app/misc/index'
+import { NzNotificationService } from 'ng-zorro-antd'
+import { ConfigService } from 'src/app/services/config.service'
+
+interface DataItem {
+  employeeid: string
+  lastname: string
+  firstname: string
+  title: string
+  created: string
+  modified: string
+  status: string
+}
+
+interface UserDataItem {
+  username: string
+  lastName: string
+  firstName: string
+  roleName: string
+  createdDate: string
+  status: string
+}
+
+interface GroupDataItem {
+  groupsId: string
+  groupsCode: string
+  groupsName: string
+  groupsDescription: string
+  groupsCreateDate: string
+  groupsUpdateDate: string
+}
+
+interface RoleDataItem {
+  rolesId: string
+  rolesName: string
+  rolesDesc: string
+  rolesGroupId: string
+  groupName: string
+  createdDate: string
+  updatedDate: string
+}
+
+@Component({
+  selector: 'app-employees',
+  templateUrl: './employees.component.html',
+  styleUrls: ['./employees.component.scss'],
+})
+export class EmployeesComponent implements OnInit {
+  confirmModal?: NzModalRef
+  public selectedValue = 'Role'
+  resetUsername: any
+  resetSuccessData = {
+    TemporaryPassword: '',
+  }
+  newAccount: Boolean = false
+  newUserData = {
+    TemporaryPassword: '',
+    user: '',
+  }
+  listOfOption = [
+    { label: 'Admin', value: 'Admin' },
+    { label: 'Role', value: 'Role' },
+  ]
+  modules = {}
+  metadata
+  tabs = [
+    {
+      name: 'Users',
+      key: '1',
+      code: 'users',
+    },
+    {
+      name: 'Groups',
+      key: '2',
+      code: 'groups',
+    },
+    {
+      name: 'Roles',
+      key: '3',
+      code: 'roles',
+    },
+  ]
+  tabsWithPermissions = []
+  listOfColumnUser = [
+    // {
+    //   title: 'Employee ID',
+    //   sortOrder: null,
+    //   sortFn: (a: UserDataItem, b: UserDataItem) => a.UserId.localeCompare(b.UserId),
+    //   sortDirections: ['ascend', 'descend', null],
+    // },
+
+    {
+      title: 'First Name',
+      sortOrder: null,
+      dataIndex: 'firstName',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.firstName.localeCompare(b.firstName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Name',
+      sortOrder: null,
+      dataIndex: 'lastName',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.lastName.localeCompare(b.lastName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Username',
+      sortOrder: null,
+      dataIndex: 'username',
+      width: '30%',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.username.localeCompare(b.username),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Role',
+      sortOrder: null,
+      dataIndex: 'roleName',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.roleName.localeCompare(b.roleName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Date Created',
+      sortOrder: null,
+      dataIndex: 'createdDate',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.createdDate.localeCompare(b.createdDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Status',
+      dataIndex: 'status',
+      sortOrder: null,
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.status.localeCompare(b.status),
+      sortDirections: ['ascend', 'descend', null],
+    },
+  ]
+
+  listOfColumnGroup = [
+    {
+      title: 'Group ID',
+      sortOrder: null,
+      dataIndex: 'groupsId',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsId.localeCompare(b.groupsId),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Group Code',
+      sortOrder: null,
+      dataIndex: 'groupsCode',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsCode.localeCompare(b.groupsCode),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Group Name',
+      sortOrder: null,
+      dataIndex: 'groupsName',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsName.localeCompare(b.groupsName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Group Description',
+      sortOrder: null,
+      dataIndex: 'groupsDescription',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsDescription.localeCompare(b.groupsDescription),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Date Transaction',
+      sortOrder: null,
+      dataIndex: 'groupsCreateDate',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsCreateDate.localeCompare(b.groupsCreateDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Date Updated',
+      sortOrder: null,
+      dataIndex: 'groupsUpdateDate',
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsUpdateDate.localeCompare(b.groupsUpdateDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+  ]
+
+  listOfColumnRole = [
+    // {
+    //   title: 'Role ID',
+    //   sortOrder: null,
+    //   sortFn: (a: RoleDataItem, b: RoleDataItem) => a.RoleId.localeCompare(b.RoleId),
+    //   sortDirections: ['ascend', 'descend', null],
+    // },
+    {
+      title: 'Role Name',
+      sortOrder: null,
+      dataIndex: 'rolesName',
+      sortFn: (a: RoleDataItem, b: RoleDataItem) => a.rolesName.localeCompare(b.rolesName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Role Description',
+      sortOrder: null,
+      dataIndex: 'rolesDesc',
+      sortFn: (a: RoleDataItem, b: RoleDataItem) => a.rolesDesc.localeCompare(b.rolesDesc),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    // {
+    //   title: 'Group ID',
+    //   sortOrder: null,
+    //   sortFn: (a: RoleDataItem, b: RoleDataItem) => a.GroupId.localeCompare(b.GroupId),
+    //   sortDirections: ['ascend', 'descend', null],
+    // },
+    {
+      title: 'Group Name',
+      sortOrder: null,
+      dataIndex: 'groupName',
+      sortFn: (a: RoleDataItem, b: RoleDataItem) => a.groupName.localeCompare(b.groupName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    // {
+    //   title: 'Date Transaction',
+    //   sortOrder: null,
+    //   sortFn: (a: RoleDataItem, b: RoleDataItem) => a.CreateDate.localeCompare(b.CreateDate),
+    //   sortDirections: ['ascend', 'descend', null],
+    // },
+    {
+      title: 'Date Created',
+      dataIndex: 'createdDate',
+      sortOrder: null,
+      sortFn: (a: RoleDataItem, b: RoleDataItem) => a.createdDate.localeCompare(b.createdDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+  ]
+  public resetSuccessModal = false
+  public UserModal = false
+  public GroupModal = false
+  public RoleModal = false
+  public resetPasswordModal = false
+  public resetSuccessPasswordModal = false
+
+  loading: boolean = false
+  userList: DataItem[] = []
+  groupList: DataItem[] = []
+  roleList: DataItem[] = []
+  moduleList: DataItem[] = []
+
+  filteredUserList: DataItem[] = []
+  filteredGroupList: DataItem[] = []
+  filteredRoleList: DataItem[] = []
+
+  addUserForm: any = {
+    Username: '',
+    UserRoleId: '',
+    Firstname: '',
+    Lastname: '',
+    Mobile: '',
+  }
+
+  editGroupForm: any = {
+    GroupId: '',
+    GroupCode: '',
+    GroupName: '',
+    GroupDescription: '',
+    GroupProgramId: '-1',
+  }
+
+  addRoleForm: any = {
+    RoleId: '',
+    RoleName: '',
+    RoleDescription: '',
+    GroupId: '',
+    ModulePermission: '',
+  }
+
+  addPermCheck: any = []
+  disableCheck: any = []
+  permCheckSorted: DataItem[] = []
+  userFilter: any
+  groupFilter: any
+  roleFilter: any
+  filterBy: [] = []
+  settings = {}
+  form: FormGroup
+  statColors: any = []
+
+  constructor(
+    private modal: NzModalService,
+    private store: Store<any>,
+    public permission: Permission,
+    private userManagementService: userManagementService,
+    private fb: FormBuilder,
+    public misc: MiscFunctions,
+    private notification: NzNotificationService,
+    private config: ConfigService,
+  ) {
+    this.form = fb.group({
+      username: ['', [Validators.required]],
+      role: ['', [Validators.required]],
+      fname: ['', [Validators.required]],
+      lname: ['', [Validators.required]],
+      mobile: [''],
+    })
+    this.metadata = this.config.getMetadataConfig()
+  }
+  userAdd: boolean = false
+  userDel: boolean = false
+  userUpd: boolean = false
+  roleAdd: boolean = false
+  roleDel: boolean = false
+  roleUpd: boolean = false
+  grpAdd: boolean = false
+  grpDel: boolean = false
+  grpUpd: boolean = false
+  grpRead: boolean = false
+
+  ngOnInit(): void {
+    this.getReadAccess()
+    this.clickTab('1')
+    this.settings = this.permission.loginSettings()
+    this.userAdd = this.permission.hasAccessTo('users', 'A')
+    this.userDel = this.permission.hasAccessTo('users', 'D')
+    this.userUpd = this.permission.hasAccessTo('users', 'E')
+
+    this.roleAdd = this.permission.hasAccessTo('roles', 'A')
+    this.roleDel = this.permission.hasAccessTo('roles', 'D')
+    this.roleUpd = this.permission.hasAccessTo('roles', 'E')
+
+    this.grpAdd = this.permission.hasAccessTo('groups', 'A')
+    this.grpDel = this.permission.hasAccessTo('groups', 'D')
+    this.grpUpd = this.permission.hasAccessTo('groups', 'E')
+    this.grpRead = this.permission.hasAccessTo('groups', 'R')
+    if (!this.grpRead) {
+      this.listOfColumnRole = this.listOfColumnRole.filter(x => x.title !== 'Group Name')
+    }
+    this.getCurrRoleList()
+    this.metadata.dashboard.doughnut.labels.map((l, i) => {
+      this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
+    })
+  }
+  getReadAccess() {
+    this.tabsWithPermissions = this.tabs
+      .filter(x => this.permission.hasAccessTo(x.code, 'R'))
+      .map(tab => {
+        return tab
+      })
+  }
+  filterUser() {
+    const options = {
+      tokenize: true,
+      fieldNormWeight: 0,
+      threshold: 0.0,
+      location: 0,
+      distance: 300,
+      maxPatternLength: 32,
+      minMatchCharLength: 1,
+      ignoreLocation: true,
+      keys:
+        this.filterBy.length > 0
+          ? this.filterBy
+          : ['userId', 'lastName', 'firstName', 'roleName', 'createdDate', 'status', 'email'],
+    }
+    const lists = this.userList
+    const fuse = new Fuse(lists, options)
+    this.filteredUserList = this.userFilter
+      ? fuse.search(this.userFilter).map(item => {
+          return item.item
+        })
+      : lists
+  }
+
+  filterGroup() {
+    const options = {
+      tokenize: true,
+      fieldNormWeight: 0,
+      threshold: 0.0,
+      location: 0,
+      distance: 300,
+      maxPatternLength: 32,
+      minMatchCharLength: 1,
+      ignoreLocation: true,
+      keys:
+        this.filterBy.length > 0
+          ? this.filterBy
+          : [
+              'groupsId',
+              'groupsCode',
+              'groupsName',
+              'groupsDescription',
+              'groupsCreateDate',
+              'groupsUpdateDate',
+            ],
+    }
+    const lists = this.groupList
+    const fuse = new Fuse(lists, options)
+    this.filteredGroupList = this.groupFilter
+      ? fuse.search(this.groupFilter).map(item => {
+          return item.item
+        })
+      : lists
+  }
+
+  filterRole() {
+    const options = {
+      tokenize: true,
+      fieldNormWeight: 0,
+      threshold: 0.0,
+      location: 0,
+      distance: 300,
+      maxPatternLength: 32,
+      minMatchCharLength: 1,
+      ignoreLocation: true,
+      keys: this.filterBy.length > 0 ? this.filterBy : ['rolesDesc', 'rolesName', 'createdDate'],
+    }
+    const lists = this.roleList
+    const fuse = new Fuse(lists, options)
+    this.filteredRoleList = this.roleFilter
+      ? fuse.search(this.roleFilter).map(item => {
+          return item.item
+        })
+      : lists
+  }
+
+  getUserList() {
+    this.store.dispatch(new UserManagementActions.UserList())
+    this.store.pipe(select(Reducers.getUserList)).subscribe(state => {
+      this.userList = state.Users
+      setTimeout(() => {
+        if (this.userList) {
+          this.filterUser()
+        }
+      }, 25)
+    })
+  }
+
+  getGroupList() {
+    this.store.dispatch(new UserManagementActions.GroupList())
+    this.store.pipe(select(Reducers.getGroupList)).subscribe(state => {
+      this.groupList = state.GroupList
+      setTimeout(() => {
+        if (this.groupList) {
+          this.filterGroup()
+        }
+      }, 25)
+    })
+  }
+  getCurrRoleList() {
+    this.store.dispatch(new UserManagementActions.RoleList())
+    this.store.pipe(select(Reducers.getRoleList)).subscribe(state => {
+      this.roleList = state.Roles
+    })
+  }
+  // getGroupList() {
+  //   this.store.dispatch(new UserManagementActions.GroupList())
+  //   this.store.pipe(select(Reducers.getGroupList)).subscribe(state => {
+  //     this.groupList = state.list
+  //     setTimeout(() => {
+  //       if (this.groupList) {
+  //         this.filterGroup()
+  //       }
+  //     }, 25)
+  //   })
+  // }
+
+  getRoleList() {
+    this.store.dispatch(new UserManagementActions.RoleList())
+    this.store.pipe(select(Reducers.getRoleList)).subscribe(state => {
+      this.roleList = state.Roles
+      setTimeout(() => {
+        if (this.roleList) {
+          this.filterRole()
+        }
+      }, 25)
+    })
+  }
+
+  getModuleList() {
+    this.store.dispatch(new UserManagementActions.ModuleList())
+    this.store.pipe(select(Reducers.getModuleList)).subscribe(state => {
+      let data = state.ModuleList
+      if (data) {
+        this.moduleList = []
+        let modules = data
+        modules.filter(a => {
+          if (a['status'] == 'A') {
+            if (a['moduleName'] == 'players') {
+              a['moduleDescription'] = 'Customers'
+
+              a['subModules'].map(b => {
+                b['moduleDescription'] =
+                  b['moduleName'] == 'player_activity'
+                    ? 'Customer Activity'
+                    : b['moduleDescription']
+              })
+            }
+            this.moduleList.push(a)
+          }
+        })
+      }
+    })
+  }
+
+  clickTab(key): void {
+    switch (key) {
+      case '1':
+        this.getUserList()
+        this.getCurrRoleList()
+        break
+      case '2':
+        this.getGroupList()
+        break
+      case '3':
+        this.getRoleList()
+        break
+    }
+  }
+
+  addUser(userData?): void {
+    this.addUserForm = {}
+    if (userData) {
+      this.addUserForm.userId = userData.userId
+      this.addUserForm.rolesId = userData.userRoleId
+      this.addUserForm.username = userData.username
+      this.addUserForm.firstName = userData.firstName
+      this.addUserForm.lastName = userData.lastName
+      this.addUserForm.email = userData.username
+      this.addUserForm.mobile = this.misc.reformstring('', userData.mobile)
+      this.addUserForm.dob = userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : ''
+      this.addUserForm.title = userData.title
+    }
+    this.UserModal = true
+  }
+  addUserOk(): void {
+    for (const i in this.form.controls) {
+      this.form.controls[i].markAsDirty()
+      this.form.controls[i].updateValueAndValidity()
+    }
+    if (this.form.invalid) return
+
+    if (this.addUserForm.userId) {
+      this.store.dispatch(new UserManagementActions.UpdateUser(this.addUserForm))
+    } else {
+      this.userManagementService.addUser(this.addUserForm).subscribe(
+        async (state: any) => {
+          if (state) {
+            this.newUserData = state
+            this.newAccount = true
+            this.getUserList()
+          }
+        },
+        error => {
+          this.addUserForm = {}
+          let err = error.error
+          this.notification.warning('Error', `${err.message}`)
+        },
+      )
+    }
+    this.addUserForm.UserId = ''
+    this.UserModal = false
+  }
+
+  addUserCancel(): void {
+    this.addUserForm = {}
+    this.UserModal = false
+  }
+  groupTitle: any
+  addGroup(groupData?): void {
+    this.editGroupForm = {}
+    this.groupTitle = 'Add Group'
+    if (groupData) {
+      this.editGroupForm.GroupId = groupData.groupsId
+      this.editGroupForm.GroupCode = groupData.groupsCode
+      this.editGroupForm.GroupProgramId = groupData.groupsProgramId
+      this.editGroupForm.GroupName = groupData.groupsName
+      this.editGroupForm.GroupDescription = groupData.groupsDescription
+      this.groupTitle = 'Edit Group'
+    }
+    this.GroupModal = true
+  }
+
+  addGroupOk(): void {
+    this.editGroupForm.GroupProgramId = this.editGroupForm.GroupProgramId
+      ? this.editGroupForm.GroupProgramId
+      : '-1'
+    this.store.dispatch(new UserManagementActions.UpdateGroup(this.editGroupForm))
+    this.editGroupForm = {}
+    this.GroupModal = false
+  }
+
+  addGroupCancel(): void {
+    this.editGroupForm = {}
+    this.GroupModal = false
+  }
+
+  isListRole = true
+  isFormRole = false
+
+  allowedPermissions = []
+
+  addRole(roleData?): void {
+    this.allowedPermissions = []
+    this.addPermCheck = []
+    this.modules = []
+    if (roleData) {
+      this.addRoleForm.RoleId = roleData.rolesId
+      this.addRoleForm.RoleName = roleData.rolesName
+      this.addRoleForm.RoleDescription = roleData.rolesDesc
+      this.addRoleForm.GroupId = roleData.rolesGroupId
+      /* distribute value of permission to checkboxes */
+      roleData.modulePermissions.map(data => {
+        this.modules[data.moduleName + '|R'] = false
+        this.modules[data.moduleName + '|E'] = false
+        this.modules[data.moduleName + '|A'] = false
+        this.modules[data.moduleName + '|D'] = false
+        this.modules[data.moduleName + '|P'] = false
+
+        let a = data.rolePermissions.split('*')
+        a.map(perm => {
+          if (perm.includes('~')) {
+            let b = perm.split('~')
+            b.map(type => {
+              perm = '|' + type
+              if (this.addPermCheck.indexOf(data.moduleId + perm) === -1)
+                this.addPermCheck.push(data.moduleId + perm)
+              this.modules[data.moduleName + perm] = true
+              if (
+                this.allowedPermissions.indexOf({
+                  module: data.moduleId,
+                  perms: perm,
+                }) === -1
+              )
+                this.allowedPermissions.push({
+                  module: data.moduleId,
+                  perms: perm,
+                })
+            })
+          } else {
+            perm = '|' + perm
+            if (this.addPermCheck.indexOf(data.moduleId + perm) === -1)
+              this.addPermCheck.push(data.moduleId + perm)
+            this.modules[data.moduleName + perm] = true
+            if (
+              this.allowedPermissions.indexOf({
+                module: data.moduleId,
+                perms: perm,
+              }) === -1
+            )
+              this.allowedPermissions.push({
+                module: data.moduleId,
+                perms: perm,
+              })
+          }
+        })
+
+        let toRemove = []
+        this.allowedPermissions.map(a => {
+          if (a.module == data.moduleId) {
+            if (toRemove.indexOf(a.perms) === -1) toRemove.push(a.perms)
+          }
+        })
+
+        this.removePermissionsAll(data.moduleId, toRemove, '|All')
+      })
+    }
+    if (this.permission.hasAccessTo('groups', 'R')) this.getGroupList()
+    this.getModuleList()
+    this.isListRole = false
+    this.isFormRole = true
+    // this.RoleModal = true
+  }
+
+  addRoleCancel(): void {
+    this.addPermCheck = []
+    this.addRoleForm = {}
+    // this.RoleModal = false
+    this.isListRole = true
+    this.isFormRole = false
+  }
+
+  getPerm(module) {
+    let perms = ['|R', '|E', '|A', '|D', '|P']
+    if ((module >= 1 && module <= 4) || module == 6 || module == 10 || module == 16)
+      perms = ['|R', '|E', '|A', '|D']
+    else if (
+      (module >= 5 && module <= 9) ||
+      module == 14 ||
+      module == 17 ||
+      (module >= 18 && module <= 20)
+    )
+      perms = ['|R']
+    else if ((module >= 11 && module <= 13) || module == 15) perms = ['|R', '|E']
+    this.allowedPermissions.map(a => {
+      if (a.module == module) perms.push(a.perms)
+    })
+    return perms
+  }
+
+  permChange(event, moduleId, type, parent?, parentId?, menuId?) {
+    let stat = event.target.checked
+    let c = moduleId + type
+    let perms = this.getPerm(moduleId)
+
+    if (type != '|All') {
+      if (stat) {
+        if (this.addPermCheck.indexOf(c) === -1) this.addPermCheck.push(c)
+      } else {
+        this.addPermCheck = this.addPermCheck.map(data => {
+          if (data !== c) return data
+        })
+      }
+      /* remove undefined */
+      this.addPermCheck = this.addPermCheck.filter(function(x) {
+        return x !== undefined
+      })
+      /* remove all */
+      this.addPermCheck = this.addPermCheck.filter(function(x) {
+        return x !== '|All'
+      })
+
+      this.removePermissionsAll(moduleId, perms, type, parent)
+    }
+    if (parent && Array.isArray(parent.SubModules) && type != '|All') {
+      /* sub module */
+      parent.SubModules.map(sub => {
+        this.modules[sub.moduleName + type] = stat
+        let d = sub.ModuleId + type
+
+        if (stat) {
+          if (this.addPermCheck.indexOf(d) === -1) this.addPermCheck.push(d)
+        } else {
+          this.addPermCheck = this.addPermCheck.map(data => {
+            if (data !== d) return data
+          })
+        }
+        /* sub child module */
+        sub.SubModules.map(subsub => {
+          this.modules[sub.moduleName + type] = stat
+          let f = subsub.ModuleId + type
+
+          if (stat) {
+            if (this.addPermCheck.indexOf(f) === -1) this.addPermCheck.push(f)
+          } else {
+            this.addPermCheck = this.addPermCheck.map(data => {
+              if (data !== f) return data
+            })
+          }
+        })
+        /* remove undefined */
+        this.addPermCheck = this.addPermCheck.filter(function(x) {
+          return x !== undefined
+        })
+        /* remove all */
+        this.addPermCheck = this.addPermCheck.filter(function(x) {
+          return x !== '|All'
+        })
+      })
+    }
+    if (type == '|All') {
+      perms.map(p => {
+        this.modules[parent.moduleName + p] = stat
+        if (stat) {
+          if (this.addPermCheck.indexOf(moduleId + p) === -1) this.addPermCheck.push(moduleId + p)
+          if (this.addPermCheck.indexOf(moduleId + '|All') === -1)
+            this.addPermCheck.push(moduleId + '|All')
+        } else {
+          this.addPermCheck = this.addPermCheck.map(data => {
+            if (data !== moduleId + p) return data
+          })
+          let index = this.addPermCheck.indexOf(moduleId + '|All')
+          if (index > -1) this.addPermCheck.splice(index, 1)
+        }
+
+        this.removePermissionsAll(moduleId, perms, type, parent)
+      })
+    }
+    /* remove undefined */
+    this.addPermCheck = this.addPermCheck.filter(function(x) {
+      return x !== undefined
+    })
+    /* remove All */
+    this.addPermCheck = this.addPermCheck.filter(function(x) {
+      return x !== '|All'
+    })
+
+    console.log(this.addPermCheck)
+  }
+
+  removePermissionsAll(moduleId, perms, type, parent?) {
+    let checker = (arr, target) => target.every(v => arr.includes(moduleId + v))
+    if (checker(this.addPermCheck, perms)) this.addPermCheck.push(moduleId + '|All')
+    else {
+      // Parent
+      let index = this.addPermCheck.indexOf(moduleId + '|All')
+      if (index > -1) this.addPermCheck.splice(index, 1)
+
+      if (parent) {
+        parent.subModules.map(a => {
+          // Child
+          let childRemoveIndex = []
+          if (type == '|All') {
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|R'))
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|E'))
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|A'))
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|D'))
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|P'))
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|All'))
+          } else {
+            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + type))
+          }
+          for (let i = 0; i < childRemoveIndex.length; i++) {
+            if (childRemoveIndex[i] > -1) this.addPermCheck.splice(childRemoveIndex[i], 1)
+          }
+
+          a.subModules.map(b => {
+            // Grand Child
+            let gChildRemoveIndex = []
+            if (type == '|All') {
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|R'))
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|E'))
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|A'))
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|D'))
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|P'))
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|All'))
+            } else {
+              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + type))
+            }
+            for (let i = 0; i < gChildRemoveIndex.length; i++) {
+              if (gChildRemoveIndex[i] > -1) this.addPermCheck.splice(gChildRemoveIndex[i], 1)
+            }
+          })
+        })
+      }
+    }
+  }
+
+  addRoleOk(): void {
+    let a = []
+    let sortedPerm = []
+
+    /* sort checked permission */
+    this.addPermCheck.map(data => {
+      let v = data.toString().split('|')
+      if (!a[v[0]]) a[v[0]] = []
+      if (a[v[0]].indexOf(v[1]) === -1 && v[1] && v[1] != 'All') a[v[0]].push(v[1])
+      if (a[v[0]].length == 0) a.splice(a.indexOf(a[v[0]]), 1)
+    })
+
+    a.map((data, key) => {
+      data.filter(n => n)
+      if (data) sortedPerm.push(key + '|' + data.join('~'))
+    })
+
+    this.addRoleForm.ModulePermission = sortedPerm.join('*')
+
+    if (this.addRoleForm.RoleId) {
+      this.store.dispatch(new UserManagementActions.UpdateRole(this.addRoleForm))
+    } else {
+      this.store.dispatch(new UserManagementActions.AddRole(this.addRoleForm))
+    }
+    this.addRoleCancel()
+  }
+
+  showConfirmUserDelete(userId): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: 'Do you want to delete this user?',
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.store.dispatch(new UserManagementActions.DeleteUser(userId))
+      },
+    })
+  }
+
+  showConfirmGroupDelete(groupId): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: 'Do you want to delete this group?',
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.store.dispatch(new UserManagementActions.DeleteGroup(groupId))
+      },
+    })
+  }
+
+  showConfirmRoleDelete(roleId): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: 'Do you want to delete this role?',
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.store.dispatch(new UserManagementActions.DeleteRole(roleId))
+      },
+    })
+  }
+
+  showConfirm(data): void {
+    this.confirmModal = this.modal.confirm({
+      nzTitle: 'Reset Password',
+      nzContent: `<center> Do you want to reset this user's password?  <b>${data.Username}</b></center>`,
+      nzCancelText: 'No',
+      nzOnOk: () => this.store.dispatch(new UserManagementActions.OpsResetPwd(data)),
+    })
+  }
+  resetPassword(userData?): void {
+    this.resetUsername = userData.username
+    this.resetPasswordModal = true
+  }
+  resetPasswordProcess(event, username?) {
+    event.preventDefault()
+    // this.store.dispatch(new UserManagementActions.OpsResetPwd(username))
+    // this.store.pipe(select(Reducers.opsResetPwdResult)).subscribe(state => {
+    //   if (state.opsResetPwdResult) {
+    //     setTimeout(() => {
+    //       this.resetSuccessData = state.opsResetPwdResult
+    //       this.resetPasswordModal = false
+    //       this.resetSuccessPasswordModal = true
+    //     }, 1000)
+    //   }
+    // })
+    return this.userManagementService.operatorResetPassword(username).subscribe(
+      async (data: any) => {
+        this.resetSuccessData = data
+        this.resetPasswordModal = false
+        this.resetSuccessPasswordModal = true
+      },
+      error => {
+        this.resetPasswordModal = false
+        let err = error.error
+        this.notification.warning('Error', `${err.message}`)
+      },
+    )
+  }
+  getNotificationSettings() {}
+}

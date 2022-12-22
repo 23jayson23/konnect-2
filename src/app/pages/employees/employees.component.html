@@ -1,0 +1,514 @@
+<div class="font-size-24 fw-600 mb-3 text-dark">
+  Users
+</div>
+<div class="card" *ngIf="permission.hasAccessTo('users','R')">
+  <div class="card-body">
+    <nz-tabset>
+      <nz-tab *ngFor="let tab of tabsWithPermissions" [nzTitle]="tab.name" (nzClick)="clickTab(tab.key)">
+        <div *ngIf="tab.key == '1' && permission.hasAccessTo('users','R')">
+          <div class="row">
+            <div class="col-xl-4">
+              <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                [(ngModel)]="filterBy" nzSize="large">
+                <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
+                <nz-option *ngFor="let item of listOfColumnUser" [nzLabel]="item.title" [nzValue]="item.dataIndex">
+                </nz-option>
+              </nz-select>
+            </div>
+            <div class="col-xl-4">
+              <nz-form-item class="table-search">
+                <nz-input-group nzSuffixIcon="search">
+                  <input nz-input [(ngModel)]="userFilter" (ngModelChange)="filterUser()"
+                    [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
+                </nz-input-group>
+              </nz-form-item>
+            </div>
+            <div class="col text-right">
+              <button nz-button nzSize="large" nzType="primary" (click)="addUser()"
+                *ngIf="userAdd">
+                <i nz-icon class="font-size-14" nzType="plus"></i>
+                <span class="font-size-14">Add New</span>
+              </button>
+            </div>
+          </div>
+          <nz-table nzShowSizeChanger class="table" #user [nzData]="filteredUserList"
+            [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
+            <thead>
+              <tr>
+                <th *ngFor="let column of listOfColumnUser" [(nzSortOrder)]="column.sortOrder" [nzWidth]="column.width"
+                  [nzSortFn]="column.sortFn">{{ column.title }}</th>
+                <th *ngIf="userDel || userUpd">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of user.data" [nzLoading]="loading">
+                <!-- <td>{{ data.UserId }}</td> -->
+                <td>{{ data.firstName }}</td>
+                <td>{{ data.lastName }}</td>
+                <td>{{ data.username }}</td>
+                <td>{{ data.roleName }}</td>
+                <td>{{ data.createdDate }}</td>
+                <td class="status" [style.color]="statColors[data.Status | lowercase]">
+                  {{ data.status }}</td>
+                <td *ngIf="userDel || userUpd">
+                  <nz-space>
+                    <a nz-button nzType="link" class="text-gray-5" (click)="resetPassword(data)">
+                      <i nz-icon nzType="lock" nzTheme="outline"></i>
+                    </a>
+                    <nz-divider nzType="vertical"></nz-divider>
+                    <a nz-button nzType="link" class="text-gray-5" *ngIf="userUpd" (click)="addUser(data)"><i nz-icon
+                        nzType="edit" nzTheme="outline"></i></a>
+                    <nz-divider nzType="vertical"></nz-divider>
+                    <a nz-button nzType="link" class="text-danger" (click)="showConfirmUserDelete(data.userId)" *ngIf="userDel"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                  </nz-space>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+
+        <div *ngIf="tab.key == '2' && permission.hasAccessTo('groups','R')">
+          <div class="row">
+            <div class="col-xl-4">
+              <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                [(ngModel)]="filterBy" nzSize="large">
+                <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
+                <nz-option *ngFor="let item of listOfColumnGroup" [nzLabel]="item.title" [nzValue]="item.dataIndex">
+                </nz-option>
+              </nz-select>
+            </div>
+            <div class="col-xl-4">
+              <nz-form-item class="table-search">
+                <nz-input-group nzSuffixIcon="search">
+                  <input nz-input [(ngModel)]="groupFilter" (ngModelChange)="filterGroup()"
+                    [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
+                </nz-input-group>
+              </nz-form-item>
+            </div>
+            <div class="col text-right">
+              <button nz-button nzSize="large" nzType="primary" (click)="addGroup()"
+                *ngIf="grpAdd">
+                <i nz-icon class="font-size-14" nzType="plus"></i>
+                <span class="font-size-14">Add New</span>
+              </button>
+            </div>
+          </div>
+          <nz-table nzShowSizeChanger class="table" #group [nzData]="filteredGroupList"
+            [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
+            <thead>
+              <tr>
+                <th *ngFor="let column of listOfColumnGroup" [(nzSortOrder)]="column.sortOrder"
+                  [nzSortFn]="column.sortFn">{{ column.title }}</th>
+                <th *ngIf="grpDel || grpUpd">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of group.data">
+                <td>{{ data.groupsId }}</td>
+                <td>{{ data.groupsCode }}</td>
+                <td>{{ data.groupsName }}</td>
+                <td>{{ data.groupsDescription }}</td>
+                <td>{{ data.groupsCreateDate }}</td>
+                <td>{{ data.groupsUpdateDate }}</td>
+                <td *ngIf="grpDel || grpUpd">
+                  <nz-space>
+                    <a nz-button nzType="link" class="text-gray-5" (click)="addGroup(data)"
+                      *ngIf="grpUpd"><i nz-icon nzType="edit"
+                        nzTheme="outline"></i></a>
+                    <nz-divider nzType="vertical"></nz-divider>
+                    <a nz-button nzType="link" class="text-danger" (click)="showConfirmGroupDelete(data.groupsId)"
+                      *ngIf="grpDel"><i
+                        nz-icon nzType="delete" nzTheme="outline"></i></a>
+                  </nz-space>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+
+        <div *ngIf="tab.key == '3' && permission.hasAccessTo('roles','R')">
+          <div id="rolesTable" [class.hidden]="!isListRole">
+            <div class="row">
+              <div class="col-xl-4">
+                <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                  [(ngModel)]="filterBy" nzSize="large">
+                  <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
+                  <nz-option *ngFor="let item of listOfColumnRole" [nzLabel]="item.title" [nzValue]="item.dataIndex">
+                  </nz-option>
+                </nz-select>
+              </div>
+              <div class="col-xl-4">
+                <nz-form-item class="table-search">
+                  <nz-input-group nzSuffixIcon="search">
+                    <input nz-input [(ngModel)]="roleFilter" (ngModelChange)="filterRole()"
+                      [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
+                  </nz-input-group>
+                </nz-form-item>
+              </div>
+              <div class="col text-right" *ngIf="roleAdd">
+                <button nz-button nzSize="large" nzType="primary" (click)="addRole()">
+                  <i nz-icon class="font-size-14" nzType="plus"></i>
+                  <span class="font-size-14">Add New</span>
+                </button>
+              </div>
+            </div>
+            <nz-table nzShowSizeChanger class="table" #role [nzData]="filteredRoleList" nzTableLayout="fixed"
+              [nzPageSizeOptions]="[10, 20, 50, 100]">
+              <thead>
+                <tr>
+                  <th *ngFor="let column of listOfColumnRole" [(nzSortOrder)]="column.sortOrder"
+                    [nzSortFn]="column.sortFn">{{ column.title }}</th>
+                  <th *ngIf="roleDel || roleUpd">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of role.data">
+                  <!-- <td>{{ data.RoleId }}</td> -->
+                  <td>{{ data.rolesName }}</td>
+                  <td>{{ data.rolesDesc }}</td>
+                  <td *ngIf="grpRead">{{ data.groupName }}</td>
+                  <!-- <td>{{ data.CreateDate }}</td> -->
+                  <td>{{ data.createdDate }}</td>
+                  <td *ngIf="roleDel || roleUpd">
+                    <nz-space>
+                      <a nz-button nzType="link" class="text-gray-5" (click)="addRole(data)"
+                        *ngIf="roleUpd"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                      <nz-divider nzType="vertical"></nz-divider>
+                      <a nz-button nzType="link" class="text-danger" (click)="showConfirmRoleDelete(data.rolesId)"
+                        *ngIf="roleDel"><i nz-icon nzType="delete"
+                          nzTheme="outline"></i></a>
+                    </nz-space>
+                  </td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </div>
+          <div id="addNewRole" [class.hidden]="!isFormRole">
+            <a nz-button nzType="primary" (click)="addRoleCancel()"><i nz-icon nzType="left" nzTheme="outline"></i> Go
+              Back</a>
+            <form nz-form [nzLayout]="'vertical'" role="form" class="mt-2">
+              <div class="row">
+                <div class="col-md-12 col-lg-6">
+                  <nz-form-item>
+                    <span class="text-gray-7">Role Name</span>
+                    <input type="text" nz-input nzSize="large" placeholder="Role Name"
+                      [(ngModel)]="addRoleForm.RoleName" [ngModelOptions]="{standalone: true}" />
+                  </nz-form-item>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <nz-form-item>
+                    <span class="text-gray-7">Role Description</span>
+                    <input type="text" nz-input nzSize="large" placeholder="Role Description"
+                      [(ngModel)]="addRoleForm.RoleDescription" [ngModelOptions]="{standalone: true}" />
+                  </nz-form-item>
+                </div>
+              </div>
+              <div class="row" *ngIf="permission.hasAccessTo('groups', 'R')">
+                <div class="col-12 col-lg-12">
+                  <nz-form-item>
+                    <span class="text-gray-7">Group</span>
+                    <nz-select nzSize="large" nzPlaceHolder="Select Group" [(ngModel)]="addRoleForm.GroupId"
+                      [ngModelOptions]="{standalone: true}">
+                      <nz-option *ngFor="let g1 of groupList" nzValue="{{g1.groupsId}}" nzLabel="{{g1.groupsName}}"></nz-option>
+                    </nz-select>
+                  </nz-form-item>
+                </div>
+              </div>
+              <nz-form-item>
+                <nz-table nzShowSizeChanger class="table table-permission" [nzFrontPagination]="false"
+                  nzTableLayout="fixed" [nzData]="moduleList">
+                  <thead>
+                    <tr>
+                      <th nzWidth="5%"></th>
+                      <th nzWidth="50%" class="text-center">Modules</th>
+                      <th class="text-center">Read</th>
+                      <th class="text-center">Edit</th>
+                      <th class="text-center">Add</th>
+                      <th class="text-center">Delete</th>
+                      <th class="text-center">Process</th>
+                    </tr>
+                  </thead>
+
+                  <tbody *ngFor="let ml of moduleList">
+                    <tr class="group-header">
+                      <td class="text-center checkbox-input"><input type="checkbox" [checked]="addPermCheck.includes(ml.moduleId+'|All')" (click)="permChange($event,ml.moduleId,'|All',ml)" /><span></span></td>
+                      <td>
+                        {{ ml.moduleDescription }}
+                      </td> 
+                      <td class="text-center checkbox-input">
+                        <input type="checkbox" [(ngModel)]="modules[ml.moduleName+'|R']" [disabled]="!ml.moduleAllowedPermission.includes('R')" [ngModelOptions]="{standalone: true}" [checked]="addPermCheck.includes(ml.moduleId+'|R')"
+                          (click)="permChange($event,ml.moduleId,'|R',ml)" />
+                          <span></span>
+                      </td>
+                      <td class="text-center checkbox-input">
+                        <input type="checkbox" [(ngModel)]="modules[ml.moduleName+'|E']" [disabled]="!ml.moduleAllowedPermission.includes('E')" [ngModelOptions]="{standalone: true}" [checked]="addPermCheck.includes(ml.moduleId+'|E')"
+                          (click)="permChange($event,ml.moduleId,'|E',ml)" />
+                          <span></span>
+                      </td>
+                      <td class="text-center checkbox-input">
+                        <input type="checkbox" [(ngModel)]="modules[ml.moduleName+'|A']"
+                          [ngModelOptions]="{standalone: true}" [disabled]="!ml.moduleAllowedPermission.includes('A')" [checked]="addPermCheck.includes(ml.moduleId+'|A')"
+                          (click)="permChange($event,ml.moduleId,'|A',ml)"/>
+                          <span></span>
+                      </td>
+                      <td class="text-center checkbox-input">
+                        <input type="checkbox" [(ngModel)]="modules[ml.moduleName+'|D']" [disabled]="!ml.moduleAllowedPermission.includes('D')"[ngModelOptions]="{standalone: true}" [checked]="addPermCheck.includes(ml.moduleId+'|D')" (click)="permChange($event,ml.moduleId,'|D',ml)"/>
+                        <span></span>
+                      </td>
+                      <td class="text-center checkbox-input">
+                        <input type="checkbox" [(ngModel)]="modules[ml.moduleName+'|P']" [disabled]="!ml.moduleAllowedPermission.includes('P')" [ngModelOptions]="{standalone: true}" [checked]="addPermCheck.includes(ml.moduleId+'|P')"
+                          (click)="permChange($event,ml.moduleId,'|P',ml)"/>
+                          <span></span>
+                      </td>
+                    </tr>
+                    <ng-container *ngFor="let s of ml.subModules" [class.hidden]="addPermCheck.includes(ml.moduleId+'|R')">
+                      <tr>
+                        <td colspan="2" class="text-gray-7">{{ s.moduleDescription }}</td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[s.moduleName+'|R']"
+                            [ngModelOptions]="{standalone: true}" [class]="ml.moduleId+'|R'"
+                            [checked]="addPermCheck.includes(s.moduleId+'|R') && modules[ml.moduleName+'|R']"
+                            (click)="permChange($event,s.moduleId,'|R',s,ml.moduleId,ml.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|R'] || !s.moduleAllowedPermission.includes('R')" />
+                            <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[s.moduleName+'|E']"
+                            [ngModelOptions]="{standalone: true}" [class]="ml.moduleId+'|E'"
+                            [checked]="addPermCheck.includes(s.moduleId+'|E') && modules[ml.moduleName+'|E']"
+                            (click)="permChange($event,s.moduleId,'|E',s,ml.moduleId,ml.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|E'] || !s.moduleAllowedPermission.includes('E')" />
+                            <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[s.moduleName+'|A']"
+                            [ngModelOptions]="{standalone: true}" [class]="ml.moduleId+'|A'"
+                            [checked]="addPermCheck.includes(s.moduleId+'|A') && modules[ml.moduleName+'|A']"
+                            (click)="permChange($event,s.moduleId,'|A',s,ml.moduleId,ml.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|A'] || !s.moduleAllowedPermission.includes('A')" />
+                            <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[s.moduleName+'|D']"
+                            [ngModelOptions]="{standalone: true}" [class]="ml.moduleId+'|D'"
+                            [checked]="addPermCheck.includes(s.moduleId+'|D') && modules[ml.moduleName+'|D']"
+                            (click)="permChange($event,s.moduleId,'|D',s,ml.moduleId,ml.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|D'] || !s.moduleAllowedPermission.includes('D')" />
+                            <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[s.moduleName+'|P']"
+                            [ngModelOptions]="{standalone: true}" [class]="ml.moduleId+'|P'"
+                            [checked]="addPermCheck.includes(s.moduleId+'|P') && modules[ml.moduleName+'|P']"
+                            (click)="permChange($event,s.moduleId,'|P',s,ml.moduleId,ml.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|P'] || !s.moduleAllowedPermission.includes('P')" />
+                            <span></span>
+                        </td>
+                      </tr>
+                      <tr class="submodule" *ngFor="let sm of s.subModules">
+                        <td colspan="2">{{ sm.moduleDescription }}</td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[sm.moduleName+'|R']"
+                          [ngModelOptions]="{standalone: true}"
+                          [checked]="addPermCheck.includes(s.moduleId+'|R') && addPermCheck.includes(sm.moduleId+'|R') && modules[ml.moduleName+'|R']"
+                          (click)="permChange($event,sm.moduleId,'|R')"
+                          [disabled]="!modules[ml.moduleName+'|R'] || !addPermCheck.includes(s.moduleId+'|R') || !sm.moduleAllowedPermission.includes('R')" />
+                          <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[sm.moduleName+'|E']"
+                          [ngModelOptions]="{standalone: true}"
+                          [checked]="addPermCheck.includes(s.moduleId+'|E') && addPermCheck.includes(sm.moduleId+'|E') && modules[ml.moduleName+'|E']"
+                          (click)="permChange($event,sm.moduleId,'|E')"
+                          [disabled]="!modules[ml.moduleName+'|E'] || !addPermCheck.includes(s.moduleId+'|E') || !sm.moduleAllowedPermission.includes('E')" />
+                          <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[sm.moduleName+'|A']"
+                          [ngModelOptions]="{standalone: true}"
+                          [checked]="addPermCheck.includes(s.moduleId+'|A') && addPermCheck.includes(sm.moduleId+'|A') && modules[ml.moduleName+'|A']"
+                          (click)="permChange($event,sm.moduleId,'|A')"
+                          [disabled]="!modules[ml.moduleName+'|A'] || !addPermCheck.includes(s.moduleId+'|A') || !sm.moduleAllowedPermission.includes('A')" />
+                          <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[sm.moduleName+'|D']"
+                          [ngModelOptions]="{standalone: true}"
+                          [checked]="addPermCheck.includes(s.moduleId+'|D') && addPermCheck.includes(sm.moduleId+'|D') && modules[ml.moduleName+'|D']"
+                          (click)="permChange($event,sm.moduleId,'|D')"
+                          [disabled]="!modules[ml.moduleName+'|D'] || !addPermCheck.includes(s.moduleId+'|D') || !sm.moduleAllowedPermission.includes('D')" />
+                          <span></span>
+                        </td>
+                        <td class="text-center checkbox-input">
+                          <input type="checkbox" [(ngModel)]="modules[sm.moduleName+'|P']"
+                            [ngModelOptions]="{standalone: true}"
+                            [checked]="addPermCheck.includes(s.moduleId+'|P') && addPermCheck.includes(sm.moduleId+'|P') && modules[ml.moduleName+'|P']"
+                            (click)="permChange($event,sm.moduleId,'|P','',ml.moduleId,s.moduleId)"
+                            [disabled]="!modules[ml.moduleName+'|P'] || !addPermCheck.includes(s.moduleId+'|P') || !sm.moduleAllowedPermission.includes('P')" />
+                            <span></span>
+                        </td>
+                      </tr>
+                    </ng-container>
+
+                  </tbody>
+                </nz-table>
+              </nz-form-item>
+              <div class="btn-group">
+
+                <button nz-button nzType="default" class="text-gray-7" (click)="addRoleCancel()">Cancel</button>
+                <button nz-button nzType="primary" [disabled]="!addRoleForm.RoleDescription||!addRoleForm.RoleName||(permission.hasAccessTo('groups', 'R') && !addRoleForm.GroupId)"
+                  (click)="addRoleOk()">Submit</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </nz-tab>
+    </nz-tabset>
+  </div>
+</div>
+
+
+<!-- MODALS -->
+<!-- add new employee -->
+<nz-modal nzWidth="600" nzVisible="{{UserModal}}" nzTitle="{{ addUserForm.userId ? 'Edit' : 'Add New' }} User" (nzOnCancel)="addUserCancel()">
+  <div nzModalContent>
+    <div class="font-size-16 mb-3 text-dark">
+      All fields are required.
+    </div>
+    <form nz-form [nzLayout]="'vertical'" role="form" [formGroup]="form">
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">First Name</span>
+              <input type="text" nz-input [(ngModel)]="addUserForm.firstName" nzSize="large"  placeholder="First Name" formControlName="fname" />  
+          </div>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Last Name</span>
+              <input type="text" nz-input [(ngModel)]="addUserForm.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name"/>  
+          </div>
+        </div>
+      </nz-form-item>
+
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">{{settings['USERNAME_LABEL'] || 'Username'}}</span>
+            <input type="text" nz-input [readonly]='addUserForm.userId' [(ngModel)]="addUserForm.username"  nzSize="large" formControlName="username" [placeholder]="settings['USERNAME_LABEL']"/>  
+          </div>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Phone Number</span>
+            <input type="text" nz-input [readonly]='addUserForm.userId' maxlength='14' (keyup)="misc.reformstring($event)" (keydown)="misc.numbersOnly($event)" [(ngModel)]="addUserForm.mobile"  nzSize="large" placeholder="Phone Number" formControlName="mobile" />
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23">
+            <span class="text-gray-7">Role</span>
+            <nz-select nzSize="large" nzPlaceHolder="Select Role" [(ngModel)]="addUserForm.rolesId" formControlName="role">
+              <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </nz-form-item>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addUserCancel()">Cancel</button>
+    <button *ngIf="metadata.client!='emerald'" nz-button nzType="primary" [disabled]='!addUserForm.firstName||!addUserForm.lastName||!addUserForm.username||!addUserForm.mobile||!addUserForm.rolesId' (click)="addUserOk()">Submit</button>
+    <button *ngIf="metadata.client=='emerald'" nz-button nzType="primary" [disabled]='!addUserForm.firstName||!addUserForm.lastName||!addUserForm.username||!addUserForm.rolesId' (click)="addUserOk()">Submit</button>
+  </div>
+</nz-modal>
+
+<!-- edit group -->
+<nz-modal nzWidth="600" nzVisible="{{GroupModal}}" class="fw-600" [nzTitle]="groupTitle" (nzOnCancel)="addGroupCancel()">
+  <div nzModalContent>
+    <div class="font-size-16 mb-3 text-dark">
+      All fields are required.
+    </div>
+    <form nz-form [nzLayout]="'vertical'" role="form">
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Group Code</span>
+            <input type="text" nz-input nzSize="large" placeholder="Group Code" [(ngModel)]="editGroupForm.GroupCode"
+              [ngModelOptions]="{standalone: true}" />
+          </div>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Group Name</span>
+            <input type="text" nz-input nzSize="large" placeholder="Group Name" [(ngModel)]="editGroupForm.GroupName"
+              [ngModelOptions]="{standalone: true}" />
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23">
+            <span class="text-gray-7">Group Description</span>
+            <nz-form-control><input type="text" nz-input nzSize="large" placeholder="Group Description"
+                [(ngModel)]="editGroupForm.GroupDescription" [ngModelOptions]="{standalone: true}" /></nz-form-control>
+          </div>
+        </div>
+      </nz-form-item>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addGroupCancel()">Cancel</button>
+    <button nz-button nzType="primary"
+      [disabled]='!editGroupForm.GroupCode||!editGroupForm.GroupName||!editGroupForm.GroupDescription'
+      (click)="addGroupOk()">Submit</button>
+  </div>
+</nz-modal>
+
+<!-- operator reset password -->
+<nz-modal nzWidth="500" nzVisible="{{resetPasswordModal}}" class="fw-600" nzTitle="Reset Password" (nzOnCancel)="resetPasswordModal=false">
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark">
+      Do you want to reset this user's password? 
+    </div>
+    <div class="font-size-16 mb-3 text-dark">
+      <b>{{resetUsername}}</b> 
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="resetPasswordModal=false">Cancel</button>
+    <button nz-button nzType="primary" (click)="resetPasswordProcess($event,resetUsername)">Yes</button>
+  </div>
+</nz-modal>
+<nz-modal nzWidth="500" nzVisible="{{resetSuccessPasswordModal}}" class="fw-500"
+  nzTitle="Reset Password" (nzOnCancel)="resetSuccessPasswordModal=false">
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark" [innerHTML]="resetSuccessData['message']">
+      
+    </div>
+    <!-- <div class="font-size-16 mb-3 text-dark" *ngIf="resetSuccessData.TemporaryPassword">
+      Password reset initiated. Please provide this temporary password 
+      to <b>{{resetUsername}}</b>:
+      <b>{{resetSuccessData.TemporaryPassword}}</b> to complete the process
+    </div>
+    <div class="font-size-16 mb-3 text-dark" *ngIf="!resetSuccessData.TemporaryPassword">
+      Password reset initiated. Please advise <b>{{resetUsername}}</b> to check email to complete the process.
+    </div> -->
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="resetSuccessPasswordModal=false">OK</button>
+  </div>
+</nz-modal>
+<nz-modal nzWidth="500" nzVisible="{{newAccount}}" class="fw-500"
+  nzTitle="New User" (nzOnCancel)="newAccount=false">
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark" *ngIf="newUserData.TemporaryPassword">
+      Successfully Created New User. Please provide this temporary password 
+      to <b>{{addUserForm.Username}}</b>:
+      <b>{{newUserData.TemporaryPassword}}</b> to complete the process.
+    </div>
+    <div class="font-size-16 mb-3 text-dark" *ngIf="!newUserData.TemporaryPassword">
+      Successfully Created New User. Please advise <b>{{addUserForm.Username}}</b> to check email to complete the process.
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="newAccount=false">OK</button>
+  </div>
+</nz-modal>

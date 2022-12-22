@@ -1,0 +1,171 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'app/components/kit/vendors/antd/style';
+@import 'app/components/kit/vendors/bootstrap/style';
+@import 'app/components/kit/vendors/nprogress/style';
+@import 'app/components/kit/vendors/chartist/style';
+@import 'app/components/kit/vendors/chartist-tooltip-plugin/style';
+@import 'app/components/kit/vendors/perfect-scrollbar/style';
+@import 'app/components/kit/vendors/nestable/style';
+@import 'app/components/kit/vendors/quill/style';
+
+@import 'app/components/kit/core/style'; // Clean UI KIT core styles
+@import 'app/components/cleanui/styles/style'; // Clean UI styles
+
+@import 'app/components/theme/button.scss';
+@import 'app/components/theme/card.scss';
+@import 'app/components/theme/custom-class.scss';
+@import 'app/components/theme/input.scss';
+@import 'app/components/theme/modal.scss';
+@import 'app/components/theme/table.scss';
+@import 'app/components/theme/tabs.scss';
+
+@import 'codemirror/lib/codemirror.css'; // Editor's Dependency Style
+@import '@toast-ui/editor/dist/toastui-editor.css'; // Editor's Style
+
+// $primary-color: #00CAA3;
+$pageBgcolor: #f2f4f8;
+
+$secondary-font-family: 'Nunito Sans', sans-serif;
+
+/* custom class */
+.logo {
+  width: 70%;
+  max-width: 450px;
+}
+.input-icon {
+  color: $gray-7;
+  font-size: 20px;
+}
+
+nz-content,
+nz-footer {
+  background: $pageBgcolor !important;
+}
+
+.ant-layout-sider-trigger {
+  box-shadow: 0 2px 6px 0 rgb(0 0 0 / 18%);
+  position: absolute !important;
+  top: 12px !important;
+  bottom: unset !important;
+  right: -20px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  @media screen and (max-width: 768px) {
+  }
+}
+
+// .ant-drawer-content-wrapper.mobileMenu {
+//   width: 336px !important;
+// }
+
+.tui-editor-defaultUI {
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  border-color: #e4e9f0 !important;
+}
+
+.ant-avatar-string {
+  position: relative !important;
+  left: unset !important;
+}
+.password-requirements {
+  padding-left: 18px;
+  font-size: 13px;
+  margin-top: -1rem;
+
+  li {
+    color: rgba($gray-7, 0.7);
+    transition: color 200ms ease;
+    margin-bottom: 5px;
+
+    &.checked {
+      color: $primary;
+    }
+  }
+}
+
+.ngx-gauge-meter {
+  .reading-label {
+    top: 50px !important;
+    transform: unset !important;
+    overflow: initial;
+  }
+}
+
+#underwriting {
+  .reading-label {
+    top: 45px !important;
+    height: 230px;
+  }
+}
+
+// width /
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+// Track /
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+// Handle /
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+// Handle on hover /
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.ant-popover-arrow {
+  display: none !important;
+}
+
+.ant-popover {
+  padding: 0 !important;
+  width: 260px;
+}
+
+.filterByTemplate {
+  .date-range {
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+  .ant-picker,
+  .ant-checkbox-inner {
+    background: #e9eaef;
+  }
+  .ant-picker-suffix {
+    color: $primary;
+  }
+}
+
+.loading-container {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  left: 0;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-dropdown-menu a {
+  svg {
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+    margin-right: 6px;
+  }
+}

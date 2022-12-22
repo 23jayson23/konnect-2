@@ -1,0 +1,102 @@
+.table-search {
+  nz-input-group input {
+    font-size: 15px !important;
+  }
+  .anticon-search {
+    font-size: 20px;
+  }
+}
+
+.table {
+  .ant-table-thead > tr > th {
+    font-weight: 600;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 12px 8px !important;
+  }
+  th {
+    font-size: 13px;
+    color: $dark !important;
+    vertical-align: middle;
+  }
+  tbody {
+    color: $dark;
+  }
+
+  td {
+    font-family: $secondary-font-family;
+    vertical-align: middle;
+    &.status {
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: gray;
+      &.ant-select {
+        max-width: 120px;
+      }
+
+      &.active {
+        color: $success;
+      }
+      &.offered {
+        color: $primary;
+      }
+      &.inactive,
+      &.declined,
+      &.rejected,
+      &.refused {
+        color: $danger;
+      }
+      &.for {
+        color: $warning;
+      }
+    }
+    &.new-status {
+      display: inline;
+      border-radius: 50px;
+      color: $light;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 700;
+      background-color: $success;
+
+      &.inactive,
+      &.declined,
+      &.rejected,
+      &.refused {
+        background-color: $danger;
+      }
+      &.for {
+        background-color: $warning;
+      }
+    }
+  }
+}
+
+nz-pagination,
+nz-pagination nz-select-top-control {
+  font-size: 13px !important;
+  color: $dark;
+}
+
+.col-action {
+  padding: 12px 8px !important;
+}
+
+.ant-table-column-sorters {
+  padding: 12px 8px !important;
+
+  .ant-table-column-sorter-up.active,
+  .ant-table-column-sorter-down.active {
+    color: $green;
+  }
+}
+
+.ant-pagination-item-active {
+  border-color: $primary-color !important;
+
+  a {
+    color: $primary-color !important;
+  }
+}

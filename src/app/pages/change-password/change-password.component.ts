@@ -1,0 +1,116 @@
+import { Permission } from 'src/app/services/permission/index'
+import { MiscFunctions } from './../../misc/index'
+import { Component, OnInit } from '@angular/core'
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms'
+import { Store } from '@ngrx/store'
+import { NzNotificationService } from 'ng-zorro-antd'
+import * as UserMenuActions from 'src/app/store/userMenu/actions'
+import session from 'store'
+import { LocalService } from 'src/app/services/local.service'
+
+@Component({
+  selector: 'app-change-password',
+  templateUrl: './change-password.component.html',
+  styleUrls: ['./change-password.component.scss'],
+})
+export class ChangePasswordComponent implements OnInit {
+  public isShownOldPW: false
+  public isShownNewPW: false
+  public isShownConfirmPW: false
+  userData: any = {}
+
+  constructor(
+    private misc: MiscFunctions,
+    private notification: NzNotificationService,
+    private store: Store<any>,
+    private permission: Permission,
+    private localService: LocalService,
+  ) {
+    this.userData = JSON.parse(this.localService.getJsonValue('userInfo'))
+  }
+
+  passwordInfo: any = {
+    userName: this.userData.userName,
+    oldPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  }
+  passwordCondition = {
+    condition1: false,
+    condition2: false,
+    condition3: false,
+    condition4: false,
+    condition5: false,
+    condition6: false,
+  }
+  passwordPassed: boolean = false
+  settings = {}
+
+  ngOnInit(): void {
+    this.settings = this.permission.loginSettings()
+  }
+
+  handleChange() {
+    let value = this.passwordInfo.newPassword
+    let cvalue = this.passwordInfo.confirmPassword
+
+    if (this.settings['PASSWORD_MIN_CHAR'] > 0) {
+      if (value.length < this.settings['PASSWORD_MIN_CHAR']) {
+        this.passwordCondition.condition1 = false
+      } else this.passwordCondition.condition1 = true
+    } else this.passwordCondition.condition1 = true
+
+    if (this.settings['PASSWORD_AL_CAP_LETTER'] > 0) {
+      if ((value.match(/[A-Z]/g) || []).length < this.settings['PASSWORD_AL_CAP_LETTER']) {
+        this.passwordCondition.condition2 = false
+      } else this.passwordCondition.condition2 = true
+    } else this.passwordCondition.condition2 = true
+
+    if (this.settings['PASSWORD_AL_CAP_LETTER'] > 0) {
+      if ((value.match(/[a-z]/g) || []).length < this.settings['PASSWORD_AL_CAP_LETTER']) {
+        this.passwordCondition.condition3 = false
+      } else this.passwordCondition.condition3 = true
+    } else this.passwordCondition.condition3 = true
+
+    if (this.settings['PASSWORD_AL_NUMBER'] > 0) {
+      if ((value.match(/[0-9]/g) || []).length < this.settings['PASSWORD_AL_NUMBER']) {
+        this.passwordCondition.condition4 = false
+      } else this.passwordCondition.condition4 = true
+    } else this.passwordCondition.condition4 = true
+
+    if (this.settings['PASSWORD_AL_SPL_CHAR'] > 0) {
+      if (
+        (value.match(/[ !@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g) || []).length <
+        this.settings['PASSWORD_AL_SPL_CHAR']
+      ) {
+        this.passwordCondition.condition5 = false
+      } else this.passwordCondition.condition5 = true
+    } else this.passwordCondition.condition5 = true
+
+    if (
+      this.passwordCondition.condition1 &&
+      this.passwordCondition.condition2 &&
+      this.passwordCondition.condition3 &&
+      this.passwordCondition.condition4 &&
+      this.passwordCondition.condition5
+    )
+      this.passwordPassed = true
+    else this.passwordPassed = false
+  }
+
+  updatePass() {
+    if (this.passwordInfo.newPassword === this.passwordInfo.oldPassword) {
+      this.notification.error('Error', `New password must be different from old password.`)
+    } else if (this.passwordInfo.newPassword !== this.passwordInfo.confirmPassword) {
+      this.notification.error('Error', `New password mismatch!`)
+    } else {
+      this.store.dispatch(new UserMenuActions.UpdatePassword(this.passwordInfo))
+      this.passwordInfo = {
+        userName: this.userData.userName,
+        oldPassword: '',
+        newPassword: '',
+        confirmPassword: '',
+      }
+    }
+  }
+}

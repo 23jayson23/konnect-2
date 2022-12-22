@@ -1,0 +1,539 @@
+@import 'src/app/components/mixins.scss';
+
+:host {
+  height: 100%;
+  width: 100%;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* MENU COMPONENT */
+.menu {
+  background: $menu-bg !important;
+  color: $text;
+  transition: none;
+  display: block;
+  min-height: 100%;
+  font-size: rem(15);
+  height: 100%;
+
+  .menuOuter {
+    position: fixed;
+    height: 100%;
+    width: inherit;
+    max-width: inherit;
+  }
+
+  .menuInner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    // justify-content: space-between;
+
+    li {
+      height: 60px;
+      line-height: 60px;
+    }
+
+    .middle-menu {
+      margin-top: 3.5vw !important;
+    }
+    .bottom-menu {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+    }
+  }
+  .item-icon {
+    fill: green;
+
+    path {
+      fill: orange;
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* LOGO */
+  .logoContainer {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    margin-bottom: 20px;
+
+    .logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: rem(24);
+      white-space: nowrap;
+      justify-content: center;
+      width: 100%;
+      img {
+        height: 50px;
+      }
+    }
+    .name {
+      font-size: rem(20);
+      font-weight: 700;
+      color: $black;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 90%;
+      display: block;
+    }
+    .descr {
+      margin-left: rem(11);
+      padding-left: rem(11);
+      height: rem(38);
+      line-height: rem(38);
+      border-left: 1px solid $gray-2;
+      font-size: rem(14);
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* ICON */
+  .icon {
+    text-align: center;
+    position: relative;
+    top: 2px;
+    margin: 0 !important;
+    line-height: 1 !important;
+    color: $menu-icon-default;
+    font-size: rem(17);
+    transition: color 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  .ant-menu-inline-collapsed {
+    .icon {
+      position: absolute;
+      right: 14px;
+      width: 50px;
+      top: 22px;
+    }
+    .logo {
+      background-image: var(--inner-logo);
+      background-repeat: no-repeat;
+      background-size: contain;
+      height: var(--kit-logo-side-max-height);
+      width: 50px;
+      margin: 0.5rem 0rem 0rem 0.3rem;
+      background-position: center;
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* COLLAPSE TRIGGER BUTTON */
+  ::ng-deep {
+    .ant-layout-sider-trigger {
+      background: $gray-1;
+      color: $text;
+      transition: none;
+    }
+
+    .ant-menu-inline-collapsed + .banner {
+      display: none;
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* ANTD MENU CUSTOMIZATION */
+
+  .navigation {
+    padding: 0;
+    transition: background 0s, width 0.0001s !important; // collapsed state ant-menu fix
+    background: transparent;
+    border-right: none;
+    color: $text;
+    height: 100%;
+    overflow-x: hidden;
+
+    .title {
+      font-size: rem(15);
+      margin-left: 1rem;
+      color: $dark;
+    }
+
+    ::ng-deep {
+      .ant-menu-submenu > .ant-menu {
+        background: transparent;
+      }
+
+      .ant-menu-submenu-arrow {
+        opacity: 0.55;
+      }
+
+      .ant-menu-inline .ant-menu-item,
+      .ant-menu-inline .ant-menu-submenu-title {
+        width: 100%;
+      }
+
+      .ant-menu-submenu-inline > .ant-menu-submenu-title .ant-menu-submenu-arrow {
+        right: 40px;
+      }
+
+      .ant-menu-item-group-title {
+        color: $gray-5 !important;
+        font-size: rem(12);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: none;
+      }
+
+      .ant-menu-submenu-title {
+        margin-bottom: 0 !important;
+        transition: none !important;
+        background: transparent !important;
+        color: $text;
+
+        &:hover {
+          color: $primary;
+        }
+      }
+
+      .ant-menu-submenu {
+        border-radius: 5px;
+        will-change: transform;
+      }
+
+      .ant-menu-item {
+        margin-bottom: 4px !important;
+        outline: none;
+        padding: 0 33px !important;
+        transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+        > span {
+          color: $white;
+        }
+
+        > a {
+          color: $white;
+
+          &:hover {
+            color: $secondary;
+
+            .icon {
+              color: $secondary;
+            }
+          }
+        }
+      }
+
+      .ant-menu-submenu-selected {
+        :global(.ant-menu-submenu-title),
+        .icon {
+          color: $menu-submenu-selected;
+        }
+        .item-icon {
+          fill: green;
+        }
+      }
+
+      .ant-menu-submenu-active {
+        .icon {
+          color: $menu-submenu-selected;
+        }
+        .item-icon {
+          fill: green;
+        }
+      }
+
+      .ant-menu-submenu-open,
+      .ant-menu-submenu-active,
+      .ant-menu-item-active {
+        background: $menu-submenu-item-active !important;
+      }
+
+      .ant-menu-item-selected {
+        background: $menu-submenu-selected !important;
+
+        > a,
+        > span {
+          color: $white !important;
+
+          .icon {
+            color: $white !important;
+          }
+        }
+        .title {
+          color: $white !important;
+        }
+
+        &:after {
+          display: none;
+        }
+      }
+
+      .ant-menu-item-active {
+        > span {
+          color: $menu-submenu-icon-active !important;
+        }
+      }
+
+      .ant-menu-item-disabled {
+        > span {
+          color: $gray-4;
+        }
+      }
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* COLLAPSED STYLES */
+  &.ant-layout-sider-collapsed {
+    ::ng-deep {
+      @at-root {
+        .ant-menu-inline-collapsed-tooltip .icon {
+          display: none;
+        }
+      }
+
+      .badge {
+        position: absolute;
+        z-index: 1;
+        top: 3px;
+        right: 3px;
+      }
+
+      .title,
+      .name,
+      .line,
+      .descr {
+        display: none !important;
+      }
+
+      .ant-menu-item-group {
+        position: relative;
+        &:after {
+          content: '';
+          display: block;
+          width: 100%;
+          height: 1px;
+          position: absolute;
+          left: 0;
+          top: 50%;
+          background: $border;
+        }
+      }
+
+      .ant-menu-item-group-title {
+        visibility: hidden;
+      }
+
+      .ant-menu-inline-collapsed-tooltip .icon {
+        display: none;
+      }
+
+      .ant-menu-item,
+      .ant-menu-submenu-title {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+
+        .icon {
+          right: rem(15);
+        }
+      }
+    }
+  }
+
+  /////////////////////////////////////////////////////////////////////////////////////////
+  /* BANNER COMPONENT */
+  .banner {
+    padding: rem(20);
+    background: $gray-1;
+    border-radius: 3px;
+    margin: rem(20);
+    overflow: hidden;
+    border: 1px solid $border;
+  }
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* SETTINGS */
+.unfixed {
+  .menuOuter {
+    position: relative;
+  }
+}
+
+.shadow {
+  box-shadow: 0 0 100px -30px rgba(57, 55, 73, 0.3);
+  z-index: 1;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* GRAY THEME */
+.gray {
+  background: $gray-1 !important;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* DARK THEME */
+.dark {
+  color: $dark-gray-2;
+  background: $dark-gray-6 !important;
+
+  .icon {
+    color: $dark-gray-2;
+  }
+
+  .logoContainer {
+    .name {
+      color: $white;
+    }
+    .descr {
+      color: $dark-gray-2;
+      border-left: 1px solid $dark-gray-4;
+    }
+  }
+
+  .banner {
+    background: $dark-gray-4;
+    border: 1px solid $dark-gray-4;
+  }
+
+  ::ng-deep {
+    .ant-layout-sider-trigger {
+      background-color: var(--kit-color-gray-6-tint);
+    }
+  }
+
+  .navigation {
+    ::ng-deep {
+      .ant-menu-item-group-title {
+        color: var(--kit-color-gray-3-shade) !important;
+      }
+
+      .ant-menu-submenu-title {
+        color: $dark-gray-2;
+
+        &:hover {
+          color: $primary;
+        }
+      }
+
+      .ant-menu-item {
+        > span {
+          color: $dark-gray-2;
+        }
+        > a,
+        > span {
+          color: $dark-gray-2;
+
+          &:hover {
+            color: $primary;
+
+            .icon {
+              color: #38c686;
+            }
+          }
+        }
+      }
+
+      .ant-menu-submenu-open,
+      .ant-menu-submenu-active,
+      .ant-menu-item-active {
+        background: $secondary !important;
+      }
+
+      .ant-menu-item-active {
+        > span {
+          color: $primary;
+        }
+        .ant-menu-item-selected {
+          background: $secondary !important;
+        }
+      }
+
+      .ant-menu-item-disabled {
+        > span {
+          color: $dark-gray-3;
+        }
+      }
+    }
+  }
+
+  &.ant-layout-sider-collapsed {
+    ::ng-deep {
+      .ant-menu-item-group {
+        &:after {
+          background: $dark-gray-4;
+        }
+      }
+    }
+  }
+}
+
+#subMenu {
+  width: 65px;
+  background: #266b38 !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+
+    li {
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+      outline: none;
+
+      i {
+        font-size: 1.25rem;
+      }
+    }
+  }
+}
+
+#mainMenu {
+  height: 100%;
+}
+
+// nz-sider.ant-layout-sider-collapsed {
+//   width: 80px !important;
+//   flex: 0 0 80px !important;
+//   max-width: 80px !important;
+//   min-width: 80px !important;
+
+//   #mainMenu {
+//     width: 80px;
+//   }
+// }
+
+.logo {
+  background-image: var(--inner-logo);
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: var(--kit-logo-side-max-height);
+  max-width: 150px;
+  background-position: center;
+  margin-left: 1rem;
+  margin-top: 0.5rem;
+}
+
+.name {
+  font-size: rem(20);
+  font-weight: 700;
+  color: $black;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 90%;
+  display: block;
+}
+.descr {
+  margin-left: rem(11);
+  padding-left: rem(11);
+  height: rem(38);
+  line-height: rem(38);
+  border-left: 1px solid $gray-2;
+  font-size: rem(14);
+}

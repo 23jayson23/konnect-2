@@ -1,0 +1,50 @@
+@import 'src/app/components/mixins.scss';
+
+.breadcrumbs {
+  padding: rem(20) rem(30) 0;
+  font-size: rem(15);
+}
+
+.path {
+  a {
+    color: $gray-7 !important;
+
+    &.current {
+      color: $primary !important;
+    }
+  }
+  a:hover {
+    color: $primary-tint !important;
+  }
+}
+
+.current {
+  color: $primary !important;
+}
+
+.arrow {
+  display: inline-block;
+  margin: 0 rem(10);
+  &:after {
+    display: inline-block;
+    content: '·';
+    color: $gray-5;
+  }
+}
+
+// dark theme
+:host-context([data-kit-theme='dark']) {
+  .breadcrumbs {
+    color: $dark-gray-1;
+  }
+
+  .current {
+    color: $white;
+  }
+
+  .arrow {
+    &:after {
+      color: $dark-gray-1;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+@import 'src/app/components/mixins.scss';
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+nz-range-picker {
+  padding: 10px !important;
+}
+
+button {
+  &[nz-button]:not([nzType='link']) {
+    height: 130px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px !important;
+    text-transform: inherit;
+
+    &:hover {
+      border-color: $primary-color !important;
+      box-shadow: inset 0 1px 1px $primary-color !important;
+
+      span {
+        color: $primary-color;
+      }
+    }
+
+    img {
+      height: 40px;
+      margin: 1.1rem;
+    }
+
+    span {
+      display: block;
+      color: $dark;
+      font-weight: 500;
+      font-size: 13px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+}
+
+.show {
+  display: block !important;
+}
+
+.table {
+  th {
+    vertical-align: middle;
+  }
+}
+
+.table-search {
+  .search {
+    width: 80%;
+  }
+}
+
+.sort-radio-group {
+  width: 19%;
+  margin-left: 5px;
+  text-align: right;
+  label {
+    line-height: 45px;
+    height: 45px;
+    transform: scale(1);
+    transition: all 200ms ease-in-out;
+
+    i {
+      color: $gray-5;
+    }
+    &.ant-radio-button-wrapper-checked {
+      // transform: scale(1.1);
+
+      i {
+        color: #fff;
+      }
+    }
+  }
+  .ant-radio-button-wrapper-checked {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+
+  .ant-radio-button-wrapper-checked::before {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+}
+
+.grid {
+  .row-item {
+    flex: 0 0 16.666667%;
+    max-width: 16.666667%;
+    padding: 1rem;
+  }
+}
+
+.list {
+  .row-item {
+    width: 100%;
+
+    button {
+      &[nz-button]:not([nzType='link']) {
+        height: 80px;
+        width: 50%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border-radius: 6px !important;
+      }
+    }
+  }
+}

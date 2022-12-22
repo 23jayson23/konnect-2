@@ -1,0 +1,157 @@
+#!/usr/bin / env sh
+
+
+const execSync = require('child_process').exec;
+const fs = require('fs')
+const fse = require('fs-extra')
+
+const existsSync = fs.existsSync
+
+let [program, action, env] = process.argv.splice(2);
+
+if (!program) {
+    return console.error('<program> is required.')
+}
+action = action || 'dev'
+env = env || 'dev'
+ENCRYPTION_ID = 'PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3'
+ENCRYPTION_SECRET = 'wJRz98PKuKGGeXQA'
+API_KEY = 'MPPWD72D6Z5VPCTN'
+
+const s3 = {
+    "konnect-kontrol": {
+        url: {
+            dev: `operator-dev.koinmobility.com`,
+            qa: 'operator-qa.koinmobility.com',
+            uat: ``,
+            prod: ``
+        },
+        dist_id: {
+            dev: "E3E9A93BEOCR1Q",
+            qa: "EP8VMY9ACKW91",
+            uat: "",
+            prod: ""
+        },
+        api: {
+            dev: "https://kmcore-asa-dev.koinmobility.com/kod",
+            qa: "https://kmcore-asa-qa.koinmobility.com/kod",
+            uat: "",
+            prod: ""
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    }
+
+}
+
+if (env != "docker") {
+    if (env) {
+        if (!existsSync(`.env-${program}`)) {
+            return console.error(`config file (.env-${program}) is missing.`)
+        }
+        if (typeof s3[program] == "undefined") {
+            return console.error('Program not defined.')
+        }
+        if (typeof s3[program]['url'][env] == "undefined") {
+            return console.error('No s3 bucket defined.')
+        }
+    }
+}
+
+const actions = {
+    dev: `yarn run:web`,
+    serve: `ng serve --configuration ${env}`,
+    build: `ng build -c=${env}`,
+    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=koin`,
+    invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=koin`,
+}
+
+if (typeof actions[action] == "undefined") {
+    return console.error('Command not found.')
+}
+let buildConf = (_options) => { }
+
+if (action == 'sync') {
+    // "ng build -c=dev && aws s3 sync ./dist s3://ellisdashboard-dev.markertrax.io && aws cloudfront create-invalidation --distribution-id ERCI4CJ5U5UIO --paths /*"
+    action = `yarn mt ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn mt ${program} invalidate ${env}` : ``)
+}
+else {
+    action = actions[action]
+}
+
+
+var options = {
+    encoding: 'utf8',
+    shell: true
+};
+var path = `src/assets/config/env.${env}.json`
+
+if (env && env != "docker") {
+    fs.copyFile(`.env-${program}`, `.env`, (err) => {
+        if (err) throw err;
+        fs.appendFileSync('.env', `\nENV=${env}`);
+        fs.appendFileSync('.env', `\nBASE_URL=${s3[program].api}`);
+    });
+
+    fse.copySync(`src/branding/${program}/config`, `src/assets/config`, { overwrite: true }, (err) => {
+        if (err) throw err;
+    });
+
+    jsonReader(path, (err, environment) => {
+        if (err) {
+          console.log("Error reading file:", err);
+          return;
+        }
+        environment.env = `${env}`;
+        environment.endPoint = `${s3[program].api}`;
+        if(s3[program].encryption){
+            environment.ENCRYPTION_ID = s3[program].encryption.ID;
+            environment.ENCRYPTION_SECRET = s3[program].encryption.SECRET;
+            environment.API_KEY = s3[program].encryption.API_KEY;
+        }
+        fs.writeFile(path, JSON.stringify(environment, null, 2), (err) => {
+            if (err) {
+              console.log('Failed to write updated data to file');
+              return;
+            }
+        });
+        fs.writeFile(`src/assets/config/env.${env}.json`, JSON.stringify(environment, null, 2), err => {
+            if (err) console.log("Error writing file:", err);
+        });
+        fs.writeFile(`src/assets/config/env.json`, JSON.stringify(environment, null, 2), err => {
+            if (err) console.log("Error writing file:", err);
+        });
+    });
+
+    fse.copyFile(`src/branding/${program}/images/favicon.png`, `src/favicon.png`, (err) => {
+        if (err) throw err;
+    });
+    fse.copySync(`src/branding/${program}/images/`, `src/assets/images`,  { overwrite: true }, (err) => {
+        if (err) throw err;
+    });
+
+
+}
+buildConf(options);
+var cmd = `${action}`
+let child = execSync(cmd, options);
+child.stdout.on('data', function (data) {
+   console.log(data.toString());
+});
+
+function jsonReader(filePath, cb) {
+    fs.readFile(filePath, (err, fileData) => {
+      if (err) {
+        return cb && cb(err);
+      }
+      try {
+        const object = JSON.parse(fileData);
+        return cb && cb(null, object);
+      } catch (err) {
+        return cb && cb(err);
+      }
+    });
+}

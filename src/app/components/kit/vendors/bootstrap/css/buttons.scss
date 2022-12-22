@@ -1,0 +1,492 @@
+@import 'src/app/components/mixins.scss';
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* BUTTONS */
+
+.btn-group-justified {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  > .btn-group {
+    float: none;
+    display: table-cell;
+    width: 1%;
+    > .btn {
+      width: 100%;
+    }
+  }
+  &.btn-group-vertical {
+    display: block;
+    > .btn-group {
+      display: block;
+      width: 100%;
+    }
+    > label {
+      margin-bottom: 0;
+    }
+  }
+}
+
+label.btn {
+  input {
+    display: none;
+  }
+}
+
+.btn {
+  outline: none !important;
+  transition: color 0.2s ease-in-out, background 0.2s ease-in-out, border 0.2s ease-in-out;
+  border-radius: 2.01px;
+  &:hover,
+  &:active {
+    transition: color 0.1s ease-in-out, background 0.1s ease-in-out, border 0.1s ease-in-out;
+  }
+  &.btn-rounded {
+    border-radius: 100px;
+  }
+  &.btn-squared {
+    border-radius: 0;
+  }
+  &.btn-link {
+    color: $primary;
+    border-color: transparent !important;
+    background: none !important;
+    text-decoration: none;
+    &:hover,
+    &:active,
+    &:focus,
+    &.active {
+      color: $text;
+    }
+  }
+}
+
+.btn-with-addon {
+  overflow: hidden;
+  position: relative;
+  padding-left: rem(50) !important;
+  border: none;
+
+  .btn-addon {
+    position: absolute;
+    z-index: 1;
+    top: -1px;
+    left: -1px;
+    bottom: -1px;
+    background-color: rgba($white, 0.2);
+    width: rem(40);
+  }
+
+  .btn-addon-icon {
+    font-size: rem(16);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.btn,
+.show > .btn {
+  color: $text;
+  background-color: $white;
+  border-color: $border;
+  &:hover,
+  &:active {
+    background-color: $gray-2;
+    border-color: $gray-2;
+  }
+  &:hover:active,
+  &:focus,
+  &.active {
+    background-color: $gray-2;
+    border-color: $gray-2;
+  }
+
+  &.btn-default,
+  &.btn-primary,
+  &.btn-secondary,
+  &.btn-success,
+  &.btn-info,
+  &.btn-warning,
+  &.btn-danger,
+  &.btn-dark {
+    color: $white !important;
+  }
+
+  &.btn-default {
+    background-color: $default;
+    border-color: $default;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-default-tint);
+      border-color: var(--kit-color-default-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-default-shade);
+      border-color: var(--kit-color-default-shade);
+    }
+  }
+  &.btn-primary {
+    background-color: $primary;
+    border-color: $primary;
+    &:hover,
+    &:active {
+      background-color: $blue-light;
+      border-color: $blue-light;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: $blue-dark !important;
+      border-color: $blue-dark !important;
+    }
+  }
+  &.btn-secondary {
+    background-color: $secondary;
+    border-color: $secondary;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-secondary-tint);
+      border-color: var(--kit-color-secondary-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-secondary-shade);
+      border-color: var(--kit-color-secondary-shade);
+    }
+  }
+  &.btn-success {
+    background-color: $success;
+    border-color: $success;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-success-tint);
+      border-color: var(--kit-color-success-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-success-shade);
+      border-color: var(--kit-color-success-shade);
+    }
+  }
+  &.btn-danger {
+    background-color: $danger;
+    border-color: $danger;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-danger-tint);
+      border-color: var(--kit-color-danger-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-danger-shade);
+      border-color: var(--kit-color-danger-shade);
+    }
+  }
+  &.btn-warning {
+    background-color: $warning;
+    border-color: $warning;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-warning-tint);
+      border-color: var(--kit-color-warning-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-warning-shade);
+      border-color: var(--kit-color-warning-shade);
+    }
+  }
+  &.btn-info {
+    background-color: $info;
+    border-color: $info;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-info-tint);
+      border-color: var(--kit-color-info-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-info-shade);
+      border-color: var(--kit-color-info-shade);
+    }
+  }
+  &.btn-light {
+    background-color: $light;
+    border-color: $light;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-light-tint);
+      border-color: var(--kit-color-light-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-light-shade);
+      border-color: var(--kit-color-light-shade);
+    }
+  }
+  &.btn-dark {
+    background-color: $dark;
+    border-color: $dark;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-dark-tint);
+      border-color: var(--kit-color-dark-tint);
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-dark-shade);
+      border-color: var(--kit-color-dark-shade);
+    }
+  }
+
+  &.btn-outline-default {
+    color: $text;
+    background-color: $white;
+    border-color: $border;
+    &:hover,
+    &:active {
+      background-color: $gray-2 !important;
+      border-color: $gray-2;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: $gray-2 !important;
+      border-color: $gray-2;
+    }
+  }
+  &.btn-outline-primary {
+    border-color: $primary;
+    color: $primary;
+    &:hover,
+    &:active {
+      background-color: $blue-light !important;
+      border-color: $blue-light;
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: $blue-dark !important;
+      border-color: $blue-dark;
+      color: $white;
+    }
+  }
+  &.btn-outline-secondary {
+    border-color: $secondary;
+    color: $secondary;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-secondary-tint) !important;
+      border-color: var(--kit-color-secondary-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-secondary-shade) !important;
+      border-color: var(--kit-color-secondary-shade);
+      color: $white;
+    }
+  }
+  &.btn-outline-success {
+    border-color: $success;
+    color: $success;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-success-tint) !important;
+      border-color: var(--kit-color-success-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-success-shade) !important;
+      border-color: var(--kit-color-success-shade);
+      color: $white;
+    }
+  }
+  &.btn-outline-danger {
+    border-color: $danger;
+    color: $danger;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-danger-tint) !important;
+      border-color: var(--kit-color-danger-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-danger-shade) !important;
+      border-color: var(--kit-color-danger-shade);
+      color: $white;
+    }
+  }
+
+  &.btn-outline-warning {
+    border-color: $warning;
+    color: $warning;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-warning-tint) !important;
+      border-color: var(--kit-color-warning-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-warning-shade) !important;
+      border-color: var(--kit-color-warning-shade);
+      color: $white;
+    }
+  }
+  &.btn-outline-info {
+    border-color: $info;
+    color: $info;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-info-tint) !important;
+      border-color: var(--kit-color-info-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-info-shade) !important;
+      border-color: var(--kit-color-info-shade);
+      color: $white;
+    }
+  }
+  &.btn-outline-light {
+    border-color: $light;
+    color: $text;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-light-tint) !important;
+      border-color: var(--kit-color-light-tint);
+      color: $primary;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-light-shade) !important;
+      border-color: var(--kit-color-light-shade);
+      color: $primary;
+    }
+  }
+  &.btn-outline-dark {
+    border-color: $dark;
+    color: $dark;
+    &:hover,
+    &:active {
+      background-color: var(--kit-color-dark-tint) !important;
+      border-color: var(--kit-color-dark-tint);
+      color: $white;
+    }
+    &:hover:active,
+    &:focus,
+    &.active {
+      background-color: var(--kit-color-dark-shade) !important;
+      border-color: var(--kit-color-dark-shade);
+      color: $white;
+    }
+  }
+}
+
+// dark theme
+
+[data-kit-theme='dark'] {
+  .btn,
+  .show > .btn {
+    &.btn-light,
+    &.btn-outline-default {
+      background-color: $dark;
+      border-color: $dark;
+      color: $dark-gray-1;
+      &:hover,
+      &:active {
+        background-color: var(--kit-color-default-tint) !important;
+        border-color: var(--kit-color-default-tint) !important;
+        color: $dark-gray-1;
+      }
+      &:hover:active,
+      &:focus,
+      &.active {
+        background-color: var(--kit-color-dark-shade) !important;
+        border-color: var(--kit-color-dark-shade) !important;
+        color: $dark-gray-1;
+      }
+    }
+    &.btn-dark {
+      background-color: $light;
+      border-color: $light;
+      color: $dark-gray-4 !important;
+      &:hover,
+      &:active {
+        background-color: var(--kit-color-light-tint);
+        border-color: var(--kit-color-light-tint);
+      }
+      &:hover:active,
+      &:focus,
+      &.active {
+        background-color: var(--kit-color-light-shade);
+        border-color: var(--kit-color-light-shade);
+      }
+    }
+    &.btn-outline-primary,
+    &.btn-outline-secondary,
+    &.btn-outline-success,
+    &.btn-outline-danger,
+    &.btn-outline-warning,
+    &.btn-outline-info,
+    &.btn-outline-light,
+    &.btn-outline-dark {
+      background: transparent;
+    }
+    &.btn-outline-light {
+      border-color: $dark;
+      color: $dark-gray-1;
+      &:hover,
+      &:active {
+        background-color: var(--kit-color-dark-tint) !important;
+        border-color: var(--kit-color-dark-tint);
+      }
+      &:hover:active,
+      &:focus,
+      &.active {
+        background-color: var(--kit-color-dark-shade) !important;
+        border-color: var(--kit-color-dark-shade);
+      }
+    }
+    &.btn-outline-dark {
+      border-color: $light;
+      color: $light;
+      &:hover,
+      &:active {
+        color: $dark-gray-4 !important;
+        background-color: var(--kit-color-light-tint) !important;
+        border-color: var(--kit-color-light-tint);
+      }
+      &:hover:active,
+      &:focus,
+      &.active {
+        color: $dark-gray-4 !important;
+        background-color: var(--kit-color-light-shade) !important;
+        border-color: var(--kit-color-light-shade);
+      }
+    }
+  }
+}

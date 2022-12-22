@@ -1,0 +1,1885 @@
+import { NzModalService, NzNotificationService, NzTableQueryParams } from 'ng-zorro-antd'
+import { CustomHttpService } from './../../../services/custom-http.service'
+import { GenerateAgreement, PlayerAgreement } from './../../../store/player/actions'
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core'
+import { select, Store } from '@ngrx/store'
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms'
+import { ActivatedRoute } from '@angular/router'
+
+import * as PlayerActions from 'src/app/store/player/actions'
+import * as Reducers from 'src/app/store/reducers'
+import { playerService } from 'src/app/services/player'
+import Fuse from 'fuse.js'
+import * as moment from 'moment-timezone'
+import session from 'store'
+import { MiscFunctions } from 'src/app/misc/index'
+import { DatePipe, CurrencyPipe, DecimalPipe } from '@angular/common'
+import { Permission } from 'src/app/services/permission'
+import { ConfigService } from 'src/app/services/config.service'
+import { LocalService } from 'src/app/services/local.service'
+import { reportService } from 'src/app/services/report'
+
+interface PlayerActList {
+  created: string
+  modified: string
+  kind: string
+  credit: string
+  debit: string
+}
+interface PatronNotifList {
+  received_by: string
+  date: string
+  status: string
+}
+interface LimitActList {
+  created: string
+  modified: string
+  totalLimit: string
+  status: string
+}
+
+interface FeeActList {
+  created: string
+  modified: string
+  highWaterMark: string
+  hwmFee: string
+}
+
+interface PaymentActList {
+  created: string
+  modified: string
+  status: string
+  kind: string
+  credit: string
+}
+
+@Component({
+  selector: 'app-player-details',
+  templateUrl: './player-details.component.html',
+  styleUrls: ['./player-details.component.scss'],
+})
+export class PlayerDetailsComponent implements OnInit {
+  @ViewChild('makePaymentInput', { static: false })
+  makePaymentInput: ElementRef
+  notifType: any = ''
+  agreement_data: any
+  newPlayerStatus: any
+  changeStatusNotes: any = ''
+  changeStatus = false
+  limitActivityProcess = false
+  limitActivityAdd = false
+  limitActivityEdit = false
+  clicked = false
+  public paymentModal = false
+  public cashoutModal = false
+  public cashoutPinModal = false
+  public adjustmentModal = false
+  public internalAdjModal = false
+  public printModal = false
+  public signModal = false
+  public agreement = false
+  public newSigned = false
+  public notesModal = false
+  public deleteNotifModal = false
+  public notifSearchActive = false
+  public markerAdjModal = false
+  public eventHistoryModal = false
+  loadWalletModal = false
+  loadWalletSuccessModal = false
+  noteTitle: any = ''
+  noteDesc: any = ''
+  notesFilter: any = ''
+  filterNotes: any = []
+  has_card_tier: boolean = false
+  notifdate: any = []
+  filterMarkerline: any = []
+  Notes: any = ''
+  Status: any = ''
+  Reason: any = ''
+  RequestedAmount: any = ''
+  ApprovedAmount: any = ''
+  adLineUpd: boolean = false
+  adLineAdd: boolean = false
+
+  public adjustmentSuccessModal = false
+  selectedTab: any
+  createdby: any
+  gaugeType = 'arch'
+  gaugeValue = 10
+  gaugeLabel = 'Available Line Limit'
+  thresholdConfigUnderwriting = {}
+
+  playerData = {
+    firstName: '',
+    lastName: '',
+    Email: '',
+    playerCardNumber: '',
+    status: '',
+    PhoneNumber: '',
+    BirthDate: '',
+    IdType: '',
+    IdNumber: '',
+    IdExpireDate: '',
+    IdCountry: '',
+    IdState: '',
+    DriverLicenseType: '',
+    DLIssueDate: '',
+    DLIssuingCountry: '',
+    DLIssuingState: '',
+    DLExpireDate: '',
+  }
+
+  makePaymentForm: any = {
+    amount: '0.00',
+    method: '',
+    employee: '',
+    playerCardNumber: '',
+    description: '',
+    whole: '',
+    decimal: '',
+    pin: '',
+    mpin: '',
+    markerId: '',
+  }
+  makeAdjustmentForm: any = {
+    amount: '0.00',
+    method: '',
+    employee: '',
+    playerCardNumber: '',
+    description: '',
+    whole: '',
+    decimal: '',
+  }
+
+  filteredTable: any = []
+  markerInfo = {
+    totalBalanceCredit: 0,
+    availableLimit: 0,
+    surplus_amount: 0,
+    status: '',
+    availableLimitCurrency: 0,
+    surplus_amountCurrency: 0,
+    totalBalanceDebit: 0,
+    totalLimit: 0,
+  }
+
+  creditFactor: any = {
+    Age: 'None',
+    MonthlyIncome: 0,
+    VerifiedIncome: 'No',
+    MonthsInClub: 'None',
+    VantageScore: '',
+    VantagePercent: '',
+    VantageScoreLabel: '',
+    Theo: 'None',
+    Bank: 'No',
+    Date: '',
+    Status: '',
+    Remarks: '',
+    Accepted: 0,
+    Offer: 0,
+    CARD_TIER: '',
+  }
+  paymentsSubTabs = [
+    {
+      name: 'All',
+      code: 'report_payment',
+    },
+    {
+      name: 'Posted',
+      code: 'report_payment_posted',
+    },
+    {
+      name: 'Pending',
+      code: 'report_payment_pending',
+    },
+    {
+      name: 'Cancelled',
+      code: 'report_payment_cancelled',
+    },
+    {
+      name: 'Failed',
+      code: 'report_payment_failed',
+    },
+  ]
+  addAdLineForm: any = {
+    ApprovedAmount: '',
+    RequestedAmount: '',
+    Reason: '',
+    Notes: '',
+    Status: '',
+    IsByPass: '',
+    NoOfApproval: 0,
+  }
+  patronList: any = {
+    recieved_by: '',
+    date: '',
+    Status: '',
+  }
+  markerInfoFee: any
+  markerLimitStatus: any
+  selectedValue = 'offered'
+  tabContentDeac = false
+  tabsWithPermissions = []
+  tabs = [
+    {
+      icon: 'icon-marker-info',
+      name: 'Marker Info',
+      code: 'marker_info',
+      key: '1',
+    },
+    {
+      icon: 'icon-player-info',
+      name: 'Customer Profile',
+      code: 'patron_info',
+      key: '2',
+    },
+    // {
+    //   icon: 'icon-underwriting',
+    //   name: 'Underwriting',
+    //   code: 'underwriting',
+    //   key: '8',
+    // },
+    {
+      icon: 'icon-player-activity',
+      name: 'Customer Activity',
+      code: 'player_activity',
+      key: '3',
+    },
+    {
+      icon: 'icon-limit-activity',
+      name: 'Line Activity',
+      code: 'limit_activity',
+      key: '4',
+    },
+    {
+      icon: 'icon-players-fee',
+      name: 'Customer Fees',
+      code: 'patron_fees',
+      key: '5',
+    },
+    {
+      icon: 'icon-payments',
+      name: 'Payments',
+      code: 'payment',
+      key: '6',
+    },
+    {
+      icon: 'icon-statements',
+      name: 'Statements',
+      code: 'statement',
+      key: '7',
+    },
+    {
+      icon: 'icon-statements',
+      name: 'Notes',
+      code: 'patron_notes',
+      key: '9',
+    },
+    {
+      icon: 'icon-bell',
+      name: 'Notifications',
+      code: 'patron_notif',
+      key: '10',
+    },
+  ]
+  filteredStatementList = []
+  dataList1 = []
+  dataList2 = []
+  statementList = []
+
+  statements = [
+    {
+      title: 'Statement Date',
+      dataIndex: 'PS_CREATE_DATE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.PS_CREATE_DATE.localeCompare(b.PS_CREATE_DATE),
+      sortDirections: ['ascend', 'descend'],
+    },
+    {
+      title: 'Start Date',
+      dataIndex: 'PS_START_DATE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.PS_START_DATE.localeCompare(b.PS_START_DATE),
+      sortDirections: ['ascend', 'descend'],
+    },
+    {
+      title: 'End Date',
+      dataIndex: 'PS_END_DATE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.PS_END_DATE.localeCompare(b.PS_END_DATE),
+      sortDirections: ['ascend', 'descend'],
+    },
+    {
+      title: 'Due Date',
+      dataIndex: 'PS_DUE_DATE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.PS_DUE_DATE.localeCompare(b.PS_DUE_DATE),
+      sortDirections: ['ascend', 'descend'],
+    },
+  ]
+  playerActivity = [
+    // {
+    //   title: 'Property Id',
+    //   dataIndex: 'PropertyId',
+    //   defaultSortOrder: '',
+    //   sortFn: (a, b) => a.PropertyId.localeCompare(b.PropertyId),
+    //   sortDirections: ['ascend', 'descend'],
+    // },
+    // {
+    //   title: 'Property Name',
+    //   dataIndex: 'PropertyName',
+    //   defaultSortOrder: '',
+    //   sortFn: (a, b) => a.PropertyName.localeCompare(b.PropertyName),
+    //   sortDirections: ['ascend', 'descend'],
+    // },
+    {
+      title: 'Date Transaction',
+      dataIndex: 'TRANSACTION_CREATE_DATE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.TRANSACTION_CREATE_DATE.localeCompare(b.TRANSACTION_CREATE_DATE),
+      sortDirections: ['ascend', 'descend'],
+    },
+    // {
+    //   title: 'Date Modified',
+    //   dataIndex: 'modified',
+    //   defaultSortOrder: '',
+    //   sortFn: (a, b) => a.modified.localeCompare(b.modified),
+    //   sortDirections: ['ascend', 'descend'],
+    // },
+    {
+      title: 'Type',
+      dataIndex: 'TRANSACTION_TYPE_CODE',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.TRANSACTION_TYPE_CODE.localeCompare(b.TRANSACTION_TYPE_CODE),
+      sortDirections: ['ascend', 'descend'],
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'TRANSACTION_AMOUNT',
+      defaultSortOrder: '',
+      className: 'credit',
+      sortFn: (a, b) => a.TRANSACTION_AMOUNT - b.TRANSACTION_AMOUNT,
+      sortDirections: ['ascend', 'descend'],
+      class: 'text-right',
+    },
+    {
+      title: 'Balance',
+      dataIndex: 'TRANSACTION_CURRENT_BALANCE',
+      defaultSortOrder: '',
+      className: 'credit',
+      sortFn: (a, b) => a.TRANSACTION_CURRENT_BALANCE - b.TRANSACTION_CURRENT_BALANCE,
+      sortDirections: ['ascend', 'descend'],
+      class: 'text-right',
+    },
+    // {
+    //   title: 'Debit',
+    //   dataIndex: 'debit',
+    //   defaultSortOrder: '',
+    //   className: 'debit',
+    //   sortFn: (a, b) => a.debit - b.debit,
+    //   sortDirections: ['ascend', 'descend'],
+    //   class: 'text-right',
+    // },
+  ]
+
+  limitActivity = [
+    {
+      title: 'Date Transaction',
+      dataIndex: 'DateCreated',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.DateCreated.localeCompare(b.DateCreated),
+    },
+    {
+      title: 'Approved Amount',
+      dataIndex: 'ApprovedAmount',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.ApprovedAmount - b.ApprovedAmount,
+      class: 'text-right',
+    },
+    {
+      title: 'Requested Amount',
+      dataIndex: 'RequestedAmount',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.RequestedAmount - b.RequestedAmount,
+      class: 'text-right',
+    },
+    {
+      title: 'Requested By',
+      dataIndex: 'RequestedBy',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.RequestedBy.localeCompare(b.RequestedBy),
+    },
+    {
+      title: 'Approved By',
+      dataIndex: 'ApprovedBy',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.ApprovedBy.localeCompare(b.ApprovedBy),
+    },
+    {
+      title: 'Status',
+      dataIndex: 'Status',
+      sortFn: (a, b) => a.Status.localeCompare(b.Status),
+    },
+    {
+      title: 'Marker Number',
+      dataIndex: 'MarkerNumber',
+      sortFn: (a, b) => a.MarkerNumber.localeCompare(b.MarkerNumber),
+    },
+    {
+      title: 'Approval',
+      dataIndex: 'Status',
+      sortFn: (a, b) => a.Status.localeCompare(b.Status),
+    },
+  ]
+
+  payments = [
+    {
+      title: 'Date Transaction',
+      dataIndex: 'created',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.created.localeCompare(b.created),
+    },
+    // {
+    //   title: 'Date Modified',
+    //   dataIndex: 'dateModified',
+    //   defaultSortOrder: '',
+    //   sortFn: (a, b) => a.dateModified.localeCompare(b.dateModified),
+    // },
+    {
+      title: 'Status',
+      dataIndex: 'status',
+      sortFn: (a, b) => a.status.localeCompare(b.status),
+    },
+    {
+      title: 'Kind',
+      dataIndex: 'kind',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.kind.localeCompare(b.kind),
+    },
+    // {
+    //   title: 'Credit',
+    //   dataIndex: 'credit',
+    //   defaultSortOrder: '',
+    //   className: 'credit',
+    //   sortFn: (a, b) => a.credit < b.credit,
+    //   class: 'text-right',
+    // },
+    {
+      title: 'Amount',
+      dataIndex: 'debit',
+      defaultSortOrder: '',
+      className: 'debit',
+      sortFn: (a, b) => a.debit - b.debit,
+      class: 'text-right',
+    },
+    {
+      title: 'Processed By',
+      dataIndex: 'processed_by',
+      sortFn: (a, b) => a.processed_by.localeCompare(b.processed_by),
+      sortDirections: ['ascend', 'descend'],
+    },
+  ]
+
+  playerFees = [
+    {
+      title: 'Date Transaction',
+      dataIndex: 'Date',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.Date.localeCompare(b.Date),
+    },
+    // {
+    //   title: 'Date Modified',
+    //   dataIndex: 'modified',
+    //   defaultSortOrder: '',
+    //   sortFn: (a, b) => a.modified.localeCompare(b.modified),
+    // },
+    {
+      title: 'Fee Type',
+      dataIndex: 'FeeType',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.FeeType.localeCompare(b.FeeType),
+    },
+    {
+      title: 'Base Amount',
+      dataIndex: 'BaseAmount',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.BaseAmount - b.BaseAmount,
+      class: 'text-right',
+    },
+    {
+      title: 'Fee Amount',
+      dataIndex: 'FeeAmount',
+      defaultSortOrder: '',
+      sortFn: (a, b) => a.FeeAmount - b.FeeAmount,
+      class: 'text-right',
+    },
+    {
+      title: 'Processed By',
+      dataIndex: 'processed_by',
+      sortFn: (a, b) => a.processed_by.localeCompare(b.processed_by),
+      sortDirections: ['ascend', 'descend'],
+    },
+  ]
+
+  date = null
+  status = 'offered'
+  id: any
+  playerStatusLower: any
+
+  // here prince
+  playerActList: PlayerActList[] = []
+  limitActList: LimitActList[] = []
+  PatronNotifList: PatronNotifList[] = []
+  feeActList: FeeActList[] = []
+  paymentActList: PaymentActList[] = []
+
+  filteredplayerActList: PlayerActList[] = []
+  filteredlimitActList: LimitActList[] = []
+  filteredfeeActList: FeeActList[] = []
+  filteredpaymentActList: PaymentActList[] = []
+
+  playerActFilter: any
+  statementFilter: any
+  limitActFilter: any
+  feeActFilter: any
+  paymentActFilter: any
+
+  dateTime = new Date().toLocaleString()
+  ticket: any
+
+  playerStatus: any
+  playerIName: any
+  playerName: any
+  playerFName: any
+  playerLName: any
+  playerEmail: any
+  playerCard: any
+  thresholdConfig = {}
+  printed: Boolean = false
+  currentid: any
+  visibleSection = ''
+  metadata: any
+  currentYear: number = new Date().getFullYear()
+  userInfo: any = {}
+  markerId: any
+  notes: any = []
+  markerline: any = []
+  notesDel: boolean = false
+  statColors: any = []
+  statusOptions: any = [
+    { code: 'active', desc: 'Active' },
+    { code: 'inactive', desc: 'Inactive' },
+    { code: 'manual closed', desc: 'Manual Closed' },
+    { code: 'player bankruptcy', desc: 'Player Bankruptcy' },
+  ]
+  statusAdLine: any = [
+    { code: 'APPROVE', desc: 'Approve' },
+    { code: 'DECLINE', desc: 'Decline' },
+  ]
+  form: FormGroup
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private store: Store<any>,
+    public misc: MiscFunctions,
+    public currencyPipe: CurrencyPipe,
+    private http: CustomHttpService,
+    public permission: Permission,
+    private notification: NzNotificationService,
+    private config: ConfigService,
+    private playerService: playerService,
+    private localService: LocalService,
+    private fb: FormBuilder,
+    private modal: NzModalService,
+    private report: reportService,
+    public decimalPipe: DecimalPipe,
+  ) {
+    this.userInfo = JSON.parse(this.localService.getJsonValue('userInfo'))
+    this.metadata = this.config.getMetadataConfig()
+    this.thresholdConfigUnderwriting = this.metadata.players.thresholdConfigUnderwriting
+
+    this.metadata.dashboard.doughnut.labels.map((l, i) => {
+      this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
+    })
+  }
+  ngOnInit(): void {
+    this.store.dispatch(new PlayerActions.Reset())
+    this.activatedRoute.params.subscribe(params => {
+      this.id = params.id
+      this.makePaymentForm.employee = params.id
+      this.getPlayerDetails()
+      this.selectedTab = '3'
+    })
+    this.notesDel = this.permission.hasAccessTo('patron_notes', 'D')
+    this.has_card_tier = this.metadata.client == 'gsr' || this.metadata.client == 'emerald'
+    this.limitActivityProcess = this.permission.hasAccessTo('limit_activity', 'P')
+    this.limitActivityAdd = this.permission.hasAccessTo('limit_activity', 'A')
+    this.limitActivityEdit = this.permission.hasAccessTo('limit_activity', 'E')
+    this.getReadAccess()
+  }
+
+  getReadAccess() {
+    this.tabsWithPermissions = this.tabs
+      .filter(x => this.permission.hasAccessTo(x.code, 'R'))
+      .map(tab => {
+        return tab
+      })
+  }
+  getPlayerDetails(): void {
+    this.thresholdConfig = {}
+    this.store.dispatch(new PlayerActions.PlayerDetails(this.id))
+    this.store.pipe(select(Reducers.getPlayerDetails)).subscribe(state => {
+      this.playerData = state.PlayerList
+      this.currentid = this.id
+      setTimeout(() => {
+        if (this.playerData) {
+          this.patronInfo()
+        }
+      }, 1000)
+    })
+    setTimeout(() => {
+      // this.getFeeInfo()
+      this.getMarkerInfo()
+    }, 1500)
+  }
+
+  patronInfo() {
+    let data = this.playerData['data'].find(k => {
+      return k.CUSTOMER_ID == this.currentid
+    })
+
+    this.playerStatus =
+      data.Status == 'P' ? 'Pending' : data.Status == 'Active' ? 'Active' : 'Deleted'
+    this.playerStatusLower = this.playerStatus.toLowerCase()
+    this.newPlayerStatus = this.playerStatusLower
+    this.playerName = data.FirstName + ' ' + data.LastName
+    this.playerIName = data.FirstName[0] + data.LastName[0]
+    this.playerFName = data.FirstName
+    this.playerLName = data.LastName
+    this.playerEmail = data.Email
+    this.playerCard = data.CWA_PATRON_ID
+    this.markerId = data.markerId
+
+    if (
+      data.is_agreement_sign == 'NO' &&
+      data.status != 'Refused' &&
+      data.status != 'Declined' &&
+      !this.newSigned &&
+      this.selectedTab == 1
+    ) {
+      this.printModal = true
+    } else {
+      this.printModal = false
+    }
+
+    this.dataList1 = [
+      {
+        title: 'First Name',
+        value: data.FirstName,
+      },
+      {
+        title: 'Last Name',
+        value: data.LastName,
+      },
+      {
+        title: 'Email',
+        value: data.Email,
+      },
+      {
+        title: 'Phone Number',
+        value: data.PhoneNumber,
+      },
+      {
+        title: 'Date of Birth',
+        value: data.BirthDate,
+      },
+      {
+        title: 'Auto-Pay Enabled',
+        value: data.autopay,
+      },
+    ]
+    this.dataList2 = [
+      {
+        title: "User's Unique ID",
+        value: data.UniqueId,
+      },
+      {
+        title: 'ID Number',
+        value: data.DriverLicenseNumber,
+      },
+      {
+        title: 'ID Expiration Date',
+        value: data.DLExpireDate ? moment(data.DLExpireDate).format('YYYY-MM-DD') : '',
+      },
+      {
+        title: 'ID Type',
+        value: data.DriverLicenseType,
+      },
+      {
+        title: 'ID Country',
+        value: data.DLIssuingCountry,
+      },
+      {
+        title: 'ID State',
+        value: data.DLIssuingState,
+      },
+      {
+        title: 'ID Verification Date',
+        value: data.DLExpireDate,
+      },
+    ]
+  }
+
+  getFeeInfo(): void {
+    this.thresholdConfig = {}
+    this.store.dispatch(new PlayerActions.PlayerFeeInfo(this.playerCard))
+    setTimeout(() => {
+      this.store.pipe(select(Reducers.getPlayerFeeInfo)).subscribe(state => {
+        if (state.PatronFee) {
+          let totalFees = 0
+          state.PatronFee.filter(x => !x.deleted).forEach(item => {
+            totalFees += +item.hwmFee
+          })
+          // setMarkerInfoFee(totalFees)
+          this.markerInfoFee = totalFees
+        }
+      })
+    }, 1000)
+  }
+  setMarkerLimitStatus(data): void {
+    this.markerLimitStatus = data
+  }
+  saveAgreement() {
+    this.store.dispatch(
+      new PlayerActions.PlayerAgreement({
+        date: moment(new Date()).format('YYYY-MM-DD'),
+        playerCardNumber: this.playerCard,
+      }),
+    )
+    this.signModal = false
+    this.printModal = false
+    this.newSigned = true
+  }
+  updateStat: any = ''
+  changeStat(stat) {
+    this.changeStatusNotes = ''
+    if (this.newPlayerStatus != stat) {
+      this.updateStat = stat
+      this.changeStatus = true
+    }
+  }
+  processChangeStatus() {
+    return this.playerService
+      .updateStatus({
+        playercardnumber: this.playerCard.toString(),
+        notes: this.changeStatusNotes,
+        reason: '',
+        status: this.updateStat,
+      })
+      .subscribe(
+        async (data: any) => {
+          this.getPlayerDetails()
+          this.changeStatus = false
+          this.notification.success('Success', `${data.message}`)
+        },
+        error => {
+          this.changeStatus = false
+          this.notification.error('Error', `${error.error.message}`)
+        },
+      )
+  }
+  getMarkerInfo(): void {
+    this.thresholdConfig = {}
+    this.clearMarkerInfo()
+    this.store.dispatch(new PlayerActions.PlayerMarkerInfo(this.playerCard))
+    setTimeout(() => {
+      this.thresholdConfig = {}
+      this.store.pipe(select(Reducers.getPlayerMarkerInfo)).subscribe(state => {
+        if (state) {
+          const waitingForVerify = state.filter(x => x.status === 'Pending Verification')
+          if (waitingForVerify && waitingForVerify[0]) {
+            this.setMarkerLimitStatus('Pending Verification')
+          }
+          const sorted = state // _.orderBy(state, 'modified', 'desc')
+          // const active = sorted ? sorted.filter(x => x.status === 'Active') : []
+          this.markerInfo = sorted[0] ? sorted[0] : this.markerInfo
+          if (this.markerInfo.status == 'Declined' || this.markerInfo.status == 'Refused') {
+            this.clearMarkerInfo()
+          }
+        }
+      })
+    }, 1000)
+  }
+
+  clearMarkerInfo() {
+    this.markerInfo = {
+      totalBalanceCredit: 0,
+      availableLimit: 0,
+      surplus_amount: 0,
+      status: '',
+      availableLimitCurrency: 0,
+      surplus_amountCurrency: 0,
+      totalBalanceDebit: 0,
+      totalLimit: 0,
+    }
+  }
+
+  handleAdjustment() {
+    this.adjustmentModal = false
+    this.adjustmentSuccessModal = true
+  }
+
+  handlePay() {
+    this.paymentModal = false
+  }
+
+  onChange(result: Date[], table): void {
+    let date_format = 'YYYY-MM-DD'
+    const start = moment(result[0]).format(date_format)
+    const end = moment(result[1]).format(date_format)
+    let field = 'created'
+    if (this.selectedTab == '3') field = 'TRANSACTION_CREATE_DATE'
+    else if (this.selectedTab == '4') field = 'DateCreated'
+    else if (this.selectedTab == '5') field = 'Date'
+    else if (this.selectedTab == '7') field = 'PS_CREATE_DATE'
+
+    this.filteredTable =
+      result.length > 0
+        ? table.filter(a => {
+            return (
+              moment(a[field]).format(date_format) >= moment(start).format(date_format) &&
+              moment(a[field]).format(date_format) <= moment(end).format(date_format)
+            )
+          })
+        : table
+    if (result.length == 0) {
+      this.clickTab(this.selectedTab) // to reset to original data
+    }
+    this.replaceTable(this.filteredTable)
+  }
+
+  replaceTable(data) {
+    if (this.selectedTab === '3') {
+      this.filteredplayerActList = data
+    } else if (this.selectedTab === '4') {
+      this.filteredlimitActList = data
+    } else if (this.selectedTab === '5') {
+      this.filteredfeeActList = data
+    } else if (this.selectedTab === '6') {
+      this.filteredpaymentActList = data
+    } else if (this.selectedTab === '7') {
+      this.filteredStatementList = data
+    }
+  }
+
+  blurAmount(api, element) {
+    const temp = element.target.value.replace(/\,/g, '')
+    element.target.value = temp.replace('$', '')
+
+    if (!isNaN(element.target.value)) {
+      let formattedAmount = this.currencyPipe.transform(element.target.value)
+      element.target.value = formattedAmount
+    }
+
+    switch (api) {
+      case 'cwaDeposit':
+        if (!this.makePaymentForm.amount) return false
+        if (this.makePaymentForm.amount.includes('.')) {
+          let [whole, decimal] = this.makePaymentForm.amount.split('.')
+          this.makePaymentForm.whole = whole
+          this.makePaymentForm.decimal = decimal
+        } else {
+          this.makePaymentForm.whole = this.makePaymentForm.amount
+        }
+        break
+      case 'cwaWithdraw':
+        if (!this.makeAdjustmentForm.amount) return false
+        if (this.makeAdjustmentForm.amount.includes('.')) {
+          let [whole, decimal] = this.makeAdjustmentForm.amount.split('.')
+          this.makeAdjustmentForm.whole = whole
+          this.makeAdjustmentForm.decimal = decimal
+        } else {
+          this.makeAdjustmentForm.whole = this.makeAdjustmentForm.amount
+        }
+        break
+    }
+  }
+  selectedStat: any = 'All'
+  changePaymentTab(api) {
+    if (api != this.selectedStat) {
+      this.filteredTable = []
+    }
+    this.selectedStat = api
+    this.getPaymentActList(api)
+  }
+
+  openMakePaymentModal() {
+    this.paymentModal = true
+    this.makePaymentForm = {}
+    setTimeout(() => this.makePaymentInput.nativeElement.focus())
+  }
+
+  openCashOut() {
+    this.cashoutModal = true
+    this.makePaymentForm = {}
+    this.visibleSection = ''
+    setTimeout(() => this.makePaymentInput.nativeElement.focus())
+  }
+
+  openInternalModal() {
+    // if (this.playerStatus == 'Inactive') {
+    //   this.notification.warning('Error', 'Player is not active, adjustment is not allowed.')
+    //   return false
+    // }
+    this.internalAdjModal = true
+    this.makePaymentForm = {}
+    setTimeout(() => this.makePaymentInput.nativeElement.focus())
+  }
+  async validateAmount(event, pass?) {
+    if (event.target.value.charAt(0) == '0' && event.target.value.length >= 5) {
+      event.target.value = event.target.value.slice(1)
+    }
+
+    if (event.target.value != '' && event.target.value != '.') {
+      let value = event.target.value.replace('.', '')
+      let length = value.length
+      let decimal = value.slice(-2)
+      let whole = value.substring(0, length - 2).replace(/,/gi, '')
+
+      whole = whole.split(/(?=(?:\d{3})+$)/).join(',')
+      this.makePaymentForm.whole = whole.replace(/,/gi, '')
+      this.makePaymentForm.decimal = decimal
+      this.makePaymentForm.amount = whole + '.' + decimal
+    }
+    if (event.target.value == '' || event.target.value == '.' || event.target.value == '0.0') {
+      this.makePaymentForm.amount = '0.00'
+    } else if (event.target.value.length == 3) {
+      this.makePaymentForm.amount = '0' + this.makePaymentForm.amount
+    }
+    if (pass == '1') this.addAdLineForm.RequestedAmount = this.makePaymentForm.amount
+    else if (pass == '2') this.addAdLineForm.ApprovedAmount = this.makePaymentForm.amount
+  }
+  processPay(api) {
+    this.store.dispatch(new PlayerActions.Reset())
+    this.ticket = ''
+    this.makePaymentForm.markerId = this.markerId
+
+    let printed = true
+    switch (api) {
+      case 'cwaDeposit':
+        this.makePaymentForm.playerCardNumber = this.playerCard
+        this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
+        this.store.dispatch(new PlayerActions.MakePayment(this.makePaymentForm))
+        this.store.pipe(select(Reducers.makePaymentResult)).subscribe(state => {
+          if (state.paymentSuccess && this.makePaymentForm.amount) {
+            this.ticket = state.paymentSuccess[0].casinoTransactionId
+
+            setTimeout(() => {
+              if (printed) {
+                document.getElementById('printReceiptButton').click() // print receipt
+                this.makePaymentForm = {}
+                printed = false
+              }
+            }, 1000)
+          }
+        })
+
+        break
+      case 'cwaWithdraw':
+        this.makeAdjustmentForm.playerCardNumber = this.playerCard
+        this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
+        this.store.dispatch(new PlayerActions.MakeAdjustment(this.makeAdjustmentForm))
+        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe(state => {
+          if (state.adjustmentSucess && this.makeAdjustmentForm.amount) {
+            this.ticket = state.adjustmentSucess[0].casinoTransactionId
+            setTimeout(() => {
+              if (printed) {
+                document.getElementById('printReceiptButton').click() // print receipt
+                this.makeAdjustmentForm = {}
+                printed = false
+              }
+            }, 1000)
+          }
+        })
+        break
+      case 'adjustment':
+        this.makePaymentForm.playerCardNumber = this.playerCard
+        this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
+        this.store.dispatch(new PlayerActions.InternalAdjustment(this.makePaymentForm))
+        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe(state => {
+          if (state.internalAdjustmentSucess && this.makePaymentForm.amount) {
+            this.ticket = state.internalAdjustmentSucess[0].casinoTransactionId
+            setTimeout(() => {
+              if (printed) {
+                document.getElementById('printReceiptButton').click() // print receipt
+                this.makePaymentForm = {}
+                printed = false
+              }
+            }, 1000)
+          }
+        })
+        break
+      case 'cashout':
+        this.makePaymentForm.playerCardNumber = this.playerCard
+        this.makePaymentForm.method = 'CASHOUT'
+        this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
+        this.store.dispatch(new PlayerActions.CashOut(this.makePaymentForm))
+        this.store.pipe(select(Reducers.cashOutResult)).subscribe(state => {
+          if (state.cashoutSuccess && this.makePaymentForm.amount) {
+            this.ticket = state.cashoutSuccess[0].casinoTransactionId
+            setTimeout(() => {
+              if (printed) {
+                document.getElementById('printReceiptButton').click() // print receipt
+                this.makePaymentForm = {}
+                printed = false
+              }
+            }, 1000)
+          }
+        })
+        break
+    }
+    setTimeout(() => {
+      this.getMarkerInfo()
+    }, 2000)
+
+    this.paymentModal = false
+    this.cashoutPinModal = false
+    this.internalAdjModal = false
+  }
+  cashOutNext() {
+    let amt = parseFloat(this.makePaymentForm.amount.replace(/,/gi, ''))
+    if (this.markerInfo.surplus_amount < amt) {
+      this.notification.warning(
+        'Error',
+        'Cash out amount must be less than or equal to the Surplus Amount!',
+      )
+      return false
+    }
+    this.cashoutModal = false
+    this.cashoutPinModal = true
+  }
+  maskedPin(e) {
+    this.visibleSection = this.visibleSection + e.target.value.replace(/\*/g, '')
+    this.makePaymentForm.mpin = e.target.value.replace(/[0-9]/g, '*')
+    this.makePaymentForm.pin = this.visibleSection
+  }
+  clickTab(key): void {
+    this.selectedTab = key
+
+    this.date = []
+    switch (key) {
+      case '1':
+        // this.getFeeInfo()
+        this.getMarkerInfo()
+        break
+      case '2':
+        this.getPlayerDetails()
+        break
+      case '3':
+        this.getPlayerActList({ pageIndex: 1, pageSize: 10 })
+        break
+      case '4':
+        this.getLimitActList()
+        break
+      case '5':
+        this.getFeeActList()
+        break
+      case '6':
+        this.getPaymentActList(this.selectedStat)
+        break
+      case '7':
+        this.getStatementList()
+        break
+      case '8':
+        this.getCreditFactor()
+        break
+      case '9':
+        this.filterNotes = []
+        this.getPlayerNotes()
+        break
+      case '10':
+        this.filterNotes = []
+        this.notifdate = []
+        this.notesFilter = ''
+        this.notifSearchActive = false
+        this.setOptions()
+        this.getPlayerNotes(1)
+        break
+    }
+  }
+
+  clickNote(index): void {}
+
+  vantageScoreLabel(score) {
+    if (score >= 781 && score <= 850) return 'Excellent'
+    else if (score >= 661 && score <= 780) return 'Good'
+    else if (score >= 601 && score <= 660) return 'Fair'
+    else if (score >= 500 && score <= 600) return 'Poor'
+    else if (score <= 499) return 'Very Poor'
+  }
+
+  getCreditFactor() {
+    this.store.dispatch(new PlayerActions.CreditFactor(this.playerCard))
+    this.store.pipe(select(Reducers.getCreditFactor)).subscribe(state => {
+      if (state && state[0]) {
+        let percent = 0
+        if (state[0].VANTAGE_SCORE) {
+          percent = (state[0].VANTAGE_SCORE / 850) * 100
+        }
+        this.creditFactor = {
+          Age: state[0].AGE ? state[0].AGE : 'None',
+          MonthlyIncome: state[0].MONTHLY_INCOME ? state[0].MONTHLY_INCOME : 'None',
+          VerifiedIncome: state[0].VERIFIED_INCOME == 'true' ? 'Yes' : 'No',
+          MonthsInClub: state[0].MONTHS_IN_CLUB ? state[0].MONTHS_IN_CLUB : 'None',
+          VantageScore: state[0].VANTAGE_SCORE,
+          VantagePercent: percent,
+          VantageScoreLabel: this.vantageScoreLabel(state[0].VANTAGE_SCORE),
+          Theo:
+            state[0].THEO && state[0].THEO != '{}'
+              ? this.currencyPipe.transform(state[0].THEO, 'USD', '', '1.2-2')
+              : 'None',
+          Bank: state[0].BANK_LINKED == 'true' ? 'Yes' : 'No',
+          Date: state[0].CREDIT_FACTOR_CREATE_DATE,
+          Status: state[0].CREDIT_FACTOR_STATUS,
+          Remarks: state[0].REMARKS,
+          CARD_TIER: state[0].CARD_TIER,
+          Offer: state[0].LINE_OFFER ? state[0].LINE_OFFER : 0,
+          Accepted: state[0].LINE_ACCEPTED ? state[0].LINE_ACCEPTED : 0,
+        }
+      }
+    })
+  }
+  paymentModal1: boolean = false
+  paymentModalCheck: boolean = false
+  checkPayment: any = {}
+  togglePaymentModal(paymentModal, paymentModalCheck, data?) {
+    this.checkPayment = {}
+    this.paymentModal1 = paymentModal
+    this.paymentModalCheck = paymentModalCheck
+    if (data) {
+      this.checkPayment = data
+      this.checkPayment.amount = this.misc.transformCurrency(data.debit, true)
+      this.checkPayment.stat = data.STATUS ? data.STATUS : data.status
+    }
+  }
+
+  returnCheck() {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Confirm',
+      nzContent: `Are you sure you want to return this check?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.report
+          .returnCheck({
+            PlayerCardNumber: this.checkPayment.playercardnumber.toString(),
+            TransactionId: this.checkPayment.transaction_id,
+            Description: this.checkPayment.description,
+          })
+          .subscribe(
+            async (data: any) => {
+              this.notification.success('Success', data.message)
+              this.paymentModal1 = false
+              this.changePaymentTab(this.selectedStat)
+            },
+            err => {
+              this.notification.error('Error', err.error.message ? err.error.message : err.error)
+            },
+          )
+      },
+      nzOnCancel: () => {},
+    })
+  }
+
+  processCheck() {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Confirm',
+      nzContent: `Are you sure you want to process this check?`,
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.report
+          .processCheck(this.checkPayment.player_card_number, {
+            TransactionId: this.checkPayment.transaction_id,
+            description: this.checkPayment.description,
+            method: 'check',
+            amount: parseFloat(this.checkPayment.amount),
+          })
+          .subscribe(
+            async (data: any) => {
+              this.notification.success('Success', data.message)
+              this.paymentModal1 = false
+              this.changePaymentTab(this.selectedStat)
+            },
+            err => {
+              this.notification.error('Error', err.error.message ? err.error.message : err.error)
+            },
+          )
+      },
+      nzOnCancel: () => {},
+    })
+  }
+
+  getPlayerActList(params) {
+    let searchBy = {
+      value: this.id,
+      method: 'customerid',
+      startdate: '',
+      enddate: '',
+      limit: 10,
+    }
+    console.log(this.date)
+    if (Array.isArray(this.date) && this.date.length) {
+      let date_format = 'YYYY-MM-DD'
+      const start = moment(this.date[0]).format(date_format)
+      const end = moment(this.date[1]).format(date_format)
+      searchBy.startdate = start
+      searchBy.enddate = end
+      searchBy.limit = 999999999
+    }
+
+    this.store.dispatch(new PlayerActions.PlayerActList(searchBy, params))
+    this.store.pipe(select(Reducers.getPlayerActList)).subscribe(state => {
+      if (state.playerActList) {
+        this.pageTotal = this.date ? 1 : state.total
+        this.playerActList = state.playerActList
+
+        const options = {
+          tokenize: true,
+          fieldNormWeight: 0,
+          threshold: 0.0,
+          location: 0,
+          distance: 300,
+          maxPatternLength: 32,
+          minMatchCharLength: 1,
+          ignoreLocation: true,
+          keys: [
+            'TRANSACTION_CREATE_DATE',
+            'TRANSACTION_TYPE_CODE',
+            'TRANSACTION_AMOUNT',
+            'TRANSACTION_CURRENT_BALANCE',
+          ],
+        }
+        const lists = this.playerActList
+        const fuse = new Fuse(lists, options)
+
+        this.filteredplayerActList = this.playerActFilter
+          ? fuse.search(this.playerActFilter).map(item => {
+              return item.item
+            })
+          : this.playerActList
+      }
+    })
+  }
+
+  getLimitActList() {
+    this.store.dispatch(new PlayerActions.LimitActList(this.playerCard))
+    this.store.pipe(select(Reducers.getLimitActList)).subscribe(state => {
+      if (state.limitActList) {
+        this.limitActList = state.limitActList
+        this.filteredlimitActList = this.limitActList
+        console.log(this.filteredlimitActList)
+      }
+    })
+  }
+
+  getFeeActList() {
+    this.store.dispatch(new PlayerActions.FeeActList(this.playerCard))
+    this.store.pipe(select(Reducers.getFeeActList)).subscribe(state => {
+      if (state.feeActList) {
+        this.feeActList = state.feeActList
+        this.filteredfeeActList = this.feeActList
+      }
+    })
+  }
+
+  getPaymentActList(api?) {
+    this.store.dispatch(new PlayerActions.PaymentActList({ card: this.playerCard, api: api }))
+    this.store.pipe(select(Reducers.getPaymentActList)).subscribe(state => {
+      if (state.paymentActList) {
+        this.paymentActList = state.paymentActList
+        this.filteredpaymentActList = this.paymentActList
+      }
+    })
+  }
+  getStatementList() {
+    this.store.dispatch(new PlayerActions.StatementList(this.playerCard))
+    this.store.pipe(select(Reducers.getStatement)).subscribe(state => {
+      if (state.statement) {
+        this.statementList = state.statement.reverse()
+        this.filteredStatementList = this.statementList
+      }
+    })
+  }
+
+  filterStatement() {
+    if (this.statementFilter !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: ['PS_START_DATE', 'PS_END_DATE', 'PS_DUE_DATE', 'PS_CREATE_DATE'],
+      }
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.statementList)
+      } else {
+        this.filteredStatementList = this.statementList
+      }
+      const lists = this.filteredStatementList
+      const fuse = new Fuse(lists, options)
+      this.filteredStatementList = this.statementFilter
+        ? fuse.search(this.statementFilter).map(item => {
+            return item.item
+          })
+        : lists
+      this.filteredTable = this.filteredStatementList
+    } else {
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.statementList)
+      } else {
+        this.getStatementList()
+      }
+    }
+  }
+
+  filterPlayerAct() {
+    if (!(this.date && this.date.length > 0)) this.date = null
+    this.getPlayerActList({ pageIndex: 1, pageSize: 10 })
+  }
+
+  filterLimitAct() {
+    if (this.limitActFilter !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: [
+          'DateCreated',
+          'ApprovedAmount',
+          'RequestedAmount',
+          'RequestedBy',
+          'ApprovedBy',
+          'MarkerNumber',
+          'Status',
+        ],
+      }
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.limitActList)
+      } else {
+        this.filteredlimitActList = this.limitActList
+      }
+      const lists = this.filteredlimitActList
+      const fuse = new Fuse(lists, options)
+      this.filteredlimitActList = this.limitActFilter
+        ? fuse.search(this.limitActFilter).map(item => {
+            return item.item
+          })
+        : lists
+      this.filteredTable = this.filteredlimitActList
+    } else {
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.limitActList)
+      } else {
+        this.getLimitActList()
+      }
+    }
+  }
+
+  filterFeeAct() {
+    if (this.feeActFilter !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: [
+          'Date',
+          'FeeType',
+          'BaseAmount',
+          'FeeAmount',
+          'BaseAmountCurrency',
+          'FeeAmountCurrency',
+          'processed_by',
+        ],
+      }
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.feeActList)
+      } else {
+        this.filteredfeeActList = this.feeActList
+      }
+      const lists = this.filteredfeeActList
+      const fuse = new Fuse(lists, options)
+      this.filteredfeeActList = this.feeActFilter
+        ? fuse.search(this.feeActFilter).map(item => {
+            return item.item
+          })
+        : lists
+      this.filteredTable = this.filteredfeeActList
+    } else {
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.feeActList)
+      } else {
+        this.getFeeActList()
+      }
+    }
+  }
+
+  filterPaymentAct() {
+    if (this.paymentActFilter !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys: ['created', 'modified', 'status', 'kind', 'debit', 'debitCurrency', 'processed_by'], //'creditCurrency',
+      }
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.paymentActList)
+      } else {
+        this.filteredpaymentActList = this.paymentActList
+      }
+      const lists = this.filteredpaymentActList
+      const fuse = new Fuse(lists, options)
+      this.filteredpaymentActList = this.paymentActFilter
+        ? fuse.search(this.paymentActFilter).map(item => {
+            return item.item
+          })
+        : lists
+      this.filteredTable = this.filteredpaymentActList
+    } else {
+      if (this.date.length > 0) {
+        this.onChange(this.date, this.paymentActList)
+      } else {
+        this.getPaymentActList()
+      }
+    }
+  }
+  JsonData = ''
+  JsonFields = []
+  setJson() {
+    this.JsonData = ''
+    this.playerActivity.map(e => {
+      this.JsonFields.push(e.title)
+    })
+
+    this.filteredplayerActList.map((element: any) => {
+      this.JsonData +=
+        // element.PropertyId +
+        // ',' +
+        // element.PropertyName +
+        // ',' +
+        element.TRANSACTION_CREATE_DATE +
+        ',' +
+        element.TRANSACTION_TYPE_CODE +
+        ',' +
+        element.TRANSACTION_AMOUNT.replace(/,/g, '') +
+        ',' +
+        element.TRANSACTION_CURRENT_BALANCE.replace(/,/g, '') +
+        '\n'
+    })
+  }
+
+  JsonToCSV(title) {
+    this.setJson()
+
+    var csvStr = this.JsonFields.join(',') + '\n'
+    csvStr += this.JsonData
+    if (csvStr != '') {
+      csvStr = csvStr.substring(0, csvStr.length - 1)
+    }
+
+    var hiddenElement = document.createElement('a')
+    hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
+    hiddenElement.target = '_blank'
+    hiddenElement.download = this.playerName + '_' + title + '.csv'
+    hiddenElement.click()
+  }
+
+  getPercentage(a, limit, data) {
+    this.thresholdConfig = {}
+    let percentage = 0
+    limit = Number(limit)
+    data.surplus_amount = Number(data.surplus_amount)
+    const has_surplus = data.surplus_amount > 0
+
+    if (has_surplus) {
+      limit += data.surplus_amount
+    }
+    percentage = (a / limit) * 100
+    this.thresholdConfig[0] = this.metadata.players.thresholdConfigColor
+    if (percentage > 0 && has_surplus) {
+      this.thresholdConfig[percentage] = this.metadata.players.thresholdConfigPercentage
+    }
+    return has_surplus ? 100 : percentage
+  }
+
+  /* new print Agreement */
+  printAgreement(event) {
+    let printedAgreement = false
+    event.preventDefault()
+    this.store.dispatch(
+      new PlayerActions.GenerateAgreement({
+        playerCardNumber: this.playerCard,
+      }),
+    )
+    this.store.pipe(select(Reducers.generateAgreement)).subscribe(state => {
+      setTimeout(() => {
+        if (state.AgreementData != undefined && printedAgreement == false) {
+          document.getElementById('agreement').innerHTML = state.AgreementData
+          document.getElementById('printAgreementButton').click() // print agreement
+          document.getElementById('cancelPrint').click()
+          // this.printModal = false
+          this.newSigned = true
+          printedAgreement = true
+          this.getPlayerDetails()
+        }
+      }, 1000)
+    })
+  }
+
+  viewAgreement() {
+    let printed = false
+    this.store.dispatch(new PlayerActions.PreviewAgreement(this.id))
+    this.store.pipe(select(Reducers.previewAgreement)).subscribe(state => {
+      setTimeout(() => {
+        if (state.PreviewAgreement != undefined && printed == false) {
+          document.getElementById('agreement').innerHTML = state.PreviewAgreement
+          document.getElementById('printAgreementButton').click() // print agreement
+          printed = true
+        }
+      }, 1000)
+    })
+  }
+
+  /* end of print agreement */
+
+  printStatement(event, id) {
+    this.store.dispatch(new PlayerActions.Reset())
+    let printedStatement = false
+    event.preventDefault()
+    this.store.dispatch(new PlayerActions.GenerateStatement(id))
+    this.store.pipe(select(Reducers.generateStatement)).subscribe(state => {
+      if (state.StatementData && printedStatement == false) {
+        const fileUrl = URL.createObjectURL(state.StatementData)
+        window.open(fileUrl, '_blank')
+        printedStatement = true
+      }
+    })
+  }
+
+  printPayment(event, data) {
+    event.preventDefault()
+    this.makePaymentForm = {}
+    this.makePaymentForm.playerCardNumber = data.playerCard
+    this.makePaymentForm.markerId = data.markerId
+    this.makePaymentForm.amount = this.currencyPipe.transform(data.debit, 'USD', '', '1.2-2')
+    this.ticket = data.casino_transaction_id
+    this.dateTime = data.datetime
+    this.createdby = data.full_name ? data.full_name : data.createdBy
+    this.makePaymentForm.method = data.kind
+
+    if (this.makePaymentForm.amount.includes('.')) {
+      let [whole, decimal] = this.makePaymentForm.amount.split('.')
+      whole = whole.replace(',', '')
+      // whole = this.misc.commafy(whole)['__zone_symbol__value']
+      this.makePaymentForm.whole = whole
+      this.makePaymentForm.decimal = decimal
+    } else {
+      this.makePaymentForm.whole = data.amount
+    }
+    setTimeout(() => {
+      document.getElementById('printReceiptButton').click() // print receipt
+      this.makePaymentForm = {}
+    }, 1000)
+  }
+
+  showConfirmNoteDelete(note): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: 'Do you want to delete this note?',
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        this.deletePlayerNotes(note.Id)
+      },
+    })
+  }
+  showConfirmNotificationDelete(note): void {
+    this.modal.confirm({
+      nzWidth: '600',
+      nzTitle: 'Please Confirm',
+      nzContent: 'Do you want to delete this notification?',
+      nzOkText: 'Confirm',
+      nzOnOk: () => {
+        // this.deletePlayerNotes(note.Id)
+      },
+    })
+  }
+  search: Boolean = false
+  pageSize = 10
+  pageTotal = 0
+  pageIndex = 1
+  options: any
+  setOptions() {
+    let date = this.notifdate
+    let date_format = 'YYYY-MM-DD'
+    const start = date[0] ? moment(date[0]).format(date_format) : ''
+    const end = date[1] ? moment(date[1]).format(date_format) : ''
+
+    if (this.search == true) this.pageIndex = 1
+    this.search = false
+    let filters = ['Subject', 'Content', 'NotificationType', 'Receiver', 'SentDate']
+    let filterby = filters.join('|')
+    this.options = {
+      PatronId: this.id,
+      filter: filterby,
+      value: this.notesFilter,
+      startdate: start,
+      enddate: end, //,
+      NotificationType: this.notifType,
+    }
+  }
+  getPlayerNotes(type?) {
+    if (type == 1) this.setOptions()
+    let params =
+      type == 1
+        ? {
+            limit: this.pageSize,
+            page: this.pageIndex,
+            options: this.options,
+          }
+        : {
+            filter: 'customerid',
+            limit: this.pageSize,
+            page: this.pageIndex,
+            value: this.id,
+            startdate: '',
+            enddate: '',
+          }
+
+    console.log(params)
+    return this.playerService.getPlayerNotes(params, type).subscribe(
+      async (data: any) => {
+        this.notes = data.data
+        this.pageTotal = parseInt(data.total)
+        this.filterNotes = this.notes
+      },
+      err => {
+        this.notes = []
+      },
+    )
+  }
+  notifPagination(e) {
+    this.pageIndex = e
+    this.getPlayerNotes(1)
+  }
+  getAdvanceLine() {
+    return this.playerService.getAdvanceLine(this.id).subscribe(async (data: any) => {
+      this.markerline = data.Data
+      this.filterMarkerline = this.markerline
+    })
+  }
+  addAdvanceLine(adLineData?): void {
+    this.addAdLineForm = {}
+    if (adLineData) {
+      this.addAdLineForm.RequestId = adLineData.RequestId
+      this.addAdLineForm.ApprovedAmount = this.misc.transformCurrency(
+        adLineData.ApprovedAmount,
+        true,
+      )
+      this.addAdLineForm.RequestedAmount = this.misc.transformCurrency(
+        adLineData.RequestedAmount,
+        true,
+      )
+      this.addAdLineForm.Reason = adLineData.Reason
+      this.addAdLineForm.Notes = adLineData.Notes
+      this.addAdLineForm.Status = adLineData.Status
+      this.addAdLineForm.Title = adLineData.Title
+      this.addAdLineForm.IsByPass = adLineData.IsByPass
+      this.addAdLineForm.NoOfApproval = adLineData.NoOfApproval
+    }
+    this.markerAdjModal = true
+  }
+  updateMarkerLine() {
+    this.addAdLineForm.RequestId ? this.updateAdLineStatus() : this.addMarkerLine()
+  }
+  addMarkerLine() {
+    return this.playerService
+      .addMarkerLine({
+        PlayerCardNumber: this.playerCard,
+        RequestedAmount: this.addAdLineForm.RequestedAmount
+          ? this.addAdLineForm.RequestedAmount.replace(/\,/g, '')
+          : '',
+        Reason: this.addAdLineForm.Reason ? this.addAdLineForm.Reason : '',
+        Notes: this.addAdLineForm.Notes ? this.addAdLineForm.Notes : '',
+      })
+      .subscribe(
+        async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          this.getLimitActList()
+        },
+        error => {
+          this.addAdLineForm = {}
+          let err = error.error
+          this.notification.error('Error', `${err.message}`)
+        },
+      )
+  }
+  addAdLineCancel(): void {
+    this.addAdLineForm = {}
+    this.markerAdjModal = false
+  }
+  updateAdLineStatus() {
+    // console.log(this.addAdLineForm)
+    parseFloat(this.makePaymentForm.amount.replace(/,/gi, ''))
+    let requested = parseFloat(this.addAdLineForm.RequestedAmount.replace(/,/gi, ''))
+    let approved = parseFloat(this.addAdLineForm.ApprovedAmount.replace(/,/gi, ''))
+    if (requested < approved) {
+      this.notification.error(
+        'Error',
+        `Approve Amount must be equal or less than Requested Amount.`,
+      )
+      return false
+    }
+    return this.playerService
+      .updateAdLineStatus({
+        PlayerRequestId: this.addAdLineForm.RequestId,
+        Reason: this.addAdLineForm.Reason ? this.addAdLineForm.Reason : '',
+        Notes: this.addAdLineForm.Notes ? this.addAdLineForm.Notes : '',
+        Status: this.addAdLineForm.Status ? this.addAdLineForm.Status : '',
+        ApprovedAmount: this.addAdLineForm.ApprovedAmount.replace(/\,/g, ''),
+        IsBypass: this.addAdLineForm.IsByPass == true ? 'Y' : 'N',
+      })
+      .subscribe(
+        async (data: any) => {
+          this.patronInfo()
+          this.notification.success('Success', `${data.message}`)
+          this.getLimitActList()
+        },
+        error => {
+          this.addAdLineForm = {}
+          let err = error.error
+          this.notification.error('Error', `${err.message}`)
+        },
+      )
+  }
+  statusValid() {
+    this.addAdLineForm.ApprovedAmount = ''
+  }
+
+  addPlayerNotes() {
+    return this.playerService
+      .addPlayerNotes({
+        CustomerId: this.id,
+        Title: this.noteTitle,
+        Content: this.noteDesc,
+      })
+      .subscribe(
+        async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          this.getPlayerNotes()
+        },
+        err => {
+          this.notification.error('Error', `${err.message}`)
+        },
+      )
+  }
+  editPlayerNotes() {
+    return this.playerService.editPlayerNotes(this.id).subscribe(
+      async (data: any) => {
+        this.notification.success('Success', `${data.message}`)
+        this.getPlayerNotes()
+      },
+      err => {
+        this.notification.error('Error', `${err.message}`)
+      },
+    )
+  }
+  deletePlayerNotes(id) {
+    return this.playerService.deletePlayerNotes(id).subscribe(
+      async (data: any) => {
+        this.notification.success('Success', `${data.Message}`)
+        this.getPlayerNotes()
+      },
+      err => {
+        this.notification.error('Error', `${err.Message}`)
+      },
+    )
+  }
+  filterPlayerNotes(type?) {
+    if (this.notesFilter !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys:
+          type !== 1
+            ? ['Title', 'Note', 'Author', 'CreateDate']
+            : ['Content', 'NotificationType', 'Receiver', 'SentDate'],
+      }
+      this.filterNotes = []
+      this.filterNotes = this.notes
+      const lists = this.filterNotes
+      const fuse = new Fuse(lists, options)
+      this.filterNotes = this.notesFilter
+        ? fuse.search(this.notesFilter).map(item => {
+            return item.item
+          })
+        : lists
+
+      this.filteredTable = this.filterNotes
+    } else {
+      this.getPlayerNotes(type)
+    }
+  }
+  filterNotifType() {
+    if (this.notifType) {
+      this.filterNotes = this.notes.filter(z => z.NotificationType === this.notifType)
+    }
+  }
+  patronHistory(LOG_ID) {
+    this.getPatronNotifHistory(LOG_ID)
+    this.eventHistoryModal = true
+  }
+  getPatronNotifHistory(LOG_ID) {
+    this.store.dispatch(new PlayerActions.PatronNotifList(LOG_ID))
+    this.store.pipe(select(Reducers.getPatronNotifHistory)).subscribe(state => {
+      if (state.PatronNotifList) {
+        this.PatronNotifList = state.PatronNotifList
+      }
+    })
+  }
+
+  onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
+    const { pageSize, pageIndex, sort, filter } = params
+    const currentSort = sort.find(item => item.value !== null)
+    const sortField = (currentSort && currentSort.key) || null
+    const sortOrder = (currentSort && currentSort.value) || null
+    this.pageSize = pageSize
+    this.pageIndex = pageIndex
+    this.getPlayerActList(params)
+  }
+}

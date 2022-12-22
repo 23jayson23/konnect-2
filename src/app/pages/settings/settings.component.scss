@@ -1,0 +1,76 @@
+@import 'src/app/components/mixins.scss';
+
+.ant-radio-wrapper {
+  width: 110px;
+}
+
+#authentication {
+  input {
+    width: 180px !important;
+    height: 35px !important;
+    margin-right: 1rem !important;
+  }
+
+  .ant-checkbox-wrapper {
+    width: 135px;
+  }
+}
+
+input {
+  // background-color: #f6f8fb !important;
+
+  &:focus {
+    background-color: transparent !important;
+  }
+}
+
+nz-divider {
+  margin: 0 !important;
+}
+
+.row.item {
+  min-height: 70px;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.ant-checkbox-inner::after {
+  top: 44% !important;
+  left: 19% !important;
+}
+
+.btn-group {
+  margin-top: 2rem;
+  width: 100%;
+
+  button {
+    width: 120px;
+  }
+}
+
+#geofence {
+}
+
+agm-map {
+  height: 400px;
+  width: 600px;
+}
+.check-payment {
+  .ant-checkbox-wrapper {
+    width: 135px;
+  }
+  [nz-radio] {
+    display: block;
+    height: 32px;
+    line-height: 32px;
+  }
+  input {
+    width: 100px;
+    margin-left: 10px;
+  }
+}
+.disabled {
+  pointer-events: auto !important;
+  cursor: not-allowed !important;
+}

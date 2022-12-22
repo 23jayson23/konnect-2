@@ -1,0 +1,49 @@
+@import 'src/app/components/mixins.scss';
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+nz-range-picker {
+  padding: 10px !important;
+}
+
+button {
+  &[nz-button]:not([nzType='link']) {
+    height: 120px;
+    width: 100%;
+    border-radius: 6px !important;
+
+    &:hover {
+      border-color: $primary-color;
+
+      span {
+        color: $primary-color;
+      }
+    }
+
+    img {
+      height: 30px;
+      margin-bottom: 14px;
+    }
+
+    span {
+      display: block;
+      color: $dark;
+      font-weight: 500;
+      font-size: 13px;
+    }
+  }
+}
+
+.show {
+  display: block !important;
+}
+
+.table {
+  th {
+    vertical-align: middle;
+  }
+}

@@ -1,0 +1,104 @@
+a {
+  &:hover,
+  &:active,
+  &:focus {
+    color: var(--kit-color-primary-tint) !important;
+  }
+
+  &.ant-btn:hover,
+  &.ant-btn:focus {
+    border-color: transparent !important;
+  }
+}
+
+.ant-btn {
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+
+  &[nztype='primary'] {
+    box-shadow: 0px 1px 1px rgba(24, 30, 41, 0.14), 0px 2px 1px rgba(24, 30, 41, 0.12),
+      0px 1px 3px rgba(24, 30, 41, 0.2) !important;
+  }
+
+  &[nztype='text'] {
+    color: $dark !important;
+  }
+
+  &[nztype='default'] {
+    &:hover {
+      border-color: $gray-7 !important;
+      color: $gray-7 !important;
+    }
+  }
+
+  &:hover,
+  &:active,
+  &:focus {
+    border-color: var(--kit-color-primary-tint) !important;
+    color: var(--kit-color-primary-tint) !important;
+  }
+
+  &-primary {
+    background: var(--kit-color-primary) !important;
+    border-color: var(--kit-color-primary) !important;
+
+    &:hover,
+    &:active,
+    &:focus {
+      background: var(--kit-color-primary-tint) !important;
+      border-color: var(--kit-color-primary-tint) !important;
+      color: $white !important;
+    }
+  }
+  &-danger {
+    &:hover,
+    &:active,
+    &:focus {
+      background: var(--kit-color-danger-tint) !important;
+      border-color: var(--kit-color-danger-tint) !important;
+      color: $white !important;
+    }
+  }
+  &-primary,
+  &-danger {
+    &[disabled],
+    &[disabled]:hover {
+      background: $gray-2 !important;
+      border-color: $gray-2 !important;
+    }
+  }
+}
+
+.ant-btn-lg {
+  height: 50px !important;
+  font-size: 0.9rem !important;
+}
+
+.btn-picker {
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  display: flex !important;
+}
+.ant-btn.btn-picker {
+  color: $gray-5;
+}
+.ant-btn.btn-picker:hover,
+.ant-btn.btn-picker:focus {
+  border-color: var(--kit-color-primary) !important;
+  color: var(--kit-color-primary) !important;
+}
+
+a.ant-btn-link:hover {
+  color: var(--kit-color-primary) !important;
+}
+
+.ant-picker-cell-selected .ant-picker-cell-inner {
+  background: var(--kit-color-primary) !important;
+}
+
+a.text-primary:focus,
+a.text-primary:hover {
+  color: var(--kit-color-primary) !important;
+}

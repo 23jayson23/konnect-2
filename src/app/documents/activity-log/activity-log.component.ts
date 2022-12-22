@@ -1,0 +1,19 @@
+import { Component, Input, OnInit } from '@angular/core'
+
+@Component({
+  selector: 'app-activity-log',
+  templateUrl: './activity-log.component.html',
+  styleUrls: ['./activity-log.component.scss'],
+})
+export class ActivityLogComponent implements OnInit {
+  @Input('report_title') report_title: any = ''
+  @Input('report_data') report_data: any[]
+  @Input('report_fields') report_fields: any[]
+  @Input('report_total') report_total: any[]
+  @Input('tot_arr') tot_arr: any[]
+  @Input('dateHeader') dateHeader: any = ''
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}

@@ -1,0 +1,33 @@
+<div>
+    <div class="mt-5">
+      <h1 class="text-center mt-5 mb-5 px-3">
+        <img src="assets/images/logo/logo.webp" class="logo" />
+      </h1>
+      <div class="card boxContainer">
+        <div class="text-center mb-4">
+          <p class="text-gray-6 mb-4 font-size-18">Verification Code</p>
+          <p class="text-gray-7">Enter the verification code
+            <br>
+            that was sent to your email address
+          </p>
+        </div>
+        <form nz-form [nzLayout]="'vertical'" (ngSubmit)="onSubmit()" >
+          <nz-form-item>
+            <nz-form-control nzErrorTip="Please input your code!">
+              <input type="text" nz-input nzSize="large" placeholder="Code" />
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-control>
+              <button nz-button nzType="primary" [nzSize]="'large'" class="text-center w-100">
+                Next
+              </button>
+            </nz-form-control>
+            <a routerLink="/auth/login" class="kit__utils__link font-size-16 my-4 text-center">
+              Cancel
+            </a>
+          </nz-form-item>
+        </form>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+.card {
+  background: #fff;
+  border-radius: 5px;
+  border: none;
+
+  &.box-shadow {
+    box-shadow: 0 5px 10px 0 rgba(9, 14, 37, 0.05);
+  }
+}
+
+.card.boxContainer {
+  // padding: rem(50) rem(30);
+}
+
+.card-daterange {
+  margin-bottom: 0;
+  width: 200px;
+}
+.stats-card {
+  margin-bottom: 1rem;
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    padding-bottom: 0;
+  }
+
+  .card-body {
+    padding: 0 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .canvas-container {
+    padding: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .title {
+    color: #79808b;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .icon {
+    width: 25px;
+  }
+}

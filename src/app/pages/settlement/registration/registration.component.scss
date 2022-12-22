@@ -1,0 +1,91 @@
+@import 'src/app/components/kit/core/mixins.scss';
+.form-progress {
+  margin-bottom: 1.5rem;
+  ul {
+    padding-left: 0;
+    li {
+      list-style: none;
+      display: inline-block;
+    }
+  }
+
+  .form-item {
+    text-align: center;
+    position: relative;
+    width: calc(100% / 4);
+
+    &:not(:last-child)::before {
+      content: '';
+      width: 100%;
+      height: 2px;
+      background-color: #e4e4e6;
+      position: absolute;
+      top: 1.5rem;
+      left: 50%;
+    }
+
+    &.active {
+      &:not(:last-child)::before {
+        background-color: #636368;
+      }
+
+      .form-number {
+        color: #ffffff;
+        background-color: #636368;
+        border-color: #636368;
+      }
+    }
+
+    &.done {
+      &:not(:last-child)::before {
+        background-color: #0bbf65;
+      }
+
+      .form-number {
+        color: #ffffff;
+        background-color: #0bbf65;
+        border-color: #0bbf65;
+      }
+    }
+  }
+
+  .form-number {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto;
+    border-radius: 100%;
+    background-color: #e4e4e6;
+    border: 2px solid #e4e4e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .form-label {
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+}
+
+.form-control,
+nz-select {
+  height: 45px;
+  width: 100%;
+}
+
+.ant-select-selector {
+  height: 45px !important;
+}
+
+label {
+  display: block;
+}
+
+.confirmation-message {
+  img {
+    width: 90px;
+    margin-bottom: 1rem;
+  }
+}

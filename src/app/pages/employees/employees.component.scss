@@ -1,0 +1,75 @@
+@import 'src/app/components/mixins.scss'; // import CLEANUI mixins
+
+.status {
+  font-weight: bold;
+}
+.active {
+  color: $primary-color;
+}
+.inactive {
+  color: $gray-5;
+}
+
+.table-permission {
+  tr {
+    &.group-header {
+      font-weight: 700;
+
+      td {
+        background-color: #f7f7f7;
+      }
+    }
+    &:not(.group-header) {
+      td:first-child {
+        padding-left: 24px !important;
+      }
+    }
+  }
+  tr.submodule td:first-child {
+    padding-left: 36px !important;
+  }
+  .ant-table-row {
+    th:nth-child(2) {
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    td {
+      font-size: 12px;
+
+      &:nth-child(2) {
+        text-transform: uppercase;
+      }
+      // &:not(:first-child) {
+      //   text-align: center;
+      // }
+    }
+
+    @media screen and (min-width: 580px) {
+      th:first-child {
+        width: 400px;
+      }
+    }
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  button {
+    min-width: 200px;
+    height: 50px;
+    margin: 0 5px;
+  }
+}
+
+.text-gray-5.ant-btn-link.ant-btn-icon-only:hover {
+  color: var(--kit-action-icon) !important;
+}

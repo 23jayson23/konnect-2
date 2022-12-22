@@ -1,0 +1,192 @@
+@import 'src/app/components/mixins.scss';
+
+.chartContainer {
+  height: 100%;
+  width: 150px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  ::ng-deep {
+    .ct-line {
+      stroke-width: 1px;
+    }
+
+    .ct-point {
+      stroke-width: 5px;
+    }
+
+    .ct-series-a {
+      .ct-area {
+        fill: rgba(75, 124, 243, 0.1) !important;
+        fill-opacity: 1 !important;
+      }
+
+      .ct-line {
+        stroke: #4b7cf3 !important;
+      }
+    }
+  }
+}
+
+.widget-icon-lg {
+  position: absolute;
+  right: 1rem;
+  font-size: 5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+}
+
+.custom-canvas {
+  max-width: 340px;
+  max-height: 340px;
+
+  background: rgb(255, 255, 255);
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0px 3px 8px 0px rgb(0 0 0 / 20%);
+}
+.date-range {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.legend {
+  padding-inline-start: 35px;
+  .amount {
+    color: $dark;
+    font-weight: 500;
+    font-size: 1.5rem;
+  }
+  li {
+    position: relative;
+    list-style: none;
+  }
+  .title {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+  .active {
+    &::before {
+      background-color: $success;
+    }
+  }
+  .sign {
+    &::before {
+      background-color: $info;
+    }
+  }
+  .decline {
+    &::before {
+      background-color: $warning;
+    }
+  }
+  .refused {
+    &::before {
+      background-color: $danger;
+    }
+  }
+  .blocked {
+    &::before {
+      background-color: $gray-7;
+    }
+  }
+}
+.circle {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 100%;
+  left: -30px;
+  top: 4px;
+  background-color: $success;
+}
+.stats-header {
+  text-transform: uppercase !important;
+  font-weight: 500;
+  font-size: 1.5rem !important;
+  padding: 0;
+  padding-top: 0.5rem;
+  border: none !important;
+  align-items: center;
+
+  .anticon {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  &.text-upload {
+    color: #2d663c !important;
+  }
+}
+
+.stats-header {
+  text-transform: uppercase !important;
+  font-weight: 500;
+  font-size: 1.5rem !important;
+  padding: 0;
+  padding-top: 0.5rem;
+  border: none !important;
+  align-items: center;
+
+  .anticon {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  &.text-upload {
+    color: #2d663c !important;
+  }
+}
+
+.stats-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  .divider {
+    width: 1px;
+    background-color: #dfdfdf;
+    margin: 0 16px;
+    position: relative;
+  }
+
+  .stats {
+    min-width: 120px;
+    .amount {
+      color: $dark;
+      font-weight: 500;
+      font-size: 1.5rem;
+    }
+    .title {
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #79808b;
+    }
+  }
+}
+nz-date-picker {
+  height: 42px;
+  border-radius: 4px;
+}
+::ng-deep .cdk-overlay-pane {
+  /* Do you changes here */
+  max-height: 100px;
+  overflow: visible;
+}
+
+::ng-deep .ant-popover-inner {
+  max-height: 500px !important;
+  overflow-y: scroll !important;
+}

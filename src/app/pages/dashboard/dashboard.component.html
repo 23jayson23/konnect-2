@@ -1,0 +1,194 @@
+<div *ngIf="permission.hasAccessTo('dashboard','R')">
+  <div class="cui__utils__heading mb-3">
+    <strong class="text-uppercase font-size-16">Statistics</strong>
+  </div>
+  <!-- <div class="row" >
+    <div class="col-xl-4">
+      <div class="card">
+        <div class="card-body position-relative overflow-hidden">
+          <div class="font-size-36 fw-600 text-dark mb-n2">{{newList}}</div>
+          <div class="fw-500">New Players</div>
+          <span class="fe fe-users widget-icon-lg"></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="card">
+        <div class="card-body position-relative overflow-hidden">
+          <div class="font-size-36 fw-600 text-dark mb-n2">{{oldList}}</div>
+          <div class="fw-500">Active Players</div>
+          <span class="fe fe-activity widget-icon-lg"></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="card">
+        <div class="card-body position-relative overflow-hidden">
+          <div class="font-size-36 fw-600 text-dark mb-n2">{{transactions}}</div>
+          <div class="fw-500">No. of Transactions</div>
+          <span class="fe fe-users widget-icon-lg"></span>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <!-- <div class="cui__utils__heading">
+    <strong>Last Month Statistics</strong>
+  </div>
+  <div class="row">
+    <div class="col-xl-6 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <kit-chart-4></kit-chart-4>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-6 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <kit-chart-4v1></kit-chart-4v1>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  <div class="row">
+    <div class="col-md-4">
+
+    <div class="cui__utils__heading mb-3">
+      <ng-template #contentTemplate>
+          <nz-list nzSize="large">
+            <nz-radio-group class="radio-check w-100" [(ngModel)]="filterBy" *ngFor="let d of dateBy">
+              <nz-list-item class="no-border px-0">
+                <label (click)="selectDate();" nz-radio [nzValue]="d.code" class="checkbox-filled checkbox-round">{{d.value}}</label>
+              </nz-list-item>
+            </nz-radio-group>
+          </nz-list>
+        <div class="filterByTemplate">
+          <nz-list nzSize="large">
+              <nz-list-item class="date-range no-border px-0">
+              <div class="card card-daterange">
+                <p class="font-size-12">FROM</p>
+                <nz-date-picker [disabled]="filterBy!='daterange'" [(ngModel)]="dateFrom" nzFormat="yyyy-MM-dd"></nz-date-picker>
+              </div>
+            </nz-list-item>
+            <nz-list-item class="date-range no-border px-0">
+              <div class="card card-daterange">
+                <p class="font-size-12">TO</p>
+                <nz-date-picker [disabled]="filterBy!='daterange'" [(ngModel)]="dateTo" #endDatePicker nzFormat="yyyy-MM-dd"></nz-date-picker>
+              </div>
+          </nz-list-item>
+          <nz-list-item class="date-range no-border px-0">
+            <div class="btn-group ">
+              <button nz-button nzSize="large" nzType="primary" (click)="isPopoverOpen = false; show()" class="mr-2" [disabled]="(!dateFrom || !dateTo) && filterBy!='all'">Show</button>
+            </div>
+          </nz-list-item>
+          </nz-list>
+        </div>
+      </ng-template>
+      <button [nzSize]="'large'" class="btn-picker" nz-button nz-popover nzPopoverTitle="" [(nzPopoverVisible)]="isPopoverOpen" [nzPopoverContent]="contentTemplate" nzPopoverTrigger="click" nzPopoverPlacement="bottomLeft" >
+        {{filterByDesc}}
+        <i nz-icon nzType="right"></i>
+      </button>
+    </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card stats-card">
+        <div class="card-header">
+          <h2 class="title">Enrollments</h2>
+          <img class="icon" src="assets/icons/icon-group.webp"/>
+        </div>
+        <div class="card-body canvas-container">
+          <div class="row">
+            <div class="col">
+              <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+            </div>
+            <div class="col">
+              <ul class="legend">
+                <li *ngFor=" let stat of status; let i = index">
+                  <span class="circle" [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
+                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}</h2>
+                  <p class="title">{{stat.desc}}</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card stats-card">
+        <div class="card-header">
+          <h2 class="title">Transactions</h2>
+          <img class="icon" src="assets/icons/icon-transactions.webp"/>
+        </div>
+        <div class="card-body">
+          <nz-list nzSize="large">
+            <nz-list-header class="stats-header">
+              <div class="text-warning">
+                <i nz-icon nzType="arrow-down" nzTheme="outline"></i>
+                <span>Downloads</span>
+              </div>
+            </nz-list-header>
+            <nz-list-item class="px-2 pt-0">
+              <div class="stats-container">
+                <div class="stats">
+                  <h1 class="amount">{{graphList.Transactions.DOWNLOAD}}</h1>
+                  <p class="title">Count</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stats text-right">
+                  <h1 class="amount">{{graphList.Transactions.DOWNLOAD_AMOUNT | currency }}</h1>
+                  <p class="title">Amount</p>
+                </div>
+              </div>
+            </nz-list-item>
+            </nz-list>
+            <nz-list nzSize="large" class="border-top">
+              <nz-list-header class="stats-header text-upload">
+                  <i nz-icon nzType="arrow-up" nzTheme="outline"></i>
+                  <span>Uploads</span>
+              </nz-list-header>
+
+              <nz-list-item class="px-2 pt-0">
+                <div class="stats-container">
+                  <div class="stats">
+                    <h1 class="amount">{{graphList.Transactions.UPLOAD}}</h1>
+                    <p class="title">Count</p>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="stats text-right">
+                    <h1 class="amount">{{graphList.Transactions.UPLOAD_AMOUNT  | currency }}</h1>
+                    <p class="title">Amount</p>
+                  </div>
+                </div>
+              </nz-list-item>
+          </nz-list>
+        </div>
+      </div>
+      <div class="card stats-card">
+        <div class="card-header">
+          <h2 class="title">Payments</h2>
+          <img class="icon" src="assets/icons/icon-payments.webp"/>
+        </div>
+        <div class="card-body">
+          <nz-list nzSize="large">
+            <nz-list-item class="px-1 pt-0">
+              <div class="stats-container">
+                <div class="stats">
+                  <h1 class="amount">{{graphList.Fee.CNT}}</h1>
+                  <p class="title">Count</p>
+                </div>
+                <div class="divider"></div>
+                <div class="stats text-right">
+                  <h1 class="amount">{{graphList.Fee.TOTAL_AMOUNT | currency }}</h1>
+                  <p class="title">Total Payment Count</p>
+                </div>
+                </div>
+            </nz-list-item>
+          </nz-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

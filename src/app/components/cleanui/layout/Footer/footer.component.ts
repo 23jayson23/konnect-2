@@ -1,0 +1,17 @@
+import { Component } from '@angular/core'
+import { ConfigService } from 'src/app/services/config.service'
+
+@Component({
+  selector: 'cui-footer',
+  templateUrl: './footer.component.html',
+  styleUrls: ['./footer.component.scss'],
+})
+export class FooterComponent {
+  metadata
+  currentYear: number = new Date().getFullYear()
+
+  version = 'v1.01'
+  constructor(private config: ConfigService) {
+    this.metadata = this.config.getMetadataConfig()
+  }
+}

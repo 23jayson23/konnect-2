@@ -1,0 +1,111 @@
+<!-- <div class="container pl-5 pr-5 pt-5 pb-5 mb-auto text-gray-7">
+    <div class="text-center">
+        <div class="image-container text-center mr-5">
+            <img src="assets/icons/forbidden.webp"/>
+        <div class="font-weight-bold font-size-40 text-dark">Device not Recognized</div>
+        <div class="font-size-28 text-center">We don’t recognize your device. For your security,
+            we want to send an email with a security code
+            to make sure it’s really you.</div>
+            <button nz-button nzType="primary" [nzSize]="'large'" class="my-4 text-center w-100">
+                Send Security Code
+            </button>
+            <a routerLink="/" class="kit__utils__link font-size-16 my-4 text-center">
+                Cancel
+            </a>
+        </div>
+    </div>
+  </div>
+ -->
+  <div class="row">
+    <div class="col-md-5 p-0 image-container"></div>
+    <div class="col-md-7 d-flex justify-content-center align-items-center p-0">
+      <div class="card boxContainer">
+        <div class="content-container text-center">
+            <img class="my-2" src="assets/icons/forbidden.webp"/>
+            <div *ngIf="settings['ALLOW_SELF_WHITELIST'] == 'false'">
+              <div class="font-weight-bold font-size-24 my-2 text-dark">Unauthorized IP Address</div>
+              <div class="font-size-14 description">
+                Please contact your Admin for access.
+              </div>
+            </div>
+            <div *ngIf="settings['ALLOW_SELF_WHITELIST'] == 'true'">
+              <div class="font-weight-bold font-size-24 my-2 text-dark">Device not Recognized</div>
+              <div class="font-size-14 description">
+                We don’t recognize your device. For your security,
+                we want to send an email with a security code
+                to make sure it’s really you.
+              </div>
+              <br>
+              <form nz-form [nzLayout]="'vertical'" class="form" [formGroup]="form" (ngSubmit)="onSubmit()" >
+                  <nz-form-item>
+                      <nz-form-control nzErrorTip="Please input your valid {{settings['USERNAME_LABEL']}}">
+                      <input type="text" nz-input nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="email"/>
+                      </nz-form-control>
+                  </nz-form-item>
+                  <nz-form-item>
+                      <nz-form-control>
+                        <button nz-button nzType="primary" [nzSize]="'large'" class="text-center w-100" [nzLoading]="loading">
+                          Send Security Code
+                        </button>
+                      </nz-form-control>
+                      <!-- <a routerLink="/auth/login" class="kit__utils__link font-size-16 my-4 text-center">
+                        Back
+                      </a> -->
+                    </nz-form-item>
+                  <!-- <button nz-button nzType="primary" [nzSize]="'large'" class="my-4 text-center w-100">
+                      Send Security Code
+                  </button> -->
+                  <!-- <a routerLink="/" class="kit__utils__link font-size-16 my-4 text-gray-7 text-center">
+                      Cancel
+                  </a>    -->
+              </form>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nz-modal nzWidth="500" nzVisible="{{verifyCode}}" class="fw-500"
+  nzTitle="Verification Code" (nzOnCancel)="verifyCode=false" [nzFooter]="modalFooter">
+  <div nzModalContent >
+    <form nz-form [nzLayout]="'vertical'" role="form">
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col [nzSpan]="23" class="mr-4">
+            <span class="text-gray-7">A verification code has been sent to your <strong>{{email.value}}</strong>. </span>
+            <br>
+            <span>
+            Please enter the code in the boxes below.
+            Having trouble? Contact Customer Service</span>
+            <div class="formInput">
+                <!-- <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code1" [ngModelOptions]="{standalone: true}" />
+                <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code2" [ngModelOptions]="{standalone: true}" />
+                <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code3" [ngModelOptions]="{standalone: true}" />
+                <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code4" [ngModelOptions]="{standalone: true}" />
+                <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code5" [ngModelOptions]="{standalone: true}" />
+                <input type="text" maxlength="1" nz-input class="verifyCode" (keydown)="misc.numbersOnly($event)" [(ngModel)]="inputCode.code6" [ngModelOptions]="{standalone: true}" />     -->
+                <input type="text" maxlength="8" nz-input class="verifyCode" [(ngModel)]="code" [ngModelOptions]="{standalone: true}" />
+            </div>
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23" class="mr-4">
+            <span class="text-gray-7">Didn't receive a verification code? <a nz-button nzType="link" class="p-0 text-primary font-weight-bold" (click)="submitRequest()" *ngIf="!loading">Resend Code</a>
+            </span>
+          </div>
+        </div>
+      </nz-form-item>
+    </form>
+  </div>
+
+  <ng-template #modalFooter>
+      <div id="modalFooter">
+          <div class="btn-group">
+            <button nz-button nzType="default" nzBlock class="text-gray-7" (click)="verifyCode=false">Cancel</button>
+            <button nz-button nzType="primary" nzBlock (click)="validateCode()" [disabled]="!code">Submit</button>
+          </div>
+      </div>
+  </ng-template>
+</nz-modal>

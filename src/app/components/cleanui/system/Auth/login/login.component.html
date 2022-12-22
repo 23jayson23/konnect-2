@@ -1,0 +1,79 @@
+<div>
+  <!-- <h1 class="mt-5 mb-5 px-3">
+      <img src="assets/images/logo.webp" class="logo" />
+    </h1> -->
+  <div class="row">
+    <!-- <div class="col-md-5 p-0 image-container"></div> -->
+    <div class="col-md-12 side-container">
+      <div class="form-container">
+        <!-- <div> -->
+
+        <div class="card boxContainer ion-text-center">
+          <!-- <img src="../../../../../../assets/images/logo/logo.webp" alt="Logo" class="logo"> -->
+          <div class="logo"></div>
+          <form class="form" nz-form [nzLayout]="'vertical'" [formGroup]="form" (ngSubmit)="submitForm()" role="form">
+            <p class="font-size-20 font-weight-bold mb-3 text-dark text-center">Login to your account</p>
+
+            <nz-form-item>
+              <nz-input-group nzSize="large" [nzSuffix]="suffixIconEmail">
+                <nz-form-control nzErrorTip="Please input your {{settings['USERNAME_LABEL']}}!">
+                  <input type="text" nz-input formControlName="email" nzSize="large"
+                    [placeholder]="settings['USERNAME_LABEL']" />
+                </nz-form-control>
+              </nz-input-group>
+              <ng-template #suffixIconEmail>
+                <i class="input-icon text-gray-7" nz-icon nzType="mail" nzSize="large" style="font-size: 20px;"></i>
+              </ng-template>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-input-group nzSize="large" [nzSuffix]="suffixIconEye">
+                <nz-form-control nzErrorTip="Please input your {{settings['PASSWORD_LABEL']}}!">
+                  <input type="{{!isShown ? 'password' : 'text'}}" autocomplete='off' nz-input nzSize="large"
+                    formControlName="password" [placeholder]="settings['PASSWORD_LABEL']" />
+                </nz-form-control>
+              </nz-input-group>
+              <ng-template #suffixIconEye>
+                <i class="input-icon text-gray-7" (click)="isShown = !isShown" nz-icon
+                  nzType="{{isShown ? 'eye-invisible' : 'eye'}}" nzSize="large" style="font-size: 20px;"></i>
+              </ng-template>
+            </nz-form-item>
+            <nz-form-item>
+              <div class="d-flex p-3 justify-content-between">
+                <label nz-checkbox [(ngModel)]="isRemember" [ngModelOptions]="{standalone: true}">
+                  <span class="text-dark">Remember me</span>
+                </label>
+                <a routerLink="/auth/forgot-password"
+                  class="kit__utils__link font-size-14 text-right text-dark">
+                  Forgot password?
+                </a>
+              </div>
+            </nz-form-item>
+            <nz-form-item>
+              <nz-form-control>
+                <button nz-button nzType="primary" [nzSize]="'large'" [nzLoading]="form_loading" class="text-center w-100">
+                  Log In
+                </button>
+              </nz-form-control>
+            </nz-form-item>
+          </form>
+        </div>
+      </div>
+      <!-- </div> -->
+      <nz-footer>
+        <div class="footer">
+          <div class="footerInner">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="logo">
+              {{metadata.title}}
+            </a>
+            <br />
+            <p class="mb-0">
+              <span class="text-kit">Copyright © {{currentYear}} {{metadata.title}}</span> |
+              <a [href]="metadata.footer.privacy" target="_blank" rel="noopener noreferrer" class="text-primary">Privacy
+                Policy</a> | {{version}}
+            </p>
+          </div>
+        </div>
+      </nz-footer>
+    </div>
+  </div>
+</div>

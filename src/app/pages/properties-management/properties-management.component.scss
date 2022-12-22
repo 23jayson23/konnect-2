@@ -1,0 +1,40 @@
+@import 'src/app/components/mixins.scss'; // import CLEANUI mixins
+
+.boxContainer {
+  background: $light;
+}
+
+.card {
+  word-wrap: break-word;
+  &-body {
+    padding: 0.5rem;
+    display: flex;
+
+    .card-image {
+      width: 100%;
+      max-width: 100px;
+      min-width: 60px;
+
+      img {
+        width: 100%;
+        padding: 0.5rem;
+      }
+    }
+  }
+  &-content {
+    border-left: 1px solid $gray-3;
+    font-size: 14px;
+    padding: 0 0.5rem;
+
+    .title {
+      color: $gray-7;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .description {
+      max-width: 150px;
+      color: $dark;
+      margin-bottom: 3px;
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "chartCardData": [
+    {
+      "title": "Transactions",
+      "amount": "1240",
+      "chartData": {
+        "series": [
+          [
+            40,
+            11,
+            8,
+            14,
+            18,
+            20,
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Income",
+      "amount": "$1,152",
+      "chartData": {
+        "series": [
+          [
+            20,
+            80,
+            67,
+            120,
+            132,
+            66,
+            97
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Outcome",
+      "amount": "$240.56",
+      "chartData": {
+        "series": [
+          [
+            42,
+            40,
+            80,
+            67,
+            84,
+            74,
+            97
+          ]
+        ]
+      }
+    }
+  ]
+}

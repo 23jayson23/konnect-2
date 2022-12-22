@@ -1,0 +1,88 @@
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@import 'src/app/components/mixins.scss';
+
+ul {
+  li {
+    padding: 0.2 5rem;
+    font-size: 15px;
+  }
+}
+
+.boxContainer {
+  padding: rem(100);
+  margin: 0 !important;
+  background: none;
+  width: 100%;
+}
+
+.content-container {
+  max-width: 400px;
+  width: 100%;
+
+  img {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .description {
+    max-width: 350px;
+    margin: 0 auto;
+    text-align: center;
+    color: $gray-7;
+  }
+}
+
+.image-container {
+  height: 100vh;
+  width: 100%;
+  background-image: var(--login-bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: block;
+}
+
+.formInput {
+  .verifyCode {
+    // width: 67px;
+    margin: 20px 5px 5px 0px;
+    background: #e7e7e7;
+    height: 80px !important;
+    font-size: 45px;
+    text-align: center;
+
+    &:focus {
+      background: $white;
+    }
+  }
+}
+
+#modalFooter {
+  .btn-group {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: $md-max-width) {
+  .image-container {
+    display: none;
+  }
+
+  .content-container {
+    max-width: 100%;
+    width: 100%;
+
+    .description {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+      color: $gray-7;
+    }
+  }
+}

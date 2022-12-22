@@ -1,0 +1,25 @@
+import { NgModule } from '@angular/core'
+import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common'
+import { FormsModule, ReactiveFormsModule } from '@angular/forms'
+
+import { PlayersComponent } from './players/players.component'
+import { SharedModule } from 'src/app/shared.module'
+import { PlayerManagementRoutingModule } from './player-management-routing.module'
+import { PlayerDetailsComponent } from './player-details/player-details.component'
+import { NgxPrintModule } from 'ngx-print'
+import { ReceiptComponent } from 'src/app/documents/receipt/receipt.component'
+import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
+@NgModule({
+  declarations: [PlayersComponent, PlayerDetailsComponent, ReceiptComponent],
+  imports: [
+    CommonModule,
+    PlayerManagementRoutingModule,
+    SharedModule,
+    FormsModule,
+    ReactiveFormsModule,
+    NgxPrintModule,
+    NgxGaugeModule,
+  ],
+  providers: [DatePipe, CurrencyPipe, DecimalPipe],
+})
+export class PlayerManagementModule {}
