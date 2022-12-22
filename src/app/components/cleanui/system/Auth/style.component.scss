@@ -62,3 +62,14 @@
   justify-content: center;
   align-items: center;
 }
+
+nz-input-group {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  background-color: white !important;
+  input,
+  input.ant-input {
+    border: none !important;
+    background-color: inherit !important;
+  }
+}

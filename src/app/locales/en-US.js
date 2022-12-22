@@ -10,7 +10,7 @@ export default {
   'topBar.profileMenu.role': 'Role',
   'topBar.profileMenu.email': 'Email',
   'topBar.profileMenu.phone': 'Phone',
-  'topBar.profileMenu.editProfile': 'Edit Profile',
+  'topBar.profileMenu.editProfile': 'Profile Settings',
   'topBar.profileMenu.changePassword': 'Change Password',
   'topBar.profileMenu.logout': 'Logout',
 }

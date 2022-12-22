@@ -21,7 +21,8 @@
 .extInput {
   background-color: $gray-1;
   position: relative;
-
+  display: flex;
+  height: 35px;
   input {
     background: none;
   }
