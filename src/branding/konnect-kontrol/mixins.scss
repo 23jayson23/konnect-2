@@ -140,7 +140,7 @@
 
   --kit-color-menu-bg: var(--kit-color-white);
   --kit-color-menu-icon-default: var(--kit-color-black);
-  --kit-color-menu-submenu-icon-active: var(--kit-color-white);
+  --kit-color-menu-submenu-icon-active: brightness(0) invert(1);
   --kit-color-menu-submenu-item-active: var(--kit-color-primary);
   --kit-color-menu-submenu-selected: var(--kit-color-primary);
   --kit-color-menu-submenu-text-active: var(--kit-color-white);
@@ -165,4 +165,6 @@
   --kit-email-logo-position: flex-end;
   --kit-email-logo-height: 81px;
   --kit-email-logo-width: 115px;
+
+  --menu-toggle-background: #5ae1af;
 }

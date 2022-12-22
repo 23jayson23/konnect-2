@@ -4,7 +4,11 @@
   unfixed: isMenuUnfixed,
   shadow: isMenuShadow && !isMobileView
 }">
-  <i class="ant-layout-sider-trigger" nz-icon nzType="menu" nzTheme="outline" (click)="onCollapse(isMenuCollapsed = !isMenuCollapsed)"></i>
+
+
+  <i class="ant-layout-sider-trigger" nzTheme="outline" (click)="onCollapse(isMenuCollapsed = !isMenuCollapsed)">
+    <img src="/assets/icons/icon-sider-left.svg"/>
+  </i>
 
   <div class="menuOuter" [ngStyle]="{
     width: isMenuCollapsed && !isMobileView ? '80px' : leftMenuWidth + 'px',
@@ -113,7 +117,7 @@
                 <li nz-menu-item nz-tooltip nzTooltipPlacement="right" *ngIf="permission.hasAccessTo('settings','R')"
                   [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings">
                   <div [ngStyle]="{'padding-left.px': '0'}">
-                    <img src="/assets/icons/icon-settings.svg"/>
+                    <img class="item-icon" src="/assets/icons/icon-settings.svg"/>
 
                     <!-- <i class="icon fe fe-settings mr-2"></i> -->
                     <span class="title">Settings</span>
@@ -122,11 +126,10 @@
 
                 <li nz-menu-item nz-tooltip nzTooltipPlacement="right"
                 [nzTooltipTitle]="isMenuCollapsed ? 'Logout' : ''" (click)="logout()">
-                    <span  [ngStyle]="{'padding-left.px': '0'}">
-                      <i class="icon fe fe-log-out"></i>
-                      <img src="/assets/icons/icon-logout.svg"/>
+                    <div [ngStyle]="{'padding-left.px': '0'}">
+                      <img class="item-icon" src="/assets/icons/icon-logout.svg"/>
                       <span class="title">{{ 'topBar.profileMenu.logout' | translate }}</span>
-                    </span>
+                    </div>
                 </li>
               </div>
             </div>

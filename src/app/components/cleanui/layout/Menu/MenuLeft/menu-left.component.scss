@@ -42,13 +42,6 @@
       width: 100%;
     }
   }
-  .item-icon {
-    fill: green;
-
-    path {
-      fill: orange;
-    }
-  }
 
   /////////////////////////////////////////////////////////////////////////////////////////
   /* LOGO */
@@ -142,7 +135,7 @@
   /* COLLAPSE TRIGGER BUTTON */
   ::ng-deep {
     .ant-layout-sider-trigger {
-      background: $primary;
+      background: var(--menu-toggle-background);
       color: $text;
       transition: none;
     }
@@ -239,9 +232,6 @@
         .icon {
           color: $menu-submenu-selected;
         }
-        .item-icon {
-          fill: green;
-        }
       }
 
       .ant-menu-submenu-active {
@@ -249,7 +239,9 @@
           color: $menu-submenu-selected;
         }
         .item-icon {
-          fill: green;
+          filter: invert(1);
+
+          // fill: green;
         }
       }
 
@@ -276,6 +268,9 @@
 
         &:after {
           display: none;
+        }
+        .item-icon {
+          filter: var(--kit-color-menu-submenu-icon-active);
         }
       }
 
