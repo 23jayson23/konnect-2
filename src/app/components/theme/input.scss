@@ -140,9 +140,11 @@ nz-input-group input {
 nz-input-group {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-
-  input {
+  background-color: var(--kit-color-gray-1) !important;
+  input,
+  input.ant-input {
     border: none !important;
+    background-color: inherit !important;
   }
 }
 

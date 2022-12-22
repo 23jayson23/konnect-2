@@ -3,11 +3,11 @@
     <div class="card m-auto">
       <div class="card-body">
         <div class="d-flex flex-wrap flex-column align-items-center">
-          <div class="kit__utils__avatar kit__utils__avatar--size64 my-3">
+          <div class="kit__utils__avatar kit__utils__avatar--size64 kit__utils__avatar--rounded my-3">
             <img src="assets/images/default-user.webp" alt="Tom jones" />
           </div>
           <div class="text-center">
-            <div class="text-dark font-size-20">
+            <div class="text-dark text-uppercase font-size-20">
               {{userInfo.firstName ? userInfo.firstName : labelDisplay.firstName}} {{userInfo.lastName ? userInfo.lastName : labelDisplay.lastName}}
             </div>
             <div class="text-uppercase font-size-12 mb-3 text-grey-7">
@@ -32,6 +32,14 @@
                       <input type="text" nz-input [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)" nzBorderless/>
                     </nz-form-control>
                 </nz-form-item>
+
+                <nz-form-item>
+                  <nz-form-label class="label" >Phone Number</nz-form-label>
+                  <nz-form-control nzErrorTip="Please input your phone number">
+                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event)" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone" nzBorderless/>
+                  </nz-form-control>
+              </nz-form-item>
+
                 <nz-form-item>
                   <nz-form-label class="label" >{{settings['USERNAME_LABEL']}}</nz-form-label>
                   <input type="text" nz-input readonly class='disabled' [(ngModel)]="userInfo.username"   nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname" nzBorderless/>
@@ -62,19 +70,6 @@
                   <!-- </nz-form-control> -->
                 </nz-form-item>
 
-              </div>
-
-              <hr/>
-
-              <div>
-                <div class="text-primary font-size-18">Contact</div>
-
-                <nz-form-item>
-                    <nz-form-label class="label" >Phone Number</nz-form-label>
-                    <nz-form-control nzErrorTip="Please input your phone number">
-                      <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event)" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone" nzBorderless/>
-                    </nz-form-control>
-                </nz-form-item>
               </div>
               <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Update Profile</button>
             </form>

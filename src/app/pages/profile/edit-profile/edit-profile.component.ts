@@ -131,6 +131,6 @@ export class EditProfileComponent implements OnInit {
     if (this.form.invalid) return
 
     this.labelDisplay = this.userInfo // clone userinfo
-    this.ngstore.dispatch(new UserMenuActions.UpdateProfile(this.labelDisplay))
+    // this.ngstore.dispatch(new UserMenuActions.UpdateProfile(this.labelDisplay))
   }
 }
