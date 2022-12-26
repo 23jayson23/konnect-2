@@ -1,3 +1,8 @@
+<div class="row justify-content-between">
+  <div class="col-xl-4">
+    <div class="page-title  fw-500 text-dark mb-3" >Profile</div>
+  </div>
+</div>
 <div class="row">
   <div class="col-xl-12 col-lg-12">
     <div class="card m-auto">
@@ -16,7 +21,7 @@
           </div>
         </div>
         <div class="col-xl-12 p-0">
-            <form nz-form [nzLayout]="'vertical'" class="profileForm" role="form" [formGroup]="form">
+            <form nz-form [nzLayout]="'vertical'" class="profileForm p-5" role="form" [formGroup]="form">
               <div>
                 <div class="text-primary font-size-18">About</div>
                 <nz-form-item>
@@ -58,7 +63,7 @@
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Role</nz-form-label>
-                  <nz-select nzSize="large" disabled nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
+                  <nz-select nzSize="large" class="dropdown-select" disabled nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
                   [ngModelOptions]="{standalone: true}" nzBorderless>
                   <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
                 </nz-select>
@@ -71,7 +76,7 @@
                 </nz-form-item>
 
               </div>
-              <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Update Profile</button>
+              <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Save</button>
             </form>
         </div>
       </div>

@@ -1,0 +1,78 @@
+<div class="row justify-content-between">
+  <div class="col-xl-4">
+    <div class="page-title  fw-500 text-dark mb-3" >Profile</div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xl-12 col-lg-12">
+    <div class="card m-auto">
+      <div class="card-body">
+        <div class="d-flex flex-wrap flex-column align-items-center">
+          <div class="kit__utils__avatar kit__utils__avatar--size64 kit__utils__avatar--rounded my-3">
+            <img src="assets/images/default-user.webp" alt="Tom jones" />
+          </div>
+          <div class="text-center">
+            <div class="text-dark text-uppercase font-size-20">
+              {{userInfo.firstName ? userInfo.firstName : labelDisplay.firstName}} {{userInfo.lastName ? userInfo.lastName : labelDisplay.lastName}}
+            </div>
+            <div class="text-uppercase font-size-12 mb-3 text-grey-7">
+              {{userInfo.title ? userInfo.title : labelDisplay.title}}
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-12 p-0">
+            <form nz-form [nzLayout]="'vertical'" class="profileInfoForm p-5" role="form" [formGroup]="form">
+              <div>
+                <div class="text-primary font-size-18">About</div>
+                <nz-form-item>
+                    <nz-form-label class="label" >First Name</nz-form-label>
+                    <div class="text-dark font-size-16">{{userInfo.firstName}}</div>
+                </nz-form-item>
+
+                <nz-form-item>
+                    <nz-form-label class="label" >Last Name</nz-form-label>
+                    <div class="text-dark font-size-16">{{userInfo.lastName}}</div>
+                </nz-form-item>
+
+                <nz-form-item>
+                  <nz-form-label class="label" >Phone Number</nz-form-label>
+                  <div class="text-dark font-size-16">{{userInfo.mobile}}</div>
+              </nz-form-item>
+
+                <nz-form-item>
+                  <nz-form-label class="label" >{{settings['USERNAME_LABEL']}}</nz-form-label>
+                  <div class="text-dark font-size-16">{{userInfo.username}}</div>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Date of Birth</nz-form-label>
+                  <div class="text-dark font-size-16">{{userInfo.dob}}</div>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Title</nz-form-label>
+                  <div class="text-dark font-size-16">{{userInfo.title}}</div>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Role</nz-form-label>
+                  <nz-select nzSize="large" disabled class="dropdown-select" nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
+                  [ngModelOptions]="{standalone: true}" nzBorderless>
+                  <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
+                </nz-select>
+                </nz-form-item>
+                <nz-form-item>
+                  <nz-form-label class="label" >Badge Number</nz-form-label>
+                  <div class="text-dark font-size-16">{{userInfo.badgeNumber}}</div>
+
+                  <!-- <nz-form-control nzErrorTip="Please input your badge number"> -->
+                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge" nzBorderless/>
+                  <!-- </nz-form-control> -->
+                </nz-form-item>
+
+              </div>
+              <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Update Profile</button>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

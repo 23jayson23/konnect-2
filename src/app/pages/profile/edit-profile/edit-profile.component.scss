@@ -29,6 +29,7 @@ input {
     flex-direction: row;
     align-items: center;
     border-bottom: 1px solid #b7b7b7;
+    min-height: 55px;
   }
 
   .label {
@@ -42,9 +43,10 @@ input {
 
   input,
   nz-select {
-    padding: 2.5px 5px !important;
     width: 100%;
     max-width: 280px;
+    background-color: #f4f4f4;
+    border-radius: 10px;
   }
 }
 
@@ -74,8 +76,9 @@ input {
 }
 
 .field-style-1 {
-  padding: 2.5px 5px !important;
   width: 100%;
   max-width: 280px;
   border: 0;
+  background-color: #f4f4f4;
+  border-radius: 10px;
 }

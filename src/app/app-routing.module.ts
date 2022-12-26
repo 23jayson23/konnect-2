@@ -55,6 +55,12 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'profile',
+        // canActivate: [AuthGuard],
+        loadChildren: () =>
+          import('src/app/pages/profile/profile.module').then(m => m.ProfileModule),
+      },
+      {
         path: 'change-password',
         canActivate: [AuthGuard],
         loadChildren: () =>

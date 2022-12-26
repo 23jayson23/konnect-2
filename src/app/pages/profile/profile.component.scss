@@ -1,0 +1,82 @@
+@import 'src/app/components/mixins.scss'; // import CLEANUI mixins
+
+input {
+  &[disabled] {
+    color: $black !important;
+  }
+}
+
+.table {
+  white-space: nowrap !important;
+  :global(.ant-table-body) {
+    overflow-x: auto !important;
+  }
+
+  th,
+  td {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  th {
+    border-top: none !important;
+  }
+}
+
+.profileInfoForm {
+  nz-form-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid #b7b7b7;
+    min-height: 55px;
+  }
+
+  .label {
+    width: 100%;
+    max-width: 140px;
+  }
+
+  .ant-input-disabled {
+    cursor: no-drop !important;
+  }
+
+  input,
+  nz-select {
+    padding: 2.5px 5px !important;
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+.loadmore-list {
+  nz-list-item {
+    width: 100% !important;
+  }
+}
+
+.avatar {
+  width: rem(40);
+  height: rem(40);
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: $gray-1;
+  text-align: center;
+  vertical-align: middle;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.card {
+  max-width: 600px;
+}
+
+.field-style-1 {
+  padding: 2.5px 5px !important;
+  width: 100%;
+  max-width: 280px;
+  border: 0;
+}
