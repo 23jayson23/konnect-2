@@ -95,20 +95,37 @@
     <div class="col-md-6">
       <div class="card stats-card">
         <div class="card-header">
-          <h2 class="title">Enrollments</h2>
-          <img class="icon" src="assets/icons/icon-group.webp"/>
+          <h2 class="title mb-0">Casino Management System</h2>
+          <!-- <img class="icon" src="assets/icons/icon-group.webp"/> -->
         </div>
         <div class="card-body canvas-container">
+           <!-- <nz-select [nzSize]="size" nzMode="tags" nzPlaceHolder="Please select"
+             style="width: 100%;">
+             <nz-option *ngFor="let option of listOfOption" [nzLabel]="option.label" [nzValue]="option.value">
+             </nz-option>
+           </nz-select> -->
           <div class="row">
             <div class="col">
               <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
             <div class="col">
+              <nz-select style="width: 220px;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+                <nz-option nzValue="all" nzLabel="All"></nz-option>
+                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
+                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
+                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
+                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
+                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
+              </nz-select>
+              <div>
+                <div class="fw-700 text-dark"> <span class="fs-34">100</span> <br>
+                  <span class="fs-14">Total no. of transactions</span></div>
+              </div>
               <ul class="legend">
                 <li *ngFor=" let stat of status; let i = index">
                   <span class="circle" [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
-                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}</h2>
-                  <p class="title">{{stat.desc}}</p>
+                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
+                    <span class="title">{{stat.desc}}</span></h2>
                 </li>
               </ul>
             </div>

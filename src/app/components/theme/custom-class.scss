@@ -1,17 +1,98 @@
 $weights: 100, 200, 300, 400, 500, 600, 700, 800;
+$sizes: 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36;
+$amount: 0 0, 1 0.25, 2 0.5, 3 1, 4 1.5, 5 3;
 
 @each $weight in $weights {
   .fw-#{$weight} {
-    font-weight: $weight;
+    font-weight: $weight !important;
   }
 }
 
-.font-size-20 {
-  font-size: 20px;
+@each $size in $sizes {
+  .fs-#{$size} {
+    font-size: $size + px !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .m-#{$name} {
+    margin: $size + rem !important;
+  }
+  .p-#{$name} {
+    padding: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .mt-#{$name},
+  .my-#{$name} {
+    margin-top: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .mb-#{$name},
+  .my-#{$name} {
+    margin-bottom: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .mr-#{$name},
+  .mx-#{$name} {
+    margin-right: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .ml-#{$name},
+  .mx-#{$name} {
+    margin-left: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .p-#{$name} {
+    padding: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .pt-#{$name},
+  .py-#{$name} {
+    padding-top: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .pb-#{$name},
+  .py-#{$name} {
+    padding-bottom: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .pr-#{$name},
+  .px-#{$name} {
+    padding-right: $size + rem !important;
+    --padding-end: $size + rem !important;
+  }
+}
+
+@each $name, $size in $amount {
+  .pl-#{$name},
+  .px-#{$name} {
+    padding-left: $size + rem !important;
+    --padding-start: $size + rem !important;
+  }
 }
 
 .page-title {
   font-size: 22.5px;
+}
+
+.lh-0 {
+  line-height: 0;
 }
 
 .vh-100 {
