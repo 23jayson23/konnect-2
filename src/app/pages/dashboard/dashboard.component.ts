@@ -56,10 +56,10 @@ export class DashboardComponent implements OnInit {
     Fee: [],
   }
   status = [
-    { code: 'Active', desc: 'Approved' },
-    { code: 'For Signing Agreement', desc: 'For Signing Agreement' },
+    { code: 'Active', desc: 'Success' },
+    { code: 'For Signing Agreement', desc: 'Failed' },
     { code: 'Declined', desc: 'Declined' },
-    { code: 'Refused', desc: 'Refused' },
+    // { code: 'Refused', desc: 'Refused' },
     { code: 'Blocked', desc: 'Blocked' },
   ]
   dateBy = [

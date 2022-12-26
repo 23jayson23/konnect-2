@@ -2,56 +2,8 @@
   <div class="cui__utils__heading mb-3">
     <strong class="text-uppercase font-size-16">Statistics</strong>
   </div>
-  <!-- <div class="row" >
-    <div class="col-xl-4">
-      <div class="card">
-        <div class="card-body position-relative overflow-hidden">
-          <div class="font-size-36 fw-600 text-dark mb-n2">{{newList}}</div>
-          <div class="fw-500">New Players</div>
-          <span class="fe fe-users widget-icon-lg"></span>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-4">
-      <div class="card">
-        <div class="card-body position-relative overflow-hidden">
-          <div class="font-size-36 fw-600 text-dark mb-n2">{{oldList}}</div>
-          <div class="fw-500">Active Players</div>
-          <span class="fe fe-activity widget-icon-lg"></span>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-4">
-      <div class="card">
-        <div class="card-body position-relative overflow-hidden">
-          <div class="font-size-36 fw-600 text-dark mb-n2">{{transactions}}</div>
-          <div class="fw-500">No. of Transactions</div>
-          <span class="fe fe-users widget-icon-lg"></span>
-        </div>
-      </div>
-    </div>
-  </div> -->
-  <!-- <div class="cui__utils__heading">
-    <strong>Last Month Statistics</strong>
-  </div>
   <div class="row">
-    <div class="col-xl-6 col-lg-6">
-      <div class="card">
-        <div class="card-body">
-          <kit-chart-4></kit-chart-4>
-        </div>
-      </div>
-    </div>
-    <div class="col-xl-6 col-lg-6">
-      <div class="card">
-        <div class="card-body">
-          <kit-chart-4v1></kit-chart-4v1>
-        </div>
-      </div>
-    </div>
-  </div> -->
-  <div class="row">
-    <div class="col-md-4">
+    <!-- <div class="col-md-4">
 
     <div class="cui__utils__heading mb-3">
       <ng-template #contentTemplate>
@@ -89,14 +41,13 @@
         <i nz-icon nzType="right"></i>
       </button>
     </div>
-    </div>
+    </div> -->
   </div>
   <div class="row">
     <div class="col-md-6">
       <div class="card stats-card">
         <div class="card-header">
-          <h2 class="title">Enrollments</h2>
-          <img class="icon" src="assets/icons/icon-group.webp"/>
+          <h2 class="title mb-0">Casino Management System</h2>
         </div>
         <div class="card-body canvas-container">
           <div class="row">
@@ -104,13 +55,102 @@
               <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
             <div class="col">
+              <nz-select style="width: 90%;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+                <nz-option nzValue="all" nzLabel="All"></nz-option>
+                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
+                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
+                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
+                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
+                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
+              </nz-select>
+              <div>
+                <div class="fw-700 text-dark"> <span class="fs-36">100</span> <br>
+                  <span class="fs-14">Total no. of transactions</span></div>
+              </div>
               <ul class="legend">
                 <li *ngFor=" let stat of status; let i = index">
                   <span class="circle" [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
-                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}</h2>
-                  <p class="title">{{stat.desc}}</p>
+                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
+                    <span class="title">{{stat.desc}}</span></h2>
                 </li>
               </ul>
+            </div>
+          </div>
+          <div class="text-center mt-4 mb-2">
+            <a nz-button nzType="link" class="text-dark">View Details <span nz-icon nzType="arrow-right" nzTheme="outline"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card stats-card">
+        <div class="card-header">
+          <h2 class="title mb-0">eWallet System</h2>
+        </div>
+        <div class="card-body canvas-container">
+          <div class="row">
+            <div class="col">
+              <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+            </div>
+            <div class="col">
+              <nz-select style="width: 90%;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+                <nz-option nzValue="all" nzLabel="All"></nz-option>
+                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
+                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
+                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
+                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
+                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
+              </nz-select>
+              <div>
+                <div class="fw-700 text-dark"> <span class="fs-36">200</span> <br>
+                  <span class="fs-14">Total no. of transactions</span></div>
+              </div>
+              <ul class="legend">
+                <li *ngFor=" let stat of status; let i = index">
+                  <span class="circle"
+                    [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
+                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
+                    <span class="title">{{stat.desc}}</span></h2>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="text-center mt-4 mb-2">
+            <a nz-button nzType="link" class="text-dark">View Details <span nz-icon nzType="arrow-right"
+                nzTheme="outline"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card stats-card">
+        <div class="card-header">
+          <h2 class="title mb-0">Overall Transactions Amount (CMS)</h2>
+        </div>
+        <div class="card-body canvas-container">
+          <div class="row align-items-center">
+            <div class="col">
+              <div>
+                <div class="fw-700 text-dark fs-34">$120,237.00</div>
+                <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
+              </div>
+            </div>
+            <div class="col text-center">
+              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+            </div>
+          </div>
+          <hr>
+          <div class="row align-items-center">
+            <div class="col">
+              <div>
+                <div class="fw-700 text-dark fs-34">$345,674.00</div>
+                <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
+              </div>
+            </div>
+            <div class="col text-center">
+              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
           </div>
         </div>
@@ -119,74 +159,32 @@
     <div class="col-md-6">
       <div class="card stats-card">
         <div class="card-header">
-          <h2 class="title">Transactions</h2>
-          <img class="icon" src="assets/icons/icon-transactions.webp"/>
+          <h2 class="title mb-0">Overall Transactions Amount (eWallet)</h2>
         </div>
-        <div class="card-body">
-          <nz-list nzSize="large">
-            <nz-list-header class="stats-header">
-              <div class="text-warning">
-                <i nz-icon nzType="arrow-down" nzTheme="outline"></i>
-                <span>Downloads</span>
+        <div class="card-body canvas-container">
+          <div class="row align-items-center">
+            <div class="col">
+              <div>
+                <div class="fw-700 text-dark fs-34">$120,237.00</div>
+                <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
               </div>
-            </nz-list-header>
-            <nz-list-item class="px-2 pt-0">
-              <div class="stats-container">
-                <div class="stats">
-                  <h1 class="amount">{{graphList.Transactions.DOWNLOAD}}</h1>
-                  <p class="title">Count</p>
-                </div>
-                <div class="divider"></div>
-                <div class="stats text-right">
-                  <h1 class="amount">{{graphList.Transactions.DOWNLOAD_AMOUNT | currency }}</h1>
-                  <p class="title">Amount</p>
-                </div>
+            </div>
+            <div class="col text-center">
+              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+            </div>
+          </div>
+          <hr>
+          <div class="row align-items-center">
+            <div class="col">
+              <div>
+                <div class="fw-700 text-dark fs-34">$345,674.00</div>
+                <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
               </div>
-            </nz-list-item>
-            </nz-list>
-            <nz-list nzSize="large" class="border-top">
-              <nz-list-header class="stats-header text-upload">
-                  <i nz-icon nzType="arrow-up" nzTheme="outline"></i>
-                  <span>Uploads</span>
-              </nz-list-header>
-
-              <nz-list-item class="px-2 pt-0">
-                <div class="stats-container">
-                  <div class="stats">
-                    <h1 class="amount">{{graphList.Transactions.UPLOAD}}</h1>
-                    <p class="title">Count</p>
-                  </div>
-                  <div class="divider"></div>
-                  <div class="stats text-right">
-                    <h1 class="amount">{{graphList.Transactions.UPLOAD_AMOUNT  | currency }}</h1>
-                    <p class="title">Amount</p>
-                  </div>
-                </div>
-              </nz-list-item>
-          </nz-list>
-        </div>
-      </div>
-      <div class="card stats-card">
-        <div class="card-header">
-          <h2 class="title">Payments</h2>
-          <img class="icon" src="assets/icons/icon-payments.webp"/>
-        </div>
-        <div class="card-body">
-          <nz-list nzSize="large">
-            <nz-list-item class="px-1 pt-0">
-              <div class="stats-container">
-                <div class="stats">
-                  <h1 class="amount">{{graphList.Fee.CNT}}</h1>
-                  <p class="title">Count</p>
-                </div>
-                <div class="divider"></div>
-                <div class="stats text-right">
-                  <h1 class="amount">{{graphList.Fee.TOTAL_AMOUNT | currency }}</h1>
-                  <p class="title">Total Payment Count</p>
-                </div>
-                </div>
-            </nz-list-item>
-          </nz-list>
+            </div>
+            <div class="col text-center">
+              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </div>
