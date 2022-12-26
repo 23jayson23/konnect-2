@@ -385,3 +385,39 @@ textarea {
     line-height: 1.3;
   }
 }
+
+.profileInfoForm {
+  .dropdown-select {
+    nz-select-top-control {
+      color: $dark !important;
+    }
+  }
+  .ant-select-selector {
+    padding: 0 !important;
+  }
+}
+.profileForm {
+  .dropdown-select {
+    nz-select-top-control {
+      color: $dark !important;
+    }
+  }
+
+  .ant-select-selector {
+    padding: 2px 5px 5px 10px !important;
+  }
+  nz-date-picker {
+    padding: 5px 10px 5px 10px !important;
+  }
+}
+
+.filter {
+  .ant-select-selector {
+    background: var(--kit-color-gray-1) !important;
+    border-radius: 10px !important;
+    border-color: var(--kit-color-gray-1) !important;
+  }
+  .ant-select-focused {
+    border-color: var(--kit-color-gray-1) !important ;
+  }
+}
