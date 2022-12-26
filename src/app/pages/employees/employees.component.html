@@ -9,7 +9,7 @@
           <div class="row">
             <div class="col-xl-4">
               <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
-                [(ngModel)]="filterBy" nzSize="large">
+                [(ngModel)]="filterBy" nzSize="large" class="filter">
                 <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
                 <nz-option *ngFor="let item of listOfColumnUser" [nzLabel]="item.title" [nzValue]="item.dataIndex">
                 </nz-option>
@@ -17,7 +17,7 @@
             </div>
             <div class="col-xl-4">
               <nz-form-item class="table-search">
-                <nz-input-group nzSuffixIcon="search">
+                <nz-input-group nzPrefixIcon="search">
                   <input nz-input [(ngModel)]="userFilter" (ngModelChange)="filterUser()"
                     [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
                 </nz-input-group>
@@ -26,18 +26,18 @@
             <div class="col text-right">
               <button nz-button nzSize="large" nzType="primary" (click)="addUser()"
                 *ngIf="userAdd">
-                <i nz-icon class="font-size-14" nzType="plus"></i>
                 <span class="font-size-14">Add New</span>
+                <i nz-icon class="font-size-14" nzType="plus"></i>
               </button>
             </div>
           </div>
           <nz-table nzShowSizeChanger class="table" #user [nzData]="filteredUserList"
-            [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
+            [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed" [nzScroll]="{x: '100px;' }">
             <thead>
               <tr>
-                <th *ngFor="let column of listOfColumnUser" [(nzSortOrder)]="column.sortOrder" [nzWidth]="column.width"
-                  [nzSortFn]="column.sortFn">{{ column.title }}</th>
-                <th *ngIf="userDel || userUpd">Actions</th>
+                <th *ngFor="let column of listOfColumnUser" [(nzSortOrder)]="column.sortOrder"
+                  [nzSortFn]="column.sortFn" [nzWidth]="column.width">{{ column.title }}</th>
+                <th *ngIf="userDel || userUpd" nzWidth="200px" class="action-header">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -52,14 +52,18 @@
                   {{ data.status }}</td>
                 <td *ngIf="userDel || userUpd">
                   <nz-space>
-                    <a nz-button nzType="link" class="text-gray-5" (click)="resetPassword(data)">
+                    <a nz-button nzType="link" class="text-secondary" (click)="resetPassword(data)">
                       <i nz-icon nzType="lock" nzTheme="outline"></i>
                     </a>
                     <nz-divider nzType="vertical"></nz-divider>
-                    <a nz-button nzType="link" class="text-gray-5" *ngIf="userUpd" (click)="addUser(data)"><i nz-icon
+                    <a nz-button nzType="link" class="text-secondary" *ngIf="userUpd" (click)="addUser(data)"><i nz-icon
                         nzType="edit" nzTheme="outline"></i></a>
-                    <nz-divider nzType="vertical"></nz-divider>
-                    <a nz-button nzType="link" class="text-danger" (click)="showConfirmUserDelete(data.userId)" *ngIf="userDel"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                        <nz-divider nzType="vertical"></nz-divider>
+                        <a nz-button nzType="link" class="text-secondary" *ngIf="userUpd" (click)="addUser(data)"><i nz-icon
+                            nzType="eye" nzTheme="outline"></i></a>
+    
+                    <!-- <nz-divider nzType="vertical"></nz-divider>
+                    <a nz-button nzType="link" class="text-danger" (click)="showConfirmUserDelete(data.userId)" *ngIf="userDel"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
                   </nz-space>
                 </td>
               </tr>
@@ -70,7 +74,7 @@
         <div *ngIf="tab.key == '2' && permission.hasAccessTo('groups','R')">
           <div class="row">
             <div class="col-xl-4">
-              <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+              <nz-select style="width: '100%'" class="filter" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                 [(ngModel)]="filterBy" nzSize="large">
                 <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
                 <nz-option *ngFor="let item of listOfColumnGroup" [nzLabel]="item.title" [nzValue]="item.dataIndex">
@@ -79,7 +83,7 @@
             </div>
             <div class="col-xl-4">
               <nz-form-item class="table-search">
-                <nz-input-group nzSuffixIcon="search">
+                <nz-input-group nzPrefixIcon="search">
                   <input nz-input [(ngModel)]="groupFilter" (ngModelChange)="filterGroup()"
                     [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
                 </nz-input-group>
@@ -88,18 +92,18 @@
             <div class="col text-right">
               <button nz-button nzSize="large" nzType="primary" (click)="addGroup()"
                 *ngIf="grpAdd">
-                <i nz-icon class="font-size-14" nzType="plus"></i>
                 <span class="font-size-14">Add New</span>
+                <i nz-icon class="font-size-14" nzType="plus"></i>
               </button>
             </div>
           </div>
-          <nz-table nzShowSizeChanger class="table" #group [nzData]="filteredGroupList"
+          <nz-table nzShowSizeChanger class="table" [nzScroll]="{x: '100px;' }" #group [nzData]="filteredGroupList"
             [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
             <thead>
               <tr>
                 <th *ngFor="let column of listOfColumnGroup" [(nzSortOrder)]="column.sortOrder"
-                  [nzSortFn]="column.sortFn">{{ column.title }}</th>
-                <th *ngIf="grpDel || grpUpd">Actions</th>
+                  [nzSortFn]="column.sortFn" [nzWidth]="column.width" >{{ column.title }}</th>
+                <th *ngIf="grpDel || grpUpd" nzWidth="100px" class="action-header">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +116,7 @@
                 <td>{{ data.groupsUpdateDate }}</td>
                 <td *ngIf="grpDel || grpUpd">
                   <nz-space>
-                    <a nz-button nzType="link" class="text-gray-5" (click)="addGroup(data)"
+                    <a nz-button nzType="link" class="text-secondary" (click)="addGroup(data)"
                       *ngIf="grpUpd"><i nz-icon nzType="edit"
                         nzTheme="outline"></i></a>
                     <nz-divider nzType="vertical"></nz-divider>
@@ -130,7 +134,7 @@
           <div id="rolesTable" [class.hidden]="!isListRole">
             <div class="row">
               <div class="col-xl-4">
-                <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                <nz-select style="width: '100%'"  class="filter" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                   [(ngModel)]="filterBy" nzSize="large">
                   <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
                   <nz-option *ngFor="let item of listOfColumnRole" [nzLabel]="item.title" [nzValue]="item.dataIndex">
@@ -139,7 +143,7 @@
               </div>
               <div class="col-xl-4">
                 <nz-form-item class="table-search">
-                  <nz-input-group nzSuffixIcon="search">
+                  <nz-input-group nzPrefixIcon="search">
                     <input nz-input [(ngModel)]="roleFilter" (ngModelChange)="filterRole()"
                       [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
                   </nz-input-group>
@@ -147,18 +151,18 @@
               </div>
               <div class="col text-right" *ngIf="roleAdd">
                 <button nz-button nzSize="large" nzType="primary" (click)="addRole()">
-                  <i nz-icon class="font-size-14" nzType="plus"></i>
                   <span class="font-size-14">Add New</span>
+                  <i nz-icon class="font-size-14" nzType="plus"></i>
                 </button>
               </div>
             </div>
             <nz-table nzShowSizeChanger class="table" #role [nzData]="filteredRoleList" nzTableLayout="fixed"
-              [nzPageSizeOptions]="[10, 20, 50, 100]">
+              [nzPageSizeOptions]="[10, 20, 50, 100]" [nzScroll]="{x: '100px;' }">
               <thead>
                 <tr>
                   <th *ngFor="let column of listOfColumnRole" [(nzSortOrder)]="column.sortOrder"
-                    [nzSortFn]="column.sortFn">{{ column.title }}</th>
-                  <th *ngIf="roleDel || roleUpd">Actions</th>
+                    [nzSortFn]="column.sortFn" [nzWidth]="column.width">{{ column.title }}</th>
+                  <th *ngIf="roleDel || roleUpd" nzWidth="100px" class="action-header">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -171,7 +175,7 @@
                   <td>{{ data.createdDate }}</td>
                   <td *ngIf="roleDel || roleUpd">
                     <nz-space>
-                      <a nz-button nzType="link" class="text-gray-5" (click)="addRole(data)"
+                      <a nz-button nzType="link" class="text-secondary" (click)="addRole(data)"
                         *ngIf="roleUpd"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
                       <nz-divider nzType="vertical"></nz-divider>
                       <a nz-button nzType="link" class="text-danger" (click)="showConfirmRoleDelete(data.rolesId)"
