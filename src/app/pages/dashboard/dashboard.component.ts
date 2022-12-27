@@ -56,11 +56,11 @@ export class DashboardComponent implements OnInit {
     Fee: [],
   }
   status = [
-    { code: 'Active', desc: 'Success' },
-    { code: 'For Signing Agreement', desc: 'Failed' },
-    { code: 'Declined', desc: 'Declined' },
+    { code: 'Active', desc: 'Success', color: '#1BDA7E' },
+    { code: 'For Signing Agreement', desc: 'Failed', color: '#1BDA7E' },
+    { code: 'Declined', desc: 'Declined', color: '#1BDA7E' },
     // { code: 'Refused', desc: 'Refused' },
-    { code: 'Blocked', desc: 'Blocked' },
+    { code: 'Blocked', desc: 'Blocked', color: '#1BDA7E' },
   ]
   dateBy = [
     { code: 'all', value: 'All' },
@@ -172,10 +172,13 @@ export class DashboardComponent implements OnInit {
         labels: nlabels,
         datasets: [
           {
-            data: data ? data : [],
-            backgroundColor: this.metadata.dashboard.doughnut.backgroundColors,
+            // data: data ? data : [],
+            data: ['60', '20', '20', '10'],
+            backgroundColor: ['#1BDA7E', '#EB4E4E', '#F4B740', '#A69E9E'],
+            // backgroundColor: this.metadata.dashboard.doughnut.backgroundColors,
             rotation: 90,
             borderWidth: 0,
+            hoverOffset: 10,
           },
         ],
       },
