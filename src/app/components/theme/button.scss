@@ -102,3 +102,15 @@ a.text-primary:focus,
 a.text-primary:hover {
   color: var(--kit-color-primary) !important;
 }
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+
+  .button-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
