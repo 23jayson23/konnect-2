@@ -1,3 +1,29 @@
+<div id="tooltipData" class="p-1 hidden">
+  <tr >
+    <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Properties</th>
+    <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">Success Rate:</th>
+  </tr>
+  <tr *ngFor="let a of props">
+    <td class="font-size-12">{{a.property}}</td>
+    <td class="font-size-12 text-right">{{a.value}} <span class="text-data-color font-size-12">{{a.percent}}</span></td>
+  </tr>
+  <div class="divider"></div>
+  <tr>
+    <td class="font-size-12 text-gray" style="width: 100px;">Total</td>
+    <td class="font-size-12 text-right" style="width: 100px;">{{totalDashboard.value}} <span class="text-data-color font-size-12">{{totalDashboard.percent}}</span></td>
+  </tr>
+</div>
+
+<div id="tooltipDataDefault" class="p-1 hidden">
+  <tr>
+    <td class="text-data-color">{{dataValue.value}} </td>
+  </tr>
+  <tr>
+    <td class="font-size-12">{{dataValue.property}}</td>
+  </tr>
+</div>
+
+
 <div *ngIf="permission.hasAccessTo('dashboard','R')">
   <div class="cui__utils__heading mb-3">
     <strong class="text-uppercase font-size-16">Statistics</strong>
