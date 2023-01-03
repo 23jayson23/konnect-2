@@ -7,6 +7,7 @@ import { ChartistModule } from 'ng-chartist'
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common'
 // dashboard
 import { DashboardComponent } from 'src/app/pages/dashboard/dashboard.component'
+import { DashboardTableComponent } from './dashboard-table/dashboard-table.component'
 
 @NgModule({
   imports: [
@@ -16,7 +17,7 @@ import { DashboardComponent } from 'src/app/pages/dashboard/dashboard.component'
     FormsModule,
     ChartistModule,
   ],
-  declarations: [DashboardComponent],
+  declarations: [DashboardComponent, DashboardTableComponent],
   providers: [DatePipe, CurrencyPipe],
 })
 export class DashboardModule {}

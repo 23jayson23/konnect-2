@@ -1,0 +1,229 @@
+@import 'src/app/components/mixins.scss';
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+nz-range-picker {
+  padding: 10px !important;
+}
+button {
+  &[nz-button]:not([nzType='link']) {
+    height: 120px;
+    width: 100%;
+    border-radius: 6px !important;
+
+    &:hover {
+      border-color: $primary-color;
+
+      span {
+        color: $primary-color;
+      }
+    }
+
+    img {
+      height: 30px;
+      margin-bottom: 14px;
+    }
+
+    span {
+      display: block;
+      color: $dark;
+      font-weight: 500;
+      font-size: 13px;
+    }
+  }
+}
+
+.button-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.show {
+  display: block !important;
+}
+
+.table {
+  th {
+    vertical-align: middle;
+  }
+}
+
+button.ant-btn-link {
+  color: $primary-color !important;
+}
+
+button.btn-back {
+  color: $dark !important;
+}
+
+.custom-canvas {
+  max-width: 450px;
+  max-height: 700px;
+
+  background: rgb(255, 255, 255);
+
+  // padding: 12px;
+  box-shadow: 0px 3px 8px 0px rgb(0 0 0 / 20%);
+}
+
+.legend {
+  padding-inline-start: 0;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 200px;
+  .amount {
+    color: $dark;
+    font-weight: 500;
+    font-size: 1.5rem;
+    margin-left: 25%;
+    text-align: left;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+  }
+  .li-container {
+    position: relative;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem;
+    background-color: #f8f8f8;
+  }
+
+  li {
+    position: relative;
+    list-style: none;
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+  .title {
+    color: $text;
+    font-size: 12px;
+    margin-left: 5px;
+  }
+  .active {
+    &::before {
+      background-color: $success;
+    }
+  }
+  .sign {
+    &::before {
+      background-color: $info;
+    }
+  }
+  .decline {
+    &::before {
+      background-color: $warning;
+    }
+  }
+  .refused {
+    &::before {
+      background-color: $danger;
+    }
+  }
+  .blocked {
+    &::before {
+      background-color: $gray-7;
+    }
+  }
+}
+.selected {
+  background-color: #ebebeb !important;
+}
+.circle {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 100%;
+  left: 10%;
+  top: 10px;
+  background-color: $success;
+}
+.stats-header {
+  text-transform: uppercase !important;
+  font-weight: 500;
+  font-size: 1.5rem !important;
+  padding: 0;
+  padding-top: 0.5rem;
+  border: none !important;
+  align-items: center;
+
+  .anticon {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  &.text-upload {
+    color: #2d663c !important;
+  }
+}
+
+.stats-header {
+  text-transform: uppercase !important;
+  font-weight: 500;
+  font-size: 1.5rem !important;
+  padding: 0;
+  padding-top: 0.5rem;
+  border: none !important;
+  align-items: center;
+
+  .anticon {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+
+  &.text-upload {
+    color: #2d663c !important;
+  }
+}
+
+.stats-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  .divider {
+    width: 1px;
+    background-color: #dfdfdf;
+    margin: 0 16px;
+    position: relative;
+  }
+
+  .stats {
+    min-width: 120px;
+    .amount {
+      color: $dark;
+      font-weight: 500;
+      font-size: 1.5rem;
+    }
+    .title {
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      color: #79808b;
+    }
+  }
+}
+nz-date-picker {
+  height: 42px;
+  border-radius: 4px;
+}
