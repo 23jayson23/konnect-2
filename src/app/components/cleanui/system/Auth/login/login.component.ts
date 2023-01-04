@@ -67,8 +67,6 @@ export class LoginComponent implements OnInit {
     private jwtAuthService: jwtAuthService,
     private route: ActivatedRoute,
   ) {
-    this.metadata = this.config.getMetadataConfig()
-
     this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
       this.logo = state.logo
       // this.authProvider = state.authProvider
@@ -102,7 +100,6 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.metadata = this.config.getMetadataConfig()
-    this.settings = JSON.parse(this.localService.getJsonValue('settings'))
     this.getIPAddress()
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard'
   }

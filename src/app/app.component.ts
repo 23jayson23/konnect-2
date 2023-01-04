@@ -107,72 +107,52 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     // this.getCssStyles()
-    this.settingService.getLoginType().subscribe(async state => {
-      let data = state.data
-      if (data) {
-        let fil = data.filter(d => d['pas_code'] == 'LOGIN')
-        this.localService.setJsonValue('login_type', fil[0].pas_value)
-      }
-    })
+    this.settings = this.permission.loginSettings()
+    if (this.settings['SESSION_TIMEOUT']) {
+      const timer = this.settings['SESSION_TIMEOUT']
+      this.permission.idleTimeOut(timer)
+      // sets an idle timeout of 5 seconds, for testing purposes.
+      this.idle.setIdle(timer * 60 * 1000)
+      // sets a timeout period of 5 seconds. after 10 seconds of inactivity, the user will be considered timed out.
+      this.idle.setTimeout(5)
+      // sets the default interrupts, in this case, things like clicks, scrolls, touches to the document
+      this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES)
 
-    this.settingService.getAuthSettings().subscribe(async (d: any) => {
-      d.data.map(data => {
-        if (
-          data.lS_LOGIN_TYPE == this.localService.getJsonValue('login_type') ||
-          data.lS_CODE == 'ALLOW_SELF_WHITELIST'
-        ) {
-          this.settings[data.lS_CODE] = data.lS_VALUE
-        }
+      this.idle.onIdleEnd.subscribe(() => {
+        this.idleState = 'No longer this.idle.'
+        this.reset()
       })
-      if (this.settings) {
-        this.localService.setJsonValue('settings', JSON.stringify(this.settings))
-        if (this.settings['SESSION_TIMEOUT']) {
-          const timer = this.settings['SESSION_TIMEOUT']
-          this.permission.idleTimeOut(timer)
-          // sets an idle timeout of 5 seconds, for testing purposes.
-          this.idle.setIdle(timer * 60 * 1000)
-          // sets a timeout period of 5 seconds. after 10 seconds of inactivity, the user will be considered timed out.
-          this.idle.setTimeout(5)
-          // sets the default interrupts, in this case, things like clicks, scrolls, touches to the document
-          this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES)
 
-          this.idle.onIdleEnd.subscribe(() => {
-            this.idleState = 'No longer this.idle.'
-            this.reset()
-          })
+      this.idle.onTimeout.subscribe(() => {
+        this.idleState = 'Timed out!'
+        this.timedOut = true
+        this.router.navigate(['/'])
+      })
 
-          this.idle.onTimeout.subscribe(() => {
-            this.idleState = 'Timed out!'
-            this.timedOut = true
-            this.router.navigate(['/'])
-          })
+      this.idle.onIdleStart.subscribe(() => {
+        this.idleState = "You've gone idle!"
+      })
 
-          this.idle.onIdleStart.subscribe(() => {
-            this.idleState = "You've gone idle!"
-          })
+      this.idle.onTimeoutWarning.subscribe(countdown => {
+        this.idleState = 'You will time out in ' + countdown + ' seconds!'
+      })
 
-          this.idle.onTimeoutWarning.subscribe(countdown => {
-            this.idleState = 'You will time out in ' + countdown + ' seconds!'
-          })
+      // sets the ping interval to 15 seconds
+      this.keepalive.interval(15)
 
-          // sets the ping interval to 15 seconds
-          this.keepalive.interval(15)
-
-          this.keepalive.onPing.subscribe(() => (this.lastPing = new Date()))
-          this.jwtAuthService
-            .currentAccount(this.localService.getJsonValue('userInfo'))
-            .subscribe(userLoggedIn => {
-              if (userLoggedIn) {
-                this.idle.watch()
-                this.timedOut = false
-              } else {
-                this.idle.stop()
-              }
-            })
-          // console.log(this.idleState)
-        }
-      }
-    })
+      this.keepalive.onPing.subscribe(() => (this.lastPing = new Date()))
+      this.jwtAuthService
+        .currentAccount(this.localService.getJsonValue('userInfo'))
+        .subscribe(userLoggedIn => {
+          if (userLoggedIn) {
+            this.idle.watch()
+            this.timedOut = false
+          } else {
+            this.idle.stop()
+          }
+        })
+      // console.log(this.idleState)
+    }
 
     this.router.events
       .pipe(

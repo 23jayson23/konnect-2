@@ -129,6 +129,13 @@ export class Permission implements OnInit {
   }
   loginSettings() {
     if (this.config.getConfig()) {
+      this.settingService.getLoginType().subscribe(async state => {
+        let data = state.data
+        if (data) {
+          let fil = data.filter(d => d['pas_code'] == 'LOGIN')
+          this.localService.setJsonValue('login_type', fil[0].pas_value)
+        }
+      })
       this.settingService.getAuthSettings().subscribe(async (d: any) => {
         d.data.map(data => {
           if (
