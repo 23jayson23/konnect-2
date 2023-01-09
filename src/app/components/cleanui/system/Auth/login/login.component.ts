@@ -100,6 +100,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.metadata = this.config.getMetadataConfig()
+    this.settings = this.permission.loginSettings()
     this.getIPAddress()
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard'
   }
