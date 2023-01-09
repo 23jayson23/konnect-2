@@ -21,20 +21,20 @@ API_KEY = 'MPPWD72D6Z5VPCTN'
 const s3 = {
     "konnect-kontrol": {
         url: {
-            dev: `operator-dev.koinmobility.com`,
-            qa: 'operator-qa.koinmobility.com',
+            dev: 'operator-dev.koinmobility.com',
+            qa: '',
             uat: ``,
             prod: ``
         },
         dist_id: {
             dev: "E3E9A93BEOCR1Q",
-            qa: "EP8VMY9ACKW91",
+            qa: "",
             uat: "",
             prod: ""
         },
         api: {
-            dev: "https://kmcore-asa-dev.koinmobility.com/kod",
-            qa: "https://kmcore-asa-qa.koinmobility.com/kod",
+            dev: "https://konnectapi-konami-dev.koinmobility.com/kontrol",
+            qa: "",
             uat: "",
             prod: ""
         }[env],
