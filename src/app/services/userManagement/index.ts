@@ -65,7 +65,7 @@ export class userManagementService {
       userRoleId: userData.rolesId,
       title: userData.title,
       badgeNumber: userData.badgeNumber,
-      dob: userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : '',
+      // dob: userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : '',
     })
   }
 
