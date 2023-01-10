@@ -44,7 +44,6 @@
         </tbody>
     </table>
     <table *ngIf="report_total" style="width:30%;" class="lg-text">
-       <tr><td>Total</td></tr>
        <tr *ngFor="let t of tot_arr">
            <td>{{t.name}}</td>
            <td class="text-right">{{report_total[t['code']] | currency}}</td>
