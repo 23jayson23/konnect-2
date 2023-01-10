@@ -62,6 +62,13 @@ export class MenuLeftComponent implements OnInit {
       this.isMenuCollapsed = state.isMenuCollapsed
       this.logo = state.logo
     })
+    var element = document.getElementById('top-searchbar')
+    if (this.isMenuCollapsed) {
+      element.classList.add('collapsed')
+    } else {
+      element.classList.remove('collapsed')
+    }
+
     // console.log(this.permission.getMenuAccess())
     this.activateMenu(this.router.url)
     this.router.events
@@ -132,6 +139,12 @@ export class MenuLeftComponent implements OnInit {
   setNav(type?) {}
 
   onCollapse(value: any) {
+    var element = document.getElementById('top-searchbar')
+    if (value) {
+      element.classList.add('collapsed')
+    } else {
+      element.classList.remove('collapsed')
+    }
     this.store.dispatch(
       new SettingsActions.SetStateAction({
         isMenuCollapsed: value,
