@@ -21,13 +21,13 @@ API_KEY = 'MPPWD72D6Z5VPCTN'
 const s3 = {
     "konnect-kontrol": {
         url: {
-            dev: 'operator-dev.koinmobility.com',
+            dev: 'kontrol-konami-dev.koinmobility.com',
             qa: '',
             uat: ``,
             prod: ``
         },
         dist_id: {
-            dev: "E3E9A93BEOCR1Q",
+            dev: "EGUFUW1YHHL79",
             qa: "",
             uat: "",
             prod: ""
