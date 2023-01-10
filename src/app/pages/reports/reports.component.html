@@ -126,7 +126,8 @@
         </button>
       </div>   -->
       <ng-container *ngFor="let r of filteredTable">
-        <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+        <!-- *ngIf="permission.hasAccessTo(r.code,'R')" / Add when reports is updated with permissions -->
+        <div class="row-item">
           <button nz-button (click)="setTab(r.key)">
             <img src="./assets/icons/icon-note.svg">
             <span>{{r.name}}</span>

@@ -24,109 +24,59 @@ export class ReportsComponent implements OnInit {
   filteredTable: any = []
   reportLists: any = [
     {
-      name: 'Customer Activity',
+      name: 'Wagering Balance Summary Report (Overall)',
       key: '1',
-      code: 'report_player_activity',
+      code: '',
     },
     {
-      name: 'Line Activity',
+      name: 'Wagering Detailed Report',
       key: '2',
-      code: 'report_limit_activity',
+      code: '',
     },
     {
-      name: 'Payments',
+      name: 'Wagering Balance Summary Report (Per Account)',
       key: '3',
-      code: 'report_payment',
+      code: '',
     },
     {
-      name: 'MTX Enable-Disable',
-      key: '8',
-      code: 'cwa_enable_disable',
-    },
-    {
-      name: 'Player Fees',
+      name: 'Patron / Player Account Summary & Details Reports',
       key: '4',
-      code: 'report_player_fee',
+      code: '',
     },
     {
-      name: 'Aging Report',
-      key: '7',
-      code: 'aging_report',
-    },
-    {
-      name: 'Operator Fees',
+      name: 'Liability Report',
       key: '5',
-      code: 'report_operator_fee',
+      code: '',
     },
     {
-      name: 'Limit Adjustment',
+      name: 'Cashier Summary and Detail Reports',
+      key: '6',
+      code: '',
+    },
+    {
+      name: 'System Alteration Report/Log',
+      key: '7',
+      code: '',
+    },
+    {
+      name: 'Wagering Account Transfer Detail Report (Gaming Area)',
+      key: '8',
+      code: '',
+    },
+    {
+      name: 'Wagering Account Transfer Summary Report (Gaming Area)',
       key: '9',
-      code: 'limit_adjustment',
+      code: '',
     },
     {
-      name: 'Patron MTX Detail Report',
+      name: 'Wagering Account Transfer Summary Report (Overall)',
       key: '10',
-      code: 'patron_cwa_detail_rpt',
+      code: '',
     },
     {
-      name: 'Activity Summary',
+      name: 'User Access Logs',
       key: '11',
-      code: 'activity_summary',
-    },
-    {
-      name: 'History Report',
-      key: '12',
-      code: 'history_rpt',
-    },
-    {
-      name: 'Fee Report',
-      key: '13',
-      code: 'cwa_fee',
-    },
-    {
-      name: 'MTX Liability Report',
-      key: '14',
-      code: 'cwa_liability_rpt',
-    },
-    {
-      name: 'MTX Detail Report',
-      key: '15',
-      code: 'cwa_detail_rpt',
-    },
-    {
-      name: 'Cashier MTX Adjustment',
-      key: '16',
-      code: 'cwa_adjustment',
-    },
-    {
-      name: 'MT Summary Report',
-      key: '17',
-      code: 'cwa_summary',
-    },
-    {
-      name: 'Underwriting Report',
-      key: '18',
-      code: 'underwriting_rpt',
-    },
-    {
-      name: 'Program  Management Fees',
-      key: '19',
-      code: 'pmf',
-    },
-    {
-      name: 'Gross Gaming Revenue Report',
-      key: '20',
-      code: 'ggr',
-    },
-    {
-      name: 'Player Summary Report',
-      key: '21',
-      code: 'psr',
-    },
-    {
-      name: 'Report Settlement',
-      key: '22',
-      code: 'report_settlement',
+      code: '',
     },
   ]
   keyword: any
