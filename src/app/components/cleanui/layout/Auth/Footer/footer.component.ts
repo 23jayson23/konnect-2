@@ -10,7 +10,7 @@ export class FooterComponent {
   metadata
   currentYear: number = new Date().getFullYear()
 
-  version = 'v1.01'
+  version = 'v1.0'
   constructor(private config: ConfigService) {
     this.metadata = this.config.getMetadataConfig()
   }
