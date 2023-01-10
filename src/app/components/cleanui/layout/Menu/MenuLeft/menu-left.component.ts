@@ -25,6 +25,7 @@ export class MenuLeftComponent implements OnInit {
   isMobileView: Boolean
   leftMenuWidth: Number
   isMenuCollapsed: Boolean
+  isMobileMenuOpen: Boolean
   logo: String
   menuData: any[]
   menuDataActivated: any[]
@@ -60,6 +61,7 @@ export class MenuLeftComponent implements OnInit {
       this.isMobileView = state.isMobileView
       this.leftMenuWidth = state.leftMenuWidth
       this.isMenuCollapsed = state.isMenuCollapsed
+      this.isMobileMenuOpen = state.isMobileMenuOpen
       this.logo = state.logo
     })
     var element = document.getElementById('top-searchbar')
@@ -145,9 +147,17 @@ export class MenuLeftComponent implements OnInit {
     } else {
       element.classList.remove('collapsed')
     }
+    if (this.isMobileMenuOpen) return this.toggleMobileMenu()
     this.store.dispatch(
       new SettingsActions.SetStateAction({
         isMenuCollapsed: value,
+      }),
+    )
+  }
+  toggleMobileMenu() {
+    this.store.dispatch(
+      new SettingsActions.SetStateAction({
+        isMobileMenuOpen: !this.isMobileMenuOpen,
       }),
     )
   }

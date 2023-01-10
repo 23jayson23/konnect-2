@@ -12,7 +12,7 @@
 
   <div class="menuOuter" [ngStyle]="{
     width: isMenuCollapsed && !isMobileView ? '0' : leftMenuWidth + 'px',
-    height: isMobileView || isMenuUnfixed ? '0' : '100%'
+    height: isMobileView || isMenuUnfixed ? 'calc(100% - 64px)' : '100%'
   }">
 
   <!-- SUBMENU  -->

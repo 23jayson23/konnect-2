@@ -57,6 +57,7 @@ nz-footer {
   cursor: pointer;
 
   @media screen and (max-width: 768px) {
+    right: 10px !important;
   }
 }
 
