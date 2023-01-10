@@ -11,21 +11,18 @@ export class reportService {
   constructor(private http: CustomHttpService, private router: Router) {}
 
   getReportPlayerActivity(data?): Observable<any> {
-    return this.http.postv2(`dashboard/Transaction`, {
-      filter: data.payload.options.filter || '',
-      value: data.payload.options.value || '',
-      startdate: data.payload.options.startdate
-        ? data.payload.options.startdate
-        : data.payload.options.filter == 'transactioncreatedate'
-        ? data.payload.options.value
-        : '',
-      enddate: data.payload.options.enddate
-        ? data.payload.options.enddate
-        : data.payload.options.filter == 'transactioncreatedate'
-        ? data.payload.options.value
-        : '',
-      page: data.payload.page,
-      limit: data.payload.limit,
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/WagerinBalanceSummaryOverall`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+      },
     })
   }
   getReportSettlement(data?): Observable<any> {

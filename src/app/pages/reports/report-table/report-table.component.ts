@@ -39,7 +39,7 @@ export class ReportTableComponent implements OnInit {
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
-  hasPdf = false
+  hasPdf = true
   pageSize = 10
   pageTotal = 0
   pageIndex = 1
@@ -102,26 +102,26 @@ export class ReportTableComponent implements OnInit {
   dateHeader: any = ''
 
   tot_arr = [
-    {
-      code: 'CurrentDate',
-      name: 'Current Day',
-    },
-    {
-      code: 'MonthToDate',
-      name: 'Month To Date',
-    },
-    {
-      code: 'YearToDate',
-      name: 'Year To Date',
-    },
-    {
-      code: 'PrevYearToDate',
-      name: 'Previous Year To Date',
-    },
-    {
-      code: 'GrandTotal',
-      name: 'Grand Total',
-    },
+    // {
+    //   code: 'CurrentDate',
+    //   name: 'Current Day',
+    // },
+    // {
+    //   code: 'MonthToDate',
+    //   name: 'Month To Date',
+    // },
+    // {
+    //   code: 'YearToDate',
+    //   name: 'Year To Date',
+    // },
+    // {
+    //   code: 'PrevYearToDate',
+    //   name: 'Previous Year To Date',
+    // },
+    // {
+    //   code: 'GrandTotal',
+    //   name: 'Grand Total',
+    // },
   ]
 
   paymentModal: boolean = false
@@ -231,38 +231,41 @@ export class ReportTableComponent implements OnInit {
 
   playerActivity = [
     {
-      title: 'Player Card Number',
-      dataIndex: 'CWA_PATRON_ID',
-      sortFn: (a, b) => a.CWA_PATRON_ID - b.CWA_PATRON_ID,
+      title: 'Beginning Balance',
+      dataIndex: 'BEGINNING_BALANCE',
+      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
     },
     {
-      title: 'First Name',
-      dataIndex: 'Firstname',
-      sortFn: (a, b) => a.firstname.localeCompare(b.firstname),
-    },
-    {
-      title: 'Last Name',
-      dataIndex: 'Lastname',
-      sortFn: (a, b) => a.lastname.localeCompare(b.lastname),
-    },
-    {
-      title: 'Type',
-      dataIndex: 'TRANSACTION_TYPE_CODE',
-      sortFn: (a, b) => a.kind.localeCompare(b.kind),
-    },
-    {
-      title: 'Amount',
-      dataIndex: 'TRANSACTION_AMOUNT',
+      title: 'Credit',
+      dataIndex: 'CREDIT',
       className: 'amount',
       sortFn: (a, b) => a.amount - b.amount,
       class: 'text-right',
     },
     {
+      title: 'Debit',
+      dataIndex: 'DEBIT',
+      className: 'amount',
+      sortFn: (a, b) => a.amount - b.amount,
+      class: 'text-right',
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'ENDING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.amount - b.amount,
+      class: 'text-right',
+    },
+    {
+      title: 'Source of Balance',
+      dataIndex: 'SOURCE_OF_BALANCE',
+      sortFn: (a, b) => a.kind.localeCompare(b.kind),
+    },
+    {
       title: 'Date Created',
-      dataIndex: 'TRANSACTION_CREATE_DATE',
+      dataIndex: 'TRANSACTION_DATE',
       sortFn: (a, b) =>
-        new Date(a.TRANSACTION_CREATE_DATE).getTime() -
-        new Date(b.TRANSACTION_CREATE_DATE).getTime(),
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
 
@@ -2393,23 +2396,13 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            this.report_total = data.Totaldata
-            this.JsonTable = data.data.map(v => {
-              v.accountingdate = v.accountingdate
-                ? moment(v.accountingdate).format('YYYY-MM-DD')
-                : ''
-              v.datecreated = v.datecreated
-                ? moment(v.datecreated).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.datemodified = v.datemodified
-                ? moment(v.datemodified).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.TRANSACTION_CREATE_DATE = v.TRANSACTION_CREATE_DATE
-                ? moment(v.TRANSACTION_CREATE_DATE).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.amount = v.debit - v.credit
-              v.TRANSACTION_AMOUNT = this.misc.transformCurrency(v.TRANSACTION_AMOUNT)
-
+            this.report_total = data.data.total
+            this.JsonTable = data.data.data.map(v => {
+              v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
+              v.CREDIT = this.misc.transformCurrency(v.CREDIT)
+              v.DEBIT = this.misc.transformCurrency(v.DEBIT)
+              v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -3126,12 +3119,12 @@ export class ReportTableComponent implements OnInit {
     csvStr += this.JsonData
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
 
-    if (this.report_total) {
-      csvStr += '\n\n Total : \n'
-      this.tot_arr.forEach(t => {
-        csvStr += t['name'] + ',' + this.misc.transformCurrency(this.report_total[t['code']]) + '\n'
-      })
-    }
+    // if (this.report_total) {
+    //   csvStr += '\n\n Total : \n'
+    //   this.tot_arr.forEach(t => {
+    //     csvStr += t['name'] + ',' + this.misc.transformCurrency(this.report_total[t['code']]) + '\n'
+    //   })
+    // }
     this.report_data = this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')

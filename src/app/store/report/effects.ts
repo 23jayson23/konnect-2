@@ -50,21 +50,23 @@ export class ReportEffects {
     switchMap(([payload, settings]) => {
       return this.reportService.getReportPlayerActivity(payload).pipe(
         map(res => {
-          res.data = res.data.map(v => {
-            v.accountingdate = moment(v.accountingdate).format('YYYY-MM-DD')
-            v.datecreated = moment(v.datecreated).format('YYYY-MM-DD hh:mm:ss A')
-            v.datemodified = moment(v.datemodified).format('YYYY-MM-DD hh:mm:ss A')
-            v.asset_time = moment(v.asset_time).format('YYYY-MM-DD hh:mm:ss A')
-            v.TRANSACTION_CREATE_DATE = moment(v.TRANSACTION_CREATE_DATE).format(
-              'YYYY-MM-DD hh:mm:ss A',
+          res.total = res.data.total
+          res.data = res.data.data.map(v => {
+            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
+            v.DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
+            v.BEGINNING_BALANCE = this.currencyPipe.transform(
+              v.BEGINNING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
             )
-            ;(v.amount = v.debit - v.credit),
-              (v.TRANSACTION_AMOUNT = this.currencyPipe.transform(
-                v.TRANSACTION_AMOUNT,
-                'USD',
-                'symbol',
-                '1.2-2',
-              ))
+            v.ENDING_BALANCE = this.currencyPipe.transform(
+              v.ENDING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
             return v
           })
           this.reportPlayerActivity = []
