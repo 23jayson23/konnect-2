@@ -56,6 +56,7 @@ export class ReportTableComponent implements OnInit {
 
   filtered_wageringBalanceSummaryOverall: any = []
   filtered_wageringDetailedReport: any = []
+  filtered_wageringBalanceSummaryAccount: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -121,30 +122,30 @@ export class ReportTableComponent implements OnInit {
       title: 'Credit',
       dataIndex: 'CREDIT',
       className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
+      sortFn: (a, b) => a.CREDIT - b.CREDIT,
       class: 'text-right',
     },
     {
       title: 'Debit',
       dataIndex: 'DEBIT',
       className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
+      sortFn: (a, b) => a.DEBIT - b.DEBIT,
       class: 'text-right',
     },
     {
       title: 'Ending Balance',
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
+      sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
       class: 'text-right',
     },
     {
       title: 'Source of Balance',
       dataIndex: 'SOURCE_OF_BALANCE',
-      sortFn: (a, b) => a.kind.localeCompare(b.kind),
+      sortFn: (a, b) => a.SOURCE_OF_BALANCE.localeCompare(b.SOURCE_OF_BALANCE),
     },
     {
-      title: 'Date Created',
+      title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
@@ -194,7 +195,7 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Initiated By',
       dataIndex: 'INITIATED_BY',
-      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.INITIATED_BY),
+      sortFn: (a, b) => a.INITIATED_BY.localeCompare(b.INITIATED_BY),
     },
     {
       title: 'Total Credit',
@@ -220,13 +221,47 @@ export class ReportTableComponent implements OnInit {
   ]
   wageringDetailedReportData = []
 
-  progManagementFeesData: any = []
-  scoringFeesData = []
-  programFeesData = []
-  patronLiabilityData: any = []
-  historyData = []
-  activitySummaryData = []
-  psrData = []
+  wageringBalanceSummaryAccount = [
+    {
+      title: 'Account Number',
+      dataIndex: 'ACCOUNT_NUMBER',
+      sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
+    },
+    {
+      title: 'Beginning Balance',
+      dataIndex: 'BEGINNING_BALANCE',
+      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
+    },
+    {
+      title: 'Cash In',
+      dataIndex: 'CASH_IN',
+      className: 'amount',
+      sortFn: (a, b) => a.CASH_IN - b.CASH_IN,
+      class: 'text-right',
+    },
+    {
+      title: 'Cash Out',
+      dataIndex: 'CASH_OUT',
+      className: 'amount',
+      sortFn: (a, b) => a.CASH_OUT - b.CASH_OUT,
+      class: 'text-right',
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'ENDING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
+      class: 'text-right',
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+  ]
+  wageringBalanceSummaryAccountData = []
+
   today = new Date()
   yesterday = new Date()
   version: any = ''
@@ -273,6 +308,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '2') {
       this.getReportWageringDetailedReport()
       this.report_fields = this.wageringDetailedReport
+    } else if (tab === '3') {
+      this.getReportWageringBalanceSummaryAccount()
+      this.report_fields = this.wageringBalanceSummaryAccount
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -351,8 +389,8 @@ export class ReportTableComponent implements OnInit {
           this.wageringBalanceSummaryOverallData = dataList.data
           this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
           this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
               ? -1
               : 1
           })
@@ -378,8 +416,35 @@ export class ReportTableComponent implements OnInit {
           this.wageringDetailedReportData = dataList.data
           this.filtered_wageringDetailedReport = this.wageringDetailedReportData
           this.filtered_wageringDetailedReport.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
+            return new Date(`${a.TRANSACTION_TIMESTAMP}`).getTime() >
+              new Date(`${b.TRANSACTION_TIMESTAMP}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportWageringBalanceSummaryAccount() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWageringBalanceSummaryAccount({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe(state => {
+      const dataList = state.ReportWageringBalanceSummaryAccount
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.wageringBalanceSummaryAccountData = dataList.data
+          this.filtered_wageringBalanceSummaryAccount = this.wageringBalanceSummaryAccountData
+          this.filtered_wageringBalanceSummaryAccount.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
               ? -1
               : 1
           })
@@ -393,6 +458,8 @@ export class ReportTableComponent implements OnInit {
       this.filtered_wageringBalanceSummaryOverall = data
     } else if (this.tabSelected === '2') {
       this.filtered_wageringDetailedReport = data
+    } else if (this.tabSelected === '3') {
+      this.filtered_wageringBalanceSummaryAccount = data
     }
   }
 
@@ -590,6 +657,54 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '3') {
+      this.report
+        .getReportWageringBalanceSummaryAccount({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.data.total
+            this.JsonTable = data.data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+              v.BEGINNING_BALANCE =
+                typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+              v.CASH_IN = typeof v.CASH_IN !== 'object' ? v.CASH_IN : 0
+              v.CASH_OUT = typeof v.CASH_OUT !== 'object' ? v.CASH_OUT : 0
+              v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+              v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
+              v.CASH_IN = this.misc.transformCurrency(v.CASH_IN)
+              v.CASH_OUT = this.misc.transformCurrency(v.CASH_OUT)
+              v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.wageringBalanceSummaryAccount.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.wageringBalanceSummaryAccount.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -623,13 +738,6 @@ export class ReportTableComponent implements OnInit {
       csvStr += this.dateHeader
     }
 
-    if (this.tabSelected == 7) {
-      const date = this.agingDate ? moment(this.agingDate).format('YYYY-MM-DD') : ''
-      this.dateHeader = `As of ` + date
-      csvStr += this.dateHeader + '\n'
-    } else if (this.tabSelected == 19) {
-      csvStr += this.overallPMF + '\n\n'
-    }
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)

@@ -18,17 +18,7 @@ import { MiscFunctions } from 'src/app/misc'
 export class ReportEffects {
   reportWageringBalanceSummaryOverall: [] = []
   reportWageringDetailedReport: [] = []
-  reportSettlement: [] = []
-  reportLimitActivity: [] = []
-  reportFeeActivity: [] = []
-  reportPaymentActivity: [] = []
-  reportScoringFee: [] = []
-  reportProgramFee: [] = []
-  reportPSR: [] = []
-  reportCWAEnableDisable: [] = []
-  reportCwaDetail: [] = []
-  reportCwaAdjustment: [] = []
-  reportProgManamgementFees: [] = []
+  reportWageringBalanceSummaryAccount: [] = []
 
   constructor(
     private actions: Actions,
@@ -135,6 +125,52 @@ export class ReportEffects {
           this.reportWageringDetailedReport = []
           this.reportWageringDetailedReport['ReportWageringDetailedReport'] = res
           return new act.ReportWageringDetailedReportSuccess(this.reportWageringDetailedReport)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportWageringBalanceSummaryAccount: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT),
+    map((action: act.ReportWageringBalanceSummaryAccount) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportWageringBalanceSummaryAccount(payload).pipe(
+        map(res => {
+          res.total = res.data.total
+          res.data = res.data.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+            v.CASH_IN = typeof v.CASH_IN !== 'object' ? v.CASH_IN : 0
+            v.CASH_OUT = typeof v.CASH_OUT !== 'object' ? v.CASH_OUT : 0
+            v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.CASH_IN = this.currencyPipe.transform(v.CASH_IN, 'USD', 'symbol', '1.2-2')
+            v.CASH_OUT = this.currencyPipe.transform(v.CASH_OUT, 'USD', 'symbol', '1.2-2')
+            v.BEGINNING_BALANCE = this.currencyPipe.transform(
+              v.BEGINNING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.ENDING_BALANCE = this.currencyPipe.transform(
+              v.ENDING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportWageringBalanceSummaryAccount = []
+          this.reportWageringBalanceSummaryAccount['ReportWageringBalanceSummaryAccount'] = res
+          return new act.ReportWageringBalanceSummaryAccountSuccess(
+            this.reportWageringBalanceSummaryAccount,
+          )
         }),
       )
     }),

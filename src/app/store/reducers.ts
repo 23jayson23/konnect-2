@@ -94,6 +94,10 @@ export const getReportWageringDetailedReport = createSelector(
   getReportState,
   fromReport.getReportWageringDetailedReport,
 )
+export const getReportWageringBalanceSummaryAccount = createSelector(
+  getReportState,
+  fromReport.getReportWageringBalanceSummaryAccount,
+)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,
