@@ -7,7 +7,7 @@
 
 
   <i class="ant-layout-sider-trigger" nzTheme="outline" (click)="onCollapse(isMenuCollapsed = !isMenuCollapsed)">
-    <img src="/assets/icons/icon-sider-left.svg"/>
+    <img [src]="isMenuCollapsed ? '/assets/icons/icon-sider-right.svg' : '/assets/icons/icon-sider-left.svg'"/>
   </i>
 
   <div class="menuOuter" [ngStyle]="{
