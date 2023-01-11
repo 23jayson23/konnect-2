@@ -29,15 +29,15 @@
               </form>
             </nz-tab>
            
-            <nz-tab nzTitle="Ip Whitelisting" *ngIf="permission.hasAccessTo('ipwhitelisting','R')" (nzClick)="clickTab(2)">
+            <nz-tab nzTitle="Ip Whitelisting" *ngIf="permission.hasAccessTo('ip_whitelisting','R')" (nzClick)="clickTab(2)">
               <div class="row mb-2">
                 <div class="col-xl-6">
-                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessTo('ipwhitelisting','E')" (ngModelChange)="updateIP()" [ngModel]="enableIP" >Enable IP Whitelisting</label>
+                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessTo('ip_whitelisting','E')" (ngModelChange)="updateIP()" [ngModel]="enableIP" >Enable IP Whitelisting</label>
                 </div>
               </div>
               <div class="row mb-2">
                 <div class="col-xl-6">
-                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessTo('ipwhitelisting','E')" (ngModelChange)="updateSelfIP()" [ngModel]="enableSelfIP" >Enable Self-Whitelisting</label>
+                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessTo('ip_whitelisting','E')" (ngModelChange)="updateSelfIP()" [ngModel]="enableSelfIP" >Enable Self-Whitelisting</label>
                 </div>
               </div>
               <div class="row mb-2">
@@ -48,7 +48,7 @@
                     </nz-input-group>
                   </nz-form-item>
                 </div> 
-                <div class="col-xl-9 text-right" *ngIf="permission.hasAccessTo('ipwhitelisting','A')">
+                <div class="col-xl-9 text-right" *ngIf="permission.hasAccessTo('ip_whitelisting','A')">
                   <button nz-button nzSize="large" nzType="primary" (click)="showAddIP()">
                     <i nz-icon class="font-size-14" nzType="plus"></i>
                     <span class="font-size-14">Add New</span>
@@ -62,8 +62,8 @@
                 <thead>
                   <tr>
                     <th *ngFor="let column of ipCols" [(nzSortOrder)]="column.sortOrder" [nzColumnKey]="column.dataIndex"  [nzSortFn]="column.sortFn" [class]="column.class">{{ column.title }}</th>
-                    <th class="text-center" *ngIf="permission.hasAccessTo('ipwhitelisting','E')">Status</th>
-                    <th class="text-center" *ngIf="permission.hasAccessTo('ipwhitelisting','D')">Action</th>
+                    <th class="text-center" *ngIf="permission.hasAccessTo('ip_whitelisting','E')">Status</th>
+                    <th class="text-center" *ngIf="permission.hasAccessTo('ip_whitelisting','D')">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -72,9 +72,9 @@
                     <td>{{d.description}}</td>
                     <td>{{d.CreateDate}}</td>
                     <td>{{d.processeD_BY}}</td>
-                    <td class="text-center" *ngIf="permission.hasAccessTo('ipwhitelisting','E')"><nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="d.status=='Active'" (ngModelChange)="changeStatus($event,d)"></nz-switch></td>
-                    <td class="text-center" *ngIf="permission.hasAccessTo('ipwhitelisting','D')">
-                      <a nz-button nzType="link" *ngIf="permission.hasAccessTo('ipwhitelisting','E')" class="text-primary" (click)="showAddIP(d)"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                    <td class="text-center" *ngIf="permission.hasAccessTo('ip_whitelisting','E')"><nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="d.status=='Active'" (ngModelChange)="changeStatus($event,d)"></nz-switch></td>
+                    <td class="text-center" *ngIf="permission.hasAccessTo('ip_whitelisting','D')">
+                      <a nz-button nzType="link" *ngIf="permission.hasAccessTo('ip_whitelisting','E')" class="text-primary" (click)="showAddIP(d)"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
                       <nz-divider nzType="vertical"></nz-divider>
                       <a nz-button nzType="link" class="text-danger" (click)="confirmIPDelete(d.id, d.iP_ADDRESS)"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
                     </td>
@@ -83,7 +83,7 @@
               </nz-table>
             </nz-tab>
              <!--  -->
-             <nz-tab nzTitle="Property Cut-off" (nzClick)="clickTab(6)" *ngIf="permission.hasAccessTo('cutoff','R')">
+             <nz-tab nzTitle="Property Cut-off" (nzClick)="clickTab(6)" *ngIf="permission.hasAccessTo('cut_off','R')">
               <br>
               <form nz-form [nzLayout]="'vertical'" role="form" >
                 <h6 h6 class="text-uppercase">Gaming Day</h6>
