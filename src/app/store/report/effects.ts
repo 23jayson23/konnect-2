@@ -16,7 +16,7 @@ import { MiscFunctions } from 'src/app/misc'
 
 @Injectable()
 export class ReportEffects {
-  reportPlayerActivity: [] = []
+  reportWageringBalanceSummaryOverall: [] = []
   reportSettlement: [] = []
   reportLimitActivity: [] = []
   reportFeeActivity: [] = []
@@ -41,14 +41,14 @@ export class ReportEffects {
   ) {}
 
   @Effect()
-  getReportPlayerActivity: Observable<any> = this.actions.pipe(
-    ofType(act.REPORT_PLAYER_ACTIVITY),
-    map((action: act.ReportPlayerActivity) => action),
+  getReportWageringBalanceSummaryOverall: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL),
+    map((action: act.ReportWageringBalanceSummaryOverall) => action),
     concatMap(action =>
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([payload, settings]) => {
-      return this.reportService.getReportPlayerActivity(payload).pipe(
+      return this.reportService.getReportWageringBalanceSummaryOverall(payload).pipe(
         map(res => {
           res.total = res.data.total
           res.data = res.data.data.map(v => {
@@ -73,9 +73,11 @@ export class ReportEffects {
             )
             return v
           })
-          this.reportPlayerActivity = []
-          this.reportPlayerActivity['ReportPlayerActivity'] = res
-          return new act.ReportPlayerActivitySuccess(this.reportPlayerActivity)
+          this.reportWageringBalanceSummaryOverall = []
+          this.reportWageringBalanceSummaryOverall['ReportWageringBalanceSummaryOverall'] = res
+          return new act.ReportWageringBalanceSummaryOverallSuccess(
+            this.reportWageringBalanceSummaryOverall,
+          )
         }),
       )
     }),

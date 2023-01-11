@@ -86,9 +86,9 @@ export const addUserResult = createSelector(
 )
 
 export const getReportState = createFeatureSelector<any>('report')
-export const getReportPlayerActivity = createSelector(
+export const getReportWageringBalanceSummaryOverall = createSelector(
   getReportState,
-  fromReport.getReportPlayerActivity,
+  fromReport.getReportWageringBalanceSummaryOverall,
 )
 export const getReportSettlement = createSelector(getReportState, fromReport.getReportSettlement)
 export const getReportLimitActivity = createSelector(

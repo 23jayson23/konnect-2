@@ -1,8 +1,10 @@
 import { Action } from '@ngrx/store'
 
-export const REPORT_PLAYER_ACTIVITY = 'Get ReportPlayerActivity'
-export const REPORT_PLAYER_ACTIVITY_SUCCESSFUL = 'Get ReportPlayerActivity Successful'
-export const REPORT_PLAYER_ACTIVITY_UNSUCCESSFUL = 'Get ReportPlayerActivity Unsuccessful'
+export const REPORT_WAGERING_BALANCE_SUMMARY_OVERALL = 'Get ReportWageringBalanceSummaryOverall'
+export const REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_SUCCESSFUL =
+  'Get ReportWageringBalanceSummaryOverall Successful'
+export const REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_UNSUCCESSFUL =
+  'Get ReportWageringBalanceSummaryOverall Unsuccessful'
 
 export const REPORT_SETTLEMENT = 'Get ReportSettlement'
 export const REPORT_SETTLEMENT_SUCCESSFUL = 'Get ReportSettlement Successful'
@@ -167,16 +169,16 @@ export class ProgramManagementFeesUnSuccess implements Action {
   constructor() {}
 }
 /* report player activity */
-export class ReportPlayerActivity implements Action {
-  readonly type = REPORT_PLAYER_ACTIVITY
+export class ReportWageringBalanceSummaryOverall implements Action {
+  readonly type = REPORT_WAGERING_BALANCE_SUMMARY_OVERALL
   constructor(public payload: any) {}
 }
-export class ReportPlayerActivitySuccess implements Action {
-  readonly type = REPORT_PLAYER_ACTIVITY_SUCCESSFUL
+export class ReportWageringBalanceSummaryOverallSuccess implements Action {
+  readonly type = REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_SUCCESSFUL
   constructor(public data: any) {}
 }
-export class ReportPlayerActivityUnSuccess implements Action {
-  readonly type = REPORT_PLAYER_ACTIVITY_UNSUCCESSFUL
+export class ReportWageringBalanceSummaryOverallUnSuccess implements Action {
+  readonly type = REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -374,9 +376,9 @@ export class Reset implements Action {
 }
 
 export type Actions =
-  | ReportPlayerActivity
-  | ReportPlayerActivitySuccess
-  | ReportPlayerActivityUnSuccess
+  | ReportWageringBalanceSummaryOverall
+  | ReportWageringBalanceSummaryOverallSuccess
+  | ReportWageringBalanceSummaryOverallUnSuccess
   | ReportSettlement
   | ReportSettlementSuccess
   | ReportSettlementUnSuccess

@@ -56,7 +56,7 @@ export class ReportTableComponent implements OnInit {
   patronCwaDetailsData: any = []
 
   filtered_limitAdjustment: any = []
-  filtered_playerActivity: any = []
+  filtered_wageringBalanceSummaryOverall: any = []
   filtered_payments: any = []
   filtered_limitActivity: any = []
   filtered_playerFees: any = []
@@ -229,7 +229,7 @@ export class ReportTableComponent implements OnInit {
     },
   ]
 
-  playerActivity = [
+  wageringBalanceSummaryOverall = [
     {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
@@ -269,7 +269,7 @@ export class ReportTableComponent implements OnInit {
     },
   ]
 
-  playerActivityData = []
+  wageringBalanceSummaryOverallData = []
 
   reportSettlement = [
     {
@@ -1586,8 +1586,8 @@ export class ReportTableComponent implements OnInit {
 
     this.tabSelected = tab
     if (tab === '1') {
-      this.getReportPlayerActivity()
-      this.report_fields = this.playerActivity
+      this.getReportWageringBalanceSummaryOverall()
+      this.report_fields = this.wageringBalanceSummaryOverall
     } else if (tab === '2') {
       // this.getReportLimitActivity()
       this.report_fields = this.limitActivity
@@ -1744,24 +1744,24 @@ export class ReportTableComponent implements OnInit {
     }
   }
   search: Boolean = false
-  getReportPlayerActivity() {
+  getReportWageringBalanceSummaryOverall() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportPlayerActivity({
+      new ReportActions.ReportWageringBalanceSummaryOverall({
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
       }),
     )
-    this.store.pipe(select(Reducers.getReportPlayerActivity)).subscribe(state => {
-      const dataList = state.ReportPlayerActivity
+    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
+      const dataList = state.ReportWageringBalanceSummaryOverall
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
           this.pageTotal = dataList.total
-          this.playerActivityData = dataList.data
-          this.filtered_playerActivity = this.playerActivityData
-          this.filtered_playerActivity.sort((a, b) => {
+          this.wageringBalanceSummaryOverallData = dataList.data
+          this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
+          this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
             return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
               ? -1
@@ -1787,7 +1787,7 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = settlementList.total
           this.reportSettlementData = settlementList.data
           this.filtered_report_settlement = this.reportSettlementData
-          this.filtered_playerActivity.sort((a, b) => {
+          this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
             return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
               ? -1
@@ -1812,12 +1812,12 @@ export class ReportTableComponent implements OnInit {
       }
 
       if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.playerActivityData)
+        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
       } else {
-        this.filtered_playerActivity = this.playerActivityData
+        this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
       }
 
-      const lists = this.filtered_playerActivity
+      const lists = this.filtered_wageringBalanceSummaryOverall
       const fuse = new Fuse(lists, options)
       this.filteredTable = lists
       this.filteredTable = this.keyword
@@ -1826,12 +1826,12 @@ export class ReportTableComponent implements OnInit {
           })
         : lists
 
-      this.filtered_playerActivity = this.filteredTable
+      this.filtered_wageringBalanceSummaryOverall = this.filteredTable
     } else {
       if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.playerActivityData)
+        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
       } else {
-        this.getReportPlayerActivity()
+        this.getReportWageringBalanceSummaryOverall()
       }
     }
   }
@@ -2282,7 +2282,7 @@ export class ReportTableComponent implements OnInit {
   replaceTable(data) {
     this.filtered_payments = []
     if (this.tabSelected === '1') {
-      this.filtered_playerActivity = data
+      this.filtered_wageringBalanceSummaryOverall = data
     } else if (this.tabSelected === '2') {
       this.filtered_limitActivity = data
     } else if (this.tabSelected === '3') {
@@ -2387,7 +2387,7 @@ export class ReportTableComponent implements OnInit {
     this.JsonData = ''
     if (this.tabSelected === '1') {
       this.report
-        .getReportPlayerActivity({
+        .getReportWageringBalanceSummaryOverall({
           payload: {
             limit: this.pageTotal,
             page: 1,
@@ -2398,6 +2398,11 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.data.total
             this.JsonTable = data.data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.BEGINNING_BALANCE =
+                typeof v.BEGINNING_BALANCE === 'number' ? v.BEGINNING_BALANCE : 0
+              v.ENDING_BALANCE = typeof v.ENDING_BALANCE === 'number' ? v.ENDING_BALANCE : 0
+
               v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
               v.CREDIT = this.misc.transformCurrency(v.CREDIT)
               v.DEBIT = this.misc.transformCurrency(v.DEBIT)
@@ -2408,11 +2413,11 @@ export class ReportTableComponent implements OnInit {
             this.loadingJson = false
             this.downloading = false
 
-            this.JsonFields = this.playerActivity.map(a => {
+            this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.playerActivity.map(a => {
+              this.JsonData += this.wageringBalanceSummaryOverall.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

@@ -10,7 +10,7 @@ import { Router } from '@angular/router'
 export class reportService {
   constructor(private http: CustomHttpService, private router: Router) {}
 
-  getReportPlayerActivity(data?): Observable<any> {
+  getReportWageringBalanceSummaryOverall(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()

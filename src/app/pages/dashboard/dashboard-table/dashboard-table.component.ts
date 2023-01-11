@@ -245,7 +245,7 @@ export class DashboardTableComponent implements OnInit {
     this.tabSelected = tab
     if (tab === '1') {
       console.log(this.tabSelected)
-      // this.getReportPlayerActivity()
+      // this.getReportWageringBalanceSummaryOverall()
       // this.report_fields = this.playerActivity
     }
     this.currentSize = this.pageSize
@@ -307,16 +307,16 @@ export class DashboardTableComponent implements OnInit {
     }
   }
   search: Boolean = false
-  getReportPlayerActivity() {
+  getReportWageringBalanceSummaryOverall() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportPlayerActivity({
+      new ReportActions.ReportWageringBalanceSummaryOverall({
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
       }),
     )
-    this.store.pipe(select(Reducers.getReportPlayerActivity)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
       const dataList = state.ReportPlayerActivity
       setTimeout(() => {
         if (dataList) {
@@ -368,7 +368,7 @@ export class DashboardTableComponent implements OnInit {
       if (this.dateRange.length > 0) {
         this.onChange(this.dateRange, this.playerActivityData)
       } else {
-        this.getReportPlayerActivity()
+        this.getReportWageringBalanceSummaryOverall()
       }
     }
   }
@@ -470,7 +470,7 @@ export class DashboardTableComponent implements OnInit {
     this.JsonData = ''
     if (this.tabSelected === '1') {
       this.report
-        .getReportPlayerActivity({
+        .getReportWageringBalanceSummaryOverall({
           payload: {
             limit: this.pageTotal,
             page: 1,
