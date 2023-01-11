@@ -52,6 +52,10 @@ export class ReportEffects {
         map(res => {
           res.total = res.data.total
           res.data = res.data.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE === 'number' ? v.BEGINNING_BALANCE : 0
+            v.ENDING_BALANCE = typeof v.ENDING_BALANCE === 'number' ? v.ENDING_BALANCE : 0
+
             v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
             v.DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
