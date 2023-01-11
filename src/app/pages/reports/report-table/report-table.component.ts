@@ -622,8 +622,8 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            this.report_total = data.data.total
-            this.JsonTable = data.data.data.map(v => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
               v.BEGINNING_BALANCE =
                 typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
@@ -671,8 +671,8 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            this.report_total = data.data.total
-            this.JsonTable = data.data.data.map(v => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
@@ -727,8 +727,9 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            this.report_total = data.data.total
-            this.JsonTable = data.data.data.map(v => {
+            console.log(data)
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.BEGINNING_BALANCE =
@@ -775,7 +776,8 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            this.report_total = data.data.total
+            console.log(data)
+            this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''

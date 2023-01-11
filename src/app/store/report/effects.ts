@@ -42,8 +42,7 @@ export class ReportEffects {
     switchMap(([payload, settings]) => {
       return this.reportService.getReportWageringBalanceSummaryOverall(payload).pipe(
         map(res => {
-          res.total = res.data.total
-          res.data = res.data.data.map(v => {
+          res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
             v.CREDIT = typeof v.CREDIT !== 'object' ? v.CREDIT : 0
@@ -88,8 +87,7 @@ export class ReportEffects {
     switchMap(([payload, settings]) => {
       return this.reportService.getReportWageringDetailedReport(payload).pipe(
         map(res => {
-          res.total = res.data.total
-          res.data = res.data.data.map(v => {
+          res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
             v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
@@ -140,8 +138,7 @@ export class ReportEffects {
     switchMap(([payload, settings]) => {
       return this.reportService.getReportWageringBalanceSummaryAccount(payload).pipe(
         map(res => {
-          res.total = res.data.total
-          res.data = res.data.data.map(v => {
+          res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
             v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0

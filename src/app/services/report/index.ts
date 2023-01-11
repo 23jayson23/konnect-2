@@ -14,7 +14,7 @@ export class reportService {
     let date = new Date()
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
-    return this.http.getv2(`InternalReport/WagerinBalanceSummaryOverall`, {
+    return this.http.getv2(`InternalReport/WageringBalanceSummaryOverall`, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
