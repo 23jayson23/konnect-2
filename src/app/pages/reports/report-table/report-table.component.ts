@@ -1932,6 +1932,44 @@ export class ReportTableComponent implements OnInit {
       }
     }
   }
+  filterTableWageringDetailedReport() {
+    if (this.keyword !== '') {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        ignoreLocation: true,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        keys: this.filterBy.length > 0 ? this.filterBy : this.defFilterBy,
+      }
+
+      if (this.dateRange.length > 0) {
+        this.onChange(this.dateRange, this.wageringDetailedReport)
+      } else {
+        this.filtered_wageringDetailedReport = this.wageringDetailedReportData
+      }
+
+      const lists = this.filtered_wageringDetailedReport
+      const fuse = new Fuse(lists, options)
+      this.filteredTable = lists
+      this.filteredTable = this.keyword
+        ? fuse.search(this.keyword).map(item => {
+            return item.item
+          })
+        : lists
+
+      this.filtered_wageringDetailedReport = this.filteredTable
+    } else {
+      if (this.dateRange.length > 0) {
+        this.onChange(this.dateRange, this.wageringDetailedReportData)
+      } else {
+        this.getReportWageringDetailedReport()
+      }
+    }
+  }
   filterTableReportSettlement() {
     if (this.keyword !== '') {
       const options = {
