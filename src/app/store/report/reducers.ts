@@ -7,6 +7,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.RESET:
       return initialState //Always return the initial state
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL:
+    case act.REPORT_WAGERING_DETAILED_REPORT:
     case act.REPORT_SETTLEMENT:
     case act.REPORT_LIMIT_ACTIVITY:
     case act.REPORT_FEE_ACTIVITY:
@@ -32,6 +33,7 @@ export function reducer(state = initialState, action: act.Actions): object {
         loading: true,
       }
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_SUCCESSFUL:
+    case act.REPORT_WAGERING_DETAILED_REPORT_SUCCESSFUL:
     case act.REPORT_SETTLEMENT_SUCCESSFUL:
     case act.REPORT_LIMIT_ACTIVITY_SUCCESSFUL:
     case act.REPORT_FEE_ACTIVITY_SUCCESSFUL:
@@ -59,6 +61,7 @@ export function reducer(state = initialState, action: act.Actions): object {
         authorized: true,
       }
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_UNSUCCESSFUL:
+    case act.REPORT_WAGERING_DETAILED_REPORT_UNSUCCESSFUL:
     case act.REPORT_SETTLEMENT_UNSUCCESSFUL:
     case act.REPORT_LIMIT_ACTIVITY_UNSUCCESSFUL:
     case act.REPORT_FEE_ACTIVITY_UNSUCCESSFUL:
@@ -90,6 +93,7 @@ export function reducer(state = initialState, action: act.Actions): object {
 }
 
 export const getReportWageringBalanceSummaryOverall = (state: any) => state
+export const getReportWageringDetailedReport = (state: any) => state
 export const getReportSettlement = (state: any) => state
 export const getReportLimitActivity = (state: any) => state
 export const getReportPaymentActivity = (state: any) => state

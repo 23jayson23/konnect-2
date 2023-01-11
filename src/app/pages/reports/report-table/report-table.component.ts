@@ -55,8 +55,11 @@ export class ReportTableComponent implements OnInit {
   limitAdjustmentData: any = []
   patronCwaDetailsData: any = []
 
-  filtered_limitAdjustment: any = []
   filtered_wageringBalanceSummaryOverall: any = []
+  filtered_wageringDetailedReport: any = []
+
+  // to be removed
+  filtered_limitAdjustment: any = []
   filtered_payments: any = []
   filtered_limitActivity: any = []
   filtered_playerFees: any = []
@@ -268,8 +271,75 @@ export class ReportTableComponent implements OnInit {
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
-
   wageringBalanceSummaryOverallData = []
+
+  wageringDetailedReport = [
+    {
+      title: 'Account Number',
+      dataIndex: 'ACCOUNT_NUMBER',
+      sortFn: (a, b) => a.ACCOUNT_NUMBER.localCompare(b.ACCOUNT_NUMBER),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+      sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
+    },
+    {
+      title: 'Beginnning Balance',
+      dataIndex: 'BEGINNING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
+      class: 'text-right',
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_TIMESTAMP',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_TIMESTAMP).getTime() - new Date(b.TRANSACTION_TIMESTAMP).getTime(),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'PAYMENT_METHOD',
+      sortFn: (a, b) => a.PAYMENT_METHOD.localeCompare(b.PAYMENT_METHOD),
+    },
+    {
+      title: 'Gaming Area',
+      dataIndex: 'GAMING_AREA',
+      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
+    },
+    {
+      title: 'Initiated By',
+      dataIndex: 'INITIATED_BY',
+      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.INITIATED_BY),
+    },
+    {
+      title: 'Total Credit',
+      dataIndex: 'TOTAL_CREDIT',
+      className: 'amount',
+      sortFn: (a, b) => a.TOTAL_CREDIT - b.TOTAL_CREDIT,
+      class: 'text-right',
+    },
+    {
+      title: 'Total Debit',
+      dataIndex: 'TOTAL_DEBIT',
+      className: 'amount',
+      sortFn: (a, b) => a.TOTAL_DEBIT - b.TOTAL_DEBIT,
+      class: 'text-right',
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'ENDING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
+      class: 'text-right',
+    },
+  ]
+  wageringDetailedReportData = []
 
   reportSettlement = [
     {
@@ -1589,8 +1659,8 @@ export class ReportTableComponent implements OnInit {
       this.getReportWageringBalanceSummaryOverall()
       this.report_fields = this.wageringBalanceSummaryOverall
     } else if (tab === '2') {
-      // this.getReportLimitActivity()
-      this.report_fields = this.limitActivity
+      this.getReportWageringDetailedReport()
+      this.report_fields = this.wageringDetailedReport
     } else if (tab === '3') {
       this.getReportPaymentActivity('All')
       this.report_fields = this.payments
@@ -1762,6 +1832,33 @@ export class ReportTableComponent implements OnInit {
           this.wageringBalanceSummaryOverallData = dataList.data
           this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
           this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportWageringDetailedReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWageringDetailedReport({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe(state => {
+      const dataList = state.ReportWageringDetailedReport
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.wageringDetailedReportData = dataList.data
+          this.filtered_wageringDetailedReport = this.wageringDetailedReportData
+          this.filtered_wageringDetailedReport.sort((a, b) => {
             return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
               ? -1
@@ -2400,8 +2497,13 @@ export class ReportTableComponent implements OnInit {
             this.JsonTable = data.data.data.map(v => {
               // if data retrieved is object, return to 0
               v.BEGINNING_BALANCE =
-                typeof v.BEGINNING_BALANCE === 'number' ? v.BEGINNING_BALANCE : 0
-              v.ENDING_BALANCE = typeof v.ENDING_BALANCE === 'number' ? v.ENDING_BALANCE : 0
+                typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+              v.CREDIT = typeof v.CREDIT !== 'object' ? v.CREDIT : 0
+              v.DEBIT = typeof v.DEBIT !== 'object' ? v.DEBIT : 0
+              v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+              v.SOURCE_OF_BALANCE =
+                typeof v.SOURCE_OF_BALANCE !== 'object' ? v.SOURCE_OF_BALANCE : ''
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
               v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
               v.CREDIT = this.misc.transformCurrency(v.CREDIT)
@@ -2430,18 +2532,61 @@ export class ReportTableComponent implements OnInit {
           },
         )
     } else if (this.tabSelected === '2') {
-      this.downloading = false
-      this.JsonFields = this.limitActivity.map(a => {
-        return a.title
-      })
-      this.filtered_limitActivity.forEach(element => {
-        this.JsonData += this.limitActivity.map(a => {
-          return element[a.dataIndex] ? element[a.dataIndex] : ','
+      this.report
+        .getReportWageringDetailedReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
         })
-        this.JsonData += '\n'
-      })
-      this.JsonTable = this.filtered_limitActivity
-      this.printCSV(title, pdf)
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.data.total
+            this.JsonTable = data.data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+              v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
+              v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
+              v.BEGINNING_BALANCE =
+                typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+              v.TRANSACTION_TIMESTAMP =
+                typeof v.TRANSACTION_TIMESTAMP !== 'object' ? v.TRANSACTION_TIMESTAMP : ''
+              v.PAYMENT_METHOD = typeof v.PAYMENT_METHOD !== 'object' ? v.PAYMENT_METHOD : ''
+              v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
+              v.INITIATED_BY = typeof v.INITIATED_BY !== 'object' ? v.INITIATED_BY : ''
+              v.TOTAL_CREDIT = typeof v.TOTAL_CREDIT !== 'object' ? v.TOTAL_CREDIT : 0
+              v.TOTAL_DEBIT = typeof v.TOTAL_DEBIT !== 'object' ? v.TOTAL_DEBIT : 0
+              v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+
+              v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
+              v.TOTAL_CREDIT = this.misc.transformCurrency(v.TOTAL_CREDIT)
+              v.TOTAL_DEBIT = this.misc.transformCurrency(v.TOTAL_DEBIT)
+              v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
+              v.TRANSACTION_TIMESTAMP = moment(v.TRANSACTION_TIMESTAMP).format(
+                'YYYY-MM-DD hh:mm:ss A',
+              )
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.wageringDetailedReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.wageringDetailedReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else if (this.tabSelected === '4') {
       this.report
         .getReportFeeActivity({

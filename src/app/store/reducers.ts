@@ -90,6 +90,10 @@ export const getReportWageringBalanceSummaryOverall = createSelector(
   getReportState,
   fromReport.getReportWageringBalanceSummaryOverall,
 )
+export const getReportWageringDetailedReport = createSelector(
+  getReportState,
+  fromReport.getReportWageringDetailedReport,
+)
 export const getReportSettlement = createSelector(getReportState, fromReport.getReportSettlement)
 export const getReportLimitActivity = createSelector(
   getReportState,

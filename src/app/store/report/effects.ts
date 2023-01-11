@@ -17,6 +17,7 @@ import { MiscFunctions } from 'src/app/misc'
 @Injectable()
 export class ReportEffects {
   reportWageringBalanceSummaryOverall: [] = []
+  reportWageringDetailedReport: [] = []
   reportSettlement: [] = []
   reportLimitActivity: [] = []
   reportFeeActivity: [] = []
@@ -53,8 +54,12 @@ export class ReportEffects {
           res.total = res.data.total
           res.data = res.data.data.map(v => {
             // if data retrieved is object, return to 0
-            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE === 'number' ? v.BEGINNING_BALANCE : 0
-            v.ENDING_BALANCE = typeof v.ENDING_BALANCE === 'number' ? v.ENDING_BALANCE : 0
+            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+            v.CREDIT = typeof v.CREDIT !== 'object' ? v.CREDIT : 0
+            v.DEBIT = typeof v.DEBIT !== 'object' ? v.DEBIT : 0
+            v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+            v.SOURCE_OF_BALANCE = typeof v.SOURCE_OF_BALANCE !== 'object' ? v.SOURCE_OF_BALANCE : ''
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
             v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
@@ -78,6 +83,58 @@ export class ReportEffects {
           return new act.ReportWageringBalanceSummaryOverallSuccess(
             this.reportWageringBalanceSummaryOverall,
           )
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportWageringDetailedReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAGERING_DETAILED_REPORT),
+    map((action: act.ReportWageringDetailedReport) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportWageringDetailedReport(payload).pipe(
+        map(res => {
+          res.total = res.data.total
+          res.data = res.data.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+            v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
+            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+            v.TRANSACTION_TIMESTAMP =
+              typeof v.TRANSACTION_TIMESTAMP !== 'object' ? v.TRANSACTION_TIMESTAMP : ''
+            v.PAYMENT_METHOD = typeof v.PAYMENT_METHOD !== 'object' ? v.PAYMENT_METHOD : ''
+            v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
+            v.INITIATED_BY = typeof v.INITIATED_BY !== 'object' ? v.INITIATED_BY : ''
+            v.TOTAL_CREDIT = typeof v.TOTAL_CREDIT !== 'object' ? v.TOTAL_CREDIT : 0
+            v.TOTAL_DEBIT = typeof v.TOTAL_DEBIT !== 'object' ? v.TOTAL_DEBIT : 0
+            v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+
+            v.TRANSACTION_TIMESTAMP = moment(v.TRANSACTION_TIMESTAMP).format(
+              'YYYY-MM-DD hh:mm:ss A',
+            )
+            v.TOTAL_CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
+            v.TOTAL_DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
+            v.BEGINNING_BALANCE = this.currencyPipe.transform(
+              v.BEGINNING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.ENDING_BALANCE = this.currencyPipe.transform(
+              v.ENDING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportWageringDetailedReport = []
+          this.reportWageringDetailedReport['ReportWageringDetailedReport'] = res
+          return new act.ReportWageringDetailedReportSuccess(this.reportWageringDetailedReport)
         }),
       )
     }),
