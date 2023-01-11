@@ -40,4 +40,10 @@ export class reportService {
       },
     })
   }
+  returnCheck(data?): Observable<any> {
+    return this.http.postv2(`Dashboard/cancel/pending/payment`, data)
+  }
+  processCheck(id, data?): Observable<any> {
+    return this.http.postv2(`Dashboard/PostPendingCheckPayment/${id}`, data)
+  }
 }

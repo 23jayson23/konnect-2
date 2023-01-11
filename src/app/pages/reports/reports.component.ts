@@ -1,6 +1,5 @@
 import { Router } from '@angular/router'
 import { reportService } from 'src/app/services/report'
-import { getReportFeeActivity } from './../../store/report/reducers'
 import { Permission } from 'src/app/services/permission/index'
 import { Component, OnInit } from '@angular/core'
 import { select, Store } from '@ngrx/store'
