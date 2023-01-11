@@ -57,6 +57,7 @@ export class ReportTableComponent implements OnInit {
   filtered_wageringBalanceSummaryOverall: any = []
   filtered_wageringDetailedReport: any = []
   filtered_wageringBalanceSummaryAccount: any = []
+  filtered_playerAccountSummary: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -151,8 +152,6 @@ export class ReportTableComponent implements OnInit {
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
-  wageringBalanceSummaryOverallData = []
-
   wageringDetailedReport = [
     {
       title: 'Account Number',
@@ -219,8 +218,6 @@ export class ReportTableComponent implements OnInit {
       class: 'text-right',
     },
   ]
-  wageringDetailedReportData = []
-
   wageringBalanceSummaryAccount = [
     {
       title: 'Account Number',
@@ -260,7 +257,41 @@ export class ReportTableComponent implements OnInit {
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
+  playerAccountSummary = [
+    {
+      title: 'Account Number',
+      dataIndex: 'ACCOUNT_NUMBER',
+      sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
+    },
+    {
+      title: 'Beginning Balance',
+      dataIndex: 'BEGINNING_BALANCE',
+      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'ENDING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
+      class: 'text-right',
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+    {
+      title: 'Funding Source',
+      dataIndex: 'FUNDING_SOURCE',
+      sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
+    },
+  ]
+
+  wageringBalanceSummaryOverallData = []
+  wageringDetailedReportData = []
   wageringBalanceSummaryAccountData = []
+  playerAccountSummaryData = []
 
   today = new Date()
   yesterday = new Date()
@@ -275,9 +306,6 @@ export class ReportTableComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.changeTab(params.id)
     })
-    if (this.tabSelected == '10' || this.tabSelected == '11') {
-      this.dateRange = [this.today, this.today]
-    }
     this.getVersion()
   }
 
@@ -311,6 +339,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '3') {
       this.getReportWageringBalanceSummaryAccount()
       this.report_fields = this.wageringBalanceSummaryAccount
+    } else if (tab === '4') {
+      this.getReportPlayerAccountSummary()
+      this.report_fields = this.playerAccountSummary
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -452,6 +483,33 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  getReportPlayerAccountSummary() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportPlayerAccountSummary({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe(state => {
+      const dataList = state.ReportPlayerAccountSummary
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.playerAccountSummaryData = dataList.data
+          this.filtered_playerAccountSummary = this.playerAccountSummaryData
+          this.filtered_playerAccountSummary.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
 
   replaceTable(data) {
     if (this.tabSelected === '1') {
@@ -497,10 +555,11 @@ export class ReportTableComponent implements OnInit {
     let date_format = 'YYYY-MM-DD'
     let field = 'datecreated'
 
-    if (this.tabSelected == '1') {
-      field = 'TRANSACTION_CREATE_DATE'
-    } else if (this.tabSelected == '4' || this.tabSelected == '5' || this.tabSelected == '6')
-      field = 'Date'
+    if (this.tabSelected == '2') {
+      field = 'TRANSACTION_TIMESTAMP'
+    } else {
+      field = 'TRANSACTION_DATE'
+    }
 
     const start = moment(date[0]).format(date_format)
     const end = moment(date[1]).format(date_format)
@@ -694,6 +753,51 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.wageringBalanceSummaryAccount.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '4') {
+      this.report
+        .getReportPlayerAccountSummary({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+              v.BEGINNING_BALANCE =
+                typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+              v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+              v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+              v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
+              v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.playerAccountSummary.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.playerAccountSummary.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

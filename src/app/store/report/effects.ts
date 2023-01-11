@@ -19,6 +19,7 @@ export class ReportEffects {
   reportWageringBalanceSummaryOverall: [] = []
   reportWageringDetailedReport: [] = []
   reportWageringBalanceSummaryAccount: [] = []
+  reportPlayerAccountSummary: [] = []
 
   constructor(
     private actions: Actions,
@@ -171,6 +172,46 @@ export class ReportEffects {
           return new act.ReportWageringBalanceSummaryAccountSuccess(
             this.reportWageringBalanceSummaryAccount,
           )
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportPlayerAccountSummary: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_PLAYER_ACCOUNT_SUMMARY),
+    map((action: act.ReportPlayerAccountSummary) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportPlayerAccountSummary(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+            v.BEGINNING_BALANCE = typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
+            v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
+            v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.BEGINNING_BALANCE = this.currencyPipe.transform(
+              v.BEGINNING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.ENDING_BALANCE = this.currencyPipe.transform(
+              v.ENDING_BALANCE,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportPlayerAccountSummary = []
+          this.reportPlayerAccountSummary['ReportPlayerAccountSummary'] = res
+          return new act.ReportPlayerAccountSummarySuccess(this.reportPlayerAccountSummary)
         }),
       )
     }),

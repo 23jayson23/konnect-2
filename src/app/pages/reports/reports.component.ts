@@ -38,43 +38,48 @@ export class ReportsComponent implements OnInit {
       code: '',
     },
     {
-      name: 'Patron / Player Account Summary & Details Reports',
+      name: 'Patron / Player Account Summary Report',
       key: '4',
       code: '',
     },
     {
-      name: 'Liability Report',
+      name: 'Patron / Player Account Detailed Report',
       key: '5',
       code: '',
     },
     {
-      name: 'Cashier Summary and Detail Reports',
+      name: 'Liability Report',
       key: '6',
       code: '',
     },
     {
-      name: 'System Alteration Report/Log',
+      name: 'Cashier Summary and Detail Reports',
       key: '7',
       code: '',
     },
     {
-      name: 'Wagering Account Transfer Detail Report (Gaming Area)',
+      name: 'System Alteration Report/Log',
       key: '8',
       code: '',
     },
     {
-      name: 'Wagering Account Transfer Summary Report (Gaming Area)',
+      name: 'Wagering Account Transfer Detail Report (Gaming Area)',
       key: '9',
       code: '',
     },
     {
-      name: 'Wagering Account Transfer Summary Report (Overall)',
+      name: 'Wagering Account Transfer Summary Report (Gaming Area)',
       key: '10',
       code: '',
     },
     {
-      name: 'User Access Logs',
+      name: 'Wagering Account Transfer Summary Report (Overall)',
       key: '11',
+      code: '',
+    },
+    {
+      name: 'User Access Logs',
+      key: '12',
       code: '',
     },
   ]
