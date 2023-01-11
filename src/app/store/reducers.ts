@@ -94,50 +94,6 @@ export const getReportWageringDetailedReport = createSelector(
   getReportState,
   fromReport.getReportWageringDetailedReport,
 )
-export const getReportSettlement = createSelector(getReportState, fromReport.getReportSettlement)
-export const getReportLimitActivity = createSelector(
-  getReportState,
-  fromReport.getReportLimitActivity,
-)
-export const getReportPaymentActivity = createSelector(
-  getReportState,
-  fromReport.getReportPaymentActivity,
-)
-export const getReportFeeActivity = createSelector(getReportState, fromReport.getReportFeeActivity)
-export const getReportScoringFee = createSelector(getReportState, fromReport.getReportScoringFee)
-export const getReportProgramFee = createSelector(getReportState, fromReport.getReportProgramFee)
-export const getReportCWAEnableDisable = createSelector(
-  getReportState,
-  fromReport.getReportCWAEnableDisable,
-)
-export const getReportLimitAdjustment = createSelector(
-  getReportState,
-  fromReport.getReportLimitAdjustment,
-)
-export const getReportFee = createSelector(getReportState, fromReport.getReportFee)
-export const getReportMTSummary = createSelector(getReportState, fromReport.getReportMTSummary)
-export const getUnderwritingReport = createSelector(
-  getReportState,
-  fromReport.getUnderwritingReport,
-)
-export const getReportCwaDetail = createSelector(getReportState, fromReport.getReportCwaDetail)
-export const getReportCwaAdjustment = createSelector(
-  getReportState,
-  fromReport.getReportCwaAdjustment,
-)
-export const getReportPatronCwaDetails = createSelector(
-  getReportState,
-  fromReport.getReportPatronCwaDetails,
-)
-export const getProgManagementFeesReport = createSelector(
-  getReportState,
-  fromReport.getProgManagementFeesReport,
-)
-export const getReportHistory = createSelector(getReportState, fromReport.getReportHistory)
-export const getActivitySummary = createSelector(getReportState, fromReport.getActivitySummary)
-export const getPatronLiability = createSelector(getReportState, fromReport.getPatronLiability)
-export const getReportGGR = createSelector(getReportState, fromReport.getReportGGR)
-export const getReportPSR = createSelector(getReportState, fromReport.getReportPSR)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,
