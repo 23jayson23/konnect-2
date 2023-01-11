@@ -59,7 +59,7 @@ export class DashboardTableComponent implements OnInit {
   downloading: boolean = false
   activeTab = 'report'
   dateRange: any = [Date, Date]
-  filtered_playerActivity: any = []
+  filtered_wageringBalanceSummaryOverall: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -112,57 +112,43 @@ export class DashboardTableComponent implements OnInit {
     'PLAYER CARD',
   ]
 
-  playerActivity = [
+  wageringBalanceSummaryOverall = [
     {
-      title: 'Property ID',
-      dataIndex: 'property_id',
-      sortFn: (a, b) => a.property_id - b.property_id,
+      title: 'Beginning Balance',
+      dataIndex: 'BEGINNING_BALANCE',
+      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
     },
     {
-      title: 'Property Name',
-      dataIndex: 'PropertyName',
-      sortFn: (a, b) => a.propertyname.localeCompare(b.propertyname),
-    },
-    {
-      title: 'Player Card Number',
-      dataIndex: 'player_card_number',
-      sortFn: (a, b) => a.player_card_number.localeCompare(b.player_card_number),
-    },
-    {
-      title: 'First Name',
-      dataIndex: 'FirstName',
-      sortFn: (a, b) => a.firstname.localeCompare(b.firstname),
-    },
-    {
-      title: 'Last Name',
-      dataIndex: 'LastName',
-      sortFn: (a, b) => a.lastname.localeCompare(b.lastname),
-    },
-    {
-      title: 'Type',
-      dataIndex: 'TRANSACTION_TYPE_CODE',
-      sortFn: (a, b) => a.kind.localeCompare(b.kind),
-    },
-    {
-      title: 'Amount',
-      dataIndex: 'TRANSACTION_AMOUNT',
+      title: 'Credit',
+      dataIndex: 'CREDIT',
       className: 'amount',
       sortFn: (a, b) => a.amount - b.amount,
       class: 'text-right',
     },
     {
-      title: 'Date Transaction',
-      dataIndex: 'TRANSACTION_CREATE_DATE',
-      sortFn: (a, b) =>
-        new Date(a.TRANSACTION_CREATE_DATE).getTime() -
-        new Date(b.TRANSACTION_CREATE_DATE).getTime(),
+      title: 'Debit',
+      dataIndex: 'DEBIT',
+      className: 'amount',
+      sortFn: (a, b) => a.amount - b.amount,
+      class: 'text-right',
     },
     {
-      title: 'Status',
-      dataIndex: 'status',
-      className: 'status',
-      sortFn: (a, b) => a.status - b.status,
+      title: 'Ending Balance',
+      dataIndex: 'ENDING_BALANCE',
+      className: 'amount',
+      sortFn: (a, b) => a.amount - b.amount,
       class: 'text-right',
+    },
+    {
+      title: 'Source of Balance',
+      dataIndex: 'SOURCE_OF_BALANCE',
+      sortFn: (a, b) => a.kind.localeCompare(b.kind),
+    },
+    {
+      title: 'Date Created',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
 
@@ -179,7 +165,7 @@ export class DashboardTableComponent implements OnInit {
     },
   ]
   filtered_transactionStatus = []
-  playerActivityData = []
+  wageringBalanceSummaryOverallData = []
 
   psrData = []
   today = new Date()
@@ -246,7 +232,7 @@ export class DashboardTableComponent implements OnInit {
     if (tab === '1') {
       console.log(this.tabSelected)
       // this.getReportWageringBalanceSummaryOverall()
-      // this.report_fields = this.playerActivity
+      // this.report_fields = this.wageringBalanceSummaryOverall
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -317,14 +303,14 @@ export class DashboardTableComponent implements OnInit {
       }),
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
-      const dataList = state.ReportPlayerActivity
+      const dataList = state.ReportWageringBalanceSummaryOverall
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
           this.pageTotal = dataList.total
-          this.playerActivityData = dataList.data
-          this.filtered_playerActivity = this.playerActivityData
-          this.filtered_playerActivity.sort((a, b) => {
+          this.wageringBalanceSummaryOverallData = dataList.data
+          this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
+          this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
             return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
               ? -1
@@ -334,7 +320,7 @@ export class DashboardTableComponent implements OnInit {
       }, 250)
     })
   }
-  filterTablePlayerActivity() {
+  filterTableWageringBalanceSummaryOverall() {
     if (this.keyword !== '') {
       const options = {
         tokenize: true,
@@ -349,12 +335,12 @@ export class DashboardTableComponent implements OnInit {
       }
 
       if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.playerActivityData)
+        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
       } else {
-        this.filtered_playerActivity = this.playerActivityData
+        this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
       }
 
-      const lists = this.filtered_playerActivity
+      const lists = this.filtered_wageringBalanceSummaryOverall
       const fuse = new Fuse(lists, options)
       this.filteredTable = lists
       this.filteredTable = this.keyword
@@ -363,10 +349,10 @@ export class DashboardTableComponent implements OnInit {
           })
         : lists
 
-      this.filtered_playerActivity = this.filteredTable
+      this.filtered_wageringBalanceSummaryOverall = this.filteredTable
     } else {
       if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.playerActivityData)
+        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
       } else {
         this.getReportWageringBalanceSummaryOverall()
       }
@@ -375,7 +361,7 @@ export class DashboardTableComponent implements OnInit {
 
   replaceTable(data) {
     if (this.tabSelected === '1') {
-      this.filtered_playerActivity = data
+      this.filtered_wageringBalanceSummaryOverall = data
     }
   }
 
@@ -501,11 +487,11 @@ export class DashboardTableComponent implements OnInit {
             this.loadingJson = false
             this.downloading = false
 
-            this.JsonFields = this.playerActivity.map(a => {
+            this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.playerActivity.map(a => {
+              this.JsonData += this.wageringBalanceSummaryOverall.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

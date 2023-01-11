@@ -1894,7 +1894,7 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
-  filterTablePlayerActivity() {
+  filterTableWageringBalanceSummaryOverall() {
     if (this.keyword !== '') {
       const options = {
         tokenize: true,
