@@ -60,6 +60,7 @@ export class ReportTableComponent implements OnInit {
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
   filtered_WATDetail: any = []
+  filtered_WATSummaryGaming: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -352,6 +353,31 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.CASHIER.localeCompare(b.CASHIER),
     },
   ]
+  WATSummaryGaming = [
+    {
+      title: 'Gaming Area',
+      dataIndex: 'GAMING_AREA',
+      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
+    },
+    {
+      title: 'WAT In Amount',
+      dataIndex: 'WAT_IN',
+      className: 'amount',
+      sortFn: (a, b) => a.WAT_IN - b.WAT_IN,
+    },
+    {
+      title: 'WAT Out Amount',
+      dataIndex: 'WAT_OUT',
+      className: 'amount',
+      sortFn: (a, b) => a.WAT_OUT - b.WAT_OUT,
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
@@ -359,6 +385,7 @@ export class ReportTableComponent implements OnInit {
   playerAccountSummaryData = []
   playerAccountDetailedData = []
   WATDetailData = []
+  WATSummaryGamingData = []
 
   today = new Date()
   yesterday = new Date()
@@ -415,6 +442,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '9') {
       this.getReportWATDetail()
       this.report_fields = this.WATDetail
+    } else if (tab === '10') {
+      this.getReportWATSummaryGaming()
+      this.report_fields = this.WATSummaryGaming
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -628,6 +658,33 @@ export class ReportTableComponent implements OnInit {
           this.WATDetailData = dataList.data
           this.filtered_WATDetail = this.WATDetailData
           this.filtered_WATDetail.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportWATSummaryGaming() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWATSummaryGaming({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe(state => {
+      const dataList = state.ReportWATSummaryGaming
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.WATSummaryGamingData = dataList.data
+          this.filtered_WATSummaryGaming = this.WATSummaryGamingData
+          this.filtered_WATSummaryGaming.sort((a, b) => {
             return new Date(`${a.TRANSACTION_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_DATE}`).getTime()
               ? -1
@@ -1023,6 +1080,50 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.WATDetail.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '10') {
+      this.report
+        .getReportWATSummaryGaming({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            console.log(data)
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
+              v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
+              v.WAT_OUT = typeof v.WAT_OUT !== 'object' ? v.WAT_OUT : 0
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+              v.WAT_IN = this.misc.transformCurrency(v.WAT_IN)
+              v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.WATSummaryGaming.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.WATSummaryGaming.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

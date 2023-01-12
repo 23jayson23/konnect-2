@@ -67,11 +67,11 @@ export class ReportsComponent implements OnInit {
       key: '9',
       code: '',
     },
-    // {
-    //   name: 'Wagering Account Transfer Summary Report (Gaming Area)',
-    //   key: '10',
-    //   code: '',
-    // },
+    {
+      name: 'Wagering Account Transfer Summary Report (Gaming Area)',
+      key: '10',
+      code: '',
+    },
     // {
     //   name: 'Wagering Account Transfer Summary Report (Overall)',
     //   key: '11',

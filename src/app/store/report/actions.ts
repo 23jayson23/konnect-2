@@ -33,6 +33,10 @@ export const REPORT_WAT_DETAIL = 'Get ReportWATDetail'
 export const REPORT_WAT_DETAIL_SUCCESSFUL = 'Get ReportWATDetail Successful'
 export const REPORT_WAT_DETAIL_UNSUCCESSFUL = 'Get ReportWATDetail Unsuccessful'
 
+export const REPORT_WAT_SUMMARY_GAMING = 'Get ReportWATSummaryGaming'
+export const REPORT_WAT_SUMMARY_GAMING_SUCCESSFUL = 'Get ReportWATSummaryGaming Successful'
+export const REPORT_WAT_SUMMARY_GAMING_UNSUCCESSFUL = 'Get ReportWATSummaryGaming Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* wagering balance summary overall report */
@@ -119,6 +123,20 @@ export class ReportWATDetailUnSuccess implements Action {
   constructor() {}
 }
 
+/* wat summary gaming report */
+export class ReportWATSummaryGaming implements Action {
+  readonly type = REPORT_WAT_SUMMARY_GAMING
+  constructor(public payload: any) {}
+}
+export class ReportWATSummaryGamingSuccess implements Action {
+  readonly type = REPORT_WAT_SUMMARY_GAMING_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportWATSummaryGamingUnSuccess implements Action {
+  readonly type = REPORT_WAT_SUMMARY_GAMING_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -143,4 +161,7 @@ export type Actions =
   | ReportWATDetail
   | ReportWATDetailSuccess
   | ReportWATDetailUnSuccess
+  | ReportWATSummaryGaming
+  | ReportWATSummaryGamingSuccess
+  | ReportWATSummaryGamingUnSuccess
   | Reset
