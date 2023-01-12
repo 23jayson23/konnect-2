@@ -106,6 +106,7 @@ export const getReportPlayerAccountDetailed = createSelector(
   getReportState,
   fromReport.getReportPlayerAccountDetailed,
 )
+export const getReportWATDetail = createSelector(getReportState, fromReport.getReportWATDetail)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,

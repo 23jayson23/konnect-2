@@ -59,6 +59,7 @@ export class ReportTableComponent implements OnInit {
   filtered_wageringBalanceSummaryAccount: any = []
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
+  filtered_WATDetail: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -317,12 +318,47 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
+  WATDetail = [
+    {
+      title: 'Gaming Area',
+      dataIndex: 'GAMING_AREA',
+      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+    {
+      title: 'Account Number',
+      dataIndex: 'ACCOUNT_NUMBER',
+      sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'TRANSACTION_TYPE',
+      sortFn: (a, b) => a.TRANSACTION_TYPE.localeCompare(b.TRANSACTION_TYPE),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'AMOUNT',
+      className: 'amount',
+      sortFn: (a, b) => a.AMOUNT - b.AMOUNT,
+    },
+    {
+      title: 'Cashier',
+      dataIndex: 'CASHIER',
+      sortFn: (a, b) => a.CASHIER.localeCompare(b.CASHIER),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
   wageringBalanceSummaryAccountData = []
   playerAccountSummaryData = []
   playerAccountDetailedData = []
+  WATDetailData = []
 
   today = new Date()
   yesterday = new Date()
@@ -376,6 +412,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '5') {
       this.getReportPlayerAccountDetailed()
       this.report_fields = this.playerAccountDetailed
+    } else if (tab === '9') {
+      this.getReportWATDetail()
+      this.report_fields = this.WATDetail
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -571,6 +610,33 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  getReportWATDetail() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWATDetail({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWATDetail)).subscribe(state => {
+      const dataList = state.ReportWATDetail
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.WATDetailData = dataList.data
+          this.filtered_WATDetail = this.WATDetailData
+          this.filtered_WATDetail.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
 
   replaceTable(data) {
     if (this.tabSelected === '1') {
@@ -579,6 +645,12 @@ export class ReportTableComponent implements OnInit {
       this.filtered_wageringDetailedReport = data
     } else if (this.tabSelected === '3') {
       this.filtered_wageringBalanceSummaryAccount = data
+    } else if (this.tabSelected === '4') {
+      this.filtered_playerAccountSummary = data
+    } else if (this.tabSelected === '5') {
+      this.filtered_playerAccountDetailed = data
+    } else if (this.tabSelected === '6') {
+      this.filtered_WATDetail = data
     }
   }
 
@@ -906,6 +978,51 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.playerAccountDetailed.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '9') {
+      this.report
+        .getReportWATDetail({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            console.log(data)
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
+              v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+              v.AMOUNT = typeof v.AMOUNT !== 'object' ? v.AMOUNT : 0
+              v.TRANSACTION_TYPE = typeof v.TRANSACTION_TYPE !== 'object' ? v.TRANSACTION_TYPE : ''
+              v.CASHIER = typeof v.CASHIER !== 'object' ? v.CASHIER : ''
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+              v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.WATDetail.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.WATDetail.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
