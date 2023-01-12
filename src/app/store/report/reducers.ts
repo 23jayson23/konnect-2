@@ -15,6 +15,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_DETAIL:
     case act.REPORT_WAT_SUMMARY_GAMING:
     case act.REPORT_WAT_SUMMARY_OVERALL:
+    case act.REPORT_USER_ACCESS_LOGS:
       return {
         ...state,
         loading: true,
@@ -28,6 +29,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_DETAIL_SUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_GAMING_SUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_OVERALL_SUCCESSFUL:
+    case act.REPORT_USER_ACCESS_LOGS_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -43,6 +45,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_DETAIL_UNSUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_GAMING_UNSUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_OVERALL_UNSUCCESSFUL:
+    case act.REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -62,3 +65,4 @@ export const getReportCSD = (state: any) => state
 export const getReportWATDetail = (state: any) => state
 export const getReportWATSummaryGaming = (state: any) => state
 export const getReportWATSummaryOverall = (state: any) => state
+export const getReportUserAccessLogs = (state: any) => state

@@ -59,10 +59,11 @@ export class ReportTableComponent implements OnInit {
   filtered_wageringBalanceSummaryAccount: any = []
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
+  filtered_CSD: any = []
   filtered_WATDetail: any = []
   filtered_WATSummaryGaming: any = []
   filtered_WATSummaryOverall: any = []
-  filtered_CSD: any = []
+  filtered_UserAccessLogs: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -434,6 +435,54 @@ export class ReportTableComponent implements OnInit {
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
+  UserAccessLogs = [
+    {
+      title: 'Employee Name',
+      dataIndex: 'name',
+      sortFn: (a, b) => a.name.localeCompare(b.name),
+    },
+    {
+      title: 'Title/Position',
+      dataIndex: 'employeeTitle',
+      sortFn: (a, b) => a.employeeTitle.localeCompare(b.employeeTitle),
+    },
+    {
+      title: 'Date Created',
+      dataIndex: 'acctCreationDateTime',
+      sortFn: (a, b) =>
+        new Date(a.acctCreationDateTime).getTime() - new Date(b.acctCreationDateTime).getTime(),
+    },
+    {
+      title: 'Last Login Date',
+      dataIndex: 'lastLoginDateTime',
+      sortFn: (a, b) =>
+        new Date(a.lastLoginDateTime).getTime() - new Date(b.lastLoginDateTime).getTime(),
+    },
+    {
+      title: 'Last Password Change Date',
+      dataIndex: 'lastPasswordChangeDateTime',
+      sortFn: (a, b) =>
+        new Date(a.lastPasswordChangeDateTime).getTime() -
+        new Date(b.lastPasswordChangeDateTime).getTime(),
+    },
+    {
+      title: 'Account Disabled/Deactivated Date',
+      dataIndex: 'accountStatusChangeDate',
+      sortFn: (a, b) =>
+        new Date(a.accountStatusChangeDate).getTime() -
+        new Date(b.accountStatusChangeDate).getTime(),
+    },
+    {
+      title: 'Access Status',
+      dataIndex: 'accountStatus',
+      sortFn: (a, b) => a.accountStatus.localeCompare(b.accountStatus),
+    },
+    {
+      title: 'Group',
+      dataIndex: 'userGroup',
+      sortFn: (a, b) => a.userGroup.localeCompare(b.userGroup),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
@@ -444,6 +493,7 @@ export class ReportTableComponent implements OnInit {
   WATDetailData = []
   WATSummaryGamingData = []
   WATSummaryOverallData = []
+  UserAccessLogsData = []
 
   today = new Date()
   yesterday = new Date()
@@ -509,6 +559,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '11') {
       this.getReportWATSummaryOverall()
       this.report_fields = this.WATSummaryOverall
+    } else if (tab === '12') {
+      this.getReportUserAccessLogs()
+      this.report_fields = this.UserAccessLogs
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -812,6 +865,33 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  getReportUserAccessLogs() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportUserAccessLogs({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe(state => {
+      const dataList = state.ReportUserAccessLogs
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.UserAccessLogsData = dataList.data
+          this.filtered_UserAccessLogs = this.UserAccessLogsData
+          this.filtered_UserAccessLogs.sort((a, b) => {
+            return new Date(`${a.acctCreationDateTime}`).getTime() >
+              new Date(`${b.acctCreationDateTime}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
 
   replaceTable(data) {
     if (this.tabSelected === '1') {
@@ -1035,7 +1115,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1084,7 +1163,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1130,7 +1208,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1175,10 +1252,8 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
-              console.log(v)
               // if data retrieved is object, return to 0
               v.employeeId = typeof v.employeeId !== 'object' ? v.employeeId : ''
               v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
@@ -1222,7 +1297,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1267,7 +1341,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1311,7 +1384,6 @@ export class ReportTableComponent implements OnInit {
         })
         .subscribe(
           async (data: any) => {
-            console.log(data)
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
@@ -1323,6 +1395,69 @@ export class ReportTableComponent implements OnInit {
               v.WAT_IN = this.misc.transformCurrency(v.WAT_IN)
               v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
               v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.WATSummaryOverall.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.WATSummaryOverall.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '12') {
+      this.report
+        .getReportUserAccessLogs({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.employeeTitle = typeof v.employeeTitle !== 'object' ? v.employeeTitle : ''
+              v.acctCreationDateTime =
+                typeof v.acctCreationDateTime !== 'object' ? v.acctCreationDateTime : ''
+              v.lastLoginDateTime =
+                typeof v.lastLoginDateTime !== 'object' ? v.lastLoginDateTime : ''
+              v.lastPasswordChangeDateTime =
+                typeof v.lastPasswordChangeDateTime !== 'object' ? v.lastPasswordChangeDateTime : ''
+              v.accountStatusChangeDate =
+                typeof v.accountStatusChangeDate !== 'object' ? v.accountStatusChangeDate : ''
+              v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+              v.userGroup = typeof v.userGroup !== 'object' ? v.userGroup : ''
+
+              v.name = `${v.firstName} ${v.lastName}`
+              v.accountStatus = v.accountStatus == 'A' ? 'Active' : 'Deactivated'
+              v.acctCreationDateTime = v.acctCreationDateTime
+                ? moment(v.acctCreationDateTime).format('YYYY-MM-DD hh:mm:ss A')
+                : ''
+              v.lastLoginDateTime = v.lastLoginDateTime
+                ? moment(v.lastLoginDateTime).format('YYYY-MM-DD hh:mm:ss A')
+                : ''
+              v.lastPasswordChangeDateTime = v.lastPasswordChangeDateTime
+                ? moment(v.lastPasswordChangeDateTime).format('YYYY-MM-DD hh:mm:ss A')
+                : ''
+              v.accountStatusChangeDate = v.accountStatusChangeDate
+                ? moment(v.accountStatusChangeDate).format('YYYY-MM-DD hh:mm:ss A')
+                : ''
               return v
             })
             this.loadingJson = false

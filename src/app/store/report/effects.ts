@@ -21,10 +21,11 @@ export class ReportEffects {
   reportWageringBalanceSummaryAccount: [] = []
   reportPlayerAccountSummary: [] = []
   reportPlayerAccountDetailed: [] = []
+  reportCSD: [] = []
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
-  reportCSD: [] = []
+  reportUserAccessLogs: [] = []
 
   constructor(
     private actions: Actions,
@@ -267,7 +268,9 @@ export class ReportEffects {
             v.transactionDatetime =
               typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
 
-            v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+            v.transactionDatetime = v.transactionDatetime
+              ? moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
               'USD',
@@ -367,6 +370,54 @@ export class ReportEffects {
           this.reportWATSummaryOverall = []
           this.reportWATSummaryOverall['ReportWATSummaryOverall'] = res
           return new act.ReportWATSummaryOverallSuccess(this.reportWATSummaryOverall)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportUserAccessLogs: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_USER_ACCESS_LOGS),
+    map((action: act.ReportUserAccessLogs) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportUserAccessLogs(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.employeeTitle = typeof v.employeeTitle !== 'object' ? v.employeeTitle : ''
+            v.acctCreationDateTime =
+              typeof v.acctCreationDateTime !== 'object' ? v.acctCreationDateTime : ''
+            v.lastLoginDateTime = typeof v.lastLoginDateTime !== 'object' ? v.lastLoginDateTime : ''
+            v.lastPasswordChangeDateTime =
+              typeof v.lastPasswordChangeDateTime !== 'object' ? v.lastPasswordChangeDateTime : ''
+            v.accountStatusChangeDate =
+              typeof v.accountStatusChangeDate !== 'object' ? v.accountStatusChangeDate : ''
+            v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+            v.userGroup = typeof v.userGroup !== 'object' ? v.userGroup : ''
+
+            v.name = `${v.firstName} ${v.lastName}`
+            v.accountStatus = v.accountStatus == 'A' ? 'Active' : 'Deactivated'
+            v.acctCreationDateTime = v.acctCreationDateTime
+              ? moment(v.acctCreationDateTime).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.lastLoginDateTime = v.lastLoginDateTime
+              ? moment(v.lastLoginDateTime).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.lastPasswordChangeDateTime = v.lastPasswordChangeDateTime
+              ? moment(v.lastPasswordChangeDateTime).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.accountStatusChangeDate = v.accountStatusChangeDate
+              ? moment(v.accountStatusChangeDate).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            return v
+          })
+          this.reportUserAccessLogs = []
+          this.reportUserAccessLogs['ReportUserAccessLogs'] = res
+          return new act.ReportUserAccessLogsSuccess(this.reportUserAccessLogs)
         }),
       )
     }),

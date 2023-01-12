@@ -77,11 +77,11 @@ export class ReportsComponent implements OnInit {
       key: '11',
       code: '',
     },
-    // {
-    //   name: 'User Access Logs',
-    //   key: '12',
-    //   code: '',
-    // },
+    {
+      name: 'User Access Logs',
+      key: '12',
+      code: '',
+    },
   ]
   keyword: any
   constructor(

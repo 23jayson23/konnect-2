@@ -45,6 +45,10 @@ export const REPORT_WAT_SUMMARY_OVERALL = 'Get ReportWATSummaryOverall'
 export const REPORT_WAT_SUMMARY_OVERALL_SUCCESSFUL = 'Get ReportWATSummaryOverall Successful'
 export const REPORT_WAT_SUMMARY_OVERALL_UNSUCCESSFUL = 'Get ReportWATSummaryOverall Unsuccessful'
 
+export const REPORT_USER_ACCESS_LOGS = 'Get ReportUserAccessLogs'
+export const REPORT_USER_ACCESS_LOGS_SUCCESSFUL = 'Get ReportUserAccessLogs Successful'
+export const REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL = 'Get ReportUserAccessLogs Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* wagering balance summary overall report */
@@ -173,6 +177,20 @@ export class ReportWATSummaryOverallUnSuccess implements Action {
   constructor() {}
 }
 
+/* user access logs */
+export class ReportUserAccessLogs implements Action {
+  readonly type = REPORT_USER_ACCESS_LOGS
+  constructor(public payload: any) {}
+}
+export class ReportUserAccessLogsSuccess implements Action {
+  readonly type = REPORT_USER_ACCESS_LOGS_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportUserAccessLogsUnSuccess implements Action {
+  readonly type = REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -206,4 +224,7 @@ export type Actions =
   | ReportWATSummaryOverall
   | ReportWATSummaryOverallSuccess
   | ReportWATSummaryOverallUnSuccess
+  | ReportUserAccessLogs
+  | ReportUserAccessLogsSuccess
+  | ReportUserAccessLogsUnSuccess
   | Reset
