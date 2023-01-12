@@ -47,41 +47,41 @@ export class ReportsComponent implements OnInit {
       key: '5',
       code: '',
     },
-    {
-      name: 'Liability Report',
-      key: '6',
-      code: '',
-    },
-    {
-      name: 'Cashier Summary and Detail Reports',
-      key: '7',
-      code: '',
-    },
-    {
-      name: 'System Alteration Report/Log',
-      key: '8',
-      code: '',
-    },
-    {
-      name: 'Wagering Account Transfer Detail Report (Gaming Area)',
-      key: '9',
-      code: '',
-    },
-    {
-      name: 'Wagering Account Transfer Summary Report (Gaming Area)',
-      key: '10',
-      code: '',
-    },
-    {
-      name: 'Wagering Account Transfer Summary Report (Overall)',
-      key: '11',
-      code: '',
-    },
-    {
-      name: 'User Access Logs',
-      key: '12',
-      code: '',
-    },
+    // {
+    //   name: 'Liability Report',
+    //   key: '6',
+    //   code: '',
+    // },
+    // {
+    //   name: 'Cashier Summary and Detail Reports',
+    //   key: '7',
+    //   code: '',
+    // },
+    // {
+    //   name: 'System Alteration Report/Log',
+    //   key: '8',
+    //   code: '',
+    // },
+    // {
+    //   name: 'Wagering Account Transfer Detail Report (Gaming Area)',
+    //   key: '9',
+    //   code: '',
+    // },
+    // {
+    //   name: 'Wagering Account Transfer Summary Report (Gaming Area)',
+    //   key: '10',
+    //   code: '',
+    // },
+    // {
+    //   name: 'Wagering Account Transfer Summary Report (Overall)',
+    //   key: '11',
+    //   code: '',
+    // },
+    // {
+    //   name: 'User Access Logs',
+    //   key: '12',
+    //   code: '',
+    // },
   ]
   keyword: any
   constructor(
