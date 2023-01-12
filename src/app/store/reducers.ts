@@ -111,6 +111,10 @@ export const getReportWATSummaryGaming = createSelector(
   getReportState,
   fromReport.getReportWATSummaryGaming,
 )
+export const getReportWATSummaryOverall = createSelector(
+  getReportState,
+  fromReport.getReportWATSummaryOverall,
+)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,

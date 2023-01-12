@@ -23,6 +23,7 @@ export class ReportEffects {
   reportPlayerAccountDetailed: [] = []
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
+  reportWATSummaryOverall: [] = []
 
   constructor(
     private actions: Actions,
@@ -301,6 +302,35 @@ export class ReportEffects {
           this.reportWATSummaryGaming = []
           this.reportWATSummaryGaming['ReportWATSummaryGaming'] = res
           return new act.ReportWATSummaryGamingSuccess(this.reportWATSummaryGaming)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportWATSummaryOverall: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAT_SUMMARY_OVERALL),
+    map((action: act.ReportWATSummaryOverall) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportWATSummaryOverall(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
+            v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
+            v.WAT_OUT = typeof v.WAT_OUT !== 'object' ? v.WAT_OUT : 0
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.WAT_IN = this.currencyPipe.transform(v.WAT_IN, 'USD', 'symbol', '1.2-2')
+            v.WAT_OUT = this.currencyPipe.transform(v.WAT_OUT, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.reportWATSummaryOverall = []
+          this.reportWATSummaryOverall['ReportWATSummaryOverall'] = res
+          return new act.ReportWATSummaryOverallSuccess(this.reportWATSummaryOverall)
         }),
       )
     }),
