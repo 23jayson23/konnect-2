@@ -58,6 +58,7 @@ export class ReportTableComponent implements OnInit {
   filtered_wageringDetailedReport: any = []
   filtered_wageringBalanceSummaryAccount: any = []
   filtered_playerAccountSummary: any = []
+  filtered_playerAccountDetailed: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -287,11 +288,41 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
+  playerAccountDetailed = [
+    {
+      title: 'Account Number',
+      dataIndex: 'ACCOUNT_NUMBER',
+      sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
+    },
+    {
+      title: 'Gaming Machine Number',
+      dataIndex: 'GAMING_MACHINE_NUMBER',
+      sortFn: (a, b) => a.GAMING_MACHINE_NUMBER.localeCompare(b.GAMING_MACHINE_NUMBER),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'AMOUNT',
+      className: 'amount',
+      sortFn: (a, b) => a.AMOUNT - b.AMOUNT,
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_DATE',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+    {
+      title: 'Funding Source',
+      dataIndex: 'FUNDING_SOURCE',
+      sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
   wageringBalanceSummaryAccountData = []
   playerAccountSummaryData = []
+  playerAccountDetailedData = []
 
   today = new Date()
   yesterday = new Date()
@@ -342,6 +373,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '4') {
       this.getReportPlayerAccountSummary()
       this.report_fields = this.playerAccountSummary
+    } else if (tab === '5') {
+      this.getReportPlayerAccountDetailed()
+      this.report_fields = this.playerAccountDetailed
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -501,6 +535,33 @@ export class ReportTableComponent implements OnInit {
           this.playerAccountSummaryData = dataList.data
           this.filtered_playerAccountSummary = this.playerAccountSummaryData
           this.filtered_playerAccountSummary.sort((a, b) => {
+            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
+              new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportPlayerAccountDetailed() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportPlayerAccountDetailed({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe(state => {
+      const dataList = state.ReportPlayerAccountDetailed
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.playerAccountDetailedData = dataList.data
+          this.filtered_playerAccountDetailed = this.playerAccountDetailedData
+          this.filtered_playerAccountDetailed.sort((a, b) => {
             return new Date(`${a.TRANSACTION_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_DATE}`).getTime()
               ? -1
@@ -800,6 +861,51 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.playerAccountSummary.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '5') {
+      this.report
+        .getReportPlayerAccountDetailed({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            console.log(data)
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+              v.GAMING_MACHINE_NUMBER =
+                typeof v.GAMING_MACHINE_NUMBER !== 'object' ? v.GAMING_MACHINE_NUMBER : ''
+              v.AMOUNT = typeof v.AMOUNT !== 'object' ? v.AMOUNT : 0
+              v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
+              v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+              v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
+              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.playerAccountDetailed.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.playerAccountDetailed.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

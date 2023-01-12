@@ -20,6 +20,7 @@ export class ReportEffects {
   reportWageringDetailedReport: [] = []
   reportWageringBalanceSummaryAccount: [] = []
   reportPlayerAccountSummary: [] = []
+  reportPlayerAccountDetailed: [] = []
 
   constructor(
     private actions: Actions,
@@ -209,6 +210,36 @@ export class ReportEffects {
           this.reportPlayerAccountSummary = []
           this.reportPlayerAccountSummary['ReportPlayerAccountSummary'] = res
           return new act.ReportPlayerAccountSummarySuccess(this.reportPlayerAccountSummary)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportPlayerAccountDetailed: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_PLAYER_ACCOUNT_DETAILED),
+    map((action: act.ReportPlayerAccountDetailed) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportPlayerAccountDetailed(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+            v.GAMING_MACHINE_NUMBER =
+              typeof v.GAMING_MACHINE_NUMBER !== 'object' ? v.GAMING_MACHINE_NUMBER : ''
+            v.AMOUNT = typeof v.AMOUNT !== 'object' ? v.AMOUNT : 0
+            v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
+
+            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.reportPlayerAccountDetailed = []
+          this.reportPlayerAccountDetailed['ReportPlayerAccountDetailed'] = res
+          return new act.ReportPlayerAccountDetailedSuccess(this.reportPlayerAccountDetailed)
         }),
       )
     }),

@@ -23,6 +23,12 @@ export const REPORT_PLAYER_ACCOUNT_SUMMARY_SUCCESSFUL = 'Get ReportPlayerAccount
 export const REPORT_PLAYER_ACCOUNT_SUMMARY_UNSUCCESSFUL =
   'Get ReportPlayerAccountSummary Unsuccessful'
 
+export const REPORT_PLAYER_ACCOUNT_DETAILED = 'Get ReportPlayerAccountDetailed'
+export const REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL =
+  'Get ReportPlayerAccountDetailed Successful'
+export const REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL =
+  'Get ReportPlayerAccountDetailed Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* wagering balance summary overall report */
@@ -81,6 +87,20 @@ export class ReportPlayerAccountSummaryUnSuccess implements Action {
   constructor() {}
 }
 
+/* player account detailed report */
+export class ReportPlayerAccountDetailed implements Action {
+  readonly type = REPORT_PLAYER_ACCOUNT_DETAILED
+  constructor(public payload: any) {}
+}
+export class ReportPlayerAccountDetailedSuccess implements Action {
+  readonly type = REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportPlayerAccountDetailedUnSuccess implements Action {
+  readonly type = REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -99,4 +119,7 @@ export type Actions =
   | ReportPlayerAccountSummary
   | ReportPlayerAccountSummarySuccess
   | ReportPlayerAccountSummaryUnSuccess
+  | ReportPlayerAccountDetailed
+  | ReportPlayerAccountDetailedSuccess
+  | ReportPlayerAccountDetailedUnSuccess
   | Reset

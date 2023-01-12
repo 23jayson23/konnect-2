@@ -10,6 +10,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_DETAILED_REPORT:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY:
+    case act.REPORT_PLAYER_ACCOUNT_DETAILED:
       return {
         ...state,
         loading: true,
@@ -18,6 +19,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_DETAILED_REPORT_SUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_SUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY_SUCCESSFUL:
+    case act.REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -28,6 +30,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_DETAILED_REPORT_UNSUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_UNSUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY_UNSUCCESSFUL:
+    case act.REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -42,3 +45,4 @@ export const getReportWageringBalanceSummaryOverall = (state: any) => state
 export const getReportWageringDetailedReport = (state: any) => state
 export const getReportWageringBalanceSummaryAccount = (state: any) => state
 export const getReportPlayerAccountSummary = (state: any) => state
+export const getReportPlayerAccountDetailed = (state: any) => state
