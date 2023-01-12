@@ -29,6 +29,10 @@ export const REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL =
 export const REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL =
   'Get ReportPlayerAccountDetailed Unsuccessful'
 
+export const REPORT_CSD = 'Get ReportCSD'
+export const REPORT_CSD_SUCCESSFUL = 'Get ReportCSD Successful'
+export const REPORT_CSD_UNSUCCESSFUL = 'Get ReportCSD Unsuccessful'
+
 export const REPORT_WAT_DETAIL = 'Get ReportWATDetail'
 export const REPORT_WAT_DETAIL_SUCCESSFUL = 'Get ReportWATDetail Successful'
 export const REPORT_WAT_DETAIL_UNSUCCESSFUL = 'Get ReportWATDetail Unsuccessful'
@@ -113,6 +117,20 @@ export class ReportPlayerAccountDetailedUnSuccess implements Action {
   constructor() {}
 }
 
+/* CSD report */
+export class ReportCSD implements Action {
+  readonly type = REPORT_CSD
+  constructor(public payload: any) {}
+}
+export class ReportCSDSuccess implements Action {
+  readonly type = REPORT_CSD_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportCSDUnSuccess implements Action {
+  readonly type = REPORT_CSD_UNSUCCESSFUL
+  constructor() {}
+}
+
 /* wat detail report */
 export class ReportWATDetail implements Action {
   readonly type = REPORT_WAT_DETAIL
@@ -176,6 +194,9 @@ export type Actions =
   | ReportPlayerAccountDetailed
   | ReportPlayerAccountDetailedSuccess
   | ReportPlayerAccountDetailedUnSuccess
+  | ReportCSD
+  | ReportCSDSuccess
+  | ReportCSDUnSuccess
   | ReportWATDetail
   | ReportWATDetailSuccess
   | ReportWATDetailUnSuccess

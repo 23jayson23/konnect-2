@@ -52,11 +52,11 @@ export class ReportsComponent implements OnInit {
     //   key: '6',
     //   code: '',
     // },
-    // {
-    //   name: 'Cashier Summary and Detail Reports',
-    //   key: '7',
-    //   code: '',
-    // },
+    {
+      name: 'Cashier Summary and Detail Reports',
+      key: '7',
+      code: '',
+    },
     // {
     //   name: 'System Alteration Report/Log',
     //   key: '8',

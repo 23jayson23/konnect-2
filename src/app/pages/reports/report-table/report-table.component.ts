@@ -62,6 +62,7 @@ export class ReportTableComponent implements OnInit {
   filtered_WATDetail: any = []
   filtered_WATSummaryGaming: any = []
   filtered_WATSummaryOverall: any = []
+  filtered_CSD: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -320,6 +321,35 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
+  CSD = [
+    {
+      title: 'Employee',
+      dataIndex: 'employeeId',
+      sortFn: (a, b) => a.employeeId.localeCompare(b.employeeId),
+    },
+    {
+      title: 'Player',
+      dataIndex: 'patronId',
+      sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'transactionAmount',
+      className: 'amount',
+      sortFn: (a, b) => a.transactionAmount - b.transactionAmount,
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'transactionDateTime',
+      sortFn: (a, b) =>
+        new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
+    },
+  ]
   WATDetail = [
     {
       title: 'Gaming Area',
@@ -410,6 +440,7 @@ export class ReportTableComponent implements OnInit {
   wageringBalanceSummaryAccountData = []
   playerAccountSummaryData = []
   playerAccountDetailedData = []
+  CSDData = []
   WATDetailData = []
   WATSummaryGamingData = []
   WATSummaryOverallData = []
@@ -466,6 +497,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '5') {
       this.getReportPlayerAccountDetailed()
       this.report_fields = this.playerAccountDetailed
+    } else if (tab === '7') {
+      this.getReportCSD()
+      this.report_fields = this.CSD
     } else if (tab === '9') {
       this.getReportWATDetail()
       this.report_fields = this.WATDetail
@@ -663,6 +697,33 @@ export class ReportTableComponent implements OnInit {
           this.filtered_playerAccountDetailed.sort((a, b) => {
             return new Date(`${a.TRANSACTION_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportCSD() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCSD({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportCSD)).subscribe(state => {
+      const dataList = state.ReportCSD
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.CSDData = dataList.data
+          this.filtered_CSD = this.CSDData
+          this.filtered_CSD.sort((a, b) => {
+            return new Date(`${a.transactionDateTime}`).getTime() >
+              new Date(`${b.transactionDateTime}`).getTime()
               ? -1
               : 1
           })
@@ -1092,6 +1153,53 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.playerAccountDetailed.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '7') {
+      this.report
+        .getReportCSD({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            console.log(data)
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              console.log(v)
+              // if data retrieved is object, return to 0
+              v.employeeId = typeof v.employeeId !== 'object' ? v.employeeId : ''
+              v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.transactionAmount =
+                typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+              v.transactionDatetime =
+                typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+
+              v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
+              v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.CSD.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CSD.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

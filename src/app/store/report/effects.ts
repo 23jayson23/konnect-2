@@ -24,6 +24,7 @@ export class ReportEffects {
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
+  reportCSD: [] = []
 
   constructor(
     private actions: Actions,
@@ -243,6 +244,41 @@ export class ReportEffects {
           this.reportPlayerAccountDetailed = []
           this.reportPlayerAccountDetailed['ReportPlayerAccountDetailed'] = res
           return new act.ReportPlayerAccountDetailedSuccess(this.reportPlayerAccountDetailed)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportCSD: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_CSD),
+    map((action: act.ReportCSD) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportCSD(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.employeeId = typeof v.employeeId !== 'object' ? v.employeeId : ''
+            v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+            v.transactionDatetime =
+              typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+
+            v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+            v.transactionAmount = this.currencyPipe.transform(
+              v.transactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportCSD = []
+          this.reportCSD['ReportCSD'] = res
+          return new act.ReportCSDSuccess(this.reportCSD)
         }),
       )
     }),
