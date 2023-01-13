@@ -76,7 +76,10 @@
                 </nz-form-item>
 
               </div>
-              <button class="ant-btn-lg" nz-button nzBlock nzType="primary" (click)="updateProfile()"  >Save</button>
+              <div class="d-flex justify-content-between">
+                <button class="text-gray-7 ant-btn-lg cancel-save" nz-button nzType="default" [routerLink]="['/profile']">Cancel</button>
+                <button class="ant-btn-lg cancel-save" nz-button nzType="primary" (click)="updateProfile()"  >Save</button>
+              </div>
             </form>
         </div>
       </div>
