@@ -43,6 +43,7 @@ export class UserMenuEffects {
           }
           this.localService.setJsonValue('userInfo', JSON.stringify(userInfo))
           this.notification.success('Success', `Profile Updated!`)
+          this.router.navigate(['profile'])
           return new act.UpdateProfileSuccess(res)
         }),
         catchError(error => {
