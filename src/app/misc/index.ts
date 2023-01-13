@@ -41,7 +41,7 @@ export class MiscFunctions {
     } else return ''
   }
 
-  reformstring(e, val?) {
+  reformstring(e, val?, form?) {
     let v = e ? e.target.value : val
     let str: string = this.cleanstring(v)
     let newstr = ''
@@ -59,8 +59,10 @@ export class MiscFunctions {
       }
       newstr += str[i]
     }
-    if (e) e.target.value = newstr
-    else return newstr
+    if (e) {
+      e.target.value = newstr
+      form.setValue(newstr)
+    } else return newstr
   }
 
   dateFormat(e, val?) {

@@ -403,7 +403,7 @@
           </div>
           <div nz-col nzSpan="11" class="mr-4">
             <span class="text-gray-7">Phone Number</span>
-            <input type="text" nz-input [readonly]='addUserForm.userId' maxlength='14' (keyup)="misc.reformstring($event)" (keydown)="misc.numbersOnly($event)" [(ngModel)]="addUserForm.mobile"  nzSize="large" placeholder="Phone Number" formControlName="mobile" />
+            <input type="text" nz-input [readonly]='addUserForm.userId' maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['mobile'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="addUserForm.mobile"  nzSize="large" placeholder="Phone Number" formControlName="mobile" />
           </div>
         </div>
       </nz-form-item>
