@@ -59,6 +59,7 @@ export class ReportTableComponent implements OnInit {
   filtered_wageringBalanceSummaryAccount: any = []
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
+  filtered_liability: any = []
   filtered_CSD: any = []
   filtered_WATDetail: any = []
   filtered_WATSummaryGaming: any = []
@@ -322,6 +323,47 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
+  liability = [
+    {
+      title: 'Player',
+      dataIndex: 'patronId',
+      sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
+    },
+    {
+      title: 'Wallet',
+      dataIndex: 'walletType',
+      sortFn: (a, b) => a.walletType.localeCompare(b.walletType),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'transactionAmount',
+      className: 'amount',
+      sortFn: (a, b) => a.transactionAmount - b.transactionAmount,
+    },
+    {
+      title: 'Beginning Balance',
+      dataIndex: 'beginningBalance',
+      className: 'amount',
+      sortFn: (a, b) => a.beginningBalance - b.beginningBalance,
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'endingBalance',
+      className: 'amount',
+      sortFn: (a, b) => a.endingBalance - b.endingBalance,
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'transactionDateTime',
+      sortFn: (a, b) =>
+        new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
+    },
+  ]
   CSD = [
     {
       title: 'Employee',
@@ -489,6 +531,7 @@ export class ReportTableComponent implements OnInit {
   wageringBalanceSummaryAccountData = []
   playerAccountSummaryData = []
   playerAccountDetailedData = []
+  liabilityData = []
   CSDData = []
   WATDetailData = []
   WATSummaryGamingData = []
@@ -547,6 +590,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '5') {
       this.getReportPlayerAccountDetailed()
       this.report_fields = this.playerAccountDetailed
+    } else if (tab === '6') {
+      this.getReportLiability()
+      this.report_fields = this.liability
     } else if (tab === '7') {
       this.getReportCSD()
       this.report_fields = this.CSD
@@ -750,6 +796,33 @@ export class ReportTableComponent implements OnInit {
           this.filtered_playerAccountDetailed.sort((a, b) => {
             return new Date(`${a.TRANSACTION_DATE}`).getTime() >
               new Date(`${b.TRANSACTION_DATE}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportLiability() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportLiability({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
+      const dataList = state.ReportLiability
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.liabilityData = dataList.data
+          this.filtered_liability = this.liabilityData
+          this.filtered_liability.sort((a, b) => {
+            return new Date(`${a.transactionDateTime}`).getTime() >
+              new Date(`${b.transactionDateTime}`).getTime()
               ? -1
               : 1
           })
@@ -1230,6 +1303,55 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.playerAccountDetailed.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '6') {
+      this.report
+        .getReportLiability({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+              v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.transactionAmount =
+                typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+              v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
+              v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+              v.transactionDatetime =
+                typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+
+              v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
+              v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
+              v.endingBalance = this.misc.transformCurrency(v.endingBalance)
+              v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.liability.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.liability.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

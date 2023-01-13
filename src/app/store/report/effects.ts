@@ -21,6 +21,7 @@ export class ReportEffects {
   reportWageringBalanceSummaryAccount: [] = []
   reportPlayerAccountSummary: [] = []
   reportPlayerAccountDetailed: [] = []
+  reportLiability: [] = []
   reportCSD: [] = []
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
@@ -245,6 +246,52 @@ export class ReportEffects {
           this.reportPlayerAccountDetailed = []
           this.reportPlayerAccountDetailed['ReportPlayerAccountDetailed'] = res
           return new act.ReportPlayerAccountDetailedSuccess(this.reportPlayerAccountDetailed)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportLiability: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_LIABILITY),
+    map((action: act.ReportLiability) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportLiability(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+            v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+            v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
+            v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+            v.transactionDatetime =
+              typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+
+            v.transactionDatetime = v.transactionDatetime
+              ? moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.transactionAmount = this.currencyPipe.transform(
+              v.transactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.beginningBalance = this.currencyPipe.transform(
+              v.beginningBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.endingBalance = this.currencyPipe.transform(v.endingBalance, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.reportLiability = []
+          this.reportLiability['ReportLiability'] = res
+          return new act.ReportLiabilitySuccess(this.reportLiability)
         }),
       )
     }),

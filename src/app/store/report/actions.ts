@@ -29,6 +29,10 @@ export const REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL =
 export const REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL =
   'Get ReportPlayerAccountDetailed Unsuccessful'
 
+export const REPORT_LIABILITY = 'Get ReportLiability'
+export const REPORT_LIABILITY_SUCCESSFUL = 'Get ReportLiability Successful'
+export const REPORT_LIABILITY_UNSUCCESSFUL = 'Get ReportLiability Unsuccessful'
+
 export const REPORT_CSD = 'Get ReportCSD'
 export const REPORT_CSD_SUCCESSFUL = 'Get ReportCSD Successful'
 export const REPORT_CSD_UNSUCCESSFUL = 'Get ReportCSD Unsuccessful'
@@ -118,6 +122,20 @@ export class ReportPlayerAccountDetailedSuccess implements Action {
 }
 export class ReportPlayerAccountDetailedUnSuccess implements Action {
   readonly type = REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL
+  constructor() {}
+}
+
+/* Liability report */
+export class ReportLiability implements Action {
+  readonly type = REPORT_LIABILITY
+  constructor(public payload: any) {}
+}
+export class ReportLiabilitySuccess implements Action {
+  readonly type = REPORT_LIABILITY_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportLiabilityUnSuccess implements Action {
+  readonly type = REPORT_LIABILITY_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -212,6 +230,9 @@ export type Actions =
   | ReportPlayerAccountDetailed
   | ReportPlayerAccountDetailedSuccess
   | ReportPlayerAccountDetailedUnSuccess
+  | ReportLiability
+  | ReportLiabilitySuccess
+  | ReportLiabilityUnSuccess
   | ReportCSD
   | ReportCSDSuccess
   | ReportCSDUnSuccess

@@ -11,6 +11,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY:
     case act.REPORT_PLAYER_ACCOUNT_DETAILED:
+    case act.REPORT_LIABILITY:
     case act.REPORT_CSD:
     case act.REPORT_WAT_DETAIL:
     case act.REPORT_WAT_SUMMARY_GAMING:
@@ -25,6 +26,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_SUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY_SUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL:
+    case act.REPORT_LIABILITY_SUCCESSFUL:
     case act.REPORT_CSD_SUCCESSFUL:
     case act.REPORT_WAT_DETAIL_SUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_GAMING_SUCCESSFUL:
@@ -41,6 +43,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_UNSUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_SUMMARY_UNSUCCESSFUL:
     case act.REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL:
+    case act.REPORT_LIABILITY_UNSUCCESSFUL:
     case act.REPORT_CSD_UNSUCCESSFUL:
     case act.REPORT_WAT_DETAIL_UNSUCCESSFUL:
     case act.REPORT_WAT_SUMMARY_GAMING_UNSUCCESSFUL:
@@ -61,6 +64,7 @@ export const getReportWageringDetailedReport = (state: any) => state
 export const getReportWageringBalanceSummaryAccount = (state: any) => state
 export const getReportPlayerAccountSummary = (state: any) => state
 export const getReportPlayerAccountDetailed = (state: any) => state
+export const getReportLiability = (state: any) => state
 export const getReportCSD = (state: any) => state
 export const getReportWATDetail = (state: any) => state
 export const getReportWATSummaryGaming = (state: any) => state
