@@ -115,6 +115,21 @@ export class reportService {
       },
     })
   }
+  getReportSA(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/SystemAlterationLog`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+      },
+    })
+  }
   getReportWATDetail(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options

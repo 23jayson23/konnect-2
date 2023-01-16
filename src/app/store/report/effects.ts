@@ -23,6 +23,7 @@ export class ReportEffects {
   reportPlayerAccountDetailed: [] = []
   reportLiability: [] = []
   reportCSD: [] = []
+  reportSA: [] = []
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
@@ -329,6 +330,46 @@ export class ReportEffects {
           this.reportCSD = []
           this.reportCSD['ReportCSD'] = res
           return new act.ReportCSDSuccess(this.reportCSD)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportSA: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_SA),
+    map((action: act.ReportSA) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportSA(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.systemAlterationType =
+              typeof v.systemAlterationType !== 'object' ? v.systemAlterationType : ''
+            v.systemAlterationLog =
+              typeof v.systemAlterationLog !== 'object' ? v.systemAlterationLog : ''
+            v.dataValueBeforeAlteration =
+              typeof v.dataValueBeforeAlteration !== 'object' ? v.dataValueBeforeAlteration : ''
+            v.dataValueAfterAlteration =
+              typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
+            v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+
+            v.logTimeStamp = v.logTimeStamp
+              ? moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.transactionAmount = this.currencyPipe.transform(
+              v.transactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportSA = []
+          this.reportSA['ReportSA'] = res
+          return new act.ReportSASuccess(this.reportSA)
         }),
       )
     }),

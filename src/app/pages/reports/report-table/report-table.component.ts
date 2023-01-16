@@ -61,6 +61,7 @@ export class ReportTableComponent implements OnInit {
   filtered_playerAccountDetailed: any = []
   filtered_liability: any = []
   filtered_CSD: any = []
+  filtered_SA: any = []
   filtered_WATDetail: any = []
   filtered_WATSummaryGaming: any = []
   filtered_WATSummaryOverall: any = []
@@ -393,6 +394,33 @@ export class ReportTableComponent implements OnInit {
         new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
     },
   ]
+  SA = [
+    {
+      title: 'Alteration Type',
+      dataIndex: 'systemAlterationType',
+      sortFn: (a, b) => a.systemAlterationType.localeCompare(b.systemAlterationType),
+    },
+    {
+      title: 'Log',
+      dataIndex: 'systemAlterationLog',
+      sortFn: (a, b) => a.systemAlterationLog.localeCompare(b.systemAlterationLog),
+    },
+    {
+      title: 'Value Before',
+      dataIndex: 'dataValueBeforeAlteration',
+      sortFn: (a, b) => a.dataValueBeforeAlteration.localeCompare(b.dataValueBeforeAlteration),
+    },
+    {
+      title: 'Value After',
+      dataIndex: 'dataValueAfterAlteration',
+      sortFn: (a, b) => a.dataValueAfterAlteration.localeCompare(b.dataValueAfterAlteration),
+    },
+    {
+      title: 'Alteration Timestamp',
+      dataIndex: 'logTimeStamp',
+      sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
+    },
+  ]
   WATDetail = [
     {
       title: 'Gaming Area',
@@ -533,6 +561,7 @@ export class ReportTableComponent implements OnInit {
   playerAccountDetailedData = []
   liabilityData = []
   CSDData = []
+  SAData = []
   WATDetailData = []
   WATSummaryGamingData = []
   WATSummaryOverallData = []
@@ -596,6 +625,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '7') {
       this.getReportCSD()
       this.report_fields = this.CSD
+    } else if (tab === '8') {
+      this.getReportSA()
+      this.report_fields = this.SA
     } else if (tab === '9') {
       this.getReportWATDetail()
       this.report_fields = this.WATDetail
@@ -850,6 +882,32 @@ export class ReportTableComponent implements OnInit {
           this.filtered_CSD.sort((a, b) => {
             return new Date(`${a.transactionDateTime}`).getTime() >
               new Date(`${b.transactionDateTime}`).getTime()
+              ? -1
+              : 1
+          })
+        }
+      }, 250)
+    })
+  }
+  getReportSA() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportSA({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportSA)).subscribe(state => {
+      const dataList = state.ReportSA
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.SAData = dataList.data
+          this.filtered_SA = this.SAData
+          this.filtered_SA.sort((a, b) => {
+            return new Date(`${a.logTimeStamp}`).getTime() > new Date(`${b.logTimeStamp}`).getTime()
               ? -1
               : 1
           })
@@ -1397,6 +1455,52 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.CSD.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '8') {
+      this.report
+        .getReportSA({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.systemAlterationType =
+                typeof v.systemAlterationType !== 'object' ? v.systemAlterationType : ''
+              v.systemAlterationLog =
+                typeof v.systemAlterationLog !== 'object' ? v.systemAlterationLog : ''
+              v.dataValueBeforeAlteration =
+                typeof v.dataValueBeforeAlteration !== 'object' ? v.dataValueBeforeAlteration : ''
+              v.dataValueAfterAlteration =
+                typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
+              v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+
+              v.logTimeStamp = moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.SA.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.SA.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
