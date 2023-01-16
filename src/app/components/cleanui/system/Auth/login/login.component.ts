@@ -53,7 +53,7 @@ export class LoginComponent implements OnInit {
   currentYear: number = new Date().getFullYear()
   returnUrl!: string
   error = {
-    show: 'success',
+    show: '',
     message: '',
   }
 
@@ -164,7 +164,7 @@ export class LoginComponent implements OnInit {
           this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
         }
         this.error = {
-          show: 'success',
+          show: '',
           message: ``,
         }
         store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
@@ -174,11 +174,16 @@ export class LoginComponent implements OnInit {
         if (error.data.isUserLocked == '1') {
           let remaining = Number(Math.floor(error.data.remainingTime)).toFixed(0)
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
-          this.notification.warning(
-            'Too Many Failed Login Attempts',
-            `You have had too many failed login attempts within a short period of time. Please try again in
-             ${remaining} ${mes}`,
-          )
+          this.error = {
+            show: 'error',
+            message: `You have had too many failed login attempts within a short period of time. Please try again in
+            ${remaining} ${mes}`,
+          }
+          // this.notification.warning(
+          //   'Too Many Failed Login Attempts',
+          //   `You have had too many failed login attempts within a short period of time. Please try again in
+          //    ${remaining} ${mes}`,
+          // )
         } else {
           this.error = {
             show: 'error',
