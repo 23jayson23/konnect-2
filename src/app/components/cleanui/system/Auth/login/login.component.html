@@ -16,7 +16,7 @@
 
             <nz-form-item>
               <nz-input-group nzSize="large" [nzSuffix]="suffixIconEmail">
-                <nz-form-control nzErrorTip="Please input your {{settings['USERNAME_LABEL']}}!">
+                <nz-form-control [nzValidateStatus]="error.show">
                   <input type="text" nz-input formControlName="email" nzSize="large"
                     [placeholder]="settings['USERNAME_LABEL']" />
                 </nz-form-control>
@@ -27,7 +27,7 @@
             </nz-form-item>
             <nz-form-item>
               <nz-input-group nzSize="large" [nzSuffix]="suffixIconEye">
-                <nz-form-control nzErrorTip="Please input your {{settings['PASSWORD_LABEL']}}!">
+                <nz-form-control [nzValidateStatus]="error.show">
                   <input type="{{!isShown ? 'password' : 'text'}}" autocomplete='off' nz-input nzSize="large"
                     formControlName="password" [placeholder]="settings['PASSWORD_LABEL']" />
                 </nz-form-control>
@@ -54,6 +54,7 @@
                   Log In
                 </button>
               </nz-form-control>
+              <app-error-message *ngIf="error.show" [error]="error.message"></app-error-message>
             </nz-form-item>
           </form>
         </div>

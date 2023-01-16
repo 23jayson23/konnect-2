@@ -52,6 +52,10 @@ export class LoginComponent implements OnInit {
   ipAddress: any
   currentYear: number = new Date().getFullYear()
   returnUrl!: string
+  error = {
+    show: 'success',
+    message: '',
+  }
 
   constructor(
     private router: Router,
@@ -159,6 +163,10 @@ export class LoginComponent implements OnInit {
           // console.log('dashboard na')
           this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
         }
+        this.error = {
+          show: 'success',
+          message: ``,
+        }
         store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
       },
       err => {
@@ -172,10 +180,14 @@ export class LoginComponent implements OnInit {
              ${remaining} ${mes}`,
           )
         } else {
-          this.notification.warning(
-            'Auth Failed',
-            `Please check your ${this.settings['USERNAME_LABEL']} or ${this.settings['PASSWORD_LABEL']}.`,
-          )
+          this.error = {
+            show: 'error',
+            message: `You have entered an invalid ${this.settings['USERNAME_LABEL']} or ${this.settings['PASSWORD_LABEL']}. Please try again.`,
+          }
+          // this.notification.warning(
+          //   'Auth Failed',
+          //   `Please check your ${this.settings['USERNAME_LABEL']} or ${this.settings['PASSWORD_LABEL']}.`,
+          // )
         }
       },
     )
