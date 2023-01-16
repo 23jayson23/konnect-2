@@ -77,11 +77,7 @@ export class settingsService {
     return this.http.put(`settings/${method}`, params)
   }
   updateLoginType(params): Observable<any> {
-    return this.http.put(`general/AdminSettings`, {
-      pas_id: '3',
-      pas_code: 'LOGIN',
-      pas_value: params,
-    })
+    return this.http.put(`general/AdminSettings`, params)
   }
   savePointLits(params): Observable<any> {
     return this.http.post(`Identity/AddRemovePerimeter`, params)
@@ -102,7 +98,8 @@ export class settingsService {
     return this.http.get(`general/AdminSettings`)
   }
   updatetCutOff(params): Observable<any> {
-    return this.http.patch(`Identity/PropertyCutoffSetting`, params)
+    console.log(params)
+    return this.http.put(`general/AdminSettings`, params)
   }
   getUnderwritingVersions(): Observable<any> {
     return this.http.get(`settings/Underwriting`)

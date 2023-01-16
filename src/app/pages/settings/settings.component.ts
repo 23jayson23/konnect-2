@@ -414,6 +414,7 @@ export class SettingsComponent implements OnInit {
   }
 
   updateCutoff() {
+    let data = []
     this.cutoff.TimeStart =
       this.cutoff.TimeStart != '00:00:00' &&
       this.cutoff.TimeStart != '' &&
@@ -438,10 +439,38 @@ export class SettingsComponent implements OnInit {
       this.cutoff.WeekTimeEnd != 'Invalid date'
         ? moment(this.cutoff.WeekTimeEnd).format('HH:mm:ss')
         : '00:00:00'
-    return this.settings.updatetCutOff(this.cutoff).subscribe(async (data: any) => {
-      this.notification.success('Success', `${data.message}`)
-      this.getCurrentCutoff()
-    })
+
+    if (this.cutoff[3].pas_value != this.cutoff.TimeStart) {
+      this.cutoff[3].pas_value = this.cutoff.TimeStart
+      data.push(this.cutoff[3])
+    }
+    if (this.cutoff[4].pas_value != this.cutoff.TimeEnd) {
+      this.cutoff[4].pas_value = this.cutoff.TimeEnd
+      data.push(this.cutoff[4])
+    }
+    if (this.cutoff[5].pas_value != this.cutoff.WeekDayStart) {
+      this.cutoff[5].pas_value = this.cutoff.WeekDayStart
+      data.push(this.cutoff[5])
+    }
+    if (this.cutoff[6].pas_value != this.cutoff.WeekDayEnd) {
+      this.cutoff[6].pas_value = this.cutoff.WeekDayEnd
+      data.push(this.cutoff[6])
+    }
+    if (this.cutoff[7].pas_value != this.cutoff.WeekTimeStart) {
+      this.cutoff[7].pas_value = this.cutoff.WeekTimeStart
+      data.push(this.cutoff[7])
+    }
+    if (this.cutoff[8].pas_value != this.cutoff.WeekTimeEnd) {
+      this.cutoff[8].pas_value = this.cutoff.WeekTimeEnd
+      data.push(this.cutoff[8])
+    }
+
+    return this.settings
+      .updatetCutOff(data.length ? data : this.cutoff)
+      .subscribe(async (data: any) => {
+        this.notification.success('Success', `${data.message}`)
+        this.getCurrentCutoff()
+      })
   }
 
   filterIpAddress() {
@@ -662,7 +691,14 @@ export class SettingsComponent implements OnInit {
   }
 
   updateAuthSettings() {
-    return this.settings.updateLoginType(this.authSettings.LoginType).subscribe(async (x: any) => {
+    let data = [
+      {
+        pas_id: '3',
+        pas_code: 'LOGIN',
+        pas_value: this.authSettings.LoginType,
+      },
+    ]
+    return this.settings.updateLoginType(data).subscribe(async (x: any) => {
       this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
         this.notification.success('Success', `${data.message}`)
         if (this.authSettings.SESSION_TIMEOUT) {
