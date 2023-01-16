@@ -10,5 +10,8 @@ export class ErrorMessageComponent implements OnInit {
 
   ngOnInit(): void {}
 
-  @Input() error: any = ''
+  @Input() error: {} = {
+    show: '',
+    message: '',
+  }
 }
