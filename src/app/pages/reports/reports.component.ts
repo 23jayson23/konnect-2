@@ -25,62 +25,62 @@ export class ReportsComponent implements OnInit {
     {
       name: 'Wagering Balance Summary Report (Overall)',
       key: '1',
-      code: '',
+      code: 'wbs_overall',
     },
     {
       name: 'Wagering Detailed Report',
       key: '2',
-      code: '',
+      code: 'wdr',
     },
     {
       name: 'Wagering Balance Summary Report (Per Account)',
       key: '3',
-      code: '',
+      code: 'wbs_account',
     },
     {
       name: 'Patron / Player Account Summary Report',
       key: '4',
-      code: '',
+      code: 'pas',
     },
     {
       name: 'Patron / Player Account Detailed Report',
       key: '5',
-      code: '',
+      code: 'pad',
     },
     {
       name: 'Liability Report',
       key: '6',
-      code: '',
+      code: 'liability',
     },
     {
       name: 'Cashier Summary and Detail Reports',
       key: '7',
-      code: '',
+      code: 'csd',
     },
     {
       name: 'System Alteration Report/Log',
       key: '8',
-      code: '',
+      code: 'sa',
     },
     {
       name: 'Wagering Account Transfer Detail Report (Gaming Area)',
       key: '9',
-      code: '',
+      code: 'watd_gaming',
     },
     {
       name: 'Wagering Account Transfer Summary Report (Gaming Area)',
       key: '10',
-      code: '',
+      code: 'wats_gaming',
     },
     {
       name: 'Wagering Account Transfer Summary Report (Overall)',
       key: '11',
-      code: '',
+      code: 'wats_overall',
     },
     {
       name: 'User Access Logs',
       key: '12',
-      code: '',
+      code: 'ua',
     },
   ]
   keyword: any
