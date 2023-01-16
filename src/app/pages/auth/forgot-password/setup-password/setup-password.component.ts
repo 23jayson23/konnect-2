@@ -9,6 +9,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 import * as UserManagementActions from 'src/app/store/userManagement/actions'
 import * as UserActions from 'src/app/store/user/actions'
 import { LocalService } from 'src/app/services/local.service'
+import { jwtAuthService } from 'src/app/services/jwt'
 
 @Component({
   selector: 'app-setup-password',
@@ -24,6 +25,10 @@ export class SetupPasswordComponent implements OnInit {
   cpassword: any
   setupForm: FormGroup
   settings = {}
+  error = {
+    show: '',
+    message: '',
+  }
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -33,6 +38,7 @@ export class SetupPasswordComponent implements OnInit {
     private notification: NzNotificationService,
     private permission: Permission,
     private localService: LocalService,
+    private jwtAuthService: jwtAuthService,
   ) {}
 
   passwordCondition = {
@@ -103,15 +109,42 @@ export class SetupPasswordComponent implements OnInit {
   onSubmit() {
     // this.router.navigate(['/auth/forgot-password/success'])
     if (this.password !== this.cpassword) {
-      this.notification.error('Error', `New password mismatch!`)
+      // this.notification.error('Error', `New password mismatch!`)
+      this.error = {
+        show: 'error',
+        message: 'New password mismatch!',
+      }
     } else {
-      this.store.dispatch(
-        new UserActions.SetPassword({
+      // this.store.dispatch(
+      //   new UserActions.SetPassword({
+      //     id: this.id,
+      //     oldPassword: this.user ? this.user.data.password : '',
+      //     password: this.password,
+      //   }),
+      // )
+      this.jwtAuthService
+        .setPassword({
           id: this.id,
           oldPassword: this.user ? this.user.data.password : '',
           password: this.password,
-        }),
-      )
+        })
+        .subscribe(
+          async response => {
+            this.notification.success('Success', response.message)
+            this.router.navigate(['/auth/forgot-password/success'])
+            this.error = {
+              show: '',
+              message: '',
+            }
+          },
+          err => {
+            let error = err.error.message
+            this.error = {
+              show: 'error',
+              message: error,
+            }
+          },
+        )
     }
   }
 }
