@@ -10,6 +10,7 @@ import { Error404Component } from './Errors/404/404.component'
 import { Error500Component } from './Errors/500/500.component'
 import { Error403Component } from './Errors/403/Error403.component'
 import { FooterComponent } from '../layout/Auth/Footer/footer.component'
+import { ErrorMessageComponent } from 'src/app/components/cleanui/error-message/error-message.component'
 
 const COMPONENTS = [
   ForgotPasswordComponent,
@@ -20,6 +21,7 @@ const COMPONENTS = [
   Error500Component,
   Error403Component,
   FooterComponent,
+  ErrorMessageComponent,
 ]
 
 @NgModule({
