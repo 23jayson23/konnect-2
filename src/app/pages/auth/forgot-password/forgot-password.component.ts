@@ -6,6 +6,8 @@ import { Component } from '@angular/core'
 import { Router } from '@angular/router'
 import * as UserActions from 'src/app/store/user/actions'
 import * as Reducers from 'src/app/store/reducers'
+import { jwtAuthService } from 'src/app/services/jwt'
+import { NzNotificationService } from 'ng-zorro-antd'
 
 @Component({
   selector: 'app-forgot-password-page',
@@ -16,12 +18,18 @@ export class ForgotPasswordPage {
   form: FormGroup
   loading: boolean = false
   settings = {}
+  error = {
+    show: 'success',
+    message: '',
+  }
   constructor(
     private router: Router,
     private store: Store<any>,
     private fb: FormBuilder,
     private misc: MiscFunctions,
     private permission: Permission,
+    private jwtAuthService: jwtAuthService,
+    private notification: NzNotificationService,
   ) {
     this.form = fb.group({
       email: [
@@ -45,9 +53,26 @@ export class ForgotPasswordPage {
     this.email.markAsDirty()
     this.email.updateValueAndValidity()
     if (this.email.invalid) return
-    const payload = {
-      email: this.email.value,
-    }
-    this.store.dispatch(new UserActions.ForgotPassword(payload))
+    const payload = this.email.value
+
+    this.jwtAuthService.forgotPassword(payload).subscribe(
+      async response => {
+        this.notification.success('Success', response.message)
+        this.router.navigate(['/auth/login'])
+        this.error = {
+          show: '',
+          message: '',
+        }
+      },
+      err => {
+        let error = err.error.message
+        // this.notification.warning('Error', error)
+        this.error = {
+          show: 'error',
+          message: error,
+        }
+      },
+    )
+    // this.store.dispatch(new UserActions.ForgotPassword(payload))
   }
 }
