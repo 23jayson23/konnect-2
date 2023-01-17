@@ -249,7 +249,7 @@
             </div>
             <div class="col-md-12 col-lg-6 ">
               <div class="row">
-                <div class="col-4">
+                <div class="col-6">
                   <input [disabled]="!edit" nz-input (keydown)="misc.lettersOnly($event)" placeholder="Password Label" [(ngModel)]="authSettings.PASSWORD_LABEL" nzSize="large" class="mb-2" />
                   <div class="d-flex align-items-center mb-2">
                     <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input placeholder="0" ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.PASSWORD_MIN_CHAR" nzSize="large" style="width: 75px!important;"/>
