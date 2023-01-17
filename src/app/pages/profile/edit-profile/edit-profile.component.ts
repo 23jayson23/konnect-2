@@ -37,6 +37,11 @@ export class EditProfileComponent implements OnInit {
     userRoleId: '',
     email: '',
   }
+  error = {
+    show: '',
+    message: '',
+    field: [],
+  }
   roleList: RoleDataItem[] = []
 
   activityHistory = [
@@ -124,11 +129,27 @@ export class EditProfileComponent implements OnInit {
   }
 
   updateProfile() {
+    this.error.field = []
     for (const i in this.form.controls) {
       this.form.controls[i].markAsDirty()
       this.form.controls[i].updateValueAndValidity()
+
+      if (this.form.controls[i].invalid) {
+        this.error.field.push(i)
+      }
     }
-    if (this.form.invalid) return
+
+    if (this.form.invalid) {
+      this.error.show = 'error'
+      this.error.message = 'Please input correct details.'
+      return
+    }
+
+    this.error = {
+      show: '',
+      message: '',
+      field: [],
+    }
 
     this.labelDisplay = this.userInfo // clone userinfo
     this.ngstore.dispatch(new UserMenuActions.UpdateProfile(this.labelDisplay))

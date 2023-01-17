@@ -26,52 +26,52 @@
                 <div class="text-primary font-size-18">About</div>
                 <nz-form-item>
                     <nz-form-label class="label" >First Name</nz-form-label>
-                    <nz-form-control nzErrorTip="First Name is required">
-                      <input type="text" nz-input [(ngModel)]="userInfo.firstName" (keydown)="misc.lettersOnly($event)"  nzSize="large"  placeholder="First Name" formControlName="fname" nzBorderless/>
+                    <nz-form-control [nzValidateStatus]="error.field.indexOf('fname') >= 0 ? error.show : ''">
+                      <input type="text" nz-input [(ngModel)]="userInfo.firstName" (keydown)="misc.lettersOnly($event)"  nzSize="large"  placeholder="First Name" formControlName="fname"/>
                     </nz-form-control>
                 </nz-form-item>
 
                 <nz-form-item>
                     <nz-form-label class="label" >Last Name</nz-form-label>
-                    <nz-form-control nzErrorTip="Last Name is required">
-                      <input type="text" nz-input [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)" nzBorderless/>
+                    <nz-form-control [nzValidateStatus]="error.field.indexOf('lname') >= 0 ? error.show : ''">
+                      <input type="text" nz-input [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)"/>
                     </nz-form-control>
                 </nz-form-item>
 
                 <nz-form-item>
                   <nz-form-label class="label" >Phone Number</nz-form-label>
-                  <nz-form-control nzErrorTip="Please input your phone number">
-                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone" nzBorderless/>
+                  <nz-form-control [nzValidateStatus]="error.field.indexOf('phone') >= 0 ? error.show : ''">
+                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone"/>
                   </nz-form-control>
-              </nz-form-item>
+                </nz-form-item>
 
                 <nz-form-item>
                   <nz-form-label class="label" >{{settings['USERNAME_LABEL']}}</nz-form-label>
-                  <input type="text" nz-input readonly class='disabled' [(ngModel)]="userInfo.username"   nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname" nzBorderless/>
+                  <input type="text" nz-input readonly class='disabled' [(ngModel)]="userInfo.username" nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname"/>
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Date of Birth</nz-form-label>
-                  <nz-form-control nzErrorTip="Date of Birth is required">
-                    <nz-date-picker nz-input maxlength='10' (keydown)="misc.numbersOnly($event)" nzPlaceHolder="yyyy-mm-dd" (keyup)="misc.dateFormat($event)" [nzDisabledDate]="disabledDate"  class='field-style-1' [(ngModel)]="userInfo.dob"  nzSize="large" formControlName="dob" ></nz-date-picker>
+                  <nz-form-control [nzValidateStatus]="error.field.indexOf('dob') >= 0 ? error.show : ''">
+                    <nz-date-picker nz-input maxlength='10' (keydown)="misc.numbersOnly($event)" nzPlaceHolder="yyyy-mm-dd" (keyup)="misc.dateFormat($event)" [nzDisabledDate]="disabledDate" class='field-style-1' [(ngModel)]="userInfo.dob"  nzSize="large" formControlName="dob" ></nz-date-picker>
                   </nz-form-control>
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Title</nz-form-label>
-                  <!-- <nz-form-control nzErrorTip="Please input your title"> -->
-                    <input type="text" nz-input [(ngModel)]="userInfo.title"   nzSize="large" placeholder="Title" formControlName="title" (keydown)="misc.lettersOnly($event)" nzBorderless/>
+                  <!-- <nz-form-control [nzValidateStatus]="error.show"> -->
+                    <input type="text" nz-input [(ngModel)]="userInfo.title" nzSize="large" placeholder="Title" formControlName="title" (keydown)="misc.lettersOnly($event)"/>
                   <!-- </nz-form-control> -->
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Role</nz-form-label>
                   <nz-select nzSize="large" class="dropdown-select" disabled nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
-                  [ngModelOptions]="{standalone: true}" nzBorderless>
+                  [ngModelOptions]="{standalone: true}">
                   <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
                 </nz-select>
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Badge Number</nz-form-label>
-                  <!-- <nz-form-control nzErrorTip="Please input your badge number"> -->
-                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge" nzBorderless/>
+                  <!-- <nz-form-control [nzValidateStatus]="error.show"> -->
+                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge"/>
                   <!-- </nz-form-control> -->
                 </nz-form-item>
 
@@ -80,6 +80,7 @@
                 <button class="text-gray-7 ant-btn-lg cancel-save" nz-button nzType="default" [routerLink]="['/profile']">Cancel</button>
                 <button class="ant-btn-lg cancel-save" nz-button nzType="primary" (click)="updateProfile()"  >Save</button>
               </div>
+              <app-error-message [error]="error"></app-error-message>
             </form>
         </div>
       </div>
