@@ -369,16 +369,19 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Employee',
       dataIndex: 'employeeId',
+      class: 'text-center',
       sortFn: (a, b) => a.employeeId.localeCompare(b.employeeId),
     },
     {
       title: 'Player',
       dataIndex: 'patronId',
+      class: 'text-center',
       sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
     },
     {
       title: 'Transaction Type',
       dataIndex: 'transactionType',
+      class: 'text-center',
       sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
     },
     {
@@ -386,10 +389,12 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'transactionAmount',
       className: 'amount',
       sortFn: (a, b) => a.transactionAmount - b.transactionAmount,
+      class: 'text-center',
     },
     {
       title: 'Transaction Date',
       dataIndex: 'transactionDateTime',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
     },
