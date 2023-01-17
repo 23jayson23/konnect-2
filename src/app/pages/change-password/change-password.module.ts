@@ -6,6 +6,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { ChangePasswordComponent } from 'src/app/pages/change-password/change-password.component'
 import { ChangePasswordRoutingModule } from './change-password-routing.module'
 
+import { SystemModule } from 'src/app/components/cleanui/system/system.module'
+
 @NgModule({
   declarations: [ChangePasswordComponent],
   imports: [
@@ -14,6 +16,7 @@ import { ChangePasswordRoutingModule } from './change-password-routing.module'
     FormsModule,
     ReactiveFormsModule,
     ChangePasswordRoutingModule,
+    SystemModule,
   ],
 })
 export class ChangePasswordModule {}

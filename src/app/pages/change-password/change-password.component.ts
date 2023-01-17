@@ -7,6 +7,7 @@ import { NzNotificationService } from 'ng-zorro-antd'
 import * as UserMenuActions from 'src/app/store/userMenu/actions'
 import session from 'store'
 import { LocalService } from 'src/app/services/local.service'
+import { userMenuService } from 'src/app/services/userMenu'
 
 @Component({
   selector: 'app-change-password',
@@ -18,6 +19,11 @@ export class ChangePasswordComponent implements OnInit {
   public isShownNewPW: false
   public isShownConfirmPW: false
   userData: any = {}
+  error = {
+    show: '',
+    message: '',
+    field: [],
+  }
 
   constructor(
     private misc: MiscFunctions,
@@ -25,6 +31,7 @@ export class ChangePasswordComponent implements OnInit {
     private store: Store<any>,
     private permission: Permission,
     private localService: LocalService,
+    private userMenuService: userMenuService,
   ) {
     this.userData = JSON.parse(this.localService.getJsonValue('userInfo'))
   }
@@ -100,16 +107,69 @@ export class ChangePasswordComponent implements OnInit {
 
   updatePass() {
     if (this.passwordInfo.newPassword === this.passwordInfo.oldPassword) {
-      this.notification.error('Error', `New password must be different from old password.`)
+      // this.notification.error('Error', `New password must be different from old password.`)
+      this.error = {
+        show: 'error',
+        message: 'New password must be different from old password.',
+        field: [1, 2, 3],
+      }
     } else if (this.passwordInfo.newPassword !== this.passwordInfo.confirmPassword) {
-      this.notification.error('Error', `New password mismatch!`)
+      // this.notification.error('Error', `New password mismatch!`)
+      this.error = {
+        show: 'error',
+        message: 'New password mismatch!',
+        field: [2, 3],
+      }
     } else {
-      this.store.dispatch(new UserMenuActions.UpdatePassword(this.passwordInfo))
+      // this.store.dispatch(new UserMenuActions.UpdatePassword(this.passwordInfo))
+      this.userMenuService.updatePassword(this.passwordInfo).subscribe(
+        async res => {
+          console.log(res)
+          if (!res.isSuccess) {
+            if (res.message === 'The password is not correct.') {
+              res.message = 'Incorrect old password.'
+            }
+            this.error = {
+              show: 'error',
+              message: res.message,
+              field: [1],
+            }
+          } else {
+            this.error = {
+              show: '',
+              message: '',
+              field: [],
+            }
+            this.notification.success('Success', `Password Updated!`)
+          }
+        },
+        error => {
+          let msg = error.error.message
+          if (msg === 'The password is not correct.') {
+            ;(msg = 'Incorrect old password.'), (this.error.field = [1])
+          } else if (msg === 'Unable to Change Password, Please Check Parameters.') {
+            msg = 'Incorrect Password.'
+            this.error.field = [1]
+          } else {
+            this.error.field = [1, 2, 3]
+          }
+
+          ;(this.error.show = 'error'), (this.error.message = msg)
+        },
+      )
       this.passwordInfo = {
         userName: this.userData.userName,
         oldPassword: '',
         newPassword: '',
         confirmPassword: '',
+      }
+      this.passwordCondition = {
+        condition1: false,
+        condition2: false,
+        condition3: false,
+        condition4: false,
+        condition5: false,
+        condition6: false,
       }
     }
   }
