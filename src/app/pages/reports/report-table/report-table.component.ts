@@ -2011,7 +2011,7 @@ export class ReportTableComponent implements OnInit {
     } else if (sortOrder == 'ascend') {
       this.sortOrder = 'ASC'
     } else {
-      this.sortOrder = 'ASC'
+      this.sortOrder = 'DESC'
     }
     this.pageSize = pageSize
     this.pageIndex = pageIndex
