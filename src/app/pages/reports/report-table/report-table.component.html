@@ -87,7 +87,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of wageringBalanceSummaryOverall"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of wageringBalanceSummaryOverall" [nzSortFn]="true"  [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -191,7 +191,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of wageringDetailedReport"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of wageringDetailedReport" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -300,7 +300,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of wageringBalanceSummaryAccount"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of wageringBalanceSummaryAccount" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -404,7 +404,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of playerAccountSummary"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of playerAccountSummary" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -507,7 +507,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of playerAccountDetailed"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of playerAccountDetailed" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -610,7 +610,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of liability"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of liability" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -715,7 +715,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of CSD"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of CSD" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -818,7 +818,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of SA"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of SA" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -921,7 +921,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of WATDetail"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of WATDetail" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -1025,7 +1025,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of WATSummaryGaming"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of WATSummaryGaming" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -1127,7 +1127,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of WATSummaryOverall"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of WATSummaryOverall" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -1229,13 +1229,14 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of UserAccessLogs"  [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of UserAccessLogs" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let data of sortTable.data">
-                <td>{{ data.name }}</td>
+                <td>{{ data.firstName }}</td>
+                <td>{{ data.lastName }}</td>
                 <td>{{ data.employeeTitle }}</td>
                 <td>{{ data.acctCreationDateTime }}</td>
                 <td>{{ data.lastLoginDateTime }}</td>

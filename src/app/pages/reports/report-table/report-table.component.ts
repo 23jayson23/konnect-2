@@ -512,9 +512,14 @@ export class ReportTableComponent implements OnInit {
   ]
   UserAccessLogs = [
     {
-      title: 'Employee Name',
-      dataIndex: 'name',
-      sortFn: (a, b) => a.name.localeCompare(b.name),
+      title: 'First Name',
+      dataIndex: 'firstName',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
     },
     {
       title: 'Title/Position',
@@ -712,6 +717,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
@@ -722,12 +729,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringBalanceSummaryOverallData = dataList.data
           this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
-          this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -739,6 +740,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe(state => {
@@ -749,12 +752,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringDetailedReportData = dataList.data
           this.filtered_wageringDetailedReport = this.wageringDetailedReportData
-          this.filtered_wageringDetailedReport.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_TIMESTAMP}`).getTime() >
-              new Date(`${b.TRANSACTION_TIMESTAMP}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -766,6 +763,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe(state => {
@@ -776,12 +775,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringBalanceSummaryAccountData = dataList.data
           this.filtered_wageringBalanceSummaryAccount = this.wageringBalanceSummaryAccountData
-          this.filtered_wageringBalanceSummaryAccount.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -793,6 +786,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe(state => {
@@ -803,12 +798,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.playerAccountSummaryData = dataList.data
           this.filtered_playerAccountSummary = this.playerAccountSummaryData
-          this.filtered_playerAccountSummary.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -820,6 +809,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe(state => {
@@ -830,12 +821,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.playerAccountDetailedData = dataList.data
           this.filtered_playerAccountDetailed = this.playerAccountDetailedData
-          this.filtered_playerAccountDetailed.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -847,6 +832,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
@@ -857,12 +844,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.liabilityData = dataList.data
           this.filtered_liability = this.liabilityData
-          this.filtered_liability.sort((a, b) => {
-            return new Date(`${a.transactionDateTime}`).getTime() >
-              new Date(`${b.transactionDateTime}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -874,6 +855,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportCSD)).subscribe(state => {
@@ -884,12 +867,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.CSDData = dataList.data
           this.filtered_CSD = this.CSDData
-          this.filtered_CSD.sort((a, b) => {
-            return new Date(`${a.transactionDateTime}`).getTime() >
-              new Date(`${b.transactionDateTime}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -901,6 +878,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportSA)).subscribe(state => {
@@ -911,11 +890,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.SAData = dataList.data
           this.filtered_SA = this.SAData
-          this.filtered_SA.sort((a, b) => {
-            return new Date(`${a.logTimeStamp}`).getTime() > new Date(`${b.logTimeStamp}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -927,6 +901,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWATDetail)).subscribe(state => {
@@ -937,12 +913,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.WATDetailData = dataList.data
           this.filtered_WATDetail = this.WATDetailData
-          this.filtered_WATDetail.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -954,6 +924,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe(state => {
@@ -964,12 +936,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.WATSummaryGamingData = dataList.data
           this.filtered_WATSummaryGaming = this.WATSummaryGamingData
-          this.filtered_WATSummaryGaming.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -981,6 +947,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportWATSummaryOverall)).subscribe(state => {
@@ -991,12 +959,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.WATSummaryOverallData = dataList.data
           this.filtered_WATSummaryOverall = this.WATSummaryOverallData
-          this.filtered_WATSummaryOverall.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_DATE}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -1008,6 +970,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
     this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe(state => {
@@ -1018,12 +982,6 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.UserAccessLogsData = dataList.data
           this.filtered_UserAccessLogs = this.UserAccessLogsData
-          this.filtered_UserAccessLogs.sort((a, b) => {
-            return new Date(`${a.acctCreationDateTime}`).getTime() >
-              new Date(`${b.acctCreationDateTime}`).getTime()
-              ? -1
-              : 1
-          })
         }
       }, 250)
     })
@@ -1914,8 +1872,14 @@ export class ReportTableComponent implements OnInit {
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
-    this.sortField = sortField
-    this.sortOrder = sortOrder
+    this.sortField = sortField ? sortField : ''
+    if (sortOrder == 'descend') {
+      this.sortOrder = 'DESC'
+    } else if (sortOrder == 'ascend') {
+      this.sortOrder = 'ASC'
+    } else {
+      this.sortOrder = 'ASC'
+    }
     this.pageSize = pageSize
     this.pageIndex = pageIndex
     this.changeTab(this.tabSelected)
