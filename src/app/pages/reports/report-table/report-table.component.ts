@@ -737,7 +737,7 @@ export class ReportTableComponent implements OnInit {
         .replace(/_/g, '')
         .replace(/currency/gi, '')
       this.options = {
-        filter: filterby,
+        filter: '',
         value: this.keyword,
         startdate: start,
         enddate: end,
