@@ -82,6 +82,11 @@ export class ReportsComponent implements OnInit {
       key: '12',
       code: 'ua',
     },
+    {
+      name: 'Exception Report/Log',
+      key: '13',
+      code: 'er',
+    },
   ]
   keyword: any
   constructor(

@@ -57,6 +57,10 @@ export const REPORT_USER_ACCESS_LOGS = 'Get ReportUserAccessLogs'
 export const REPORT_USER_ACCESS_LOGS_SUCCESSFUL = 'Get ReportUserAccessLogs Successful'
 export const REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL = 'Get ReportUserAccessLogs Unsuccessful'
 
+export const REPORT_EL = 'Get ReportEL'
+export const REPORT_EL_SUCCESSFUL = 'Get ReportEL Successful'
+export const REPORT_EL_UNSUCCESSFUL = 'Get ReportEL Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* wagering balance summary overall report */
@@ -227,6 +231,20 @@ export class ReportUserAccessLogsUnSuccess implements Action {
   constructor() {}
 }
 
+/* EL report */
+export class ReportEL implements Action {
+  readonly type = REPORT_EL
+  constructor(public payload: any) {}
+}
+export class ReportELSuccess implements Action {
+  readonly type = REPORT_EL_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportELUnSuccess implements Action {
+  readonly type = REPORT_EL_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -269,4 +287,7 @@ export type Actions =
   | ReportUserAccessLogs
   | ReportUserAccessLogsSuccess
   | ReportUserAccessLogsUnSuccess
+  | ReportEL
+  | ReportELSuccess
+  | ReportELUnSuccess
   | Reset

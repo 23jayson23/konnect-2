@@ -122,6 +122,7 @@ export const getReportUserAccessLogs = createSelector(
   getReportState,
   fromReport.getReportUserAccessLogs,
 )
+export const getReportEL = createSelector(getReportState, fromReport.getReportEL)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,

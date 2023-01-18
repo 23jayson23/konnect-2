@@ -28,6 +28,7 @@ export class ReportEffects {
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
   reportUserAccessLogs: [] = []
+  reportEL: [] = []
 
   constructor(
     private actions: Actions,
@@ -506,6 +507,46 @@ export class ReportEffects {
           this.reportUserAccessLogs = []
           this.reportUserAccessLogs['ReportUserAccessLogs'] = res
           return new act.ReportUserAccessLogsSuccess(this.reportUserAccessLogs)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportEL: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_EL),
+    map((action: act.ReportEL) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportEL(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.alterationUserId = typeof v.alterationUserId !== 'object' ? v.alterationUserId : ''
+            v.dataAlterationType =
+              typeof v.dataAlterationType !== 'object' ? v.dataAlterationType : ''
+            v.dataAlterationLog = typeof v.dataAlterationLog !== 'object' ? v.dataAlterationLog : ''
+            v.dataValueBeforeAlteration =
+              typeof v.dataValueBeforeAlteration !== 'object' ? v.dataValueBeforeAlteration : ''
+            v.dataValueAfterAlteration =
+              typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
+            v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+
+            v.logTimeStamp = v.logTimeStamp
+              ? moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
+              : ''
+            v.transactionAmount = this.currencyPipe.transform(
+              v.transactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportEL = []
+          this.reportEL['ReportEL'] = res
+          return new act.ReportELSuccess(this.reportEL)
         }),
       )
     }),

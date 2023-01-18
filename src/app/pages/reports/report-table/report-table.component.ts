@@ -66,6 +66,7 @@ export class ReportTableComponent implements OnInit {
   filtered_WATSummaryGaming: any = []
   filtered_WATSummaryOverall: any = []
   filtered_UserAccessLogs: any = []
+  filtered_EL: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -563,6 +564,38 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.userGroup.localeCompare(b.userGroup),
     },
   ]
+  EL = [
+    {
+      title: 'Alteration Timestamp',
+      dataIndex: 'logTimeStamp',
+      sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
+    },
+    {
+      title: 'User ID',
+      dataIndex: 'alterationUserId',
+      sortFn: (a, b) => a.alterationUserId.localeCompare(b.alterationUserId),
+    },
+    {
+      title: 'Alteration Type',
+      dataIndex: 'dataAlterationType',
+      sortFn: (a, b) => a.dataAlterationType.localeCompare(b.dataAlterationType),
+    },
+    {
+      title: 'Log',
+      dataIndex: 'dataAlterationLog',
+      sortFn: (a, b) => a.dataAlterationLog.localeCompare(b.dataAlterationLog),
+    },
+    {
+      title: 'Value Before',
+      dataIndex: 'dataValueBeforeAlteration',
+      sortFn: (a, b) => a.dataValueBeforeAlteration.localeCompare(b.dataValueBeforeAlteration),
+    },
+    {
+      title: 'Value After',
+      dataIndex: 'dataValueAfterAlteration',
+      sortFn: (a, b) => a.dataValueAfterAlteration.localeCompare(b.dataValueAfterAlteration),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
@@ -576,6 +609,7 @@ export class ReportTableComponent implements OnInit {
   WATSummaryGamingData = []
   WATSummaryOverallData = []
   UserAccessLogsData = []
+  ELData = []
 
   today = new Date()
   yesterday = new Date()
@@ -650,6 +684,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '12') {
       this.getReportUserAccessLogs()
       this.report_fields = this.UserAccessLogs
+    } else if (tab === '13') {
+      this.getReportEL()
+      this.report_fields = this.EL
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -986,6 +1023,29 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  getReportEL() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportEL({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportEL)).subscribe(state => {
+      const dataList = state.ReportEL
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.ELData = dataList.data
+          this.filtered_EL = this.ELData
+        }
+      }, 250)
+    })
+  }
 
   replaceTable(data) {
     if (this.tabSelected === '1') {
@@ -1100,6 +1160,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1149,6 +1211,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1205,6 +1269,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1253,6 +1319,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1298,6 +1366,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1342,6 +1412,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1391,6 +1463,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1436,6 +1510,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1482,6 +1558,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1526,6 +1604,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1569,6 +1649,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1612,6 +1694,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
           },
         })
         .subscribe(
@@ -1657,6 +1741,55 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.WATSummaryOverall.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '13') {
+      this.report
+        .getReportEL({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: '',
+            sortType: 'ASC',
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.alterationUserId = typeof v.alterationUserId !== 'object' ? v.alterationUserId : ''
+              v.dataAlterationType =
+                typeof v.dataAlterationType !== 'object' ? v.dataAlterationType : ''
+              v.dataAlterationLog =
+                typeof v.dataAlterationLog !== 'object' ? v.dataAlterationLog : ''
+              v.dataValueBeforeAlteration =
+                typeof v.dataValueBeforeAlteration !== 'object' ? v.dataValueBeforeAlteration : ''
+              v.dataValueAfterAlteration =
+                typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
+              v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+
+              v.logTimeStamp = moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
+              return v
+            })
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.EL.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.EL.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
