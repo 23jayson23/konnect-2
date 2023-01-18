@@ -114,8 +114,8 @@ export class ReportEffects {
             v.TRANSACTION_TIMESTAMP = moment(v.TRANSACTION_TIMESTAMP).format(
               'YYYY-MM-DD hh:mm:ss A',
             )
-            v.TOTAL_CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
-            v.TOTAL_DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
+            v.TOTAL_CREDIT = this.currencyPipe.transform(v.TOTAL_CREDIT, 'USD', 'symbol', '1.2-2')
+            v.TOTAL_DEBIT = this.currencyPipe.transform(v.TOTAL_DEBIT, 'USD', 'symbol', '1.2-2')
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
               v.BEGINNING_BALANCE,
               'USD',
