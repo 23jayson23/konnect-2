@@ -93,11 +93,11 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of sortTable.data">
+                <td>{{ data.SOURCE_OF_BALANCE }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.BEGINNING_BALANCE }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.CREDIT }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.DEBIT }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.ENDING_BALANCE }}</td>
-                <td>{{ data.SOURCE_OF_BALANCE }}</td>
                 <td>{{ data.TRANSACTION_DATE }}</td>
               </tr>
             </tbody>
@@ -201,13 +201,13 @@
                 <td>{{ data.FIRST_NAME }}</td>
                 <td>{{ data.LAST_NAME }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.BEGINNING_BALANCE }}</td>
-                <td>{{ data.TRANSACTION_TIMESTAMP }}</td>
-                <td>{{ data.PAYMENT_METHOD }}</td>
-                <td>{{ data.GAMING_AREA }}</td>
-                <td>{{ data.INITIATED_BY }}</td>
-                <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TOTAL_CREDIT }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TOTAL_DEBIT }}</td>
+                <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TOTAL_CREDIT }}</td>
                 <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.ENDING_BALANCE }}</td>
+                <td>{{ data.GAMING_AREA }}</td>
+                <td>{{ data.PAYMENT_METHOD }}</td>
+                <td>{{ data.INITIATED_BY }}</td>
+                <td>{{ data.TRANSACTION_TIMESTAMP }}</td>
               </tr>
             </tbody>
           </nz-table>

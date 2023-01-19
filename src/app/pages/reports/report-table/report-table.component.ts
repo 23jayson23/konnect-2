@@ -124,6 +124,11 @@ export class ReportTableComponent implements OnInit {
 
   wageringBalanceSummaryOverall = [
     {
+      title: 'Source of Balance',
+      dataIndex: 'SOURCE_OF_BALANCE',
+      sortFn: (a, b) => a.SOURCE_OF_BALANCE.localeCompare(b.SOURCE_OF_BALANCE),
+    },
+    {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
       sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
@@ -148,11 +153,6 @@ export class ReportTableComponent implements OnInit {
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
       class: 'text-right',
-    },
-    {
-      title: 'Source of Balance',
-      dataIndex: 'SOURCE_OF_BALANCE',
-      sortFn: (a, b) => a.SOURCE_OF_BALANCE.localeCompare(b.SOURCE_OF_BALANCE),
     },
     {
       title: 'Transaction Date',
@@ -185,25 +185,11 @@ export class ReportTableComponent implements OnInit {
       class: 'text-right',
     },
     {
-      title: 'Transaction Date',
-      dataIndex: 'TRANSACTION_TIMESTAMP',
-      sortFn: (a, b) =>
-        new Date(a.TRANSACTION_TIMESTAMP).getTime() - new Date(b.TRANSACTION_TIMESTAMP).getTime(),
-    },
-    {
-      title: 'Transaction Type',
-      dataIndex: 'PAYMENT_METHOD',
-      sortFn: (a, b) => a.PAYMENT_METHOD.localeCompare(b.PAYMENT_METHOD),
-    },
-    {
-      title: 'Gaming Area',
-      dataIndex: 'GAMING_AREA',
-      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
-    },
-    {
-      title: 'Initiated By',
-      dataIndex: 'INITIATED_BY',
-      sortFn: (a, b) => a.INITIATED_BY.localeCompare(b.INITIATED_BY),
+      title: 'Total Debit',
+      dataIndex: 'TOTAL_DEBIT',
+      className: 'amount',
+      sortFn: (a, b) => a.TOTAL_DEBIT - b.TOTAL_DEBIT,
+      class: 'text-right',
     },
     {
       title: 'Total Credit',
@@ -213,18 +199,32 @@ export class ReportTableComponent implements OnInit {
       class: 'text-right',
     },
     {
-      title: 'Total Debit',
-      dataIndex: 'TOTAL_DEBIT',
-      className: 'amount',
-      sortFn: (a, b) => a.TOTAL_DEBIT - b.TOTAL_DEBIT,
-      class: 'text-right',
-    },
-    {
       title: 'Ending Balance',
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
       class: 'text-right',
+    },
+    {
+      title: 'Gaming Area',
+      dataIndex: 'GAMING_AREA',
+      sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'PAYMENT_METHOD',
+      sortFn: (a, b) => a.PAYMENT_METHOD.localeCompare(b.PAYMENT_METHOD),
+    },
+    {
+      title: 'Initiated By',
+      dataIndex: 'INITIATED_BY',
+      sortFn: (a, b) => a.INITIATED_BY.localeCompare(b.INITIATED_BY),
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'TRANSACTION_TIMESTAMP',
+      sortFn: (a, b) =>
+        new Date(a.TRANSACTION_TIMESTAMP).getTime() - new Date(b.TRANSACTION_TIMESTAMP).getTime(),
     },
   ]
   wageringBalanceSummaryAccount = [
