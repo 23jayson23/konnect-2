@@ -28,6 +28,62 @@
                 
               </form>
             </nz-tab>
+            
+            <nz-tab nzTitle="Property Cut-off" (nzClick)="clickTab(6)" *ngIf="permission.hasAccessTo('cut_off','R')">
+              <br>
+              <form nz-form [nzLayout]="'vertical'" role="form" >
+                <h6 h6 class="text-uppercase">Gaming Day</h6>
+                <nz-form-item>
+                  <div nz-row>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">Start Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                  </div>
+                  </nz-form-item>
+                  <h6 class="text-uppercase">Gaming Week</h6>
+                  <nz-form-item>
+                    <div nz-row>
+                      <div nz-col nzSpan="8" class="mr-4">
+                        <span class="text-gray-7 text-uppercase">Start Day</span>
+                        <nz-select [disabled]="!edit" [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Start Day" [(ngModel)]="cutoff.WeekDayStart" [ngModelOptions]="{standalone: true}">
+                          <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
+                        </nz-select>
+                      </div>
+                      <div nz-col nzSpan="8" class="mr-4">
+                        <span class="text-gray-7 text-uppercase">Start Time</span>
+                        <nz-time-picker [nzAllowEmpty]="false" date="false" time="true" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                      </div>
+                    </div>
+                  </nz-form-item>
+                  <nz-form-item>
+                  <div nz-row>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Day</span>
+                      <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select End Day" [(ngModel)]="cutoff.WeekDayEnd" [ngModelOptions]="{standalone: true}">
+                        <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
+                      </nz-select>
+                    </div>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                  </div>
+                </nz-form-item>
+                <div class="btn-group" *ngIf="edit && permission.hasAccessTo('cut_off','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updateCutoff();edit=false">Save</button>
+                  <button nz-button nzSize="large" (click)="getCurrentCutoff();edit=false">Cancel</button>
+                </div>
+                <div class="btn-group" *ngIf="!edit && permission.hasAccessTo('cut_off','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessTo('cut_off','E')" (click)="edit=true;"  >Edit</button>
+                </div>
+                
+              </form>
+            </nz-tab>
            
             <nz-tab nzTitle="Ip Whitelisting" *ngIf="permission.hasAccessTo('ip_whitelisting','R')" (nzClick)="clickTab(2)">
               <div class="row mb-2">
@@ -83,61 +139,6 @@
               </nz-table>
             </nz-tab>
              <!--  -->
-             <nz-tab nzTitle="Property Cut-off" (nzClick)="clickTab(6)" *ngIf="permission.hasAccessTo('cut_off','R')">
-              <br>
-              <form nz-form [nzLayout]="'vertical'" role="form" >
-                <h6 h6 class="text-uppercase">Gaming Day</h6>
-                <nz-form-item>
-                  <div nz-row>
-                    <div nz-col nzSpan="8" class="mr-4">
-                      <span class="text-gray-7 text-uppercase">Start Time</span>
-                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
-                    </div>
-                    <div nz-col nzSpan="8" class="mr-4">
-                      <span class="text-gray-7 text-uppercase">End Time</span>
-                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
-                    </div>
-                  </div>
-                  </nz-form-item>
-                  <h6 class="text-uppercase">Gaming Week</h6>
-                  <nz-form-item>
-                    <div nz-row>
-                      <div nz-col nzSpan="8" class="mr-4">
-                        <span class="text-gray-7 text-uppercase">Start Day</span>
-                        <nz-select [disabled]="!edit" [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Start Day" [(ngModel)]="cutoff.WeekDayStart" [ngModelOptions]="{standalone: true}">
-                          <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
-                        </nz-select>
-                      </div>
-                      <div nz-col nzSpan="8" class="mr-4">
-                        <span class="text-gray-7 text-uppercase">Start Time</span>
-                        <nz-time-picker [nzAllowEmpty]="false" date="false" time="true" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
-                      </div>
-                    </div>
-                  </nz-form-item>
-                  <nz-form-item>
-                  <div nz-row>
-                    <div nz-col nzSpan="8" class="mr-4">
-                      <span class="text-gray-7 text-uppercase">End Day</span>
-                      <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select End Day" [(ngModel)]="cutoff.WeekDayEnd" [ngModelOptions]="{standalone: true}">
-                        <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
-                      </nz-select>
-                    </div>
-                    <div nz-col nzSpan="8" class="mr-4">
-                      <span class="text-gray-7 text-uppercase">End Time</span>
-                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
-                    </div>
-                  </div>
-                </nz-form-item>
-                <div class="btn-group" *ngIf="edit && permission.hasAccessTo('cut_off','E')">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updateCutoff();edit=false">Save</button>
-                  <button nz-button nzSize="large" (click)="getCurrentCutoff();edit=false">Cancel</button>
-                </div>
-                <div class="btn-group" *ngIf="!edit && permission.hasAccessTo('cut_off','E')">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessTo('cut_off','E')" (click)="edit=true;"  >Edit</button>
-                </div>
-                
-              </form>
-            </nz-tab>
           </nz-tabset>
         </div>
       </nz-tab>
