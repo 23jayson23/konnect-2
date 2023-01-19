@@ -335,7 +335,7 @@
           </div>
         </form>
       </nz-tab>
-      <nz-tab nzTitle="Geofence" (nzClick)="clickTab(5)" *ngIf="permission.hasAccessTo('geofence','R')" >
+      <nz-tab nzTitle="Geofence" (nzClick)="clickTab(5)" *ngIf="false" > <!-- permission.hasAccessTo('geofence','R') -->
         <div id="geofence">
           <div class="mb-1 d-flex align-items-center">
             <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessTo('geofence','E')" (ngModelChange)="updateGeo()" [ngModel]="enableGeo" >Enable Geo Fence</label>
