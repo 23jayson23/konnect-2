@@ -207,7 +207,7 @@
             <div class="col-md-12 col-lg-4 d-flex align-items-center">
 
               <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.DAYS_LAST_PASSWORD" placeholder="0" nzSize="large" style="width: 75px!important;" />
-              <span class="text-gray-7 ">Daily Limit</span>
+              <span class="text-gray-7 ">Days</span>
             </div>
           </div>
           <nz-divider></nz-divider>
