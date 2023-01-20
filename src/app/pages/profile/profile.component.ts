@@ -62,6 +62,7 @@ export class ProfileComponent implements OnInit {
   labelDisplay: any = {}
   minDate: Date
   settings = {}
+  error = {}
 
   constructor(
     private ngstore: Store<any>,
@@ -111,6 +112,8 @@ export class ProfileComponent implements OnInit {
     this.userInfo.dob = this.userInfo.dob ? moment(this.userInfo.dob).format('YYYY-MM-DD') : ''
     this.userInfo.mobile = this.misc.reformstring('', this.userInfo.mobile)
     this.initLoading = false
+    this.error = this.localService.getJsonValue('success_message')
+    this.localService.setJsonValue('success_message', '')
   }
 
   disabledDate = (current: Date): boolean => {
