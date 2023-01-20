@@ -1222,8 +1222,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1273,8 +1273,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1331,8 +1331,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1381,8 +1381,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1428,8 +1428,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1474,8 +1474,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1525,8 +1525,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1572,8 +1572,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1620,8 +1620,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1666,8 +1666,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1711,8 +1711,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1756,8 +1756,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
@@ -1821,8 +1821,8 @@ export class ReportTableComponent implements OnInit {
             limit: this.pageTotal,
             page: 1,
             options: this.options,
-            sortColumn: '',
-            sortType: 'ASC',
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
           },
         })
         .subscribe(
