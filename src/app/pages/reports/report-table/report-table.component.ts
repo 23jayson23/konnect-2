@@ -126,11 +126,13 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Source of Balance',
       dataIndex: 'SOURCE_OF_BALANCE',
+      class: 'text-center',
       sortFn: (a, b) => a.SOURCE_OF_BALANCE.localeCompare(b.SOURCE_OF_BALANCE),
     },
     {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
+      class: 'text-center',
       sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
     },
     {
@@ -138,25 +140,26 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'CREDIT',
       className: 'amount',
       sortFn: (a, b) => a.CREDIT - b.CREDIT,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Debit',
       dataIndex: 'DEBIT',
       className: 'amount',
       sortFn: (a, b) => a.DEBIT - b.DEBIT,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Ending Balance',
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
@@ -165,16 +168,19 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account Number',
       dataIndex: 'ACCOUNT_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localCompare(b.ACCOUNT_NUMBER),
     },
     {
       title: 'First Name',
       dataIndex: 'FIRST_NAME',
+      class: 'text-center',
       sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
     },
     {
       title: 'Last Name',
       dataIndex: 'LAST_NAME',
+      class: 'text-center',
       sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
     },
     {
@@ -182,42 +188,45 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'BEGINNING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Total Debit',
       dataIndex: 'TOTAL_DEBIT',
       className: 'amount',
       sortFn: (a, b) => a.TOTAL_DEBIT - b.TOTAL_DEBIT,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Total Credit',
       dataIndex: 'TOTAL_CREDIT',
       className: 'amount',
       sortFn: (a, b) => a.TOTAL_CREDIT - b.TOTAL_CREDIT,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Ending Balance',
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Gaming Area',
       dataIndex: 'GAMING_AREA',
+      class: 'text-center',
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
     },
     {
       title: 'Transaction Type',
       dataIndex: 'PAYMENT_METHOD',
+      class: 'text-center',
       sortFn: (a, b) => a.PAYMENT_METHOD.localeCompare(b.PAYMENT_METHOD),
     },
     {
       title: 'Initiated By',
       dataIndex: 'INITIATED_BY',
+      class: 'text-center',
       sortFn: (a, b) => a.INITIATED_BY.localeCompare(b.INITIATED_BY),
     },
     {
@@ -231,11 +240,13 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account Number',
       dataIndex: 'ACCOUNT_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
+      class: 'text-center',
       sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
     },
     {
@@ -243,25 +254,26 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'CASH_IN',
       className: 'amount',
       sortFn: (a, b) => a.CASH_IN - b.CASH_IN,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Cash Out',
       dataIndex: 'CASH_OUT',
       className: 'amount',
       sortFn: (a, b) => a.CASH_OUT - b.CASH_OUT,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Ending Balance',
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
@@ -270,11 +282,13 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account Number',
       dataIndex: 'ACCOUNT_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
+      class: 'text-center',
       sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
     },
     {
@@ -282,17 +296,19 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'ENDING_BALANCE',
       className: 'amount',
       sortFn: (a, b) => a.ENDING_BALANCE - b.ENDING_BALANCE,
-      class: 'text-right',
+      class: 'text-center',
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
     {
       title: 'Funding Source',
       dataIndex: 'FUNDING_SOURCE',
+      class: 'text-center',
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
@@ -300,28 +316,33 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account Number',
       dataIndex: 'ACCOUNT_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
       title: 'Gaming Machine Number',
       dataIndex: 'GAMING_MACHINE_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.GAMING_MACHINE_NUMBER.localeCompare(b.GAMING_MACHINE_NUMBER),
     },
     {
       title: 'Amount',
       dataIndex: 'AMOUNT',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.AMOUNT - b.AMOUNT,
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
     {
       title: 'Funding Source',
       dataIndex: 'FUNDING_SOURCE',
+      class: 'text-center',
       sortFn: (a, b) => a.FUNDING_SOURCE.localeCompare(b.FUNDING_SOURCE),
     },
   ]
@@ -329,39 +350,46 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Player',
       dataIndex: 'patronId',
+      class: 'text-center',
       sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
     },
     {
       title: 'Wallet',
       dataIndex: 'walletType',
+      class: 'text-center',
       sortFn: (a, b) => a.walletType.localeCompare(b.walletType),
     },
     {
       title: 'Transaction Type',
       dataIndex: 'transactionType',
+      class: 'text-center',
       sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
     },
     {
       title: 'Amount',
       dataIndex: 'transactionAmount',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.transactionAmount - b.transactionAmount,
     },
     {
       title: 'Beginning Balance',
       dataIndex: 'beginningBalance',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.beginningBalance - b.beginningBalance,
     },
     {
       title: 'Ending Balance',
       dataIndex: 'endingBalance',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.endingBalance - b.endingBalance,
     },
     {
       title: 'Transaction Date',
       dataIndex: 'transactionDateTime',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
     },
@@ -404,26 +432,31 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Alteration Type',
       dataIndex: 'systemAlterationType',
+      class: 'text-center',
       sortFn: (a, b) => a.systemAlterationType.localeCompare(b.systemAlterationType),
     },
     {
       title: 'Log',
       dataIndex: 'systemAlterationLog',
+      class: 'text-center',
       sortFn: (a, b) => a.systemAlterationLog.localeCompare(b.systemAlterationLog),
     },
     {
       title: 'Value Before',
       dataIndex: 'dataValueBeforeAlteration',
+      class: 'text-center',
       sortFn: (a, b) => a.dataValueBeforeAlteration.localeCompare(b.dataValueBeforeAlteration),
     },
     {
       title: 'Value After',
       dataIndex: 'dataValueAfterAlteration',
+      class: 'text-center',
       sortFn: (a, b) => a.dataValueAfterAlteration.localeCompare(b.dataValueAfterAlteration),
     },
     {
       title: 'Alteration Timestamp',
       dataIndex: 'logTimeStamp',
+      class: 'text-center',
       sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
     },
   ]
@@ -431,33 +464,39 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Gaming Area',
       dataIndex: 'GAMING_AREA',
+      class: 'text-center',
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
     {
       title: 'Account Number',
       dataIndex: 'ACCOUNT_NUMBER',
+      class: 'text-center',
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
       title: 'Transaction Type',
       dataIndex: 'TRANSACTION_TYPE',
+      class: 'text-center',
       sortFn: (a, b) => a.TRANSACTION_TYPE.localeCompare(b.TRANSACTION_TYPE),
     },
     {
       title: 'Amount',
       dataIndex: 'AMOUNT',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.AMOUNT - b.AMOUNT,
     },
     {
       title: 'Cashier',
       dataIndex: 'CASHIER',
+      class: 'text-center',
       sortFn: (a, b) => a.CASHIER.localeCompare(b.CASHIER),
     },
   ]
@@ -465,23 +504,27 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Gaming Area',
       dataIndex: 'GAMING_AREA',
+      class: 'text-center',
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
     },
     {
       title: 'WAT In Amount',
       dataIndex: 'WAT_IN',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.WAT_IN - b.WAT_IN,
     },
     {
       title: 'WAT Out Amount',
       dataIndex: 'WAT_OUT',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.WAT_OUT - b.WAT_OUT,
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
@@ -490,23 +533,27 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Gaming Area',
       dataIndex: 'GAMING_AREA',
+      class: 'text-center',
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
     },
     {
       title: 'WAT In Amount',
       dataIndex: 'WAT_IN',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.WAT_IN - b.WAT_IN,
     },
     {
       title: 'WAT Out Amount',
       dataIndex: 'WAT_OUT',
       className: 'amount',
+      class: 'text-center',
       sortFn: (a, b) => a.WAT_OUT - b.WAT_OUT,
     },
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_DATE',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
@@ -515,33 +562,39 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'First Name',
       dataIndex: 'firstName',
+      class: 'text-center',
       sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
     },
     {
       title: 'Last Name',
       dataIndex: 'lastName',
+      class: 'text-center',
       sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
     },
     {
       title: 'Title/Position',
       dataIndex: 'employeeTitle',
+      class: 'text-center',
       sortFn: (a, b) => a.employeeTitle.localeCompare(b.employeeTitle),
     },
     {
       title: 'Date Created',
       dataIndex: 'acctCreationDateTime',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.acctCreationDateTime).getTime() - new Date(b.acctCreationDateTime).getTime(),
     },
     {
       title: 'Last Login Date',
       dataIndex: 'lastLoginDateTime',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.lastLoginDateTime).getTime() - new Date(b.lastLoginDateTime).getTime(),
     },
     {
       title: 'Last Password Change Date',
       dataIndex: 'lastPasswordChangeDateTime',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.lastPasswordChangeDateTime).getTime() -
         new Date(b.lastPasswordChangeDateTime).getTime(),
@@ -549,6 +602,7 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account Disabled/Deactivated Date',
       dataIndex: 'accountStatusChangeDate',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.accountStatusChangeDate).getTime() -
         new Date(b.accountStatusChangeDate).getTime(),
@@ -556,11 +610,13 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Access Status',
       dataIndex: 'accountStatus',
+      class: 'text-center',
       sortFn: (a, b) => a.accountStatus.localeCompare(b.accountStatus),
     },
     {
       title: 'Group',
       dataIndex: 'userGroup',
+      class: 'text-center',
       sortFn: (a, b) => a.userGroup.localeCompare(b.userGroup),
     },
   ]
@@ -568,31 +624,37 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Alteration Timestamp',
       dataIndex: 'logTimeStamp',
+      class: 'text-center',
       sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
     },
     {
       title: 'User ID',
       dataIndex: 'alterationUserId',
+      class: 'text-center',
       sortFn: (a, b) => a.alterationUserId.localeCompare(b.alterationUserId),
     },
     {
       title: 'Alteration Type',
       dataIndex: 'dataAlterationType',
+      class: 'text-center',
       sortFn: (a, b) => a.dataAlterationType.localeCompare(b.dataAlterationType),
     },
     {
       title: 'Log',
       dataIndex: 'dataAlterationLog',
+      class: 'text-center',
       sortFn: (a, b) => a.dataAlterationLog.localeCompare(b.dataAlterationLog),
     },
     {
       title: 'Value Before',
       dataIndex: 'dataValueBeforeAlteration',
+      class: 'text-center',
       sortFn: (a, b) => a.dataValueBeforeAlteration.localeCompare(b.dataValueBeforeAlteration),
     },
     {
       title: 'Value After',
       dataIndex: 'dataValueAfterAlteration',
+      class: 'text-center',
       sortFn: (a, b) => a.dataValueAfterAlteration.localeCompare(b.dataValueAfterAlteration),
     },
   ]
