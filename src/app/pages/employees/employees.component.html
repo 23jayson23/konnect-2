@@ -47,8 +47,9 @@
                 <td>{{ data.lastName }}</td>
                 <td>{{ data.username }}</td>
                 <td>{{ data.roleName }}</td>
+                <td>{{ data.groupName }}</td>
                 <td>{{ data.createdDate }}</td>
-                <td class="status" [style.color]="statColors[data.Status | lowercase]">
+                <td [class]="data.status == 'active' ? 'status active' : 'status inactive'">
                   {{ data.status }}</td>
                 <td *ngIf="userDel || userUpd">
                   <nz-space>

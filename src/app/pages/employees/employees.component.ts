@@ -27,6 +27,7 @@ interface UserDataItem {
   lastName: string
   firstName: string
   roleName: string
+  groupName: string
   createdDate: string
   status: string
 }
@@ -129,6 +130,14 @@ export class EmployeesComponent implements OnInit {
       dataIndex: 'roleName',
       width: '100px',
       sortFn: (a: UserDataItem, b: UserDataItem) => a.roleName.localeCompare(b.roleName),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Group',
+      sortOrder: null,
+      dataIndex: 'groupName',
+      width: '100px',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.groupName.localeCompare(b.groupName),
       sortDirections: ['ascend', 'descend', null],
     },
     {
