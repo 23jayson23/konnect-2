@@ -696,15 +696,20 @@ export class SettingsComponent implements OnInit {
         pas_value: this.authSettings.LoginType,
       },
     ]
-    return this.settings.updateLoginType(data).subscribe(async (x: any) => {
-      this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
-        this.notification.success('Success', `${data.message}`)
-        if (this.authSettings.SESSION_TIMEOUT) {
-          this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
-        }
-        this.getAuthSettings()
-      })
-    })
+    return this.settings.updateLoginType(data).subscribe(
+      async (x: any) => {
+        this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          if (this.authSettings.SESSION_TIMEOUT) {
+            this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
+          }
+          this.getAuthSettings()
+        })
+      },
+      (error: any) => {
+        this.notification.warning('Error', `${error.error.message}`)
+      },
+    )
   }
 
   confirmIPDelete(id, ip): void {
