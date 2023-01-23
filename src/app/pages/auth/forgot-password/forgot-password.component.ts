@@ -67,6 +67,7 @@ export class ForgotPasswordPage {
       err => {
         let error = err.error.message
         // this.notification.warning('Error', error)
+        if (error == "Username doesn't exist.") error = `Invalid ${this.settings['USERNAME_LABEL']}`
         this.error = {
           show: 'error',
           message: error,
