@@ -474,27 +474,25 @@ export class SettingsComponent implements OnInit {
   }
 
   filterIpAddress() {
-    if (this.keyword !== '') {
-      const options = {
-        tokenize: true,
-        fieldNormWeight: 0,
-        threshold: 0.0,
-        location: 0,
-        distance: 300,
-        maxPatternLength: 32,
-        minMatchCharLength: 1,
-        ignoreLocation: true,
-        keys: ['iP_ADDRESS', 'description', 'status', 'CreateDate', 'processeD_BY'],
-      }
-
-      const lists = this.ipAddress
-      const fuse = new Fuse(lists, options)
-      this.filteredIpAddress = this.keyword
-        ? fuse.search(this.keyword).map(item => {
-            return item.item
-          })
-        : lists
+    const options = {
+      tokenize: true,
+      fieldNormWeight: 0,
+      threshold: 0.0,
+      location: 0,
+      distance: 300,
+      maxPatternLength: 32,
+      minMatchCharLength: 1,
+      ignoreLocation: true,
+      keys: ['iP_ADDRESS', 'description', 'status', 'CreateDate', 'processeD_BY'],
     }
+
+    const lists = this.ipAddress
+    const fuse = new Fuse(lists, options)
+    this.filteredIpAddress = this.keyword
+      ? fuse.search(this.keyword).map(item => {
+          return item.item
+        })
+      : lists
   }
 
   filterUnderwritingVersion() {
