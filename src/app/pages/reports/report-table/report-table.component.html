@@ -927,12 +927,12 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of sortTable.data">
-                <td>{{ data.ACCOUNT_NUMBER }}</td>
                 <td>{{ data.GAMING_AREA }}</td>
+                <td>{{ data.TRANSACTION_DATE }}</td>
+                <td>{{ data.ACCOUNT_NUMBER }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.AMOUNT }}</td>
                 <td>{{ data.TRANSACTION_TYPE }}</td>
                 <td>{{ data.CASHIER }}</td>
-                <td>{{ data.TRANSACTION_DATE }}</td>
               </tr>
             </tbody>
           </nz-table>
