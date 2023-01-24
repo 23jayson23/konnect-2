@@ -930,8 +930,8 @@
                 <td>{{ data.GAMING_AREA }}</td>
                 <td>{{ data.TRANSACTION_DATE }}</td>
                 <td>{{ data.ACCOUNT_NUMBER }}</td>
-                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.AMOUNT }}</td>
                 <td>{{ data.TRANSACTION_TYPE }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.AMOUNT }}</td>
                 <td>{{ data.CASHIER }}</td>
               </tr>
             </tbody>
