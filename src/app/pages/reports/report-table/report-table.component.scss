@@ -5,7 +5,11 @@
   font-size: 14px;
   font-weight: 300;
 }
-
+nz-table {
+  tbody tr td {
+    text-align: center;
+  }
+}
 nz-range-picker {
   padding: 10px !important;
 }

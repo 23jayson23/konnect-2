@@ -232,6 +232,7 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Transaction Date',
       dataIndex: 'TRANSACTION_TIMESTAMP',
+      class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_TIMESTAMP).getTime() - new Date(b.TRANSACTION_TIMESTAMP).getTime(),
     },
