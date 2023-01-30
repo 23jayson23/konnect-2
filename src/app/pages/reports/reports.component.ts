@@ -28,7 +28,7 @@ export class ReportsComponent implements OnInit {
       code: 'wbs_overall',
     },
     {
-      name: 'Wagering Detailed Report',
+      name: 'Wagering Balance Detailed Report (Per Account)',
       key: '2',
       code: 'wdr',
     },
