@@ -99,7 +99,18 @@ export class ReportsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.filteredTable = this.reportLists
+    this.filteredTable = this.sortList(this.reportLists)
+  }
+
+  sortList(list) {
+    return list.sort((a, b) => {
+      let x = a.name.toLowerCase()
+      let y = b.name.toLowerCase()
+
+      if (x < y) return -1
+      if (x > y) return 1
+      return 0
+    })
   }
 
   setTab(id?) {
