@@ -201,6 +201,8 @@
                 <td>{{ data.FIRST_NAME }}</td>
                 <td>{{ data.LAST_NAME }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.BEGINNING_BALANCE }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.DEBIT }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.CREDIT }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TOTAL_DEBIT }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TOTAL_CREDIT }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.ENDING_BALANCE }}</td>

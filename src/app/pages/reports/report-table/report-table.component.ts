@@ -191,6 +191,20 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
     },
     {
+      title: 'Debit',
+      dataIndex: 'DEBIT',
+      className: 'amount',
+      sortFn: (a, b) => a.DEBIT - b.DEBIT,
+      class: 'text-center',
+    },
+    {
+      title: 'Credit',
+      dataIndex: 'CREDIT',
+      className: 'amount',
+      sortFn: (a, b) => a.CREDIT - b.CREDIT,
+      class: 'text-center',
+    },
+    {
       title: 'Total Debit',
       dataIndex: 'TOTAL_DEBIT',
       className: 'amount',
@@ -218,7 +232,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
     },
     {
-      title: 'Transaction Type',
+      title: 'Payment Method',
       dataIndex: 'PAYMENT_METHOD',
       class: 'text-center',
       sortFn: (a, b) => a.PAYMENT_METHOD.localeCompare(b.PAYMENT_METHOD),
@@ -1293,6 +1307,8 @@ export class ReportTableComponent implements OnInit {
               v.PAYMENT_METHOD = typeof v.PAYMENT_METHOD !== 'object' ? v.PAYMENT_METHOD : ''
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.INITIATED_BY = typeof v.INITIATED_BY !== 'object' ? v.INITIATED_BY : ''
+              v.CREDIT = typeof v.CREDIT !== 'object' ? v.CREDIT : 0
+              v.DEBIT = typeof v.DEBIT !== 'object' ? v.DEBIT : 0
               v.TOTAL_CREDIT = typeof v.TOTAL_CREDIT !== 'object' ? v.TOTAL_CREDIT : 0
               v.TOTAL_DEBIT = typeof v.TOTAL_DEBIT !== 'object' ? v.TOTAL_DEBIT : 0
               v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
