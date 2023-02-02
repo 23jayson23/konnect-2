@@ -688,7 +688,33 @@ export class SettingsComponent implements OnInit {
     })
   }
 
+  minMaxError = ''
+  checkMinMax(changedValue) {
+    if (changedValue == 'min') {
+      if (
+        parseInt(this.authSettings.PASSWORD_MAX_CHAR) <
+        parseInt(this.authSettings.PASSWORD_MIN_CHAR)
+      ) {
+        return (this.minMaxError = 'You cannot enter a number higher than the maximum length.')
+      }
+
+      this.minMaxError = ''
+    } else {
+      if (
+        parseInt(this.authSettings.PASSWORD_MIN_CHAR) >
+        parseInt(this.authSettings.PASSWORD_MAX_CHAR)
+      ) {
+        return (this.minMaxError = 'You cannot enter a number less than the minimum length.')
+      }
+
+      this.minMaxError = ''
+    }
+  }
+
   updateAuthSettings() {
+    if (this.minMaxError) {
+      return this.notification.warning('Error', this.minMaxError)
+    }
     let data = [
       {
         pas_id: '3',
@@ -700,6 +726,7 @@ export class SettingsComponent implements OnInit {
       async (x: any) => {
         this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
           this.notification.success('Success', `${data.message}`)
+          this.edit = false
           if (this.authSettings.SESSION_TIMEOUT) {
             this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
           }
