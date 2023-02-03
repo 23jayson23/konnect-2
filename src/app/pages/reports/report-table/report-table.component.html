@@ -10,7 +10,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Balance Summary Report Overall</div>
+              <div class="page-title fw-500 text-dark">Wagering Balance Summary Report (Overall)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -27,10 +27,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Overall')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report (Overall)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Overall',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report (Overall)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -225,7 +225,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Balance Summary Report Account</div>
+              <div class="page-title fw-500 text-dark">Wagering Balance Summary Report Account (Per Account)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -242,10 +242,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Account')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Account (Per Account)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Account',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Summary Report Account (Per Account)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -329,7 +329,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Player Account Summary Report</div>
+              <div class="page-title fw-500 text-dark">Patron / Player Account Summary Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -346,10 +346,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Player Account Summary Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Patron / Player Account Summary Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Player Account Summary Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Patron / Player Account Summary Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -432,7 +432,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Player Account Detailed Report</div>
+              <div class="page-title fw-500 text-dark">Patron / Player Account Detailed Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -449,10 +449,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Player Account Detailed Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Patron / Player Account Detailed Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Player Account Detailed Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Patron / Player Account Detailed Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -640,7 +640,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Cashier Summary and Detail Report</div>
+              <div class="page-title fw-500 text-dark">Cashier Summary and Detail Reports</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -657,10 +657,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Cashier Summary and Detail Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Summary and Detail Reports')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Cashier Summary and Detail Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Summary and Detail Reports',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -743,7 +743,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">System Alteration Report Log</div>
+              <div class="page-title fw-500 text-dark">System Alteration Report/Log</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -760,10 +760,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('System Alteration Report Log')">
+                  <li nz-menu-item (click)="JsonToCSV('System Alteration Report/Log')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('System Alteration Report Log',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('System Alteration Report/Log',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -846,7 +846,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Account Transfer Detail Report</div>
+              <div class="page-title fw-500 text-dark">Wagering Account Transfer Detail Report (Gaming Area)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -863,10 +863,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Detail Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Detail Report (Gaming Area)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Detail Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Detail Report (Gaming Area)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -950,7 +950,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Account Transfer Summary Report Gaming</div>
+              <div class="page-title fw-500 text-dark">Wagering Account Transfer Summary Report (Gaming Area)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -967,10 +967,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report Gaming')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report (Gaming Area)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report Gaming',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report (Gaming Area)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -1052,7 +1052,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Account Transfer Summary Report Overall</div>
+              <div class="page-title fw-500 text-dark">Wagering Account Transfer Summary Report (Overall)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -1069,10 +1069,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report Overall')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report (Overall)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report Overall',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Account Transfer Summary Report (Overall)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -1261,7 +1261,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Exception Report Log</div>
+              <div class="page-title fw-500 text-dark">Exception Report/Log</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -1278,10 +1278,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Exception Report Log')">
+                  <li nz-menu-item (click)="JsonToCSV('Exception Report/Log')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Exception Report Log',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Exception Report/Log',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
