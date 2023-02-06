@@ -1314,6 +1314,8 @@ export class ReportTableComponent implements OnInit {
               v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
 
               v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
+              v.CREDIT = this.misc.transformCurrency(v.CREDIT)
+              v.DEBIT = this.misc.transformCurrency(v.DEBIT)
               v.TOTAL_CREDIT = this.misc.transformCurrency(v.TOTAL_CREDIT)
               v.TOTAL_DEBIT = this.misc.transformCurrency(v.TOTAL_DEBIT)
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
