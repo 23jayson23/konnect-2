@@ -3,7 +3,7 @@
       <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
     </div>
     <!-- WAGERING BALANCE SUMMARY REPORT OVERALL -->
-    <div *ngIf="tabSelected=='1'">
+    <div *ngIf="tabSelected=='1' && permission.hasAccessTo('wbs_overall','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -107,7 +107,7 @@
     </div>
     
     <!-- WAGERING DETAILED REPORT -->
-    <div *ngIf="tabSelected=='2'">
+    <div *ngIf="tabSelected=='2' && permission.hasAccessTo('wdr','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -218,7 +218,7 @@
     </div>
 
     <!-- WAGERING BALANCE SUMMARY REPORT ACCOUNT -->
-    <div *ngIf="tabSelected=='3'">
+    <div *ngIf="tabSelected=='3' && permission.hasAccessTo('wbs_account','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -322,7 +322,7 @@
     </div>
 
     <!-- PLAYER ACCOUNT SUMMARY REPORT -->
-    <div *ngIf="tabSelected=='4'">
+    <div *ngIf="tabSelected=='4' && permission.hasAccessTo('pas','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -425,7 +425,7 @@
     </div>
 
     <!-- PLAYER ACCOUNT DETAILED REPORT -->
-    <div *ngIf="tabSelected=='5'">
+    <div *ngIf="tabSelected=='5' && permission.hasAccessTo('pad','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -528,7 +528,7 @@
     </div>
 
     <!-- LIABILITY REPORT -->
-    <div *ngIf="tabSelected=='6'">
+    <div *ngIf="tabSelected=='6' && permission.hasAccessTo('liability','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -633,7 +633,7 @@
     </div>
 
     <!-- CSD REPORT -->
-    <div *ngIf="tabSelected=='7'">
+    <div *ngIf="tabSelected=='7' && permission.hasAccessTo('csd','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -736,7 +736,7 @@
     </div>
 
     <!-- SYSTEM ALTERATION REPORT -->
-    <div *ngIf="tabSelected=='8'">
+    <div *ngIf="tabSelected=='8' && permission.hasAccessTo('sa','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -839,7 +839,7 @@
     </div>
 
     <!-- WAT DETAILED REPORT -->
-    <div *ngIf="tabSelected=='9'">
+    <div *ngIf="tabSelected=='9' && permission.hasAccessTo('watd_gaming','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -943,7 +943,7 @@
     </div>
 
     <!-- WAT SUMMARY REPORT GAMING AREA -->
-    <div *ngIf="tabSelected=='10'">
+    <div *ngIf="tabSelected=='10' && permission.hasAccessTo('wats_gaming','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -1045,7 +1045,7 @@
     </div>
 
     <!-- WAT SUMMARY REPORT OVERALL -->
-    <div *ngIf="tabSelected=='11'">
+    <div *ngIf="tabSelected=='11' && permission.hasAccessTo('wats_overall','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -1147,7 +1147,7 @@
     </div>
 
     <!-- User Access Log -->
-    <div *ngIf="tabSelected=='12'">
+    <div *ngIf="tabSelected=='12' && permission.hasAccessTo('ua','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -1254,7 +1254,7 @@
     </div>
 
     <!-- Exception Log REPORT -->
-    <div *ngIf="tabSelected=='13'">
+    <div *ngIf="tabSelected=='13' && permission.hasAccessTo('er','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
