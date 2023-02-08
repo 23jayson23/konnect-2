@@ -123,6 +123,28 @@ export class LoginComponent implements OnInit {
       )
     })
   }
+  localStore(response) {
+    this.localService.setJsonValue('login_time', moment(new Date()))
+    this.localService.setJsonValue('userInfo', JSON.stringify(response))
+    this.localService.setJsonValue('sessionId', response.data.sessionId)
+
+    let dateTimerInterval = parseFloat(this.settings['SESSION_TIMEOUT']) * 60 * 1000
+    let lastTime = new Date().getTime()
+    this.localService.setJsonValue('log_time', lastTime)
+    this.localService.setJsonValue('session_expiry', lastTime + dateTimerInterval)
+
+    if (response.data.isForceChangePassword === '1') {
+      this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
+    } else {
+      this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
+    }
+    this.error = {
+      show: '',
+      message: ``,
+    }
+    store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
+  }
+
   submitForm(): void {
     this.email.markAsDirty()
     this.email.updateValueAndValidity()
@@ -149,31 +171,14 @@ export class LoginComponent implements OnInit {
 
     this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).subscribe(
       async response => {
-        this.localService.setJsonValue('login_time', moment(new Date()))
-        this.localService.setJsonValue('userInfo', JSON.stringify(response))
-        this.localService.setJsonValue('sessionId', response.data.sessionId)
-
-        let dateTimerInterval = parseFloat(this.settings['SESSION_TIMEOUT']) * 60 * 1000
-        let lastTime = new Date().getTime()
-        this.localService.setJsonValue('log_time', lastTime)
-        this.localService.setJsonValue('session_expiry', lastTime + dateTimerInterval)
-        if (response.data.isForceChangePassword === '1') {
-          this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
-        } else {
-          // console.log('dashboard na')
-          this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
-        }
-        this.error = {
-          show: '',
-          message: ``,
-        }
-        store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
+        this.localStore(response)
       },
       err => {
         const error = err.error
         if (error.data.isUserLocked == '1') {
+          console.log(error.data)
           if (!error.data.remainingTime) {
-            return this.submitForm()
+            return this.localStore(error)
           }
           let remaining = Number(Math.floor(error.data.remainingTime)).toFixed(0)
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
