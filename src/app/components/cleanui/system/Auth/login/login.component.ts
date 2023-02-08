@@ -172,6 +172,9 @@ export class LoginComponent implements OnInit {
       err => {
         const error = err.error
         if (error.data.isUserLocked == '1') {
+          if (!error.data.remainingTime) {
+            return this.submitForm()
+          }
           let remaining = Number(Math.floor(error.data.remainingTime)).toFixed(0)
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
           this.error = {
