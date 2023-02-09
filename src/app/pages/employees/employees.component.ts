@@ -515,14 +515,14 @@ export class EmployeesComponent implements OnInit {
         let modules = data
         modules.filter(a => {
           if (a['status'] == 'A') {
-            if (a['moduleName'] == 'players') {
-              a['moduleDescription'] = 'Customers'
+            if (a['moduleName'] == 'report') {
+              a['subModules'].sort((a, b) => {
+                let x = a.moduleDescription.toLowerCase()
+                let y = b.moduleDescription.toLowerCase()
 
-              a['subModules'].map(b => {
-                b['moduleDescription'] =
-                  b['moduleName'] == 'player_activity'
-                    ? 'Customer Activity'
-                    : b['moduleDescription']
+                if (x < y) return -1
+                if (x > y) return 1
+                return 0
               })
             }
             this.moduleList.push(a)
