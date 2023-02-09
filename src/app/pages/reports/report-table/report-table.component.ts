@@ -1509,13 +1509,13 @@ export class ReportTableComponent implements OnInit {
                 typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
               v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
               v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
-              v.transactionDatetime =
-                typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
               v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
               v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
               v.endingBalance = this.misc.transformCurrency(v.endingBalance)
-              v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              v.transactionDateTime = moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1558,11 +1558,11 @@ export class ReportTableComponent implements OnInit {
               v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
               v.transactionAmount =
                 typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
-              v.transactionDatetime =
-                typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
               v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
-              v.transactionDatetime = moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+              v.transactionDateTime = moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false

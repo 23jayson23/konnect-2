@@ -274,11 +274,11 @@ export class ReportEffects {
             v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
             v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
             v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
-            v.transactionDatetime =
-              typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-            v.transactionDatetime = v.transactionDatetime
-              ? moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+            v.transactionDateTime = v.transactionDateTime
+              ? moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
@@ -318,11 +318,11 @@ export class ReportEffects {
             v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
             v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
             v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
-            v.transactionDatetime =
-              typeof v.transactionDatetime !== 'object' ? v.transactionDatetime : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-            v.transactionDatetime = v.transactionDatetime
-              ? moment(v.transactionDatetime).format('YYYY-MM-DD hh:mm:ss A')
+            v.transactionDateTime = v.transactionDateTime
+              ? moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
