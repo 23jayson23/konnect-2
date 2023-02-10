@@ -517,6 +517,8 @@ export class EmployeesComponent implements OnInit {
           if (a['status'] == 'A') {
             if (a['moduleName'] == 'report') {
               a['subModules'].sort((a, b) => {
+                if (a['moduleName'] == 'wdr')
+                  a['moduleDescription'] = 'Wagering Balance Detailed Report (Per Account)'
                 let x = a.moduleDescription.toLowerCase()
                 let y = b.moduleDescription.toLowerCase()
 

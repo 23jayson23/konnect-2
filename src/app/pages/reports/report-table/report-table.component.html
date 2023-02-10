@@ -114,7 +114,7 @@
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark">Wagering Detailed Report (Per Account)</div>
+              <div class="page-title fw-500 text-dark">Wagering Balance Detailed Report (Per Account)</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
@@ -131,10 +131,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Detailed Report (Per Account)')">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Detailed Report (Per Account)')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Wagering Detailed Report (Per Account)',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Wagering Balance Detailed Report (Per Account)',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
