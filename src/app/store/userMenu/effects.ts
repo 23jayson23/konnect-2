@@ -13,9 +13,12 @@ import * as act from './actions'
 
 import { userMenuService } from 'src/app/services/userMenu'
 import { LocalService } from 'src/app/services/local.service'
+import { Permission } from 'src/app/services/permission'
 
 @Injectable()
 export class UserMenuEffects {
+  settings = {}
+
   constructor(
     private actions: Actions,
     private userMenuService: userMenuService,
@@ -24,6 +27,7 @@ export class UserMenuEffects {
     private rxStore: Store<any>,
     private notification: NzNotificationService,
     private localService: LocalService,
+    private permission: Permission,
   ) {}
 
   @Effect()
@@ -70,26 +74,27 @@ export class UserMenuEffects {
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([userData, settings]) => {
+      // this.settings = this.permission.loginSettings()
       return this.userMenuService.updatePassword(userData).pipe(
         map(res => {
           console.log(res)
           if (!res.isSuccess) {
             if (res.message === 'The password is not correct.') {
-              res.message = 'Incorrect old password.'
+              res.message = `Incorrect old ${settings['PASSWORD_LABEL']}.`
             }
             this.notification.success('Error', res.message)
             return new act.UpdatePasswordSuccess(res)
           } else {
-            this.notification.success('Success', `Password Updated!`)
+            this.notification.success('Success', `${settings['PASSWORD_LABEL']} Updated!`)
             return new act.UpdatePasswordSuccess(res)
           }
         }),
         catchError(error => {
           let msg = error.error.message
           if (msg === 'The password is not correct.') {
-            msg = 'Incorrect old password.'
+            msg = `Incorrect old ${settings['PASSWORD_LABEL']}.`
           } else if (msg === 'Unable to Change Password, Please Check Parameters.') {
-            msg = 'Incorrect Password.'
+            msg = `Incorrect ${settings['PASSWORD_LABEL']}.`
           }
 
           this.notification.warning('Error', `${msg}`)

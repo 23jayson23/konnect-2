@@ -57,7 +57,11 @@ export class ForgotPasswordPage {
 
     this.jwtAuthService.forgotPassword(payload).subscribe(
       async response => {
-        this.notification.success('Success', response.message)
+        let message = response.message
+        if (message.toLowerCase().includes('password')) {
+          message = message.toLowerCase().replace('password', this.settings['PASSWORD_LABEL'])
+        }
+        this.notification.success('Success', message)
         this.router.navigate(['/auth/login'])
         this.error = {
           show: '',

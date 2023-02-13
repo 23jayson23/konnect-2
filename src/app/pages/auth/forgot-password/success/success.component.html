@@ -9,8 +9,8 @@
               <img src="assets/icons/icon-check-circle.svg" class="px-3" alt="success" />
             </div>  
     
-            <p class="title">Password Changed!</p>
-            <p class="text-gray-7">Your password has been changed successfully!</p>
+            <p class="title">{{settings['PASSWORD_LABEL']}} Changed!</p>
+            <p class="text-gray-7">Your {{settings['PASSWORD_LABEL']}} has been changed successfully!</p>
           </div>
           <button routerLink="/auth/login" nz-button nzType="primary" [nzSize]="'large'" class="text-center mb-4 w-100" >
             Back to login

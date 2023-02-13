@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core'
+import { Permission } from 'src/app/services/permission'
 
 @Component({
   selector: 'app-success',
@@ -6,7 +7,11 @@ import { Component, OnInit } from '@angular/core'
   styleUrls: ['../forgot-password.component.scss'],
 })
 export class SuccessComponent implements OnInit {
-  constructor() {}
+  settings = {}
 
-  ngOnInit(): void {}
+  constructor(private permission: Permission) {}
+
+  ngOnInit(): void {
+    this.settings = this.permission.loginSettings()
+  }
 }

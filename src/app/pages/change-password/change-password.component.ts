@@ -110,14 +110,14 @@ export class ChangePasswordComponent implements OnInit {
       // this.notification.error('Error', `New password must be different from old password.`)
       this.error = {
         show: 'error',
-        message: 'New password must be different from old password.',
+        message: `New ${this.settings['PASSWORD_LABEL']} must be different from old ${this.settings['PASSWORD_LABEL']}.`,
         field: [1, 2, 3],
       }
     } else if (this.passwordInfo.newPassword !== this.passwordInfo.confirmPassword) {
       // this.notification.error('Error', `New password mismatch!`)
       this.error = {
         show: 'error',
-        message: 'New password mismatch!',
+        message: `New ${this.settings['PASSWORD_LABEL']} mismatch!`,
         field: [2, 3],
       }
     } else {
@@ -127,7 +127,7 @@ export class ChangePasswordComponent implements OnInit {
           console.log(res)
           if (!res.isSuccess) {
             if (res.message === 'The password is not correct.') {
-              res.message = 'Incorrect old password.'
+              res.message = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`
             }
             this.error = {
               show: 'error',
@@ -140,15 +140,15 @@ export class ChangePasswordComponent implements OnInit {
               message: '',
               field: [],
             }
-            this.notification.success('Success', `Password Updated!`)
+            this.notification.success('Success', `${this.settings['PASSWORD_LABEL']} Updated!`)
           }
         },
         error => {
           let msg = error.error.message
           if (msg === 'The password is not correct.') {
-            ;(msg = 'Incorrect old password.'), (this.error.field = [1])
+            ;(msg = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`), (this.error.field = [1])
           } else if (msg === 'Unable to Change Password, Please Check Parameters.') {
-            msg = 'Incorrect Password.'
+            msg = `Incorrect ${this.settings['PASSWORD_LABEL']}.`
             this.error.field = [1]
           } else {
             this.error.field = [1, 2, 3]
