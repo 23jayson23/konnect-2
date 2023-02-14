@@ -474,6 +474,12 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
     },
+    {
+      title: 'Alteration Owner',
+      dataIndex: 'alterationOwner',
+      class: 'text-center',
+      sortFn: (a, b) => a.alterationOwner.localeCompare(b.alterationOwner),
+    },
   ]
   WATDetail = [
     {
@@ -1609,6 +1615,7 @@ export class ReportTableComponent implements OnInit {
               v.dataValueAfterAlteration =
                 typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
               v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+              v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
 
               v.logTimeStamp = moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
               return v

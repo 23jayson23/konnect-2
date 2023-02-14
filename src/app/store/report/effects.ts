@@ -360,6 +360,7 @@ export class ReportEffects {
             v.dataValueAfterAlteration =
               typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
             v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
+            v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
 
             v.logTimeStamp = v.logTimeStamp
               ? moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
