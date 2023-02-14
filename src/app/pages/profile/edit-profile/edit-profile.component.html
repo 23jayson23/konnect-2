@@ -39,9 +39,9 @@
                 </nz-form-item>
 
                 <nz-form-item>
-                  <nz-form-label class="label" >Phone Number</nz-form-label>
+                  <nz-form-label class="label" >Contact Number</nz-form-label>
                   <nz-form-control [nzValidateStatus]="error.field.indexOf('phone') >= 0 ? error.show : ''">
-                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Phone Number" formControlName="phone"/>
+                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Contact Number" formControlName="phone"/>
                   </nz-form-control>
                 </nz-form-item>
 
