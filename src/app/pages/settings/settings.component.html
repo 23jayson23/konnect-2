@@ -138,6 +138,40 @@
                 </tbody>
               </nz-table>
             </nz-tab>
+            
+            <nz-tab nzTitle="Reporting Time" *ngIf="true" (nzClick)="clickTab(10)">
+              <br>
+              <nz-table
+              #sortTable
+              class="table" 
+              nzShowSizeChanger
+              [nzData]="filtered_ReportingTimeColumn"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <th *ngFor="let column of ReportingTimeColumn" [nzColumnKey]="column.dataIndex"
+                      [class]="column.class">{{ column.title }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data">
+                    <td>{{ data.reportName }}</td>
+                    <td>
+                      <nz-radio-group [(ngModel)]="data.reportTime" class="radio-group w-100 d-flex justify-content-around">
+                        <label nz-radio nzValue="GamingDay">Gaming Day</label>
+                        <label nz-radio nzValue="CalendarDay">Calendar Day</label>
+                      </nz-radio-group>
+                    </td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-tab>
              <!--  -->
           </nz-tabset>
         </div>

@@ -127,6 +127,19 @@ export class SettingsComponent implements OnInit {
       sortFn: (a, b) => a.CreateBy.localeCompare(b.CreateBy),
     },
   ]
+  ReportingTimeColumn = [
+    {
+      title: 'Report Name',
+      dataIndex: 'reportName',
+      class: 'text-center',
+    },
+    {
+      title: 'Report Time',
+      dataIndex: 'reportTime',
+      class: 'text-center',
+    },
+  ]
+  filtered_ReportingTimeColumn: any = []
 
   message = ''
   showAlert = false
@@ -263,6 +276,9 @@ export class SettingsComponent implements OnInit {
         break
       case 9:
         this.getApprovalSetting()
+        break
+      case 10:
+        this.getReportingTime()
         break
     }
   }
@@ -1058,5 +1074,18 @@ export class SettingsComponent implements OnInit {
 
   approvalUpdate(e) {
     this.approval = e
+  }
+
+  getReportingTime() {
+    this.filtered_ReportingTimeColumn = [
+      {
+        reportName: 'Wagering Balance Summary Report',
+        reportTime: 'GamingDay',
+      },
+      {
+        reportName: 'Liability Report',
+        reportTime: 'CalendarDay',
+      },
+    ]
   }
 }
