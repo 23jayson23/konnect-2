@@ -161,9 +161,9 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let data of sortTable.data">
-                    <td>{{ data.reportName }}</td>
+                    <td>{{ data.reportLabel }}</td>
                     <td>
-                      <nz-radio-group [(ngModel)]="data.reportTime" class="radio-group w-100 d-flex justify-content-around">
+                      <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group w-100 d-flex justify-content-around">
                         <label nz-radio nzValue="GamingDay">Gaming Day</label>
                         <label nz-radio nzValue="CalendarDay">Calendar Day</label>
                       </nz-radio-group>
