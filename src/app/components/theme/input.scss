@@ -439,3 +439,14 @@ textarea {
     border-color: var(--kit-color-gray-1) !important ;
   }
 }
+.radio-group {
+  &.checkmark {
+    .ant-radio-inner {
+      border-radius: 3px !important;
+    }
+    .ant-radio-inner::after {
+      border-radius: 0 !important;
+      background: #53dba9 !important;
+    }
+  }
+}
