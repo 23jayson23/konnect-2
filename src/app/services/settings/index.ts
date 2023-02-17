@@ -130,4 +130,10 @@ export class settingsService {
   updateApprovalSettings(data): Observable<any> {
     return this.http.post(`Dashboard/UpdateApproverCount`, data)
   }
+  getReportTime(): Observable<any> {
+    return this.http.get(`settings/RetrieveReportTime`)
+  }
+  updateReportTime(data): Observable<any> {
+    return this.http.put(`settings/SetReportTime`, data)
+  }
 }

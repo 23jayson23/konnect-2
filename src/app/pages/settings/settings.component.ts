@@ -219,6 +219,7 @@ export class SettingsComponent implements OnInit {
   underwritingSimulatorResult: boolean = false
   linelimit_read: boolean = false
   linelimit_edit: boolean = false
+  reportDaySelected = ''
   metadata
   constructor(
     private settings: settingsService,
@@ -1077,15 +1078,30 @@ export class SettingsComponent implements OnInit {
   }
 
   getReportingTime() {
-    this.filtered_ReportingTimeColumn = [
-      {
-        reportName: 'Wagering Balance Summary Report',
-        reportTime: 'GamingDay',
-      },
-      {
-        reportName: 'Liability Report',
-        reportTime: 'CalendarDay',
-      },
-    ]
+    return this.settings.getReportTime().subscribe(async (data: any) => {
+      data.data.map(report => {
+        report.reportLabel = report.reportName
+          .split('_REPORT_TIME')[0]
+          .replace(/([A-Z])/g, ' $1')
+          .trim()
+      })
+      this.filtered_ReportingTimeColumn = data.data
+    })
+  }
+
+  updateReportTime(name, time) {
+    return this.settings
+      .updateReportTime({
+        reportName: name,
+        reportTime: time,
+      })
+      .subscribe(
+        async (data: any) => {
+          // this.notification.success('Success', data.message)
+        },
+        err => {
+          this.notification.success('Error', err.message)
+        },
+      )
   }
 }
