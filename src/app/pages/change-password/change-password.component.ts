@@ -124,7 +124,6 @@ export class ChangePasswordComponent implements OnInit {
       // this.store.dispatch(new UserMenuActions.UpdatePassword(this.passwordInfo))
       this.userMenuService.updatePassword(this.passwordInfo).subscribe(
         async res => {
-          console.log(res)
           if (!res.isSuccess) {
             if (res.message === 'The password is not correct.') {
               res.message = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`
@@ -150,6 +149,8 @@ export class ChangePasswordComponent implements OnInit {
           } else if (msg === 'Unable to Change Password, Please Check Parameters.') {
             msg = `Incorrect ${this.settings['PASSWORD_LABEL']}.`
             this.error.field = [1]
+          } else if (msg === "Old password didn't matched.") {
+            msg = `Old ${this.settings['PASSWORD_LABEL']} didn't match.`
           } else {
             this.error.field = [1, 2, 3]
           }

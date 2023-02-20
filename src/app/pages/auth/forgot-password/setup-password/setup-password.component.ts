@@ -130,7 +130,10 @@ export class SetupPasswordComponent implements OnInit {
         })
         .subscribe(
           async response => {
-            this.notification.success('Success', response.message)
+            let message = response.message
+            if (message == 'Successfully Update Password.')
+              message = 'Successfully Update ' + this.settings['PASSWORD_LABEL']
+            this.notification.success('Success', message)
             this.router.navigate(['/auth/forgot-password/success'])
             this.error = {
               show: '',
@@ -139,6 +142,8 @@ export class SetupPasswordComponent implements OnInit {
           },
           err => {
             let error = err.error.message
+            if (error === 'Password has been used.')
+              error = `${this.settings['PASSWORD_LABEL']} has been used.`
             this.error = {
               show: 'error',
               message: error,

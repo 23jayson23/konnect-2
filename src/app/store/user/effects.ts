@@ -201,7 +201,10 @@ export class UserEffects implements OnInitEffects {
       if (settings.authProvider === 'jwt') {
         return this.jwtAuthService.setPassword(payload).pipe(
           map(response => {
-            this.notification.success('Success', response.message)
+            let message = response.message
+            if (message === 'Successfully Update Password.')
+              message = `Successfully Updated ${this.settings['PASSWORD_LABEL']}`
+            this.notification.success('Success', message)
             this.router.navigate(['/auth/forgot-password/success'])
             return new UserActions.SetPasswordSuccessful(response)
           }),
