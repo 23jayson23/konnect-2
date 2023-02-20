@@ -112,7 +112,7 @@ export class SetupPasswordComponent implements OnInit {
       // this.notification.error('Error', `New password mismatch!`)
       this.error = {
         show: 'error',
-        message: 'New password mismatch!',
+        message: `New ${this.settings['PASSWORD_LABEL']} mismatch!`,
       }
     } else {
       // this.store.dispatch(
