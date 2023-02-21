@@ -14,6 +14,7 @@ import { jwtAuthService } from 'src/app/services/jwt'
 import { Console } from 'console'
 import * as moment from 'moment'
 import { LocalService } from 'src/app/services/local.service'
+import { MiscFunctions } from 'src/app/misc'
 
 @Injectable()
 export class UserEffects implements OnInitEffects {
@@ -26,6 +27,7 @@ export class UserEffects implements OnInitEffects {
     private notification: NzNotificationService,
     private permission: Permission,
     private localService: LocalService,
+    private misc: MiscFunctions,
   ) {}
   settings = {}
   ngrxOnInitEffects(): Action {
@@ -55,7 +57,7 @@ export class UserEffects implements OnInitEffects {
             if (response.IsForceChangePassword === '1') {
               this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
             } else {
-              this.router.navigate(['/dashboard']) // redirect to root route on auth pages
+              this.router.navigate([this.misc.landingPage]) // redirect to root route on auth pages
             }
 
             /* [temporary condition] remove failed attempt of user (added by prince) */

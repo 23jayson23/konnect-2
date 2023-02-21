@@ -106,7 +106,7 @@ export class LoginComponent implements OnInit {
     this.metadata = this.config.getMetadataConfig()
     this.settings = this.permission.loginSettings()
     this.getIPAddress()
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard'
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || this.misc.landingPage
   }
   getIPAddress() {
     return this.http.get('https://api.bigdatacloud.net/data/client-ip').subscribe((res: any) => {

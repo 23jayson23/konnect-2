@@ -6,6 +6,7 @@ import { DatePipe, CurrencyPipe } from '@angular/common'
   providedIn: 'root',
 })
 export class MiscFunctions {
+  landingPage = '/reports'
   ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
   tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety']
   teens = [
