@@ -94,7 +94,7 @@ export class Error403Component implements OnInit {
         this.loading = false
       },
       err => {
-        this.notification.error('Error', `Invalid ${this.settings['USERNAME_LABEL']}`)
+        this.notification.error('Error', err.error.message)
         this.loading = false
       },
     )
