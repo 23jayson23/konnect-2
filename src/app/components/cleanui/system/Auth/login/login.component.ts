@@ -136,6 +136,7 @@ export class LoginComponent implements OnInit {
     if (response.data.isForceChangePassword === '1') {
       this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
     } else {
+      this.notification.success('Logged In', ``)
       this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
     }
     this.error = {
