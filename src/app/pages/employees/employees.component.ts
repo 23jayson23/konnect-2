@@ -69,10 +69,6 @@ export class EmployeesComponent implements OnInit {
     TemporaryPassword: '',
     user: '',
   }
-  listOfOption = [
-    { label: 'Admin', value: 'Admin' },
-    { label: 'Role', value: 'Role' },
-  ]
   modules = {}
   metadata
   tabs = [
@@ -282,13 +278,7 @@ export class EmployeesComponent implements OnInit {
   filteredGroupList: DataItem[] = []
   filteredRoleList: DataItem[] = []
 
-  addUserForm: any = {
-    Username: '',
-    UserRoleId: '',
-    Firstname: '',
-    Lastname: '',
-    Mobile: '',
-  }
+  addUserForm: any = {}
 
   editGroupForm: any = {
     GroupId: '',
@@ -334,6 +324,7 @@ export class EmployeesComponent implements OnInit {
       fname: ['', [Validators.required]],
       lname: ['', [Validators.required]],
       mobile: [''],
+      status: [''],
     })
     this.metadata = this.config.getMetadataConfig()
   }
@@ -565,6 +556,7 @@ export class EmployeesComponent implements OnInit {
       this.addUserForm.mobile = this.misc.reformstring('', userData.mobile)
       this.addUserForm.dob = userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : ''
       this.addUserForm.title = userData.title
+      this.addUserForm.status = userData.status
     }
     this.UserModal = true
   }
@@ -819,8 +811,6 @@ export class EmployeesComponent implements OnInit {
     this.addPermCheck = this.addPermCheck.filter(function(x) {
       return x !== '|All'
     })
-
-    console.log(this.addPermCheck)
   }
 
   removePermissionsAll(moduleId, perms, type, parent?) {

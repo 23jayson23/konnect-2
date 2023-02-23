@@ -786,6 +786,28 @@
           </div>
         </div>
       </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23">
+            <span class="text-gray-7">Status</span>
+            <nz-select
+              nzSize="large"
+              nzPlaceHolder="Select Status"
+              [(ngModel)]="addUserForm.status"
+              formControlName="status"
+            >
+              <nz-option
+                nzValue="active"
+                nzLabel="Active"
+              ></nz-option>
+              <nz-option
+                nzValue="inactive"
+                nzLabel="Inactive"
+              ></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </nz-form-item>
     </form>
   </div>
   <div *nzModalFooter>
