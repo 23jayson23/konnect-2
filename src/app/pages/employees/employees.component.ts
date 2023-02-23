@@ -11,6 +11,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms'
 import { MiscFunctions } from 'src/app/misc/index'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { ConfigService } from 'src/app/services/config.service'
+import { Router } from '@angular/router'
 
 interface DataItem {
   employeeid: string
@@ -325,6 +326,7 @@ export class EmployeesComponent implements OnInit {
     public misc: MiscFunctions,
     private notification: NzNotificationService,
     private config: ConfigService,
+    private router: Router,
   ) {
     this.form = fb.group({
       username: ['', [Validators.required]],
@@ -548,7 +550,9 @@ export class EmployeesComponent implements OnInit {
         break
     }
   }
-
+  viewUser(userData?): void {
+    this.router.navigate([`/users/view-user/activity-history`, userData.userId])
+  }
   addUser(userData?): void {
     this.addUserForm = {}
     if (userData) {
