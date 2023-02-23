@@ -755,7 +755,6 @@
             <input
               type="text"
               nz-input
-              [readonly]="addUserForm.userId"
               maxlength="14"
               (keyup)="misc.reformstring($event, '', form.controls['mobile'])"
               (keydown)="misc.numbersOnly($event)"
