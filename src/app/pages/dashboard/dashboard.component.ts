@@ -25,13 +25,20 @@ Chart.register(...registerables)
 })
 export class DashboardComponent implements OnInit {
   @ViewChild('CMSCanvas', { static: false }) CMSCanvas: ElementRef
+  @ViewChild('WalletCanvas', { static: false }) WalletCanvas: ElementRef
 
   CMSChart: Chart
+  WalletChart: Chart
 
   CMSData = {
     properties: [],
     total: 0,
   }
+  WalletData = {
+    properties: [],
+    total: 0,
+  }
+
   CMSDashboard = {
     transaction: '',
     total: {
@@ -39,18 +46,40 @@ export class DashboardComponent implements OnInit {
       percent: '(0%)',
     },
   }
-  propertySelected = 'all'
+  WalletDashboard = {
+    transaction: '',
+    total: {
+      value: '0',
+      percent: '(0%)',
+    },
+  }
+
+  CMSPropertySelected = 'all'
+  WalletPropertySelected = 'all'
+
   CMSTooltip = []
   CMSTooltipData = []
+
+  WalletTooltip = []
+  WalletTooltipData = {
+    propertyName: '',
+    count: 0,
+    percent: '0',
+  }
+
   isPopoverOpen: boolean = false
   filterBy = 'all'
   filterByDesc = 'All'
   total = '0'
   graphList: any = {}
-  status = [
+  CMSStatus = [
     { code: 'activeTrans', desc: 'Active', color: '#1BDA7E' },
-    { code: 'pendingTrans', desc: 'Pending', color: '#1BDA7E' },
-    { code: 'cancelledTrans', desc: 'Cancelled', color: '#1BDA7E' },
+    { code: 'cancelledTrans', desc: 'Cancelled', color: '#EB4E4E' },
+    { code: 'pendingTrans', desc: 'Pending', color: '#F4B740' },
+  ]
+  WalletStatus = [
+    { code: 'KOIN', desc: 'Koin', color: '#1BDA7E' },
+    { code: 'MARKERTRAX', desc: 'MarkerTrax', color: '#1C8A19' },
   ]
   dateBy = [
     { code: 'all', value: 'All' },
@@ -88,58 +117,60 @@ export class DashboardComponent implements OnInit {
   }
   loadAll(date) {
     this.getCMSStatus()
+    this.getWalletStatus()
     this.getCMSAmount()
   }
   ngAfterViewInit() {}
 
-  graphDisplay() {
-    //custom plugin for chart center text
+  tooltipElement(chart) {
+    let tooltipEl = chart.canvas.parentNode.querySelector('div')
+
+    if (!tooltipEl) {
+      tooltipEl = document.createElement('div')
+      tooltipEl.style.background = 'white'
+      tooltipEl.style.maxWidth = '200px'
+      tooltipEl.style.width = '100%'
+      tooltipEl.style.zIndex = '999999'
+      tooltipEl.style.boxShadow = '0px 0px 5px 0px #00000040'
+      tooltipEl.style.borderRadius = '3px'
+      tooltipEl.style.color = 'black'
+      tooltipEl.style.opacity = 1
+      tooltipEl.style.pointerEvents = 'none'
+      tooltipEl.style.position = 'absolute'
+      tooltipEl.style.transform = 'translate(-50%, 0)'
+      tooltipEl.style.transition = 'all .1s ease'
+
+      const table = document.createElement('table')
+      table.style.margin = '0px'
+
+      tooltipEl.appendChild(table)
+      chart.canvas.parentNode.appendChild(tooltipEl)
+    }
+
+    return tooltipEl
+  }
+
+  graphCMSDisplay() {
     let data = []
-    // const label = this.metadata.dashboard.doughnut.labels
-    const label = this.status
-    label.map(a => {
+    const CMSLabel = this.CMSStatus
+    CMSLabel.map(a => {
       if (this.graphList.CMS[a.code] > 0) data.push(this.graphList.CMS[a.code])
       else data.push(0)
     })
-    let nlabels = []
-    this.status.map(a => {
-      nlabels.push(a.desc)
-    })
+    let CMSLabels = []
+    this.CMSStatus.map(a => CMSLabels.push(a.desc))
+
     this.total = data.reduce((a, b) => a + b, 0)
 
     const getOrCreateTooltip = chart => {
-      let tooltipEl = chart.canvas.parentNode.querySelector('div')
-
-      if (!tooltipEl) {
-        tooltipEl = document.createElement('div')
-        tooltipEl.style.background = 'white'
-        tooltipEl.style.maxWidth = '200px'
-        tooltipEl.style.width = '100%'
-        tooltipEl.style.zIndex = '999999'
-        tooltipEl.style.boxShadow = '0px 0px 5px 0px #00000040'
-        tooltipEl.style.borderRadius = '3px'
-        tooltipEl.style.color = 'black'
-        tooltipEl.style.opacity = 1
-        tooltipEl.style.pointerEvents = 'none'
-        tooltipEl.style.position = 'absolute'
-        tooltipEl.style.transform = 'translate(-50%, 0)'
-        tooltipEl.style.transition = 'all .1s ease'
-
-        const table = document.createElement('table')
-        table.style.margin = '0px'
-
-        tooltipEl.appendChild(table)
-        chart.canvas.parentNode.appendChild(tooltipEl)
-      }
-
-      return tooltipEl
+      return this.tooltipElement(chart)
     }
 
     const externalTooltipHandler = context => {
       // Tooltip Element
       const { chart, tooltip } = context
       const tooltipEl = getOrCreateTooltip(chart)
-      document.querySelector('#tooltipData').classList.remove('hidden')
+      document.querySelector('#tooltipDataCMS').classList.remove('hidden')
 
       // Hide if no tooltip
       if (tooltip.opacity === 0) {
@@ -184,7 +215,7 @@ export class DashboardComponent implements OnInit {
           for (let i = 0; i < elements.length; i++) {
             elements[i].style.color = colors.backgroundColor
           }
-          let data = document.getElementById('tooltipData')
+          let data = document.getElementById('tooltipDataCMS')
           tableBody.appendChild(data)
         })
 
@@ -209,10 +240,10 @@ export class DashboardComponent implements OnInit {
       tooltipEl.style.padding = tooltip.options.padding + 'px ' + tooltip.options.padding + 'px'
     }
 
-    const config = {
+    const CMSConfig = {
       type: 'doughnut' as ChartType,
       data: {
-        labels: nlabels,
+        labels: CMSLabels,
         datasets: [
           {
             data: [
@@ -220,7 +251,7 @@ export class DashboardComponent implements OnInit {
               this.graphList.CMS[1].count,
               this.graphList.CMS[2].count,
             ],
-            backgroundColor: ['#1BDA7E', '#F4B740', '#EB4E4E'],
+            backgroundColor: ['#1BDA7E', '#EB4E4E', '#F4B740'],
             rotation: 90,
             borderWidth: 0,
             hoverOffset: 10,
@@ -241,67 +272,126 @@ export class DashboardComponent implements OnInit {
     }
 
     if (this.CMSChart) this.CMSChart.destroy()
-    this.CMSChart = new Chart(this.CMSCanvas.nativeElement, config)
+    this.CMSChart = new Chart(this.CMSCanvas.nativeElement, CMSConfig)
   }
-  selectDate() {
-    const datefrom = new Date()
-    const dateto = new Date()
-    const firstd = startOfMonth(new Date())
-    const endd = endOfMonth(new Date())
-    const sWeek = startOfWeek(new Date(), { weekStartsOn: 1 })
-    const eWeek = endOfWeek(new Date(), { weekStartsOn: 1 })
-    const firstDay = new Date(datefrom.getFullYear(), datefrom.getMonth(), 1)
-    const lastDay = new Date(datefrom.getFullYear(), datefrom.getMonth() + 1, 0)
-    const syear = startOfYear(new Date())
+  graphWalletDisplay() {
+    let data = []
+    const WalletLabel = this.WalletStatus
+    WalletLabel.map(a => {
+      if (this.graphList.Wallet[a.code] > 0) data.push(this.graphList.Wallet[a.code])
+      else data.push(0)
+    })
+    let WalletLabels = []
+    this.WalletStatus.map(a => WalletLabels.push(a.desc))
 
-    this.filterByDesc = this.dateBy.find(({ code }) => code === this.filterBy).value
+    this.total = data.reduce((a, b) => a + b, 0)
 
-    switch (this.filterBy) {
-      case 'today':
-        this.dateFrom = datefrom
-        this.dateTo = dateto
-        break
-      case 'yesterday':
-        this.dateFrom = datefrom.setDate(datefrom.getDate() - 1)
-        this.dateTo = dateto.setDate(dateto.getDate() - 1)
-        break
-      case 'thisweek':
-        this.dateFrom = sWeek
-        this.dateTo = eWeek
-        break
-      case 'lastweek':
-        this.dateFrom = sWeek.setDate(sWeek.getDate() - 7)
-        this.dateTo = eWeek.setDate(eWeek.getDate() - 7)
-        break
-      case 'thismonth':
-        this.dateFrom = firstDay
-        this.dateTo = lastDay
-        break
-      case 'lastmonth':
-        this.dateFrom = firstd.setMonth(firstd.getMonth() - 1)
-        const emonth = endOfMonth(this.dateFrom)
-        this.dateTo = emonth
-        break
-      case 'thisyear':
-        this.dateFrom = syear.setFullYear(syear.getFullYear())
-        this.dateTo = dateto
-        break
-      case 'lastyear':
-        this.dateFrom = syear.setFullYear(syear.getFullYear() - 1)
-        const eyear = endOfYear(this.dateFrom)
-        this.dateTo = eyear
-        break
-      case 'daterange':
-      case 'all':
-        this.dateFrom = ''
-        this.dateTo = ''
-        break
+    const getOrCreateTooltip = chart => {
+      return this.tooltipElement(chart)
     }
 
-    if (this.filterBy != 'daterange') {
-      this.isPopoverOpen = false
-      this.show()
+    const externalTooltipHandler = context => {
+      // Tooltip Element
+      const { chart, tooltip } = context
+      const tooltipEl = getOrCreateTooltip(chart)
+      document.querySelector('#tooltipDataWallet').classList.remove('hidden')
+
+      // Hide if no tooltip
+      if (tooltip.opacity === 0) {
+        tooltipEl.style.opacity = 0
+        return
+      }
+
+      // Set Text
+      if (tooltip.body) {
+        const titleLines = tooltip.title || []
+        const bodyLines = tooltip.body.map(b => b.lines[0])
+        const activeData = tooltip.dataPoints[0]
+
+        titleLines.forEach(title => {
+          //you can set dynamic values here
+        })
+
+        this.WalletDashboard = {
+          transaction: activeData.label,
+          total: {
+            value: activeData.raw,
+            percent: ((activeData.raw / this.WalletData.total) * 100).toFixed(0),
+          },
+        }
+
+        this.WalletTooltip.filter(t => {
+          if (t.propertyName == activeData.label.toUpperCase()) {
+            t.percent = ((parseInt(t.count) / activeData.raw) * 100).toFixed(0)
+            t.percent = !isNaN(t.percent) ? t.percent : 0
+
+            this.WalletTooltipData = t
+          }
+        })
+
+        const tableBody = document.createElement('tbody')
+        bodyLines.forEach((body, i) => {
+          const colors = tooltip.labelColors[i]
+          let elements = Array.from(
+            document.getElementsByClassName('text-data-color') as HTMLCollectionOf<HTMLElement>,
+          )
+          for (let i = 0; i < elements.length; i++) {
+            elements[i].style.color = colors.backgroundColor
+          }
+          let data = document.getElementById('tooltipDataWallet')
+          tableBody.appendChild(data)
+        })
+
+        const tableRoot = tooltipEl.querySelector('table')
+
+        // Remove old children
+        while (tableRoot.firstChild) {
+          tableRoot.firstChild.remove()
+        }
+
+        // Add new children
+        tableRoot.appendChild(tableBody)
+      }
+
+      const { offsetLeft: positionX, offsetTop: positionY } = chart.canvas
+
+      // Display, position, and set styles for font
+      tooltipEl.style.opacity = 1
+      tooltipEl.style.left = positionX + tooltip.caretX + 'px'
+      tooltipEl.style.top = positionY + tooltip.caretY + 'px'
+      tooltipEl.style.font = tooltip.options.bodyFont.string
+      tooltipEl.style.padding = tooltip.options.padding + 'px ' + tooltip.options.padding + 'px'
     }
+
+    const WalletConfig = {
+      type: 'doughnut' as ChartType,
+      data: {
+        labels: WalletLabels,
+        datasets: [
+          {
+            data: this.graphList.Wallet.map(w => w.count),
+            backgroundColor: ['#41BD8F', '#1C8A19'],
+            rotation: 90,
+            borderWidth: 0,
+            hoverOffset: 10,
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: false,
+          },
+          tooltip: {
+            enabled: false,
+            external: externalTooltipHandler,
+          },
+        },
+      },
+    }
+
+    if (this.WalletChart) this.WalletChart.destroy()
+    this.WalletChart = new Chart(this.WalletCanvas.nativeElement, WalletConfig)
   }
   getCMSStatus(e?) {
     this.graphList.CMS = []
@@ -321,12 +411,12 @@ export class DashboardComponent implements OnInit {
           count: cms.activeTrans.total,
         },
         {
-          code: 'pendingTrans',
-          count: cms.pendingTrans.total,
-        },
-        {
           code: 'cancelledTrans',
           count: cms.cancelledTrans.total,
+        },
+        {
+          code: 'pendingTrans',
+          count: cms.pendingTrans.total,
         },
       ]
 
@@ -336,16 +426,41 @@ export class DashboardComponent implements OnInit {
           data: cms.activeTrans.cmsList,
         },
         {
-          transaction: 'Pending',
-          data: cms.pendingTrans.cmsList,
-        },
-        {
           transaction: 'Cancelled',
           data: cms.cancelledTrans.cmsList,
         },
+        {
+          transaction: 'Pending',
+          data: cms.pendingTrans.cmsList,
+        },
       ]
 
-      this.graphDisplay()
+      this.graphCMSDisplay()
+    })
+  }
+  getWalletStatus(e?) {
+    this.graphList.Wallet = []
+    if (e == 'MARKERTRAX') e = 'MTX'
+    let filter = e != 'all' ? { filter: e } : {}
+
+    return this.playerService.getWalletStatus(filter).subscribe(async (data: any) => {
+      let wallet = data.data[0]
+
+      this.WalletData = {
+        properties: wallet.dashboard_walletList,
+        total: wallet.walletTrans.total,
+      }
+
+      wallet.walletTrans.cmsList.map(w => {
+        this.graphList.Wallet.push({
+          code: w.propertyName,
+          count: w.count,
+        })
+      })
+
+      this.WalletTooltip = wallet.walletTrans.cmsList
+
+      this.graphWalletDisplay()
     })
   }
   getCMSAmount() {

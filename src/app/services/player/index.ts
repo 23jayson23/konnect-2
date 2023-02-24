@@ -193,6 +193,10 @@ export class playerService {
     let param = params.filter ? '?filter=CMS_CODE|' + params.filter : ''
     return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
   }
+  getWalletStatus(params): Observable<any> {
+    let param = params.filter ? '?filter=WALLET_ID|' + params.filter : ''
+    return this.http.get(`Dashboard/RetrieveWalletTransaction${param}`)
+  }
   getCMSAmount(): Observable<any> {
     return this.http.get('Dashboard/RetrieveCMSTransactionAmount')
   }

@@ -1,4 +1,4 @@
-<div id="tooltipData" class="p-1 hidden">
+<div id="tooltipDataCMS" class="p-1 hidden">
   <tr >
     <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Properties</th>
     <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">{{CMSDashboard.transaction}} Rate:</th>
@@ -16,6 +16,27 @@
   <tr>
     <td class="font-size-12 text-gray" style="width: 100px;">Total</td>
     <td class="font-size-12 text-right" style="width: 100px;">{{CMSDashboard.total.value}} <span class="text-data-color font-size-12">({{CMSDashboard.total.percent}}%)</span></td>
+  </tr>
+</div>
+
+<div id="tooltipDataWallet" class="p-1 hidden">
+  <tr >
+    <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Properties</th>
+    <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">{{WalletDashboard.transaction}} Rate:</th>
+  </tr>
+  <tr>
+    <td class="font-size-12">{{WalletTooltipData.propertyName}}</td>
+    <td class="font-size-12 text-right">
+      {{WalletTooltipData.count}}
+      <span class="text-data-color font-size-12">
+        ({{WalletTooltipData.percent}}%)
+      </span>
+    </td>
+  </tr>
+  <div class="divider"></div>
+  <tr>
+    <td class="font-size-12 text-gray" style="width: 100px;">Total</td>
+    <td class="font-size-12 text-right" style="width: 100px;">{{WalletDashboard.total.value}} <span class="text-data-color font-size-12">({{WalletDashboard.total.percent}}%)</span></td>
   </tr>
 </div>
 
@@ -37,7 +58,7 @@
               <canvas class="custom-canvas" #CMSCanvas id="CMSCanvas"></canvas>
             </div>
             <div class="col">
-              <nz-select style="width: 90%;" (ngModelChange)="getCMSStatus($event)" [(ngModel)]="propertySelected" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+              <nz-select style="width: 90%;" (ngModelChange)="getCMSStatus($event)" [(ngModel)]="CMSPropertySelected" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
                 <nz-option nzValue="all" nzLabel="All"></nz-option>
                 <nz-option
                   *ngFor="let property of CMSData.properties"
@@ -53,8 +74,11 @@
                 </div>
               </div>
               <ul class="legend">
-                <li *ngFor=" let stat of status; let i = index">
-                  <span class="circle" [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
+                <li *ngFor=" let stat of CMSStatus; let i = index">
+                  <span class="circle"
+                    [style.background-color]="CMSStatus[i].color"
+                  >
+                  </span>
                   <h2 class="amount">
                     {{
                       graphList.CMS.length > 0 ?
@@ -81,28 +105,34 @@
         <div class="card-body canvas-container">
           <div class="row">
             <div class="col">
-              <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
+              <canvas class="custom-canvas" #WalletCanvas id="WalletCanvas"></canvas>
             </div>
             <div class="col">
-              <nz-select style="width: 90%;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+              <nz-select style="width: 90%;" (ngModelChange)="getWalletStatus($event)" [(ngModel)]="WalletPropertySelected" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
                 <nz-option nzValue="all" nzLabel="All"></nz-option>
-                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
-                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
-                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
-                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
-                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
+                <nz-option
+                  *ngFor="let property of WalletData.properties"
+                  nzValue="{{property.propertyName}}"
+                  nzLabel="{{property.propertyName}}"
+                ></nz-option>
               </nz-select>
               <div>
-                <div class="fw-700 text-dark"> <span class="fs-36">200</span> <br>
+                <div class="fw-700 text-dark">
+                  <span class="fs-36">{{WalletData.total}}</span>
+                  <br>
                   <span class="fs-14">Total no. of transactions</span></div>
               </div>
               <ul class="legend">
-                <li *ngFor=" let stat of status; let i = index">
+                <li *ngFor=" let stat of WalletStatus; let i = index">
                   <span class="circle"
-                    [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
+                    [style.background-color]="WalletStatus[i].color"
+                  >
+                  </span>
                   <h2 class="amount">
                     {{
-                      graphList.CMS[stat.code] ? graphList.CMS[stat.count] : 0
+                      graphList.Wallet.length > 0 ?
+                        graphList.Wallet[i].code == stat.code ? graphList.Wallet[i].count : 0
+                        : 0
                     }}
                     <span class="title">{{stat.desc}}</span>
                   </h2>
