@@ -24,6 +24,10 @@ Chart.register(...registerables)
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
+  @ViewChild('CMSCanvas', { static: false }) CMSCanvas: ElementRef
+
+  CMSChart: Chart
+
   CMSData = {
     properties: [],
     total: 0,
@@ -38,8 +42,6 @@ export class DashboardComponent implements OnInit {
   propertySelected = 'all'
   CMSTooltip = []
   CMSTooltipData = []
-  @ViewChild('doughnutCanvas', { static: false }) doughnutCanvas: ElementRef
-  doughnutChart: Chart
   isPopoverOpen: boolean = false
   filterBy = 'all'
   filterByDesc = 'All'
@@ -238,8 +240,8 @@ export class DashboardComponent implements OnInit {
       },
     }
 
-    if (this.doughnutChart) this.doughnutChart.destroy()
-    this.doughnutChart = new Chart(this.doughnutCanvas.nativeElement, config)
+    if (this.CMSChart) this.CMSChart.destroy()
+    this.CMSChart = new Chart(this.CMSCanvas.nativeElement, config)
   }
   selectDate() {
     const datefrom = new Date()
