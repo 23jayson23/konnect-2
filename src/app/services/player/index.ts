@@ -189,4 +189,11 @@ export class playerService {
   getPatronNotif(params): Observable<any> {
     return this.http.get(`Dashboard/GetNotificationHistoryByLogId/${params.data}`)
   }
+  getCMSStatus(params): Observable<any> {
+    let param = params.filter ? '?filter=CMS_CODE|' + params.filter : ''
+    return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
+  }
+  getCMSAmount(): Observable<any> {
+    return this.http.get('Dashboard/RetrieveCMSTransactionAmount')
+  }
 }

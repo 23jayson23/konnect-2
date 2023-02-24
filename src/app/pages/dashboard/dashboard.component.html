@@ -1,73 +1,29 @@
 <div id="tooltipData" class="p-1 hidden">
   <tr >
     <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Properties</th>
-    <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">Success Rate:</th>
+    <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">{{CMSDashboard.transaction}} Rate:</th>
   </tr>
-  <tr *ngFor="let a of props">
-    <td class="font-size-12">{{a.property}}</td>
-    <td class="font-size-12 text-right">{{a.value}} <span class="text-data-color font-size-12">{{a.percent}}</span></td>
+  <tr *ngFor="let a of CMSTooltipData">
+    <td class="font-size-12">{{a.propertyName}}</td>
+    <td class="font-size-12 text-right">
+      {{a.count}}
+      <span class="text-data-color font-size-12">
+        ({{a.percent}}%)
+      </span>
+    </td>
   </tr>
   <div class="divider"></div>
   <tr>
     <td class="font-size-12 text-gray" style="width: 100px;">Total</td>
-    <td class="font-size-12 text-right" style="width: 100px;">{{totalDashboard.value}} <span class="text-data-color font-size-12">{{totalDashboard.percent}}</span></td>
+    <td class="font-size-12 text-right" style="width: 100px;">{{CMSDashboard.total.value}} <span class="text-data-color font-size-12">({{CMSDashboard.total.percent}}%)</span></td>
   </tr>
 </div>
-
-<div id="tooltipDataDefault" class="p-1 hidden">
-  <tr>
-    <td class="text-data-color">{{dataValue.value}} </td>
-  </tr>
-  <tr>
-    <td class="font-size-12">{{dataValue.property}}</td>
-  </tr>
-</div>
-
 
 <div *ngIf="permission.hasAccessTo('dashboard','R')">
   <div class="cui__utils__heading mb-3">
     <strong class="text-uppercase font-size-16">Statistics</strong>
   </div>
   <div class="row">
-    <!-- <div class="col-md-4">
-
-    <div class="cui__utils__heading mb-3">
-      <ng-template #contentTemplate>
-          <nz-list nzSize="large">
-            <nz-radio-group class="radio-check w-100" [(ngModel)]="filterBy" *ngFor="let d of dateBy">
-              <nz-list-item class="no-border px-0">
-                <label (click)="selectDate();" nz-radio [nzValue]="d.code" class="checkbox-filled checkbox-round">{{d.value}}</label>
-              </nz-list-item>
-            </nz-radio-group>
-          </nz-list>
-        <div class="filterByTemplate">
-          <nz-list nzSize="large">
-              <nz-list-item class="date-range no-border px-0">
-              <div class="card card-daterange">
-                <p class="font-size-12">FROM</p>
-                <nz-date-picker [disabled]="filterBy!='daterange'" [(ngModel)]="dateFrom" nzFormat="yyyy-MM-dd"></nz-date-picker>
-              </div>
-            </nz-list-item>
-            <nz-list-item class="date-range no-border px-0">
-              <div class="card card-daterange">
-                <p class="font-size-12">TO</p>
-                <nz-date-picker [disabled]="filterBy!='daterange'" [(ngModel)]="dateTo" #endDatePicker nzFormat="yyyy-MM-dd"></nz-date-picker>
-              </div>
-          </nz-list-item>
-          <nz-list-item class="date-range no-border px-0">
-            <div class="btn-group ">
-              <button nz-button nzSize="large" nzType="primary" (click)="isPopoverOpen = false; show()" class="mr-2" [disabled]="(!dateFrom || !dateTo) && filterBy!='all'">Show</button>
-            </div>
-          </nz-list-item>
-          </nz-list>
-        </div>
-      </ng-template>
-      <button [nzSize]="'large'" class="btn-picker" nz-button nz-popover nzPopoverTitle="" [(nzPopoverVisible)]="isPopoverOpen" [nzPopoverContent]="contentTemplate" nzPopoverTrigger="click" nzPopoverPlacement="bottomLeft" >
-        {{filterByDesc}}
-        <i nz-icon nzType="right"></i>
-      </button>
-    </div>
-    </div> -->
   </div>
   <div class="row">
     <div class="col-md-6">
@@ -81,23 +37,32 @@
               <canvas class="custom-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
             <div class="col">
-              <nz-select style="width: 90%;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+              <nz-select style="width: 90%;" (ngModelChange)="getCMSStatus($event)" [(ngModel)]="propertySelected" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
                 <nz-option nzValue="all" nzLabel="All"></nz-option>
-                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
-                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
-                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
-                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
-                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
+                <nz-option
+                  *ngFor="let property of CMSData.properties"
+                  nzValue="{{property.propertyName}}"
+                  nzLabel="{{property.propertyName}}"
+                ></nz-option>
               </nz-select>
               <div>
-                <div class="fw-700 text-dark"> <span class="fs-36">100</span> <br>
-                  <span class="fs-14">Total no. of transactions</span></div>
+                <div class="fw-700 text-dark">
+                  <span class="fs-36">{{CMSData.total}}</span>
+                  <br>
+                  <span class="fs-14">Total no. of transactions</span>
+                </div>
               </div>
               <ul class="legend">
                 <li *ngFor=" let stat of status; let i = index">
                   <span class="circle" [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
-                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
-                    <span class="title">{{stat.desc}}</span></h2>
+                  <h2 class="amount">
+                    {{
+                      graphList.CMS.length > 0 ?
+                        graphList.CMS[i].code == stat.code ? graphList.CMS[i].count : 0
+                        : 0
+                    }}
+                    <span class="title">{{stat.desc}}</span>
+                  </h2>
                 </li>
               </ul>
             </div>
@@ -135,8 +100,12 @@
                 <li *ngFor=" let stat of status; let i = index">
                   <span class="circle"
                     [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
-                  <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
-                    <span class="title">{{stat.desc}}</span></h2>
+                  <h2 class="amount">
+                    {{
+                      graphList.CMS[stat.code] ? graphList.CMS[stat.count] : 0
+                    }}
+                    <span class="title">{{stat.desc}}</span>
+                  </h2>
                 </li>
               </ul>
             </div>
