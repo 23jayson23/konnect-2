@@ -30,14 +30,12 @@ export class DashboardComponent implements OnInit {
   CMSChart: Chart
   WalletChart: Chart
 
-  CMSData = {
-    properties: [],
-    total: 0,
-  }
-  WalletData = {
-    properties: [],
-    total: 0,
-  }
+  CMSData = { properties: [], total: 0 }
+  CMSCashInData = { properties: [], total: 0 }
+  CMSCashOutData = { properties: [], total: 0 }
+  WalletData = { properties: [], total: 0 }
+  WalletCashInData = { properties: [], total: 0 }
+  WalletCashOutData = { properties: [], total: 0 }
 
   CMSDashboard = {
     transaction: '',
@@ -46,7 +44,35 @@ export class DashboardComponent implements OnInit {
       percent: '(0%)',
     },
   }
+  CMSCashInDashboard = {
+    transaction: '',
+    total: {
+      value: '0',
+      percent: '(0%)',
+    },
+  }
+  CMSCashOutDashboard = {
+    transaction: '',
+    total: {
+      value: '0',
+      percent: '(0%)',
+    },
+  }
   WalletDashboard = {
+    transaction: '',
+    total: {
+      value: '0',
+      percent: '(0%)',
+    },
+  }
+  WalletCashInDashboard = {
+    transaction: '',
+    total: {
+      value: '0',
+      percent: '(0%)',
+    },
+  }
+  WalletCashOutDashboard = {
     transaction: '',
     total: {
       value: '0',
@@ -119,6 +145,7 @@ export class DashboardComponent implements OnInit {
     this.getCMSStatus()
     this.getWalletStatus()
     this.getCMSAmount()
+    this.getWalletAmount()
   }
   ngAfterViewInit() {}
 
@@ -393,9 +420,9 @@ export class DashboardComponent implements OnInit {
     if (this.WalletChart) this.WalletChart.destroy()
     this.WalletChart = new Chart(this.WalletCanvas.nativeElement, WalletConfig)
   }
-  getCMSStatus(e?) {
+  getCMSStatus() {
     this.graphList.CMS = []
-    let filter = e != 'all' ? { filter: e } : {}
+    let filter = { filter: 'SYNKROSV2' }
 
     return this.playerService.getCMSStatus(filter).subscribe(async (data: any) => {
       let cms = data.data[0]
@@ -416,7 +443,8 @@ export class DashboardComponent implements OnInit {
       ]
 
       this.CMSData = {
-        properties: cms.dashboard_cmsList,
+        // properties: cms.dashboard_cmsList,
+        properties: cms.activeTrans.cmsList,
         total: this.graphList.CMS.reduce((total, transaction) => {
           return total + parseInt(transaction.count)
         }, 0),
@@ -467,7 +495,32 @@ export class DashboardComponent implements OnInit {
   }
   getCMSAmount() {
     return this.playerService.getCMSAmount().subscribe(async (data: any) => {
-      // console.log(data)
+      let cms = data.data[0]
+
+      this.CMSCashInData = {
+        properties: cms.dashboard_cmsList,
+        total: cms.cashInAmount.total,
+      }
+
+      this.CMSCashOutData = {
+        properties: cms.dashboard_cmsList,
+        total: cms.cashOutAmount.total,
+      }
+    })
+  }
+  getWalletAmount() {
+    return this.playerService.getWalletAmount().subscribe(async (data: any) => {
+      let wallet = data.data[0]
+
+      this.WalletCashInData = {
+        properties: wallet.dashboard_cmsList,
+        total: wallet.cashInAmount.total,
+      }
+
+      this.WalletCashOutData = {
+        properties: wallet.dashboard_cmsList,
+        total: wallet.cashOutAmount.total,
+      }
     })
   }
   show() {

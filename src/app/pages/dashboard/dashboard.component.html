@@ -8,20 +8,14 @@
     <td class="font-size-12 text-right">
       {{a.count}}
       <span class="text-data-color font-size-12">
-        ({{a.percent}}%)
+        ({{CMSDashboard.total.percent}}%)
       </span>
     </td>
   </tr>
-  <div class="divider"></div>
-  <tr>
-    <td class="font-size-12 text-gray" style="width: 100px;">Total</td>
-    <td class="font-size-12 text-right" style="width: 100px;">{{CMSDashboard.total.value}} <span class="text-data-color font-size-12">({{CMSDashboard.total.percent}}%)</span></td>
-  </tr>
 </div>
-
 <div id="tooltipDataWallet" class="p-1 hidden">
   <tr >
-    <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Properties</th>
+    <th class="font-size-10 fw-400 text-gray" style="width: 100px;">Wallet</th>
     <th class="font-size-10 fw-400 text-gray text-right" style="width: 100px;">{{WalletDashboard.transaction}} Rate:</th>
   </tr>
   <tr>
@@ -38,8 +32,6 @@
 <div *ngIf="permission.hasAccessTo('dashboard','R')">
   <div class="cui__utils__heading mb-3">
     <strong class="text-uppercase font-size-16">Statistics</strong>
-  </div>
-  <div class="row">
   </div>
   <div class="row">
     <div class="col-md-6">
@@ -153,24 +145,22 @@
           <div class="row align-items-center">
             <div class="col">
               <div>
-                <div class="fw-700 text-dark fs-34">$120,237.00</div>
+                <div class="fw-700 text-dark fs-34">
+                  ${{CMSCashInData.total}}
+                </div>
                 <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
               </div>
-            </div>
-            <div class="col text-center">
-              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
           </div>
           <hr>
           <div class="row align-items-center">
             <div class="col">
               <div>
-                <div class="fw-700 text-dark fs-34">$345,674.00</div>
+                <div class="fw-700 text-dark fs-34">
+                  ${{CMSCashOutData.total}}
+                </div>
                 <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
               </div>
-            </div>
-            <div class="col text-center">
-              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
           </div>
         </div>
@@ -185,24 +175,22 @@
           <div class="row align-items-center">
             <div class="col">
               <div>
-                <div class="fw-700 text-dark fs-34">$120,237.00</div>
+                <div class="fw-700 text-dark fs-34">
+                  ${{WalletCashInData.total}}
+                </div>
                 <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
               </div>
-            </div>
-            <div class="col text-center">
-              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
           </div>
           <hr>
           <div class="row align-items-center">
             <div class="col">
               <div>
-                <div class="fw-700 text-dark fs-34">$345,674.00</div>
+                <div class="fw-700 text-dark fs-34">
+                  ${{WalletCashOutData.total}}
+                </div>
                 <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
               </div>
-            </div>
-            <div class="col text-center">
-              <canvas class="custom-canvas sm-canvas" #doughnutCanvas id="doughnutCanvas"></canvas>
             </div>
           </div>
         </div>

@@ -190,7 +190,7 @@ export class playerService {
     return this.http.get(`Dashboard/GetNotificationHistoryByLogId/${params.data}`)
   }
   getCMSStatus(params): Observable<any> {
-    let param = params.filter ? '?filter=CMS_CODE|' + params.filter : ''
+    let param = params.filter ? '?filter=CMS_CODE|' + params.filter + ':CMS_VERSION|v2' : ''
     return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
   }
   getWalletStatus(params): Observable<any> {
@@ -199,5 +199,8 @@ export class playerService {
   }
   getCMSAmount(): Observable<any> {
     return this.http.get('Dashboard/RetrieveCMSTransactionAmount')
+  }
+  getWalletAmount(): Observable<any> {
+    return this.http.get('Dashboard/RetrieveWalletTransactionAmount')
   }
 }
