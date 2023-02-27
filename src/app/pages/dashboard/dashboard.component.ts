@@ -400,11 +400,6 @@ export class DashboardComponent implements OnInit {
     return this.playerService.getCMSStatus(filter).subscribe(async (data: any) => {
       let cms = data.data[0]
 
-      this.CMSData = {
-        properties: cms.dashboard_cmsList,
-        total: data.total,
-      }
-
       this.graphList.CMS = [
         {
           code: 'activeTrans',
@@ -419,6 +414,13 @@ export class DashboardComponent implements OnInit {
           count: cms.pendingTrans.total,
         },
       ]
+
+      this.CMSData = {
+        properties: cms.dashboard_cmsList,
+        total: this.graphList.CMS.reduce((total, transaction) => {
+          return total + parseInt(transaction.count)
+        }, 0),
+      }
 
       this.CMSTooltip = [
         {
@@ -464,7 +466,9 @@ export class DashboardComponent implements OnInit {
     })
   }
   getCMSAmount() {
-    return this.playerService.getCMSAmount().subscribe(async (data: any) => {})
+    return this.playerService.getCMSAmount().subscribe(async (data: any) => {
+      // console.log(data)
+    })
   }
   show() {
     this.graphList = {
