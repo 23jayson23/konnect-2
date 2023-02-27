@@ -322,7 +322,7 @@ export class DashboardComponent implements OnInit {
 
         this.WalletTooltip.filter(t => {
           if (t.propertyName == activeData.label.toUpperCase()) {
-            t.percent = ((parseInt(t.count) / activeData.raw) * 100).toFixed(0)
+            t.percent = ((parseInt(t.count) / this.WalletData.total) * 100).toFixed(0)
             t.percent = !isNaN(t.percent) ? t.percent : 0
 
             this.WalletTooltipData = t
