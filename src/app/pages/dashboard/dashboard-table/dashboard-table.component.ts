@@ -58,6 +58,7 @@ export class DashboardTableComponent implements OnInit {
   downloading: boolean = false
   activeTab = 'report'
   dateRange: any = [Date, Date]
+  filtered_CMSDetails: any = []
   filtered_wageringBalanceSummaryOverall: any = []
 
   filterBy: [] = []
@@ -73,29 +74,10 @@ export class DashboardTableComponent implements OnInit {
   report_data: any = []
   report_total: any = []
   dateHeader: any = ''
+  selectedProperty = 'all'
 
-  tot_arr = [
-    {
-      code: 'CurrentDate',
-      name: 'Current Day',
-    },
-    {
-      code: 'MonthToDate',
-      name: 'Month To Date',
-    },
-    {
-      code: 'YearToDate',
-      name: 'Year To Date',
-    },
-    {
-      code: 'PrevYearToDate',
-      name: 'Previous Year To Date',
-    },
-    {
-      code: 'GrandTotal',
-      name: 'Grand Total',
-    },
-  ]
+  transactionList = [0, 0, 0]
+  transactionTotal = 0
 
   tabsWithPermissions = []
   dataNumbers = [
@@ -111,43 +93,61 @@ export class DashboardTableComponent implements OnInit {
     'PLAYER CARD',
   ]
 
-  wageringBalanceSummaryOverall = [
+  CMSDetailsColumn = [
     {
-      title: 'Beginning Balance',
-      dataIndex: 'BEGINNING_BALANCE',
-      sortFn: (a, b) => a.BEGINNING_BALANCE - b.BEGINNING_BALANCE,
+      title: 'Property ID',
+      dataIndex: 'PROPERTY_ID',
+      sortFn: (a, b) => a.PROPERTY_ID - b.PROPERTY_ID,
+      class: 'text-center',
     },
     {
-      title: 'Credit',
-      dataIndex: 'CREDIT',
-      className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
-      class: 'text-right',
+      title: 'Property Name',
+      dataIndex: 'PROPERTY_NAME',
+      sortFn: (a, b) => a.PROPERTY_NAME - b.PROPERTY_NAME,
+      class: 'text-center',
     },
     {
-      title: 'Debit',
-      dataIndex: 'DEBIT',
-      className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
-      class: 'text-right',
+      title: 'Player Card Number',
+      dataIndex: 'PLAYER_CARD_NUMBER',
+      sortFn: (a, b) => a.PLAYER_CARD_NUMBER - b.PLAYER_CARD_NUMBER,
+      class: 'text-center',
     },
     {
-      title: 'Ending Balance',
-      dataIndex: 'ENDING_BALANCE',
-      className: 'amount',
-      sortFn: (a, b) => a.amount - b.amount,
-      class: 'text-right',
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      sortFn: (a, b) => a.FIRST_NAME - b.FIRST_NAME,
+      class: 'text-center',
     },
     {
-      title: 'Source of Balance',
-      dataIndex: 'SOURCE_OF_BALANCE',
-      sortFn: (a, b) => a.kind.localeCompare(b.kind),
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+      sortFn: (a, b) => a.LAST_NAME - b.LAST_NAME,
+      class: 'text-center',
     },
     {
-      title: 'Date Created',
-      dataIndex: 'TRANSACTION_DATE',
+      title: 'Type',
+      dataIndex: 'TRANSACTION_TYPE',
+      sortFn: (a, b) => a.TRANSACTION_TYPE - b.TRANSACTION_TYPE,
+      class: 'text-center',
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'AMOUNT',
+      sortFn: (a, b) => a.AMOUNT - b.AMOUNT,
+      class: 'text-center',
+    },
+    {
+      title: 'Date Transaction',
+      dataIndex: 'DATE_TRANSACTION',
+      class: 'text-center',
       sortFn: (a, b) =>
-        new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+        new Date(a.DATE_TRANSACTION).getTime() - new Date(b.DATE_TRANSACTION).getTime(),
+    },
+    {
+      title: 'Status',
+      dataIndex: 'STATUS',
+      sortFn: (a, b) => a.STATUS - b.STATUS,
+      class: 'text-center',
     },
   ]
 
@@ -164,7 +164,7 @@ export class DashboardTableComponent implements OnInit {
     },
   ]
   filtered_transactionStatus = []
-  wageringBalanceSummaryOverallData = []
+  CMSDetailsData = []
 
   psrData = []
   today = new Date()
@@ -174,43 +174,21 @@ export class DashboardTableComponent implements OnInit {
     // Can not select days before today and today
     differenceInCalendarDays(current, this.yesterday) > 0
   status = [
-    { code: 'Active', desc: 'Success', color: '#1BDA7E' },
-    { code: 'For Signing Agreement', desc: 'Failed', color: '#1BDA7E' },
-    { code: 'Declined', desc: 'Declined', color: '#1BDA7E' },
-    // { code: 'Refused', desc: 'Refused' },
-    { code: 'Blocked', desc: 'Blocked', color: '#1BDA7E' },
+    { code: 'activeTrans', desc: 'Active', color: '#1BDA7E' },
+    { code: 'cancelledTrans', desc: 'Cancelled', color: '#EB4E4E' },
+    { code: 'pendingTrans', desc: 'Pending', color: '#F4B740' },
   ]
 
-  selectedCategory: any = 'Success'
+  selectedCategory: any = 'Active'
   ngOnInit(): void {
-    const DATA_COUNT = 7
-    const NUMBER_CFG = { count: DATA_COUNT, min: -100, max: 100 }
     this.metadata = this.config.getMetadataConfig()
-    const labels = ['Success']
-    const data = {
-      labels: labels,
-      datasets: [
-        {
-          label: 'Dataset 1',
-          data: [10],
-          borderColor: 'red',
-          backgroundColor: 'red',
-        },
-        {
-          label: 'Dataset 2',
-          data: [20],
-          borderColor: 'blue',
-          backgroundColor: 'blue',
-        },
-      ],
-    }
     this.activatedRoute.params.subscribe(params => {
-      console.log(params)
       this.changeTab(params.id)
     })
   }
 
   ngAfterViewInit() {
+    this.CMSDetails()
     this.graphDisplay()
   }
 
@@ -218,30 +196,12 @@ export class DashboardTableComponent implements OnInit {
   currentIndex: any
 
   changeTab(tab) {
-    if (this.tabSelected != tab) {
-      this.filteredTable = []
-      this.defFilterBy = []
-      this.keyword = ''
-      this.dateRange = []
-      this.filterBy = []
-      this.pageIndex = 1
-    }
-
-    this.tabSelected = tab
-    if (tab === '1') {
-      console.log(this.tabSelected)
-      // this.getReportWageringBalanceSummaryOverall()
-      // this.report_fields = this.wageringBalanceSummaryOverall
-    }
-    this.currentSize = this.pageSize
-    this.currentIndex = this.pageIndex
-    if (this.report_fields) {
-      this.defFilterBy = []
-      this.report_fields.map(e => {
-        let data = e.dataIndex.replace(/currency/gi, '')
-        this.defFilterBy.push(data)
-      })
-    }
+    this.filteredTable = []
+    this.defFilterBy = []
+    this.keyword = ''
+    this.dateRange = []
+    this.filterBy = []
+    this.pageIndex = 1
   }
   selectedStat: any = 'All'
   changePaymentTab(api) {
@@ -292,70 +252,36 @@ export class DashboardTableComponent implements OnInit {
     }
   }
   search: Boolean = false
-  getReportWageringBalanceSummaryOverall() {
+  CMSDetails() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportWageringBalanceSummaryOverall({
+      new ReportActions.CMSDetails({
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
       }),
     )
-    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
-      const dataList = state.ReportWageringBalanceSummaryOverall
+    this.store.pipe(select(Reducers.CMSDetails)).subscribe(state => {
+      const dataList = state.CMSDetails
       setTimeout(() => {
         if (dataList) {
-          this.report_total = dataList.Totaldata
-          this.pageTotal = dataList.total
-          this.wageringBalanceSummaryOverallData = dataList.data
-          this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
-          this.filtered_wageringBalanceSummaryOverall.sort((a, b) => {
-            return new Date(`${a.TRANSACTION_CREATE_DATE}`).getTime() >
-              new Date(`${b.TRANSACTION_CREATE_DATE}`).getTime()
-              ? -1
-              : 1
-          })
+          this.report_total = dataList.cmsTransactionsList.length
+          this.pageTotal = dataList.cmsTransactionsList.length
+          this.CMSDetailsData = dataList.cmsTransactionsList
+          this.filtered_CMSDetails = this.CMSDetailsData
+          this.transactionList = [
+            parseInt(dataList.activeTrans),
+            parseInt(dataList.cancelledTrans),
+            parseInt(dataList.pendingTrans),
+          ]
+          this.transactionTotal = this.transactionList.reduce((total, count) => (total += count), 0)
+
+          this.graphDisplay()
         }
       }, 250)
     })
-  }
-  filterTableWageringBalanceSummaryOverall() {
-    if (this.keyword !== '') {
-      const options = {
-        tokenize: true,
-        fieldNormWeight: 0,
-        threshold: 0.0,
-        ignoreLocation: true,
-        location: 0,
-        distance: 300,
-        maxPatternLength: 32,
-        minMatchCharLength: 1,
-        keys: this.filterBy.length > 0 ? this.filterBy : this.defFilterBy,
-      }
-
-      if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
-      } else {
-        this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
-      }
-
-      const lists = this.filtered_wageringBalanceSummaryOverall
-      const fuse = new Fuse(lists, options)
-      this.filteredTable = lists
-      this.filteredTable = this.keyword
-        ? fuse.search(this.keyword).map(item => {
-            return item.item
-          })
-        : lists
-
-      this.filtered_wageringBalanceSummaryOverall = this.filteredTable
-    } else {
-      if (this.dateRange.length > 0) {
-        this.onChange(this.dateRange, this.wageringBalanceSummaryOverallData)
-      } else {
-        this.getReportWageringBalanceSummaryOverall()
-      }
-    }
   }
 
   replaceTable(data) {
@@ -453,59 +379,45 @@ export class DashboardTableComponent implements OnInit {
     }
     this.loadingJson = true
     this.JsonData = ''
-    if (this.tabSelected === '1') {
-      this.report
-        .getReportWageringBalanceSummaryOverall({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-          },
-        })
-        .subscribe(
-          async (data: any) => {
-            this.report_total = data.Totaldata
-            this.JsonTable = data.data.map(v => {
-              v.accountingdate = v.accountingdate
-                ? moment(v.accountingdate).format('YYYY-MM-DD')
-                : ''
-              v.datecreated = v.datecreated
-                ? moment(v.datecreated).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.datemodified = v.datemodified
-                ? moment(v.datemodified).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.TRANSACTION_CREATE_DATE = v.TRANSACTION_CREATE_DATE
-                ? moment(v.TRANSACTION_CREATE_DATE).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.amount = v.debit - v.credit
-              v.TRANSACTION_AMOUNT = this.misc.transformCurrency(v.TRANSACTION_AMOUNT)
+    this.report
+      .CMSDetails({
+        payload: {
+          limit: this.pageTotal,
+          page: 1,
+          options: this.options,
+        },
+      })
+      .subscribe(
+        async (data: any) => {
+          let list = data.data[0].cmsDetails.cmsTransactionsList
+          this.report_total = list.length
+          this.JsonTable = list.map(v => {
+            v.TRANSACTION_TYPE = v.TYPE.replace('_', ' ')
+            v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
+            v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION).format('YYYY-MM-DD hh:mm:ss A')
+            v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
 
-              return v
-            })
-            this.loadingJson = false
-            this.downloading = false
+            return v
+          })
+          this.loadingJson = false
+          this.downloading = false
 
-            this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
-              return a.title
+          this.JsonFields = this.CMSDetailsColumn.map(a => {
+            return a.title
+          })
+          this.JsonTable.forEach(element => {
+            this.JsonData += this.CMSDetailsColumn.map(a => {
+              return element[a.dataIndex]
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.wageringBalanceSummaryOverall.map(a => {
-                return element[a.dataIndex]
-              })
-              this.JsonData += '\n'
-            })
-            this.printCSV(title, pdf)
-          },
-          err => {
-            this.notification.warning('Download Failed', `Please try again.`)
-            this.downloading = false
-          },
-        )
-    } else {
-      this.loadingJson = false
-      this.downloading = false
-    }
+            this.JsonData += '\n'
+          })
+          this.printCSV(title, pdf)
+        },
+        err => {
+          this.notification.warning('Download Failed', `Please try again.`)
+          this.downloading = false
+        },
+      )
     this.report_title = title
   }
   overallPMF: any
@@ -538,13 +450,6 @@ export class DashboardTableComponent implements OnInit {
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
-
-    if (this.report_total) {
-      csvStr += '\n\n Total : \n'
-      this.tot_arr.forEach(t => {
-        csvStr += t['name'] + ',' + this.misc.transformCurrency(this.report_total[t['code']]) + '\n'
-      })
-    }
     this.report_data = this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')
@@ -602,8 +507,8 @@ export class DashboardTableComponent implements OnInit {
         datasets: [
           {
             // data: data ? data : [],
-            data: [60, 20, 20, 10],
-            backgroundColor: this.metadata.dashboard.doughnut.backgroundColors,
+            data: this.transactionList,
+            backgroundColor: ['#1BDA7E', '#EB4E4E', '#F4B740'],
             rotation: 90,
             borderWidth: 0,
             hoverOffset: 10,

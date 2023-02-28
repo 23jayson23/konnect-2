@@ -16,6 +16,7 @@ import { MiscFunctions } from 'src/app/misc'
 
 @Injectable()
 export class ReportEffects {
+  CMSDetailsData: [] = []
   reportWageringBalanceSummaryOverall: [] = []
   reportWageringDetailedReport: [] = []
   reportWageringBalanceSummaryAccount: [] = []
@@ -41,6 +42,29 @@ export class ReportEffects {
     public misc: MiscFunctions,
   ) {}
 
+  @Effect()
+  CMSDetails: Observable<any> = this.actions.pipe(
+    ofType(act.CMS_DETAILS),
+    map((action: act.CMSDetails) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.CMSDetails(payload).pipe(
+        map(res => {
+          res.data[0].cmsDetails.cmsTransactionsList.map(v => {
+            v.TRANSACTION_TYPE = v.TYPE.replace('_', ' ')
+            v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
+            v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION).format('YYYY-MM-DD hh:mm:ss A')
+            v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
+          })
+          this.CMSDetailsData = []
+          this.CMSDetailsData['CMSDetails'] = res.data[0].cmsDetails
+          return new act.CMSDetailsSuccess(this.CMSDetailsData)
+        }),
+      )
+    }),
+  )
   @Effect()
   getReportWageringBalanceSummaryOverall: Observable<any> = this.actions.pipe(
     ofType(act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL),

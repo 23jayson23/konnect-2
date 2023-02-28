@@ -6,6 +6,7 @@ export function reducer(state = initialState, action: act.Actions): object {
   switch (action.type) {
     case act.RESET:
       return initialState //Always return the initial state
+    case act.CMS_DETAILS:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL:
     case act.REPORT_WAGERING_DETAILED_REPORT:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT:
@@ -23,6 +24,7 @@ export function reducer(state = initialState, action: act.Actions): object {
         ...state,
         loading: true,
       }
+    case act.CMS_DETAILS_SUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_SUCCESSFUL:
     case act.REPORT_WAGERING_DETAILED_REPORT_SUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_SUCCESSFUL:
@@ -42,6 +44,7 @@ export function reducer(state = initialState, action: act.Actions): object {
         loading: false,
         authorized: true,
       }
+    case act.CMS_DETAILS_UNSUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_UNSUCCESSFUL:
     case act.REPORT_WAGERING_DETAILED_REPORT_UNSUCCESSFUL:
     case act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_UNSUCCESSFUL:
@@ -65,6 +68,7 @@ export function reducer(state = initialState, action: act.Actions): object {
   }
 }
 
+export const CMSDetails = (state: any) => state
 export const getReportWageringBalanceSummaryOverall = (state: any) => state
 export const getReportWageringDetailedReport = (state: any) => state
 export const getReportWageringBalanceSummaryAccount = (state: any) => state

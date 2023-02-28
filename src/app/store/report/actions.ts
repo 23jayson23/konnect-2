@@ -1,5 +1,9 @@
 import { Action } from '@ngrx/store'
 
+export const CMS_DETAILS = 'Get CMS Details'
+export const CMS_DETAILS_SUCCESSFUL = 'Get CMS Details Successful'
+export const CMS_DETAILS_UNSUCCESSFUL = 'Get CMS Details Unsuccessful'
+
 export const REPORT_WAGERING_BALANCE_SUMMARY_OVERALL = 'Get ReportWageringBalanceSummaryOverall'
 export const REPORT_WAGERING_BALANCE_SUMMARY_OVERALL_SUCCESSFUL =
   'Get ReportWageringBalanceSummaryOverall Successful'
@@ -62,6 +66,20 @@ export const REPORT_EL_SUCCESSFUL = 'Get ReportEL Successful'
 export const REPORT_EL_UNSUCCESSFUL = 'Get ReportEL Unsuccessful'
 
 export const RESET = 'Reset'
+
+/* cms details */
+export class CMSDetails implements Action {
+  readonly type = CMS_DETAILS
+  constructor(public payload: any) {}
+}
+export class CMSDetailsSuccess implements Action {
+  readonly type = CMS_DETAILS_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class CMSDetailsUnSuccess implements Action {
+  readonly type = CMS_DETAILS_UNSUCCESSFUL
+  constructor() {}
+}
 
 /* wagering balance summary overall report */
 export class ReportWageringBalanceSummaryOverall implements Action {
@@ -251,6 +269,9 @@ export class Reset implements Action {
 }
 
 export type Actions =
+  | CMSDetails
+  | CMSDetailsSuccess
+  | CMSDetailsUnSuccess
   | ReportWageringBalanceSummaryOverall
   | ReportWageringBalanceSummaryOverallSuccess
   | ReportWageringBalanceSummaryOverallUnSuccess

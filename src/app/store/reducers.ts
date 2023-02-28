@@ -86,6 +86,7 @@ export const addUserResult = createSelector(
 )
 
 export const getReportState = createFeatureSelector<any>('report')
+export const CMSDetails = createSelector(getReportState, fromReport.CMSDetails)
 export const getReportWageringBalanceSummaryOverall = createSelector(
   getReportState,
   fromReport.getReportWageringBalanceSummaryOverall,

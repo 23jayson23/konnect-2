@@ -10,6 +10,20 @@ import { Router } from '@angular/router'
 export class reportService {
   constructor(private http: CustomHttpService, private router: Router) {}
 
+  CMSDetails(data?): Observable<any> {
+    return this.http.getv2(`dashboard/RetrieveCMSDetails`, {
+      params: {
+        filter: 'CMS_CODE|SYNKROSV2:CMS_VERSION|v2',
+        startdate: '',
+        enddate: '',
+        page: '',
+        limit: '',
+        sortColumn: '',
+        sortType: '',
+      },
+    })
+  }
+
   getReportWageringBalanceSummaryOverall(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options

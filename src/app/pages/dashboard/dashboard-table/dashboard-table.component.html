@@ -3,7 +3,7 @@
       <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
     </div>
     <!-- CMS DETAILS -->
-    <div *ngIf="tabSelected=='1'">
+    <div>
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -40,13 +40,8 @@
 
           <div class="row">
             <div class="col">
-              <nz-select style="width: 250px; margin-bottom: 1rem;" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
+              <nz-select style="width: 250px; margin-bottom: 1rem;" [(ngModel)]="selectedProperty" class="form-select" nzAllowClear nzPlaceHolder="Select Property">
                 <nz-option nzValue="all" nzLabel="All"></nz-option>
-                <nz-option nzValue="ellisisland" nzLabel="Ellis Island"></nz-option>
-                <nz-option nzValue="baldinis" nzLabel="Baldinis"></nz-option>
-                <nz-option nzValue="emerald" nzLabel="Emerald"></nz-option>
-                <nz-option nzValue="pechanga" nzLabel="Pechanga"></nz-option>
-                <nz-option nzValue="eureka" nzLabel="Eureka"></nz-option>
               </nz-select>
               <div class="row">
                 <div class="col-8">
@@ -54,68 +49,35 @@
                 </div>
 
                 <div class="col-4">
-                  <div>
-                    <div class="fw-700 text-dark"> <span class="fs-36">200</span> <br>
+                  <div style="text-align: center">
+                    <div class="fw-700 text-dark"> <span class="fs-36">{{transactionTotal}}</span> <br>
                       <span class="fs-14">Total no. of transactions</span></div>
                   </div>
-                  <div class="legend">
+                  <div class="legend" style="margin: auto">
                     <button class="li-container" [class.selected]="selectedCategory == stat.desc" (click)="selectedCategory = stat.desc" *ngFor=" let stat of status; let i = index">
                         <span class="circle"
-                          [style.background-color]="metadata.dashboard.doughnut.backgroundColors[i]"></span>
-                        <h2 class="amount">{{graphList.PatronReport[stat.code]?graphList.PatronReport[stat.code]:0}}
-                          <span class="title">{{stat.desc}}</span></h2>
+                          [style.background-color]="status[i].color"></span>
+                        <h2 class="amount">
+                          {{
+                            transactionList[i]
+                          }}
+                          <span class="title">
+                            {{stat.desc}}
+                          </span>
+                        </h2>
                     </button>
                   </div>
                 </div>
               </div>
             </div>
-
-
-            <div class="col-md-5">
-              <div class="fs-18 text-dark font-weight-bold">{{selectedCategory}}</div>
-              <nz-table 
-              #sortTable
-              class="table" 
-              nzShowSizeChanger
-              [nzData]="filtered_transactionStatus"
-              [nzFrontPagination]="false"
-              [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
-              (nzQueryParams)="onQueryParamsChange($event)"
-              [nzScroll]="{x: '100px;' }"
-              >
-                <thead>
-                  <tr>
-                    <th *ngFor="let column of transactionStatus"  [nzColumnKey]="column.dataIndex"
-                      [class]="column.class">{{ column.title }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let data of sortTable.data">
-                    <td><a nz-button nzType="link" class="text-dark">{{ data.property_id }}</a></td>
-                    <td>{{ data.PropertyName }}</td>
-                    <td>{{ data.player_card_number }}</td>
-                    <td>{{ data.FirstName }}</td>
-                    <td>{{ data.LastName }}</td>
-                    <td>{{ data.TRANSACTION_TYPE_CODE }}</td>
-                    <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TRANSACTION_AMOUNT }}</td>
-                    <td>{{ data.TRANSACTION_CREATE_DATE }}</td>
-                    <td  class="status {{ data.status }}">{{ data.status }}</td>
-                  </tr>
-                </tbody>
-              </nz-table>
-                </div>
           </div>
           
           <nz-table 
-          #sortTable
+          #cmsDetails
           class="table" 
           nzShowSizeChanger
-          [nzData]="filtered_playerActivity"
-          [nzFrontPagination]="false"
+          [nzData]="filtered_CMSDetails"
+          [nzFrontPagination]="true"
           [nzLoading]="loading"
           [nzTotal]="pageTotal"
           [nzPageSize]="pageSize"
@@ -126,21 +88,26 @@
           >
             <thead>
               <tr>
-                <th *ngFor="let column of playerActivity"  [nzColumnKey]="column.dataIndex"
-                  [class]="column.class">{{ column.title }}</th>
+                <th
+                  *ngFor="let column of CMSDetailsColumn"
+                  [nzColumnKey]="column.dataIndex"
+                  [class]="column.class"
+                >
+                {{ column.title }}
+                </th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let data of sortTable.data">
-                <td><a nz-button nzType="link" class="text-dark">{{ data.property_id }}</a></td>
-                <td>{{ data.PropertyName }}</td>
-                <td>{{ data.player_card_number }}</td>
-                <td>{{ data.FirstName }}</td>
-                <td>{{ data.LastName }}</td>
-                <td>{{ data.TRANSACTION_TYPE_CODE }}</td>
-                <td class="text-right" [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.TRANSACTION_AMOUNT }}</td>
-                <td>{{ data.TRANSACTION_CREATE_DATE }}</td>
-                <td  class="status {{ data.status }}">{{ data.status }}</td>
+              <tr *ngFor="let data of cmsDetails.data">
+                <td><a nz-button nzType="link" class="text-dark">{{ data.PROPERTY_ID }}</a></td>
+                <td>{{ data.PROPERTY_NAME }}</td>
+                <td>{{ data.PLAYER_CARD_NUMBER }}</td>
+                <td>{{ data.FIRST_NAME }}</td>
+                <td>{{ data.LAST_NAME }}</td>
+                <td>{{ data.TRANSACTION_TYPE }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.AMOUNT }}</td>
+                <td>{{ data.DATE_TRANSACTION }}</td>
+                <td class="status {{ data.STATUS }}">{{ data.STATUS }}</td>
               </tr>
             </tbody>
           </nz-table>
