@@ -8,9 +8,15 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { ActivityHistoryComponent } from './activity-history/activity-history.component'
 import { NgxPrintModule } from 'ngx-print'
 import { ActivityLogComponent } from 'src/app/documents/activity-log/activity-log.component'
+import { GroupComponent } from 'src/app/documents/group/group.component'
 
 @NgModule({
-  declarations: [EmployeesComponent, ActivityHistoryComponent, ActivityLogComponent],
+  declarations: [
+    EmployeesComponent,
+    ActivityHistoryComponent,
+    ActivityLogComponent,
+    GroupComponent,
+  ],
   imports: [
     CommonModule,
     SharedModule,

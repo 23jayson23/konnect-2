@@ -70,6 +70,12 @@ export class EmployeesComponent implements OnInit {
     user: '',
   }
   modules = {}
+  downloading: boolean = false
+  dateRange: any = [Date, Date]
+  pageIndex = 1
+  keyword: any = ''
+  defFilterBy: any = []
+  hasPdf = true
   metadata
   tabs = [
     {
@@ -163,6 +169,7 @@ export class EmployeesComponent implements OnInit {
       width: '120px',
       sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsId.localeCompare(b.groupsId),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
     {
       title: 'Group Code',
@@ -171,6 +178,7 @@ export class EmployeesComponent implements OnInit {
       width: '120px',
       sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsCode.localeCompare(b.groupsCode),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
     {
       title: 'Group Name',
@@ -179,6 +187,7 @@ export class EmployeesComponent implements OnInit {
       width: '120px',
       sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsName.localeCompare(b.groupsName),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
     {
       title: 'Group Description',
@@ -188,6 +197,7 @@ export class EmployeesComponent implements OnInit {
       sortFn: (a: GroupDataItem, b: GroupDataItem) =>
         a.groupsDescription.localeCompare(b.groupsDescription),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
     {
       title: 'Date Transaction',
@@ -197,6 +207,7 @@ export class EmployeesComponent implements OnInit {
       sortFn: (a: GroupDataItem, b: GroupDataItem) =>
         a.groupsCreateDate.localeCompare(b.groupsCreateDate),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
     {
       title: 'Date Updated',
@@ -206,6 +217,7 @@ export class EmployeesComponent implements OnInit {
       sortFn: (a: GroupDataItem, b: GroupDataItem) =>
         a.groupsUpdateDate.localeCompare(b.groupsUpdateDate),
       sortDirections: ['ascend', 'descend', null],
+      class: 'text-center',
     },
   ]
 
@@ -961,5 +973,135 @@ export class EmployeesComponent implements OnInit {
       },
     )
   }
-  getNotificationSettings() {}
+  options: any
+  setOptions() {
+    if (this.search == true) this.pageIndex = 1
+    this.search = false
+
+    if ((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0)) {
+      // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
+      let filters = this.filterBy.length > 0 ? this.filterBy : this.defFilterBy
+      let filterby = filters
+        .join('|')
+        .toLowerCase()
+        .replace(/_/g, '')
+        .replace(/currency/gi, '')
+      this.options = {
+        filter: '',
+        value: this.keyword,
+      }
+    } else {
+      this.options = ''
+    }
+  }
+  search: Boolean = false
+  JsonToCSV(title, pdf?) {
+    this.downloading = true
+    this.setOptions()
+    this.setJson(title, pdf)
+  }
+  sortField: any
+  sortOrder: any
+  filteredTable: any = []
+  loadingJson: boolean = false
+  JsonFields: any = []
+  JsonTable: any
+  JsonData: any
+  report_title: any = ''
+  report_fields: any = []
+  report_data: any = []
+  report_total: any = []
+  setJson(title, pdf?) {
+    this.report_fields = this.listOfColumnGroup
+    if (this.sortField && this.sortOrder) {
+      this.sortField = this.sortField.indexOf('Currency')
+        ? this.sortField.replace('Currency', '')
+        : this.sortField
+      let isNumber = false
+      if (isNumber) {
+        this.filteredTable = this.filteredTable
+          .slice()
+          .sort((a, b) =>
+            this.sortOrder == 'ascend'
+              ? a[this.sortField] - b[this.sortField]
+              : b[this.sortField] - a[this.sortField],
+          )
+      } else {
+        this.filteredTable = this.filteredTable
+          .slice()
+          .sort((a, b) =>
+            this.sortOrder == 'ascend'
+              ? a[this.sortField].localeCompare(b[this.sortField])
+              : b[this.sortField].localeCompare(a[this.sortField]),
+          )
+      }
+    }
+    this.loadingJson = true
+    this.JsonData = ''
+    this.userManagementService.getGroupList().subscribe(
+      async (data: any) => {
+        this.JsonTable = data.data.map(v => {
+          v.groupsCreateDate = moment(v.groupsCreateDate).format('YYYY-MM-DD')
+          v.groupsUpdateDate = moment(v.groupsUpdateDate).format('YYYY-MM-DD')
+          return v
+        })
+        this.loadingJson = false
+        this.downloading = false
+
+        this.JsonFields = this.listOfColumnGroup.map(a => {
+          return a.title
+        })
+        this.JsonTable.forEach(element => {
+          this.JsonData += this.listOfColumnGroup.map(a => {
+            return element[a.dataIndex]
+          })
+          this.JsonData += '\n'
+        })
+        this.printCSV(title, pdf)
+      },
+      err => {
+        this.notification.warning('Download Failed', `Please try again.`)
+        this.downloading = false
+      },
+    )
+    this.report_title = title
+  }
+  today = new Date()
+  version: any = ''
+  dateHeader: any = ''
+  printCSV(title, pdf?) {
+    const cols = this.JsonFields.length - 2
+    const comma = ','
+
+    var csvStr = ''
+    csvStr +=
+      moment(this.today).format('YYYY-MM-DD hh:mm A') +
+      comma.repeat(cols) +
+      this.metadata.title +
+      this.version
+    csvStr += '\n\n'
+    csvStr += title + '\n\n'
+
+    csvStr += this.JsonFields.join(',') + '\n'
+    csvStr += this.JsonData
+    if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
+
+    this.report_data = this.JsonTable
+    if (!pdf) {
+      var hiddenElement = document.createElement('a')
+      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
+      hiddenElement.target = '_blank'
+      hiddenElement.download = title + '.csv'
+      hiddenElement.click()
+    } else {
+      setTimeout(() => {
+        if (this.report_data) {
+          const style = document.createElement('style')
+          style.innerHTML = `@media print { @page { size: landscape; margin: 0; } }`
+          document.head.appendChild(style)
+          document.getElementById('printPDF').click()
+        }
+      }, 500)
+    }
+  }
 }
