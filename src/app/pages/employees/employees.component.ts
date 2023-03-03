@@ -12,6 +12,7 @@ import { MiscFunctions } from 'src/app/misc/index'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { ConfigService } from 'src/app/services/config.service'
 import { Router } from '@angular/router'
+import { map } from 'rxjs/operators'
 
 interface DataItem {
   employeeid: string
@@ -71,7 +72,7 @@ export class EmployeesComponent implements OnInit {
   }
   modules = {}
   downloading: boolean = false
-  dateRange: any = [Date, Date]
+  dateRange: any = []
   pageIndex = 1
   keyword: any = ''
   defFilterBy: any = []
@@ -200,7 +201,7 @@ export class EmployeesComponent implements OnInit {
       class: 'text-center',
     },
     {
-      title: 'Date Transaction',
+      title: 'Date Created',
       sortOrder: null,
       dataIndex: 'groupsCreateDate',
       width: '150px',
@@ -406,7 +407,7 @@ export class EmployeesComponent implements OnInit {
       : lists
   }
 
-  filterGroup() {
+  filterGroup(date?) {
     const options = {
       tokenize: true,
       fieldNormWeight: 0,
@@ -435,6 +436,17 @@ export class EmployeesComponent implements OnInit {
           return item.item
         })
       : lists
+    if (date) {
+      this.filteredGroupList = this.filteredGroupList.filter(f => {
+        let ret = false
+        let startdate = new Date(date[0]).getTime()
+        let enddate = new Date(date[1]).getTime()
+        let currentdate = new Date(f['groupsCreateDate']).getTime()
+        if (currentdate >= startdate && currentdate <= enddate) ret = true
+
+        return ret
+      })
+    }
   }
 
   filterRole() {
@@ -975,6 +987,11 @@ export class EmployeesComponent implements OnInit {
   }
   options: any
   setOptions() {
+    let date = this.dateRange
+    let date_format = 'YYYY-MM-DD'
+    const start = date[0] ? moment(date[0]).format(date_format) : ''
+    const end = date[1] ? moment(date[1]).format(date_format) : ''
+
     if (this.search == true) this.pageIndex = 1
     this.search = false
 
@@ -989,6 +1006,8 @@ export class EmployeesComponent implements OnInit {
       this.options = {
         filter: '',
         value: this.keyword,
+        startdate: start,
+        enddate: end,
       }
     } else {
       this.options = ''
@@ -1038,38 +1057,30 @@ export class EmployeesComponent implements OnInit {
     }
     this.loadingJson = true
     this.JsonData = ''
-    this.userManagementService.getGroupList().subscribe(
-      async (data: any) => {
-        this.JsonTable = data.data.map(v => {
-          v.groupsCreateDate = moment(v.groupsCreateDate).format('YYYY-MM-DD')
-          v.groupsUpdateDate = moment(v.groupsUpdateDate).format('YYYY-MM-DD')
-          return v
-        })
-        this.loadingJson = false
-        this.downloading = false
+    this.JsonTable = this.filteredGroupList
+    this.loadingJson = false
+    this.downloading = false
 
-        this.JsonFields = this.listOfColumnGroup.map(a => {
-          return a.title
-        })
-        this.JsonTable.forEach(element => {
-          this.JsonData += this.listOfColumnGroup.map(a => {
-            return element[a.dataIndex]
-          })
-          this.JsonData += '\n'
-        })
-        this.printCSV(title, pdf)
-      },
-      err => {
-        this.notification.warning('Download Failed', `Please try again.`)
-        this.downloading = false
-      },
-    )
+    this.JsonFields = this.listOfColumnGroup.map(a => {
+      return a.title
+    })
+    this.JsonTable.forEach(element => {
+      this.JsonData += this.listOfColumnGroup.map(a => {
+        return element[a.dataIndex]
+      })
+      this.JsonData += '\n'
+    })
+    this.printCSV(title, pdf)
     this.report_title = title
   }
   today = new Date()
   version: any = ''
   dateHeader: any = ''
   printCSV(title, pdf?) {
+    let date = this.dateRange
+    let date_format = 'YYYY-MM-DD'
+    const start = date[0] ? moment(date[0]).format(date_format) : ''
+    const end = date[1] ? moment(date[1]).format(date_format) : ''
     const cols = this.JsonFields.length - 2
     const comma = ','
 
@@ -1081,6 +1092,10 @@ export class EmployeesComponent implements OnInit {
       this.version
     csvStr += '\n\n'
     csvStr += title + '\n\n'
+    if (start && end) {
+      this.dateHeader = 'From ' + start + ' To ' + end + '\n'
+      csvStr += this.dateHeader
+    }
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
@@ -1102,6 +1117,11 @@ export class EmployeesComponent implements OnInit {
           document.getElementById('printPDF').click()
         }
       }, 500)
+    }
+  }
+  onCalendarChange(result: Array<Date | null>): void {
+    if (result.length > 1) {
+      this.filterGroup(result)
     }
   }
 }
