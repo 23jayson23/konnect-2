@@ -125,7 +125,7 @@
                 </li>
 
                 <li nz-menu-item nz-tooltip nzTooltipPlacement="right"
-                [nzTooltipTitle]="isMenuCollapsed ? 'Logout' : ''" (click)="logout()">
+                [nzTooltipTitle]="isMenuCollapsed ? 'Logout' : ''" (click)="showConfirmation()">
                     <div [ngStyle]="{'padding-left.px': '0'}">
                       <img class="item-icon" src="/assets/icons/icon-logout.svg"/>
                       <span class="title">{{ 'topBar.profileMenu.logout' | translate }}</span>
@@ -138,3 +138,26 @@
       </div>
   </div>
 </nz-sider>
+
+<!-- Logout confirmation -->
+<nz-modal
+  nzWidth="500"
+  nzVisible="{{ logoutConfirmationModal }}"
+  class="fw-600"
+  nzTitle="Logout"
+  (nzOnCancel)="logoutConfirmationModal = false"
+>
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 text-dark">
+      Are you sure you want to exit?
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="logoutConfirmationModal = false">
+      Cancel
+    </button>
+    <button nz-button nzType="primary" (click)="logout()">
+      Yes
+    </button>
+  </div>
+</nz-modal>

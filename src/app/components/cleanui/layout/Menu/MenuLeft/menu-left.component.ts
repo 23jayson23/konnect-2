@@ -30,6 +30,7 @@ export class MenuLeftComponent implements OnInit {
   menuData: any[]
   menuDataActivated: any[]
   role: String
+  logoutConfirmationModal = false
 
   constructor(
     private menuService: MenuService,
@@ -165,5 +166,9 @@ export class MenuLeftComponent implements OnInit {
   logout() {
     this.store.dispatch(new UserActions.Logout())
     // this.localService.clearToken()
+  }
+
+  showConfirmation() {
+    this.logoutConfirmationModal = true
   }
 }

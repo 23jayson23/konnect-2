@@ -19,6 +19,7 @@ export class TopbarUserMenuComponent {
   role: string = ''
   userInfo: ''
   settings = {}
+  logoutConfirmationModal: boolean = false
   constructor(
     private store: Store<any>,
     private router: Router,
@@ -42,5 +43,9 @@ export class TopbarUserMenuComponent {
   logout() {
     this.store.dispatch(new UserActions.Logout())
     // this.localService.clearToken()
+  }
+
+  showConfirmation() {
+    this.logoutConfirmationModal = true
   }
 }
