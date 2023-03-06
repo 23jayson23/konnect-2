@@ -439,8 +439,22 @@ export class EmployeesComponent implements OnInit {
     if (date) {
       this.filteredGroupList = this.filteredGroupList.filter(f => {
         let ret = false
-        let startdate = new Date(date[0]).getTime()
-        let enddate = new Date(date[1]).getTime()
+        let startdate = new Date(
+          date[0].getFullYear() +
+            '-' +
+            (date[0].getMonth() + 1) +
+            '-' +
+            date[0].getDate() +
+            ' 00:00:00',
+        ).getTime()
+        let enddate = new Date(
+          date[1].getFullYear() +
+            '-' +
+            (date[1].getMonth() + 1) +
+            '-' +
+            date[1].getDate() +
+            ' 23:59:59',
+        ).getTime()
         let currentdate = new Date(f['groupsCreateDate']).getTime()
         if (currentdate >= startdate && currentdate <= enddate) ret = true
 
