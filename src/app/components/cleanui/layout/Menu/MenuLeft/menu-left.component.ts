@@ -11,6 +11,7 @@ import * as UserActions from 'src/app/store/user/actions'
 import session from 'store'
 import { Permission } from 'src/app/services/permission/index'
 import { LocalService } from 'src/app/services/local.service'
+import { MiscFunctions } from 'src/app/misc'
 
 @Component({
   selector: 'cui-menu-left',
@@ -39,6 +40,7 @@ export class MenuLeftComponent implements OnInit {
     private notification: NzNotificationService,
     public permission: Permission,
     private localService: LocalService,
+    private misc: MiscFunctions,
   ) {}
 
   ngOnInit() {
@@ -170,5 +172,9 @@ export class MenuLeftComponent implements OnInit {
 
   showConfirmation() {
     this.logoutConfirmationModal = true
+  }
+
+  redirect() {
+    this.router.navigate([this.misc.landingPage])
   }
 }
