@@ -828,8 +828,8 @@
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.systemAlterationType }}</td>
                 <td>{{ data.systemAlterationLog }}</td>
-                <td>{{ data.dataValueBeforeAlteration }}</td>
-                <td>{{ data.dataValueAfterAlteration }}</td>
+                <td [innerHTML]="data.dataValueBeforeAlteration"></td>
+                <td [innerHTML]="data.dataValueAfterAlteration"></td>
                 <td>{{ data.logTimeStamp }}</td>
                 <td>{{ data.alterationOwner }}</td>
               </tr>

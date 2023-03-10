@@ -395,6 +395,9 @@ export class ReportEffects {
               'symbol',
               '1.2-2',
             )
+
+            v.dataValueAfterAlteration = v.dataValueAfterAlteration.replace(/\n/g, '<br>')
+            v.dataValueBeforeAlteration = v.dataValueBeforeAlteration.replace(/\n/g, '<br>')
             return v
           })
           this.reportSA = []
