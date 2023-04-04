@@ -87,6 +87,11 @@ export class ReportsComponent implements OnInit {
       key: '13',
       code: 'er',
     },
+    {
+      name: 'Dummy Report',
+      key: '14',
+      code: 'dr',
+    },
   ]
   keyword: any
   constructor(
