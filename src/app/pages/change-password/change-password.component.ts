@@ -174,4 +174,21 @@ export class ChangePasswordComponent implements OnInit {
       }
     }
   }
+
+  resetFields() {
+    this.passwordInfo = {
+      userName: this.userData.userName,
+      oldPassword: '',
+      newPassword: '',
+      confirmPassword: '',
+    }
+    this.passwordCondition = {
+      condition1: false,
+      condition2: false,
+      condition3: false,
+      condition4: false,
+      condition5: false,
+      condition6: false,
+    }
+  }
 }
