@@ -482,7 +482,10 @@ export class EmployeesComponent implements OnInit {
       maxPatternLength: 32,
       minMatchCharLength: 1,
       ignoreLocation: true,
-      keys: this.filterBy.length > 0 ? this.filterBy : ['rolesDesc', 'rolesName', 'createdDate'],
+      keys:
+        this.filterBy.length > 0
+          ? this.filterBy
+          : ['rolesDesc', 'rolesName', 'groupName', 'createdDate'],
     }
     const lists = this.roleList
     const fuse = new Fuse(lists, options)
