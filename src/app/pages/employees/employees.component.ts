@@ -383,7 +383,16 @@ export class EmployeesComponent implements OnInit {
       keys:
         this.filterBy.length > 0
           ? this.filterBy
-          : ['userId', 'lastName', 'firstName', 'roleName', 'createdDate', 'status', 'email'],
+          : [
+              'userId',
+              'lastName',
+              'firstName',
+              'roleName',
+              'groupName',
+              'createdDate',
+              'status',
+              'email',
+            ],
     }
     const lists = this.userList
     const fuse = new Fuse(lists, options)
