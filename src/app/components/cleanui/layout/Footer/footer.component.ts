@@ -1,4 +1,5 @@
 import { Component } from '@angular/core'
+import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
@@ -11,7 +12,7 @@ export class FooterComponent {
   currentYear: number = new Date().getFullYear()
 
   version = 'KK v1.01.00'
-  constructor(private config: ConfigService) {
+  constructor(private config: ConfigService, public misc: MiscFunctions) {
     this.metadata = this.config.getMetadataConfig()
   }
 }
