@@ -74,8 +74,8 @@ export class SetupPasswordComponent implements OnInit {
       } else this.passwordCondition.condition2 = true
     } else this.passwordCondition.condition2 = true
 
-    if (this.settings['PASSWORD_AL_CAP_LETTER'] > 0) {
-      if ((value.match(/[a-z]/g) || []).length < this.settings['PASSWORD_AL_CAP_LETTER']) {
+    if (this.settings['PASSWORD_AL_SML_LETTER'] > 0) {
+      if ((value.match(/[a-z]/g) || []).length < this.settings['PASSWORD_AL_SML_LETTER']) {
         this.passwordCondition.condition3 = false
       } else this.passwordCondition.condition3 = true
     } else this.passwordCondition.condition3 = true
