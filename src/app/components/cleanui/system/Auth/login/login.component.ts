@@ -107,7 +107,15 @@ export class LoginComponent implements OnInit {
     this.settings = this.permission.loginSettings()
     this.getIPAddress()
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || this.misc.landingPage
+    this.checkIfAlreadyLoggedIn()
   }
+
+  checkIfAlreadyLoggedIn() {
+    if (this.localService.getJsonValue('sessionId')) {
+      this.router.navigate([this.returnUrl])
+    }
+  }
+
   getIPAddress() {
     return this.http.get('https://api.bigdatacloud.net/data/client-ip').subscribe((res: any) => {
       this.ipAddress = res.ipString
