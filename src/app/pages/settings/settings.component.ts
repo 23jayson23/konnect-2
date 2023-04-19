@@ -589,7 +589,7 @@ export class SettingsComponent implements OnInit {
   getIPAddress() {
     return this.settings.getIPAddress().subscribe(async (data: any) => {
       this.ipAddress = data.data.map(v => {
-        v.CreateDate = moment(v.transactioN_DATE).format('YYYY-MM-DD hh:mm A')
+        v.CreateDate = v.transactioN_DATE
         v.status = v.status == 'A' ? 'Active' : 'Inactive'
         return v
       })

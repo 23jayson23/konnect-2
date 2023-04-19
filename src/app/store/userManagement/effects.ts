@@ -60,8 +60,6 @@ export class UserManagementEffects {
         map(res => {
           res.Users = res.data.map(v => {
             v.status = v.status === 'A' ? 'active' : 'inactive'
-            v.createdDate = moment(v.createdDate).format('YYYY-MM-DD')
-            v.lastLogin = v.lastLogin ? moment(v.lastLogin).format('YYYY-MM-DD hh:mm:ss A') : ''
             return v
           })
           return new act.UserListSuccess(res)
@@ -200,8 +198,6 @@ export class UserManagementEffects {
         map(res => {
           // return new act.RoleListSuccess(res)
           res.Roles = res.data.map(v => {
-            v.createdDate = moment(v.createdDate).format('YYYY-MM-DD')
-            v.updatedDate = moment(v.updatedDate).format('YYYY-MM-DD')
             return v
           })
           return new act.RoleListSuccess(res)
@@ -227,8 +223,6 @@ export class UserManagementEffects {
         map(res => {
           let data = {}
           data['GroupList'] = res.data.map(v => {
-            v.groupsCreateDate = moment(v.groupsCreateDate).format('YYYY-MM-DD')
-            v.groupsUpdateDate = moment(v.groupsUpdateDate).format('YYYY-MM-DD')
             return v
           })
           return new act.GroupListSuccess(data)

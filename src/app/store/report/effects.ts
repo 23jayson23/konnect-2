@@ -55,7 +55,6 @@ export class ReportEffects {
           res.data[0].cmsDetails.cmsTransactionsList.map(v => {
             v.TRANSACTION_TYPE = v.TYPE.replace('_', ' ')
             v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
-            v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION).format('YYYY-MM-DD hh:mm:ss A')
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
           })
           this.CMSDetailsData = []
@@ -84,7 +83,6 @@ export class ReportEffects {
             v.SOURCE_OF_BALANCE = typeof v.SOURCE_OF_BALANCE !== 'object' ? v.SOURCE_OF_BALANCE : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
             v.DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
@@ -137,9 +135,6 @@ export class ReportEffects {
             v.TOTAL_DEBIT = typeof v.TOTAL_DEBIT !== 'object' ? v.TOTAL_DEBIT : 0
             v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
 
-            v.TRANSACTION_TIMESTAMP = moment(v.TRANSACTION_TIMESTAMP).format(
-              'YYYY-MM-DD hh:mm:ss A',
-            )
             v.CREDIT = this.currencyPipe.transform(v.CREDIT, 'USD', 'symbol', '1.2-2')
             v.DEBIT = this.currencyPipe.transform(v.DEBIT, 'USD', 'symbol', '1.2-2')
             v.TOTAL_CREDIT = this.currencyPipe.transform(v.TOTAL_CREDIT, 'USD', 'symbol', '1.2-2')
@@ -184,7 +179,6 @@ export class ReportEffects {
             v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.CASH_IN = this.currencyPipe.transform(v.CASH_IN, 'USD', 'symbol', '1.2-2')
             v.CASH_OUT = this.currencyPipe.transform(v.CASH_OUT, 'USD', 'symbol', '1.2-2')
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
@@ -228,7 +222,6 @@ export class ReportEffects {
             v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
               v.BEGINNING_BALANCE,
               'USD',
@@ -269,7 +262,6 @@ export class ReportEffects {
             v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
             return v
           })
@@ -301,9 +293,6 @@ export class ReportEffects {
             v.transactionDateTime =
               typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-            v.transactionDateTime = v.transactionDateTime
-              ? moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
               'USD',
@@ -345,9 +334,6 @@ export class ReportEffects {
             v.transactionDateTime =
               typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-            v.transactionDateTime = v.transactionDateTime
-              ? moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
               'USD',
@@ -386,9 +372,6 @@ export class ReportEffects {
             v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
             v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
 
-            v.logTimeStamp = v.logTimeStamp
-              ? moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
               'USD',
@@ -426,7 +409,6 @@ export class ReportEffects {
             v.CASHIER = typeof v.CASHIER !== 'object' ? v.CASHIER : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
             return v
           })
@@ -454,7 +436,6 @@ export class ReportEffects {
             v.WAT_OUT = typeof v.WAT_OUT !== 'object' ? v.WAT_OUT : 0
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.WAT_IN = this.currencyPipe.transform(v.WAT_IN, 'USD', 'symbol', '1.2-2')
             v.WAT_OUT = this.currencyPipe.transform(v.WAT_OUT, 'USD', 'symbol', '1.2-2')
             return v
@@ -483,7 +464,6 @@ export class ReportEffects {
             v.WAT_OUT = typeof v.WAT_OUT !== 'object' ? v.WAT_OUT : 0
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.WAT_IN = this.currencyPipe.transform(v.WAT_IN, 'USD', 'symbol', '1.2-2')
             v.WAT_OUT = this.currencyPipe.transform(v.WAT_OUT, 'USD', 'symbol', '1.2-2')
             return v
@@ -522,18 +502,6 @@ export class ReportEffects {
 
             v.name = `${v.firstName} ${v.lastName}`
             v.accountStatus = v.accountStatus == 'A' ? 'Active' : 'Deactivated'
-            v.acctCreationDateTime = v.acctCreationDateTime
-              ? moment(v.acctCreationDateTime).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
-            v.lastLoginDateTime = v.lastLoginDateTime
-              ? moment(v.lastLoginDateTime).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
-            v.lastPasswordChangeDateTime = v.lastPasswordChangeDateTime
-              ? moment(v.lastPasswordChangeDateTime).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
-            v.accountStatusChangeDate = v.accountStatusChangeDate
-              ? moment(v.accountStatusChangeDate).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
             return v
           })
           this.reportUserAccessLogs = []
@@ -566,9 +534,6 @@ export class ReportEffects {
             v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
             v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
 
-            v.logTimeStamp = v.logTimeStamp
-              ? moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
-              : ''
             v.transactionAmount = this.currencyPipe.transform(
               v.transactionAmount,
               'USD',
