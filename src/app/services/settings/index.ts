@@ -17,9 +17,7 @@ export class settingsService {
     return this.http.get(`general/Timezone`)
   }
   updateTimezone(data): Observable<any> {
-    return this.http.put(`general/Timezone`, {
-      utc: data,
-    })
+    return this.http.put(`general/Timezone`, data)
   }
   updateIP(): Observable<any> {
     return this.http.put(`Identity/EnableDisableIPWhiteListing`, {})

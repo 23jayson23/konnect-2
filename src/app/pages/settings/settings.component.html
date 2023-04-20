@@ -13,7 +13,7 @@
                     <div nz-col nzSpan="8" class="mr-4">
                       <span class="text-gray-7 text-uppercase">Timezone</span>
                       <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Timezone" [(ngModel)]="timezone" [ngModelOptions]="{standalone: true}">
-                        <nz-option *ngFor="let tz of timezoneList" nzValue="{{tz.stz_utc}}" nzLabel="{{tz.stz_time}}"></nz-option>
+                        <nz-option *ngFor="let tz of timezoneList" nzValue="{{tz.stz_utc}};{{tz.stz_name}}" nzLabel="{{tz.stz_time}}"></nz-option>
                       </nz-select>
                     </div>
                   </div>

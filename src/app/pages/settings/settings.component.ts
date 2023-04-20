@@ -574,7 +574,12 @@ export class SettingsComponent implements OnInit {
   }
 
   updateTimezone() {
-    return this.settings.updateTimezone(this.timezone).subscribe(async (data: any) => {
+    let tz = this.timezone.split(';')
+    let data = {
+      tzTime: tz[0],
+      tzName: tz[1],
+    }
+    return this.settings.updateTimezone(data).subscribe(async (data: any) => {
       this.notification.success('Success', `${data.message}`)
       this.getCurrentTimezone()
     })
