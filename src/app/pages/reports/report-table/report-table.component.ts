@@ -1271,7 +1271,6 @@ export class ReportTableComponent implements OnInit {
               v.CREDIT = this.misc.transformCurrency(v.CREDIT)
               v.DEBIT = this.misc.transformCurrency(v.DEBIT)
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1331,9 +1330,6 @@ export class ReportTableComponent implements OnInit {
               v.TOTAL_CREDIT = this.misc.transformCurrency(v.TOTAL_CREDIT)
               v.TOTAL_DEBIT = this.misc.transformCurrency(v.TOTAL_DEBIT)
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
-              v.TRANSACTION_TIMESTAMP = moment(v.TRANSACTION_TIMESTAMP).format(
-                'YYYY-MM-DD hh:mm:ss A',
-              )
               return v
             })
             this.loadingJson = false
@@ -1383,7 +1379,6 @@ export class ReportTableComponent implements OnInit {
               v.CASH_IN = this.misc.transformCurrency(v.CASH_IN)
               v.CASH_OUT = this.misc.transformCurrency(v.CASH_OUT)
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1430,7 +1425,6 @@ export class ReportTableComponent implements OnInit {
 
               v.BEGINNING_BALANCE = this.misc.transformCurrency(v.BEGINNING_BALANCE)
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1476,7 +1470,6 @@ export class ReportTableComponent implements OnInit {
               v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
               v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1527,7 +1520,6 @@ export class ReportTableComponent implements OnInit {
               v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
               v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
               v.endingBalance = this.misc.transformCurrency(v.endingBalance)
-              v.transactionDateTime = moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1574,7 +1566,6 @@ export class ReportTableComponent implements OnInit {
                 typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
               v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
-              v.transactionDateTime = moment(v.transactionDateTime).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1622,8 +1613,6 @@ export class ReportTableComponent implements OnInit {
                 typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
               v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
               v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
-
-              v.logTimeStamp = moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1669,7 +1658,6 @@ export class ReportTableComponent implements OnInit {
               v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
 
               v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1714,7 +1702,6 @@ export class ReportTableComponent implements OnInit {
 
               v.WAT_IN = this.misc.transformCurrency(v.WAT_IN)
               v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1759,7 +1746,6 @@ export class ReportTableComponent implements OnInit {
 
               v.WAT_IN = this.misc.transformCurrency(v.WAT_IN)
               v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
-              v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
@@ -1813,18 +1799,6 @@ export class ReportTableComponent implements OnInit {
 
               v.name = `${v.firstName} ${v.lastName}`
               v.accountStatus = v.accountStatus == 'A' ? 'Active' : 'Deactivated'
-              v.acctCreationDateTime = v.acctCreationDateTime
-                ? moment(v.acctCreationDateTime).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.lastLoginDateTime = v.lastLoginDateTime
-                ? moment(v.lastLoginDateTime).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.lastPasswordChangeDateTime = v.lastPasswordChangeDateTime
-                ? moment(v.lastPasswordChangeDateTime).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
-              v.accountStatusChangeDate = v.accountStatusChangeDate
-                ? moment(v.accountStatusChangeDate).format('YYYY-MM-DD hh:mm:ss A')
-                : ''
               return v
             })
             this.loadingJson = false
@@ -1873,8 +1847,6 @@ export class ReportTableComponent implements OnInit {
                 typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
               v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
               v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
-
-              v.logTimeStamp = moment(v.logTimeStamp).format('YYYY-MM-DD hh:mm:ss A')
               return v
             })
             this.loadingJson = false
