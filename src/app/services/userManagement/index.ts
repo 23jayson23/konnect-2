@@ -30,9 +30,9 @@ export class userManagementService {
     return this.http.post(`user/CreateUserWithPassword`, {
       userRoleId: userData.rolesId,
       username: userData.username.trim(),
-      firstName: userData.firstName,
+      firstName: userData.firstName.trim(),
       middleName: '',
-      lastName: userData.lastName,
+      lastName: userData.lastName.trim(),
       mobile: userData.mobile,
       email: userData.username.trim(),
       address: '',
@@ -58,8 +58,8 @@ export class userManagementService {
   updateUser(userData): Observable<any> {
     return this.http.put(`user/UpdateUserDetailsById`, {
       userId: userData.userId,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
+      firstName: userData.firstName.trim(),
+      lastName: userData.lastName.trim(),
       mobile: userData.mobile
         .replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi, '')
         .replace(/\s+/g, ''),

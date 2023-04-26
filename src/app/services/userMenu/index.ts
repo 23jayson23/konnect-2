@@ -14,8 +14,8 @@ export class userMenuService {
   updateProfile(userData): Observable<any> {
     return this.http.put(`user/UpdateUserDetailsById`, {
       userId: userData.userId,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
+      firstName: userData.firstName.trim(),
+      lastName: userData.lastName.trim(),
       mobile: userData.mobile
         .replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi, '')
         .replace(/\s+/g, ''),
