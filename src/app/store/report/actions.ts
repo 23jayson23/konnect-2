@@ -116,7 +116,9 @@ export class ReportWageringBalanceSummaryAccount implements Action {
 }
 export class ReportWageringBalanceSummaryAccountSuccess implements Action {
   readonly type = REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_SUCCESSFUL
-  constructor(public data: any) {}
+  constructor(public data: any) {
+    console.log(data)
+  }
 }
 export class ReportWageringBalanceSummaryAccountUnSuccess implements Action {
   readonly type = REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_UNSUCCESSFUL
@@ -200,7 +202,9 @@ export class ReportWATDetail implements Action {
 }
 export class ReportWATDetailSuccess implements Action {
   readonly type = REPORT_WAT_DETAIL_SUCCESSFUL
-  constructor(public data: any) {}
+  constructor(public data: any) {
+    console.log(data)
+  }
 }
 export class ReportWATDetailUnSuccess implements Action {
   readonly type = REPORT_WAT_DETAIL_UNSUCCESSFUL

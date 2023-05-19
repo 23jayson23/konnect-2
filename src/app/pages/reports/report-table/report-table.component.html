@@ -309,6 +309,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.ACCOUNT_NUMBER }}</td>
+                <td>{{data.FIRST_NAME}}</td>
+                <td>{{data.LAST_NAME}}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.BEGINNING_BALANCE }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.CASH_IN }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.CASH_OUT }}</td>
@@ -413,6 +415,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.ACCOUNT_NUMBER }}</td>
+                <td>{{data.FIRST_NAME}}</td>
+                <td>{{data.LAST_NAME}}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.BEGINNING_BALANCE }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.ENDING_BALANCE }}</td>
                 <td>{{ data.TRANSACTION_DATE }}</td>
@@ -516,6 +520,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.ACCOUNT_NUMBER }}</td>
+                <td>{{data.FIRST_NAME}}</td>
+                <td>{{data.LAST_NAME}}</td>
                 <td>{{ data.GAMING_MACHINE_NUMBER }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.AMOUNT }}</td>
                 <td>{{ data.TRANSACTION_DATE }}</td>
@@ -619,6 +625,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.patronId }}</td>
+                <td>{{ data.firstName }}</td>
+                <td>{{ data.lastName }}</td>
                 <td>{{ data.walletType }}</td>
                 <td>{{ data.transactionType }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.transactionAmount }}</td>
@@ -724,6 +732,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.employeeId }}</td>
+                <td>{{ data.firstName }}</td>
+                <td>{{ data.lastName }}</td>
                 <td>{{ data.patronId }}</td>
                 <td>{{ data.transactionType }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.transactionAmount }}</td>
@@ -931,6 +941,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.GAMING_AREA }}</td>
+                <td>{{data.FIRST_NAME}}</td>
+                <td>{{data.LAST_NAME}}</td>
                 <td>{{ data.TRANSACTION_DATE }}</td>
                 <td>{{ data.ACCOUNT_NUMBER }}</td>
                 <td>{{ data.TRANSACTION_TYPE }}</td>
