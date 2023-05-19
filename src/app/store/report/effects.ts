@@ -227,7 +227,8 @@ export class ReportEffects {
             v.ENDING_BALANCE = typeof v.ENDING_BALANCE !== 'object' ? v.ENDING_BALANCE : 0
             v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
-
+            v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
             v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
               v.BEGINNING_BALANCE,
@@ -263,6 +264,8 @@ export class ReportEffects {
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
+            v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
             v.GAMING_MACHINE_NUMBER =
               typeof v.GAMING_MACHINE_NUMBER !== 'object' ? v.GAMING_MACHINE_NUMBER : ''
             v.AMOUNT = typeof v.AMOUNT !== 'object' ? v.AMOUNT : 0
@@ -422,7 +425,8 @@ export class ReportEffects {
             v.TRANSACTION_TYPE = typeof v.TRANSACTION_TYPE !== 'object' ? v.TRANSACTION_TYPE : ''
             v.CASHIER = typeof v.CASHIER !== 'object' ? v.CASHIER : ''
             v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
-
+            v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
             v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
             return v

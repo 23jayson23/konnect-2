@@ -259,6 +259,18 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
+    },
+    {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
       class: 'text-center',
@@ -301,6 +313,18 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
+    },
+    {
       title: 'Beginning Balance',
       dataIndex: 'BEGINNING_BALANCE',
       class: 'text-center',
@@ -335,6 +359,18 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.ACCOUNT_NUMBER.localeCompare(b.ACCOUNT_NUMBER),
     },
     {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
+    },
+    {
       title: 'Gaming Machine Number',
       dataIndex: 'GAMING_MACHINE_NUMBER',
       class: 'text-center',
@@ -367,6 +403,18 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'patronId',
       class: 'text-center',
       sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
     },
     {
       title: 'Wallet',
@@ -415,6 +463,18 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'employeeId',
       class: 'text-center',
       sortFn: (a, b) => a.employeeId.localeCompare(b.employeeId),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
     },
     {
       title: 'Player',
@@ -487,6 +547,18 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'GAMING_AREA',
       class: 'text-center',
       sortFn: (a, b) => a.GAMING_AREA.localeCompare(b.GAMING_AREA),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.FIRST_NAME.localeCompare(b.FIRST_NAME),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'FIRST_NAME',
+      class: 'text-center',
+      sortFn: (a, b) => a.LAST_NAME.localeCompare(b.LAST_NAME),
     },
     {
       title: 'Transaction Date',
