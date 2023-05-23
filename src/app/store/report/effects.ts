@@ -222,7 +222,7 @@ export class ReportEffects {
             v.FUNDING_SOURCE = typeof v.FUNDING_SOURCE !== 'object' ? v.FUNDING_SOURCE : ''
             v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
             v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
             v.BEGINNING_BALANCE = this.currencyPipe.transform(
               v.BEGINNING_BALANCE,
               'USD',
@@ -412,7 +412,7 @@ export class ReportEffects {
             v.CASHIER = typeof v.CASHIER !== 'object' ? v.CASHIER : ''
             v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
             v.LAST_NAME = typeof v.LAST_NAME !== 'object' ? v.LAST_NAME : ''
-            v.TRANSACTION_DATE = moment(v.TRANSACTION_DATE).format('YYYY-MM-DD hh:mm:ss A')
+            v.TRANSACTION_DATE = typeof v.TRANSACTION_DATE !== 'object' ? v.TRANSACTION_DATE : ''
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
             return v
           })
