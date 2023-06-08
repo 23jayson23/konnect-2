@@ -7,6 +7,10 @@ import { DatePipe, CurrencyPipe } from '@angular/common'
 })
 export class MiscFunctions {
   landingPage = '/reports'
+  useDefaultReportDate = false
+  dateToday = new Date().toISOString().split('T')[0]
+  defaultReportStartDate = this.useDefaultReportDate ? this.dateToday : '1970-1-1'
+  defaultReportEndDate = this.dateToday
   ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
   tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety']
   teens = [

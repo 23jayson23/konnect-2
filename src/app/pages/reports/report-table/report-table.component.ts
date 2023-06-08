@@ -881,13 +881,29 @@ export class ReportTableComponent implements OnInit {
   }
   options: any
   setOptions() {
+    let start = '',
+      end = ''
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
-    const start = date[0] ? moment(date[0]).format(date_format) : ''
-    const end = date[1] ? moment(date[1]).format(date_format) : ''
+
+    if (this.misc.useDefaultReportDate) {
+      start = this.misc.defaultReportStartDate
+      end = this.misc.defaultReportEndDate
+    }
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+    }
 
     if (this.search == true) this.pageIndex = 1
     this.search = false
+    this.options = {
+      filter: '',
+      value: '',
+      startdate: start,
+      enddate: end,
+    }
 
     if ((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0)) {
       // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
@@ -903,8 +919,6 @@ export class ReportTableComponent implements OnInit {
         startdate: start,
         enddate: end,
       }
-    } else {
-      this.options = ''
     }
   }
   search: Boolean = false
