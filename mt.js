@@ -22,19 +22,19 @@ const s3 = {
     "konnect-kontrol": {
         url: {
             dev: 'kontrol-konami-dev.koinmobility.com',
-            qa: '',
+            qa: 'kontrol-konami-qa.koinmobility.com',
             uat: ``,
             prod: ``
         },
         dist_id: {
             dev: "EGUFUW1YHHL79",
-            qa: "",
+            qa: "EZON7U310XC2W",
             uat: "",
             prod: ""
         },
         api: {
             dev: "https://konnectapi-konami-dev.koinmobility.com/kontrol",
-            qa: "",
+            qa: "https://konnectapi-konami-qa.koinmobility.com/kontrol",
             uat: "",
             prod: ""
         }[env],
