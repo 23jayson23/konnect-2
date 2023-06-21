@@ -77,7 +77,6 @@ export class UserMenuEffects {
       // this.settings = this.permission.loginSettings()
       return this.userMenuService.updatePassword(userData).pipe(
         map(res => {
-          console.log(res)
           if (!res.isSuccess) {
             if (res.message === 'The password is not correct.') {
               res.message = `Incorrect old ${settings['PASSWORD_LABEL']}.`

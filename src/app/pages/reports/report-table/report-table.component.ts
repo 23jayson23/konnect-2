@@ -92,6 +92,7 @@ export class ReportTableComponent implements OnInit {
   report_data: any = []
   report_total: any = []
   dateHeader: any = ''
+  grand_total: any = ''
 
   tot_arr = [
     // {
@@ -399,10 +400,22 @@ export class ReportTableComponent implements OnInit {
   ]
   liability = [
     {
-      title: 'Player',
-      dataIndex: 'patronId',
+      title: 'Property ID',
+      dataIndex: 'propertyId',
       class: 'text-center',
-      sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
     },
     {
       title: 'First Name',
@@ -417,44 +430,36 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
     },
     {
-      title: 'Wallet',
-      dataIndex: 'walletType',
+      title: 'Transaction Number',
+      dataIndex: 'transactionNumber',
       class: 'text-center',
-      sortFn: (a, b) => a.walletType.localeCompare(b.walletType),
+      sortFn: (a, b) => a.transactionNumber.localeCompare(b.transactionNumber),
     },
     {
-      title: 'Transaction Type',
-      dataIndex: 'transactionType',
-      class: 'text-center',
-      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
-    },
-    {
-      title: 'Amount',
-      dataIndex: 'transactionAmount',
-      className: 'amount',
-      class: 'text-center',
-      sortFn: (a, b) => a.transactionAmount - b.transactionAmount,
-    },
-    {
-      title: 'Beginning Balance',
-      dataIndex: 'beginningBalance',
-      className: 'amount',
-      class: 'text-center',
-      sortFn: (a, b) => a.beginningBalance - b.beginningBalance,
-    },
-    {
-      title: 'Ending Balance',
-      dataIndex: 'endingBalance',
-      className: 'amount',
-      class: 'text-center',
-      sortFn: (a, b) => a.endingBalance - b.endingBalance,
-    },
-    {
-      title: 'Transaction Date',
+      title: 'Date Issued',
       dataIndex: 'transactionDateTime',
       class: 'text-center',
-      sortFn: (a, b) =>
-        new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Wallet',
+      dataIndex: 'wageringInstrumentType',
+      class: 'text-center',
+      sortFn: (a, b) => a.wageringInstrumentType.localeCompare(b.wageringInstrumentType),
+    },
+    {
+      title: 'Total Cashless In',
+      dataIndex: 'totalCashlessIn',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.totalCashlessIn - b.totalCashlessIn,
+    },
+    {
+      title: 'Total Cashless Out',
+      dataIndex: 'totalCashlessOut',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.totalCashlessOut - b.totalCashlessOut,
     },
   ]
   CSD = [
@@ -789,7 +794,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   getVersion() {
-    return
+    this.version = 'KK v1.01.00'
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
     // })
@@ -1054,7 +1059,9 @@ export class ReportTableComponent implements OnInit {
         if (dataList) {
           this.report_total = dataList.Totaldata
           this.pageTotal = dataList.total
-          this.liabilityData = dataList.data
+          this.liabilityData = dataList.data.slice(0, dataList.data.length - 1)
+          let tmpData = dataList.data
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
           this.filtered_liability = this.liabilityData
         }
       }, 250)
@@ -1301,8 +1308,12 @@ export class ReportTableComponent implements OnInit {
   JsonData: any
   JsonTable: any
   loadingJson: boolean = false
+  has_gt: boolean = false
+  padding: number = 0
 
   setJson(title, pdf?) {
+    this.has_gt = false
+    this.padding = 0
     if (this.sortField && this.sortOrder) {
       this.sortField = this.sortField.indexOf('Currency')
         ? this.sortField.replace('Currency', '')
@@ -1593,21 +1604,28 @@ export class ReportTableComponent implements OnInit {
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
-              v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
-              v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
-              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
-              v.transactionAmount =
-                typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
-              v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
-              v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.transactionNumber =
+                typeof v.transactionNumber !== 'object' ? v.transactionNumber : 0
+              v.wageringInstrumentType =
+                typeof v.wageringInstrumentType !== 'object' ? v.wageringInstrumentType : ''
+              v.totalCashlessIn = typeof v.totalCashlessIn !== 'object' ? v.totalCashlessIn : 0
+              v.totalCashlessOut = typeof v.totalCashlessOut !== 'object' ? v.totalCashlessOut : 0
               v.transactionDateTime =
                 typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-              v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
-              v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
-              v.endingBalance = this.misc.transformCurrency(v.endingBalance)
+              v.totalCashlessIn = this.misc.transformCurrency(v.totalCashlessIn)
+              v.totalCashlessOut = this.misc.transformCurrency(v.totalCashlessOut)
               return v
             })
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 8
+
             this.loadingJson = false
             this.downloading = false
 
@@ -1966,6 +1984,7 @@ export class ReportTableComponent implements OnInit {
     this.setOptions()
     this.setJson(title, pdf)
   }
+  doc_gen = ''
   printCSV(title, pdf?) {
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
@@ -1973,13 +1992,11 @@ export class ReportTableComponent implements OnInit {
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const cols = this.JsonFields.length - 2
     const comma = ','
+    this.doc_gen = moment(this.today).format('YYYY-MM-DD hh:mm A')
 
     var csvStr = ''
     csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
-      comma.repeat(cols) +
-      this.metadata.title +
-      this.version
+      'Version Number: ' + this.version + '\n' + 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += '\n\n'
     csvStr += title + '\n\n'
     if (start && end) {
@@ -1989,6 +2006,10 @@ export class ReportTableComponent implements OnInit {
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
+    if (this.has_gt) {
+      csvStr += comma.repeat(this.padding - 1)
+      csvStr += 'Grand Total,$' + this.grand_total.gt_cin + ',$' + this.grand_total.gt_cout + '\n'
+    }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
 
     // if (this.report_total) {

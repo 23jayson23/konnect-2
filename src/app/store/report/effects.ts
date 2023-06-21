@@ -293,22 +293,35 @@ export class ReportEffects {
             v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
             v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
             v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+            v.gt_cin = v.grandTotal_cashlessIn
+            v.gt_cout = v.grandTotal_cashlessOut
             v.transactionDateTime =
               typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
 
-            v.transactionAmount = this.currencyPipe.transform(
-              v.transactionAmount,
+            v.totalCashlessIn = this.currencyPipe.transform(
+              v.totalCashlessIn,
               'USD',
               'symbol',
               '1.2-2',
             )
-            v.beginningBalance = this.currencyPipe.transform(
-              v.beginningBalance,
+            v.grandTotal_cashlessIn = this.currencyPipe.transform(
+              v.grandTotal_cashlessIn,
               'USD',
               'symbol',
               '1.2-2',
             )
-            v.endingBalance = this.currencyPipe.transform(v.endingBalance, 'USD', 'symbol', '1.2-2')
+            v.grandTotal_cashlessOut = this.currencyPipe.transform(
+              v.grandTotal_cashlessOut,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.totalCashlessOut = this.currencyPipe.transform(
+              v.totalCashlessOut,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
             return v
           })
           this.reportLiability = []

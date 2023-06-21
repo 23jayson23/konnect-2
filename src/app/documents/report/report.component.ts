@@ -17,6 +17,12 @@ export class ReportComponent implements OnInit {
   @Input('agingCurrency') agingCurrency: any[]
   @Input('aging_overview') aging_overview: any[]
   @Input('agingSub') agingSub: any[]
+  @Input('has_gt') has_gt: boolean = false
+  @Input('padding') padding: number = 0
+  @Input('gt_cin') gt_cin: any = ''
+  @Input('gt_cout') gt_cout: any = ''
+  @Input('version_number') version_number: any = ''
+  @Input('doc_gen') doc_gen: any = ''
 
   constructor() {}
 

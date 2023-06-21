@@ -202,9 +202,7 @@ export class ReportWATDetail implements Action {
 }
 export class ReportWATDetailSuccess implements Action {
   readonly type = REPORT_WAT_DETAIL_SUCCESSFUL
-  constructor(public data: any) {
-    console.log(data)
-  }
+  constructor(public data: any) {}
 }
 export class ReportWATDetailUnSuccess implements Action {
   readonly type = REPORT_WAT_DETAIL_UNSUCCESSFUL
