@@ -27,7 +27,13 @@ export class TopbarUserMenuComponent {
     private misc: MiscFunctions,
     private permission: Permission,
     private localService: LocalService,
-  ) {
+  ) {}
+  ngOnInit(): void {
+    this.settings = this.permission.loginSettings()
+    this.refreshName()
+  }
+
+  refreshName() {
     this.userInfo = this.localService.getJsonValue('userInfo')
       ? JSON.parse(this.localService.getJsonValue('userInfo'))
       : ''
@@ -35,9 +41,6 @@ export class TopbarUserMenuComponent {
       this.name = state.firstName ? state.firstName : this.userInfo['data']['firstName']
       this.role = state.userType ? state.userType : this.userInfo['data']['roleName']
     })
-  }
-  ngOnInit(): void {
-    this.settings = this.permission.loginSettings()
   }
 
   logout() {

@@ -23,6 +23,7 @@ export class userMenuService {
       title: userData.title,
       badgeNumber: userData.badgeNumber,
       dob: userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : '',
+      status: 'active',
     })
   }
 

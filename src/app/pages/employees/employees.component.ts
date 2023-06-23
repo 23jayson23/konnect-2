@@ -13,6 +13,7 @@ import { NzNotificationService } from 'ng-zorro-antd'
 import { ConfigService } from 'src/app/services/config.service'
 import { Router } from '@angular/router'
 import { map } from 'rxjs/operators'
+import { LocalService } from 'src/app/services/local.service'
 
 interface DataItem {
   employeeid: string
@@ -330,6 +331,7 @@ export class EmployeesComponent implements OnInit {
     private notification: NzNotificationService,
     private config: ConfigService,
     private router: Router,
+    private localService: LocalService,
   ) {
     this.form = fb.group({
       username: ['', [Validators.required]],
@@ -618,6 +620,18 @@ export class EmployeesComponent implements OnInit {
     if (this.form.invalid) return
 
     if (this.addUserForm.userId) {
+      let getUser = JSON.parse(this.localService.getJsonValue('userInfo'))
+      if (this.addUserForm.userId == getUser.data.userId) {
+        getUser.data = {
+          ...getUser.data,
+          firstName: this.addUserForm.firstName,
+          lastName: this.addUserForm.lastName,
+          mobile: this.addUserForm.mobile,
+          rolesId: this.addUserForm.rolesId,
+          status: this.addUserForm.status,
+        }
+        this.localService.setJsonValue('userInfo', JSON.stringify(getUser))
+      }
       this.store.dispatch(new UserManagementActions.UpdateUser(this.addUserForm))
     } else {
       this.userManagementService.addUser(this.addUserForm).subscribe(

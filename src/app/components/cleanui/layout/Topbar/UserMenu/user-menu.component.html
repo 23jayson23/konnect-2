@@ -1,5 +1,5 @@
 <div>
-  <div nz-dropdown nzTrigger="click" class="dropdown" [nzDropdownMenu]="menu" >
+  <div nz-dropdown nzTrigger="click" (click)="refreshName()" class="dropdown" [nzDropdownMenu]="menu" >
     <nz-badge>
       <nz-avatar nzIcon="user" [nzSize]="'large'" class="kit__utils__avatar--roounded mx-2"></nz-avatar>
     </nz-badge>
