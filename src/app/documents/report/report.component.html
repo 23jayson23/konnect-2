@@ -1,6 +1,7 @@
 <div>
     <table>
         <tr><td>Version Number: {{version_number}}</td></tr>
+        <tr *ngIf="selected_day"><td>Date/Time Period: {{selected_day}}</td></tr>
         <tr><td>Document Generated: {{doc_gen}}</td></tr>
         <tr><td class="lg-text">{{report_title}}</td></tr>
         <tr *ngIf="dateHeader"><td class="md-text">{{dateHeader}}</td></tr>

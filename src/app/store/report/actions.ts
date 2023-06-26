@@ -37,6 +37,10 @@ export const REPORT_LIABILITY = 'Get ReportLiability'
 export const REPORT_LIABILITY_SUCCESSFUL = 'Get ReportLiability Successful'
 export const REPORT_LIABILITY_UNSUCCESSFUL = 'Get ReportLiability Unsuccessful'
 
+export const REPORT_LIABILITY_NEW = 'Get ReportLiabilityNew'
+export const REPORT_LIABILITY_NEW_SUCCESSFUL = 'Get ReportLiabilityNew Successful'
+export const REPORT_LIABILITY_NEW_UNSUCCESSFUL = 'Get ReportLiabilityNew Unsuccessful'
+
 export const REPORT_CSD = 'Get ReportCSD'
 export const REPORT_CSD_SUCCESSFUL = 'Get ReportCSD Successful'
 export const REPORT_CSD_UNSUCCESSFUL = 'Get ReportCSD Unsuccessful'
@@ -116,9 +120,7 @@ export class ReportWageringBalanceSummaryAccount implements Action {
 }
 export class ReportWageringBalanceSummaryAccountSuccess implements Action {
   readonly type = REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_SUCCESSFUL
-  constructor(public data: any) {
-    console.log(data)
-  }
+  constructor(public data: any) {}
 }
 export class ReportWageringBalanceSummaryAccountUnSuccess implements Action {
   readonly type = REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT_UNSUCCESSFUL
@@ -164,6 +166,20 @@ export class ReportLiabilitySuccess implements Action {
 }
 export class ReportLiabilityUnSuccess implements Action {
   readonly type = REPORT_LIABILITY_UNSUCCESSFUL
+  constructor() {}
+}
+
+/* Liability report new */
+export class ReportLiabilityNew implements Action {
+  readonly type = REPORT_LIABILITY_NEW
+  constructor(public payload: any) {}
+}
+export class ReportLiabilityNewSuccess implements Action {
+  readonly type = REPORT_LIABILITY_NEW_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportLiabilityNewUnSuccess implements Action {
+  readonly type = REPORT_LIABILITY_NEW_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -292,6 +308,9 @@ export type Actions =
   | ReportLiability
   | ReportLiabilitySuccess
   | ReportLiabilityUnSuccess
+  | ReportLiabilityNew
+  | ReportLiabilityNewSuccess
+  | ReportLiabilityNewUnSuccess
   | ReportCSD
   | ReportCSDSuccess
   | ReportCSDUnSuccess

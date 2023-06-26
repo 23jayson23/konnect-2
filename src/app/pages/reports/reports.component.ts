@@ -48,7 +48,7 @@ export class ReportsComponent implements OnInit {
       code: 'pad',
     },
     {
-      name: 'Liability Report',
+      name: 'Liability Report (Old report)',
       key: '6',
       code: 'liability',
     },
@@ -91,6 +91,11 @@ export class ReportsComponent implements OnInit {
       name: 'Dummy Report',
       key: '14',
       code: 'dr',
+    },
+    {
+      name: 'Liability Report',
+      key: '15',
+      code: 'liability',
     },
   ]
   keyword: any

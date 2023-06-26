@@ -48,6 +48,7 @@ export class ReportTableComponent implements OnInit {
   agingDate: any = Date
   activeTab = 'report'
   dateRange: any = [Date, Date]
+  dateSet: any = ''
   feeData: any = []
   mtSummaryData: any = []
   underwritingData: any = []
@@ -60,6 +61,8 @@ export class ReportTableComponent implements OnInit {
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
   filtered_liability: any = []
+  filtered_liabilityNew: any = []
+  filtered_liabilitySummary: any = []
   filtered_CSD: any = []
   filtered_SA: any = []
   filtered_WATDetail: any = []
@@ -93,6 +96,7 @@ export class ReportTableComponent implements OnInit {
   report_total: any = []
   dateHeader: any = ''
   grand_total: any = ''
+  selected_day: any = ''
 
   tot_arr = [
     // {
@@ -400,6 +404,66 @@ export class ReportTableComponent implements OnInit {
   ]
   liability = [
     {
+      title: 'Player',
+      dataIndex: 'patronId',
+      class: 'text-center',
+      sortFn: (a, b) => a.patronId.localeCompare(b.patronId),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Wallet',
+      dataIndex: 'walletType',
+      class: 'text-center',
+      sortFn: (a, b) => a.walletType.localeCompare(b.walletType),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'transactionAmount',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionAmount.localeCompare(b.transactionAmount),
+    },
+    {
+      title: 'Beginning Balance',
+      dataIndex: 'beginningBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.beginningBalance - b.beginningBalance,
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'endingBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.endingBalance - b.endingBalance,
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) =>
+        new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
+    },
+  ]
+  liabilityNew = [
+    {
       title: 'Property ID',
       dataIndex: 'propertyId',
       class: 'text-center',
@@ -460,6 +524,42 @@ export class ReportTableComponent implements OnInit {
       className: 'amount',
       class: 'text-center',
       sortFn: (a, b) => a.totalCashlessOut - b.totalCashlessOut,
+    },
+  ]
+  liabilitySummary = [
+    {
+      title: 'Category',
+      dataIndex: 'CATEGORY',
+      class: 'text-center',
+      sortFn: (a, b) => a.CATEGORY.localeCompare(b.CATEGORY),
+    },
+    {
+      title: 'Current Day Totals',
+      dataIndex: 'CURRENT_DAY_TOTAL',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.CURRENT_DAY_TOTAL - b.CURRENT_DAY_TOTAL,
+    },
+    {
+      title: 'Month-to-Date Totals',
+      dataIndex: 'MONTH_TO_DATE_TOTALS',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.MONTH_TO_DATE_TOTALS - b.MONTH_TO_DATE_TOTALS,
+    },
+    {
+      title: 'Year-to-Date Totals',
+      dataIndex: 'YEAR_TO_DATE_TOTALS',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.YEAR_TO_DATE_TOTALS - b.YEAR_TO_DATE_TOTALS,
+    },
+    {
+      title: 'Previous Year Totals',
+      dataIndex: 'PREVIOUS_YEAR_TOTALS',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.PREVIOUS_YEAR_TOTALS - b.PREVIOUS_YEAR_TOTALS,
     },
   ]
   CSD = [
@@ -769,6 +869,8 @@ export class ReportTableComponent implements OnInit {
   playerAccountSummaryData = []
   playerAccountDetailedData = []
   liabilityData = []
+  liabilityNewData = []
+  liabilitySummaryData = []
   CSDData = []
   SAData = []
   WATDetailData = []
@@ -802,6 +904,19 @@ export class ReportTableComponent implements OnInit {
 
   currentSize: any
   currentIndex: any
+
+  resetFilter() {
+    this.filteredTable = []
+    this.defFilterBy = []
+    this.keyword = ''
+    this.dateRange = []
+    this.dateSet = ''
+    this.filterBy = []
+    this.pageSize = 10
+    this.pageTotal = 0
+    this.pageIndex = 1
+    this.selected_day
+  }
 
   changeTab(tab) {
     if (this.tabSelected != tab) {
@@ -853,6 +968,8 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '13') {
       this.getReportEL()
       this.report_fields = this.EL
+    } else if (tab === '15') {
+      this.clickTab(this.currentTab)
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -899,6 +1016,12 @@ export class ReportTableComponent implements OnInit {
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
       end = moment(date[1]).format(date_format)
+      this.selected_day = start + '-' + end
+    }
+
+    if (this.tabSelected === '15' && this.currentTab === 2) {
+      start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
+      this.selected_day = start
     }
 
     if (this.search == true) this.pageIndex = 1
@@ -1059,10 +1182,38 @@ export class ReportTableComponent implements OnInit {
         if (dataList) {
           this.report_total = dataList.Totaldata
           this.pageTotal = dataList.total
-          this.liabilityData = dataList.data.slice(0, dataList.data.length - 1)
-          let tmpData = dataList.data
-          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.liabilityData = dataList.data
           this.filtered_liability = this.liabilityData
+        }
+      }, 250)
+    })
+  }
+  liabilityType = ''
+  getReportLiabilityNew(type) {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportLiabilityNew({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+        type,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe(state => {
+      const dataList = state[this.liabilityType]
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let tmpData = dataList.data
+          if (this.liabilityType == 'DETAILED') {
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            this.liabilityNewData = dataList.data.slice(0, dataList.data.length - 1)
+          } else {
+            this.liabilityNewData = dataList.data
+          }
+          this.filtered_liabilityNew[this.liabilityType] = this.liabilityNewData
         }
       }, 250)
     })
@@ -1603,29 +1754,20 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             this.JsonTable = data.data.map(v => {
-              // if data retrieved is object, return to 0
-              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
-              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
-              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
-              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
-              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-              v.transactionNumber =
-                typeof v.transactionNumber !== 'object' ? v.transactionNumber : 0
-              v.wageringInstrumentType =
-                typeof v.wageringInstrumentType !== 'object' ? v.wageringInstrumentType : ''
-              v.totalCashlessIn = typeof v.totalCashlessIn !== 'object' ? v.totalCashlessIn : 0
-              v.totalCashlessOut = typeof v.totalCashlessOut !== 'object' ? v.totalCashlessOut : 0
+              v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+              v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.transactionAmount =
+                typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+              v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
+              v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
               v.transactionDateTime =
                 typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
-
-              v.totalCashlessIn = this.misc.transformCurrency(v.totalCashlessIn)
-              v.totalCashlessOut = this.misc.transformCurrency(v.totalCashlessOut)
+              v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
+              v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
+              v.endingBalance = this.misc.transformCurrency(v.endingBalance)
               return v
             })
-            // if has grand total return true
-            this.has_gt = true
-            this.padding = 8
-
             this.loadingJson = false
             this.downloading = false
 
@@ -1972,6 +2114,183 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '15') {
+      this.report
+        .getReportLiabilityNew({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+            type: this.currentTab === 1 ? 'DETAILED' : 'SUMMARY',
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            if (this.currentTab === 1) {
+              this.JsonTable = data.data.map(v => {
+                // if data retrieved is object, return to 0
+                v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+                v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+                v.playerCardNumber =
+                  typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+                v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+                v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+                v.transactionNumber =
+                  typeof v.transactionNumber !== 'object' ? v.transactionNumber : 0
+                v.wageringInstrumentType =
+                  typeof v.wageringInstrumentType !== 'object' ? v.wageringInstrumentType : ''
+                v.totalCashlessIn = typeof v.totalCashlessIn !== 'object' ? v.totalCashlessIn : 0
+                v.totalCashlessOut = typeof v.totalCashlessOut !== 'object' ? v.totalCashlessOut : 0
+                v.transactionDateTime =
+                  typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+
+                v.totalCashlessIn = this.misc.transformCurrency(v.totalCashlessIn)
+                v.totalCashlessOut = this.misc.transformCurrency(v.totalCashlessOut)
+                return v
+              })
+              // if has grand total return true
+              this.has_gt = true
+              this.padding = 8
+
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.liabilityNew.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.liabilityNew.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            } else if (this.currentTab === 2) {
+              this.JsonTable = [
+                {
+                  CATEGORY: 'Beginning Cashless Liability (Prior Day)',
+                  CURRENT_DAY_TOTAL: isNaN(
+                    data.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL,
+                  )
+                    ? data.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(
+                        data.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL,
+                      ),
+                  MONTH_TO_DATE_TOTALS: isNaN(
+                    data.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS,
+                  )
+                    ? data.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(
+                    data.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                  )
+                    ? data.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(
+                    data.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS,
+                  )
+                    ? data.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+                {
+                  CATEGORY: 'Total Cashless-In',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashlessIn.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalCashlessIn.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalCashlessIn.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Cashless-Out',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashlessOut.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalCashlessOut.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalCashlessOut.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+                {
+                  CATEGORY: 'Ending Cashless Liability',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL)
+                    ? data.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(
+                        data.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL,
+                      ),
+                  MONTH_TO_DATE_TOTALS: isNaN(
+                    data.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS,
+                  )
+                    ? data.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(
+                    data.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                  )
+                    ? data.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(
+                    data.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS,
+                  )
+                    ? data.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+              ]
+
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.liabilitySummary.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.liabilitySummary.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            }
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -1980,6 +2299,9 @@ export class ReportTableComponent implements OnInit {
   }
   overallPMF: any
   JsonToCSV(title, pdf?) {
+    if (this.tabSelected === '15') {
+      title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
+    }
     this.downloading = true
     this.setOptions()
     this.setJson(title, pdf)
@@ -1995,8 +2317,9 @@ export class ReportTableComponent implements OnInit {
     this.doc_gen = moment(this.today).format('YYYY-MM-DD hh:mm A')
 
     var csvStr = ''
-    csvStr +=
-      'Version Number: ' + this.version + '\n' + 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += this.selected_day ? 'Date/Time Period: ' + this.selected_day + '\n' : ''
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += '\n\n'
     csvStr += title + '\n\n'
     if (start && end) {
@@ -2190,5 +2513,22 @@ export class ReportTableComponent implements OnInit {
     this.pageSize = pageSize
     this.pageIndex = pageIndex
     this.changeTab(this.tabSelected)
+  }
+
+  currentTab = 1
+  clickTab(id) {
+    this.currentTab = id
+    if (this.currentTab === 1) {
+      this.report_fields = this.liabilityNew
+      this.liabilityType = 'DETAILED'
+    } else if (this.currentTab === 2) {
+      this.report_fields = this.liabilitySummary
+      this.liabilityType = 'SUMMARY'
+    }
+    this.getReportLiabilityNew(this.liabilityType)
+  }
+
+  isNumber(data) {
+    return data == 'No data found.'
   }
 }

@@ -23,6 +23,7 @@ export class ReportEffects {
   reportPlayerAccountSummary: [] = []
   reportPlayerAccountDetailed: [] = []
   reportLiability: [] = []
+  reportLiabilityNew: [] = []
   reportCSD: [] = []
   reportSA: [] = []
   reportWATDetail: [] = []
@@ -30,6 +31,7 @@ export class ReportEffects {
   reportWATSummaryOverall: [] = []
   reportUserAccessLogs: [] = []
   reportEL: [] = []
+  liabilityType = ''
 
   constructor(
     private actions: Actions,
@@ -327,6 +329,219 @@ export class ReportEffects {
           this.reportLiability = []
           this.reportLiability['ReportLiability'] = res
           return new act.ReportLiabilitySuccess(this.reportLiability)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportLiabilityNew: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_LIABILITY_NEW),
+    map((action: act.ReportLiabilityNew) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportLiabilityNew(payload).pipe(
+        map(res => {
+          this.liabilityType = payload.payload.type
+          if (this.liabilityType == 'SUMMARY') {
+            res.data = [
+              {
+                CATEGORY: 'Beginning Cashless Liability (Prior Day)',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL)
+                  ? res.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].beginningCashlessLiability.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(
+                  res.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS,
+                )
+                  ? res.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].beginningCashlessLiability.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(
+                  res.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                )
+                  ? res.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].beginningCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(
+                  res.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS,
+                )
+                  ? res.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].beginningCashlessLiability.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Cashless-In',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashlessIn.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalCashlessIn.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessIn.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Cashless-Out',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashlessOut.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalCashlessOut.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessOut.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Ending Cashless Liability',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL)
+                  ? res.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].endingCashlessLiability.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(
+                  res.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS,
+                )
+                  ? res.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].endingCashlessLiability.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(
+                  res.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                )
+                  ? res.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].endingCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].endingCashlessLiability.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+            ]
+          } else {
+            res.data = res.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+              v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.transactionAmount =
+                typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+              v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
+              v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+              v.gt_cin = v.grandTotal_cashlessIn
+              v.gt_cout = v.grandTotal_cashlessOut
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+
+              v.totalCashlessIn = this.currencyPipe.transform(
+                v.totalCashlessIn,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.grandTotal_cashlessIn = this.currencyPipe.transform(
+                v.grandTotal_cashlessIn,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.grandTotal_cashlessOut = this.currencyPipe.transform(
+                v.grandTotal_cashlessOut,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.totalCashlessOut = this.currencyPipe.transform(
+                v.totalCashlessOut,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              return v
+            })
+          }
+          this.reportLiabilityNew = []
+          this.reportLiabilityNew[this.liabilityType] = res
+          return new act.ReportLiabilityNewSuccess(this.reportLiabilityNew)
         }),
       )
     }),

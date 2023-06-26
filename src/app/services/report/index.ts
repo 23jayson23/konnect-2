@@ -126,6 +126,27 @@ export class reportService {
       },
     })
   }
+  getReportLiabilityNew(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    let url =
+      data.payload.type == 'DETAILED'
+        ? 'InternalReport/LiabilityReports'
+        : 'InternalReport/LiabilitySummaryReports'
+    return this.http.getv2(url, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
   getReportCSD(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
