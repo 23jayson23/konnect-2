@@ -96,7 +96,9 @@ export class ReportTableComponent implements OnInit {
   report_data: any = []
   report_total: any = []
   dateHeader: any = ''
-  grand_total: any = ''
+  grand_total: any = {}
+  grand_total_display: any = {}
+  report_id: string = ''
   selected_day: any = ''
 
   tot_arr = [
@@ -1002,6 +1004,9 @@ export class ReportTableComponent implements OnInit {
     this.selected_day
   }
 
+  // If report has multiple tabs, add the id in array
+  multipleTabs = ['14', '15']
+  tabType = ''
   changeTab(tab) {
     if (this.tabSelected != tab) {
       this.filteredTable = []
@@ -1013,6 +1018,7 @@ export class ReportTableComponent implements OnInit {
     }
 
     this.tabSelected = tab
+    this.report_id = tab
     if (tab === '1') {
       this.getReportWageringBalanceSummaryOverall()
       this.report_fields = this.wageringBalanceSummaryOverall
@@ -1052,11 +1058,8 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '13') {
       this.getReportEL()
       this.report_fields = this.EL
-    } else if (tab === '14') {
-      this.getPlayerActivityReport()
-      this.report_fields = this.Player_Activity
-    } else if (tab === '15') {
-      this.clickTab(this.currentTab)
+    } else if (this.multipleTabs.indexOf(tab) != -1) {
+      this.clickTab(tab, this.currentTab)
     }
     this.currentSize = this.pageSize
     this.currentIndex = this.pageIndex
@@ -1181,8 +1184,7 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
-
-  getPlayerActivityReport() {
+  getPlayerActivityReport(type) {
     this.setOptions()
     this.store.dispatch(
       new ReportActions.ReportPlayerActivity({
@@ -1191,19 +1193,26 @@ export class ReportTableComponent implements OnInit {
         options: this.options,
         sortColumn: this.sortField,
         sortType: this.sortOrder,
+        type,
       }),
     )
     this.store.pipe(select(Reducers.getPlayerActivityReport)).subscribe(state => {
-      const dataList = state.ReportPlayerActivity
+      const dataList = state.PlayerActivity
       setTimeout(() => {
         if (dataList) {
-          this.report_total = dataList.Totaldata
-          this.pageTotal = dataList.total
-          // this.playerActivityData = dataList.data
-          let tmpData = dataList.data
-          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-          this.playerActivityData = dataList.data.slice(0, dataList.data.length - 1)
-          this.filtered_playerActivityReport = this.playerActivityData
+          this.pageTotal = dataList[this.tabType].total
+          let dataHolder = dataList[this.tabType].data
+          let tmpData = dataHolder
+          if (this.tabType == 'DETAILED') {
+            if (tmpData.length > 0) {
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+              this.grand_total_display = this.grand_total
+              this.playerActivityData = dataHolder.slice(0, dataHolder.length - 1)
+            } else {
+              this.playerActivityData = []
+            }
+          }
+          this.filtered_playerActivityReport[this.tabType] = this.playerActivityData
         }
       }, 250)
     })
@@ -1289,7 +1298,7 @@ export class ReportTableComponent implements OnInit {
       }),
     )
     this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
-      const dataList = state.ReportLiability
+      const dataList = state.ReportLiability['Old']
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1300,7 +1309,6 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
-  liabilityType = ''
   getReportLiabilityNew(type) {
     this.setOptions()
     this.store.dispatch(
@@ -1314,18 +1322,24 @@ export class ReportTableComponent implements OnInit {
       }),
     )
     this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe(state => {
-      const dataList = state[this.liabilityType]
+      const dataList = state.ReportLiability
       setTimeout(() => {
         if (dataList) {
-          this.pageTotal = dataList.total
-          let tmpData = dataList.data
-          if (this.liabilityType == 'DETAILED') {
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-            this.liabilityNewData = dataList.data.slice(0, dataList.data.length - 1)
+          this.pageTotal = dataList[this.tabType].total
+          let dataHolder = dataList[this.tabType].data
+          let tmpData = dataHolder
+          if (this.tabType == 'DETAILED') {
+            if (tmpData.length > 0) {
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+              this.grand_total_display = this.grand_total
+              this.liabilityNewData = dataHolder.slice(0, dataHolder.length - 1)
+            } else {
+              this.liabilityNewData = []
+            }
           } else {
-            this.liabilityNewData = dataList.data
+            this.liabilityNewData = dataHolder
           }
-          this.filtered_liabilityNew[this.liabilityType] = this.liabilityNewData
+          this.filtered_liabilityNew[this.tabType] = this.liabilityNewData
         }
       }, 250)
     })
@@ -1572,12 +1586,10 @@ export class ReportTableComponent implements OnInit {
   JsonTable: any
   loadingJson: boolean = false
   has_gt: boolean = false
-  has_gt_activity: boolean = false
   padding: number = 0
 
   setJson(title, pdf?) {
     this.has_gt = false
-    this.has_gt_activity = false
     this.padding = 0
     if (this.sortField && this.sortOrder) {
       this.sortField = this.sortField.indexOf('Currency')
@@ -2242,38 +2254,52 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
-              // if data retrieved is object, return to 0
-              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
-              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
-              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
-              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
-              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-              v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
-              v.endingBalance = this.misc.transformCurrency(v.endingBalance)
-              v.deposits = this.misc.transformCurrency(v.deposits)
-              v.withdrawals = this.misc.transformCurrency(v.withdrawals)
-              v.cashIn = this.misc.transformCurrency(v.cashIn)
-              v.cashOut = this.misc.transformCurrency(v.cashOut)
-              v.adjustments = this.misc.transformCurrency(v.adjustments)
+            if (this.currentTab === 1) {
+              let tmpData = data.data
+              this.JsonTable = data.data.map(v => {
+                // if data retrieved is object, return to 0
+                v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+                v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+                v.playerCardNumber =
+                  typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+                v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+                v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+                v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
+                v.endingBalance = this.misc.transformCurrency(v.endingBalance)
+                v.deposits = this.misc.transformCurrency(v.deposits)
+                v.withdrawals = this.misc.transformCurrency(v.withdrawals)
+                v.cashIn = this.misc.transformCurrency(v.cashIn)
+                v.cashOut = this.misc.transformCurrency(v.cashOut)
+                v.adjustments = this.misc.transformCurrency(v.adjustments)
 
-              return v
-            })
-            this.has_gt_activity = true
-            this.padding = 6
+                v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
+                v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)
+                v.gt_cin = this.misc.transformCurrency(v.grandTotal_cashIn)
+                v.gt_cout = this.misc.transformCurrency(v.grandTotal_cashOut)
+                v.gt_deposits = this.misc.transformCurrency(v.grandTotal_deposits)
+                v.gt_end_bal = this.misc.transformCurrency(v.grandTotal_endingBalance)
+                v.gt_withdrawals = this.misc.transformCurrency(v.grandTotal_withdrawals)
 
-            this.loadingJson = false
-            this.downloading = false
-
-            this.JsonFields = this.Player_Activity.map(a => {
-              return a.title
-            })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.Player_Activity.map(a => {
-                return element[a.dataIndex]
+                return v
               })
-              this.JsonData += '\n'
-            })
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+              // if has grand total return true
+              this.has_gt = true
+              this.padding = 6
+
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.Player_Activity.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.Player_Activity.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            }
             this.printCSV(title, pdf)
           },
           err => {
@@ -2297,6 +2323,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             if (this.currentTab === 1) {
+              let tmpData = data.data
               this.JsonTable = data.data.map(v => {
                 // if data retrieved is object, return to 0
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
@@ -2316,8 +2343,13 @@ export class ReportTableComponent implements OnInit {
 
                 v.totalCashlessIn = this.misc.transformCurrency(v.totalCashlessIn)
                 v.totalCashlessOut = this.misc.transformCurrency(v.totalCashlessOut)
+
+                v.gt_cin = this.misc.transformCurrency(v.grandTotal_cashlessIn)
+                v.gt_cout = this.misc.transformCurrency(v.grandTotal_cashlessOut)
                 return v
               })
+
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               // if has grand total return true
               this.has_gt = true
               this.padding = 8
@@ -2479,7 +2511,6 @@ export class ReportTableComponent implements OnInit {
     let date_format = 'YYYY-MM-DD'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
-    const cols = this.JsonFields.length - 2
     const comma = ','
     this.doc_gen = moment(this.today).format('YYYY-MM-DD hh:mm A')
 
@@ -2498,35 +2529,28 @@ export class ReportTableComponent implements OnInit {
     csvStr += this.JsonData
     if (this.has_gt) {
       csvStr += comma.repeat(this.padding - 1)
-      csvStr += 'Grand Total,$' + this.grand_total.gt_cin + ',$' + this.grand_total.gt_cout + '\n'
-    }
-    if (this.has_gt_activity) {
-      csvStr += comma.repeat(this.padding - 1)
-      csvStr +=
-        'Grand Total,$' +
-        this.grand_total.gt_beg_bal +
-        ',$' +
-        this.grand_total.gt_deposits +
-        ',$' +
-        this.grand_total.gt_cin +
-        ',$' +
-        this.grand_total.gt_cout +
-        ',$' +
-        this.grand_total.gt_deposits +
-        ',$' +
-        this.grand_total.gt_withdrawals +
-        ',$' +
-        this.grand_total.gt_adjustment +
-        '\n'
+      if (this.tabSelected === '14') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.gt_beg_bal +
+          ',' +
+          this.grand_total.gt_deposits +
+          ',' +
+          this.grand_total.gt_withdrawals +
+          ',' +
+          this.grand_total.gt_cin +
+          ',' +
+          this.grand_total.gt_cout +
+          ',' +
+          this.grand_total.gt_adjustment +
+          ',' +
+          this.grand_total.gt_end_bal +
+          '\n'
+      } else if (this.tabSelected === '15') {
+        csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n'
+      }
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
-
-    // if (this.report_total) {
-    //   csvStr += '\n\n Total : \n'
-    //   this.tot_arr.forEach(t => {
-    //     csvStr += t['name'] + ',' + this.misc.transformCurrency(this.report_total[t['code']]) + '\n'
-    //   })
-    // }
     this.report_data = this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')
@@ -2702,16 +2726,27 @@ export class ReportTableComponent implements OnInit {
   }
 
   currentTab = 1
-  clickTab(id) {
+  clickTab(page, id) {
     this.currentTab = id
-    if (this.currentTab === 1) {
-      this.report_fields = this.liabilityNew
-      this.liabilityType = 'DETAILED'
-    } else if (this.currentTab === 2) {
-      this.report_fields = this.liabilitySummary
-      this.liabilityType = 'SUMMARY'
+
+    if (page === '14') {
+      if (this.currentTab === 1) {
+        this.report_fields = this.Player_Activity
+        this.tabType = 'DETAILED'
+      }
+
+      this.getPlayerActivityReport(this.tabType)
+    } else if (page === '15') {
+      if (this.currentTab === 1) {
+        this.report_fields = this.liabilityNew
+        this.tabType = 'DETAILED'
+      } else if (this.currentTab === 2) {
+        this.report_fields = this.liabilitySummary
+        this.tabType = 'SUMMARY'
+      }
+
+      this.getReportLiabilityNew(this.tabType)
     }
-    this.getReportLiabilityNew(this.liabilityType)
   }
 
   isNumber(data) {

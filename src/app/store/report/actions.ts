@@ -167,9 +167,7 @@ export class ReportPlayerActivity implements Action {
 }
 export class ReportPlayerActivitySuccess implements Action {
   readonly type = REPORT_PLAYER_ACTIVITY_SUCCESSFUL
-  constructor(public data: any) {
-    console.log(data)
-  }
+  constructor(public data: any) {}
 }
 export class ReportPlayerActivityUnSuccess implements Action {
   readonly type = REPORT_PLAYER_ACTIVITY_UNSUCCESSFUL
