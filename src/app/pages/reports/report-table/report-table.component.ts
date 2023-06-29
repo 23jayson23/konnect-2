@@ -708,8 +708,8 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'cashIn',
       class: 'text-center',
       sortFn: (a, b) => a.cashIn.localeCompare(b.cashIn),
-    }
-    ,{
+    },
+    {
       title: 'Cash Out',
       dataIndex: 'cashOut',
       class: 'text-center',
@@ -728,7 +728,6 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) => a.endingBalance - b.endingBalance,
     },
-    
   ]
   WATDetail = [
     {
@@ -1056,7 +1055,7 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '14') {
       this.getPlayerActivityReport()
       this.report_fields = this.Player_Activity
-    }else if (tab === '15') {
+    } else if (tab === '15') {
       this.clickTab(this.currentTab)
     }
     this.currentSize = this.pageSize
@@ -1096,10 +1095,8 @@ export class ReportTableComponent implements OnInit {
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
 
-    if (this.misc.useDefaultReportDate) {
-      start = this.misc.defaultReportStartDate
-      end = this.misc.defaultReportEndDate
-    }
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
 
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
@@ -1184,7 +1181,7 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
-  
+
   getPlayerActivityReport() {
     this.setOptions()
     this.store.dispatch(
@@ -2231,7 +2228,7 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    }else if (this.tabSelected === '14') {
+    } else if (this.tabSelected === '14') {
       this.report
         .getPlayerActivityReport({
           payload: {
@@ -2505,14 +2502,22 @@ export class ReportTableComponent implements OnInit {
     }
     if (this.has_gt_activity) {
       csvStr += comma.repeat(this.padding - 1)
-      csvStr += 'Grand Total,$' 
-      + this.grand_total.gt_beg_bal 
-      + ',$' + this.grand_total.gt_deposits 
-      + ',$' + this.grand_total.gt_cin 
-      + ',$' + this.grand_total.gt_cout 
-      + ',$' + this.grand_total.gt_deposits 
-      + ',$' + this.grand_total.gt_withdrawals
-      + ',$' + this.grand_total.gt_adjustment + '\n'
+      csvStr +=
+        'Grand Total,$' +
+        this.grand_total.gt_beg_bal +
+        ',$' +
+        this.grand_total.gt_deposits +
+        ',$' +
+        this.grand_total.gt_cin +
+        ',$' +
+        this.grand_total.gt_cout +
+        ',$' +
+        this.grand_total.gt_deposits +
+        ',$' +
+        this.grand_total.gt_withdrawals +
+        ',$' +
+        this.grand_total.gt_adjustment +
+        '\n'
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
 
