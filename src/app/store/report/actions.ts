@@ -33,6 +33,10 @@ export const REPORT_PLAYER_ACCOUNT_DETAILED_SUCCESSFUL =
 export const REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL =
   'Get ReportPlayerAccountDetailed Unsuccessful'
 
+export const REPORT_PLAYER_ACTIVITY = 'Get ReportPlayerActivity'
+export const REPORT_PLAYER_ACTIVITY_SUCCESSFUL = 'Get ReportPlayerActivity Successful'
+export const REPORT_PLAYER_ACTIVITY_UNSUCCESSFUL = 'Get ReportPlayerActivity Unsuccessful'
+
 export const REPORT_LIABILITY = 'Get ReportLiability'
 export const REPORT_LIABILITY_SUCCESSFUL = 'Get ReportLiability Successful'
 export const REPORT_LIABILITY_UNSUCCESSFUL = 'Get ReportLiability Unsuccessful'
@@ -152,6 +156,23 @@ export class ReportPlayerAccountDetailedSuccess implements Action {
 }
 export class ReportPlayerAccountDetailedUnSuccess implements Action {
   readonly type = REPORT_PLAYER_ACCOUNT_DETAILED_UNSUCCESSFUL
+  constructor() {}
+}
+
+// Player Activity Report
+
+export class ReportPlayerActivity implements Action {
+  readonly type = REPORT_PLAYER_ACTIVITY
+  constructor(public payload: any) {}
+}
+export class ReportPlayerActivitySuccess implements Action {
+  readonly type = REPORT_PLAYER_ACTIVITY_SUCCESSFUL
+  constructor(public data: any) {
+    console.log(data)
+  }
+}
+export class ReportPlayerActivityUnSuccess implements Action {
+  readonly type = REPORT_PLAYER_ACTIVITY_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -305,6 +326,9 @@ export type Actions =
   | ReportPlayerAccountDetailed
   | ReportPlayerAccountDetailedSuccess
   | ReportPlayerAccountDetailedUnSuccess
+  | ReportPlayerActivity
+  | ReportPlayerActivitySuccess
+  | ReportPlayerActivityUnSuccess
   | ReportLiability
   | ReportLiabilitySuccess
   | ReportLiabilityUnSuccess

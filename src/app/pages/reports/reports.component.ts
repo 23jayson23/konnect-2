@@ -88,15 +88,16 @@ export class ReportsComponent implements OnInit {
       code: 'er',
     },
     {
-      name: 'Dummy Report',
+      name: 'Player Activity Report',
       key: '14',
-      code: 'dr',
+      code: 'player_activity',
     },
     {
       name: 'Liability Report',
       key: '15',
       code: 'liability',
     },
+    
   ]
   keyword: any
   constructor(

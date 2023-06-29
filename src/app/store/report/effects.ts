@@ -30,6 +30,7 @@ export class ReportEffects {
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
   reportUserAccessLogs: [] = []
+  reportPlayerActivity: [] = []
   reportEL: [] = []
   liabilityType = ''
 
@@ -739,6 +740,129 @@ export class ReportEffects {
           this.reportUserAccessLogs = []
           this.reportUserAccessLogs['ReportUserAccessLogs'] = res
           return new act.ReportUserAccessLogsSuccess(this.reportUserAccessLogs)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportPlayerActivity: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_PLAYER_ACTIVITY),
+    map((action: act.ReportPlayerActivity) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getPlayerActivityReport(payload).pipe(
+        map(res => {
+          console.log(res)
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
+            v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.transactionAmount = typeof v.transactionAmount !== 'object' ? v.transactionAmount : 0
+            v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
+            v.endingBalance = typeof v.endingBalance !== 'object' ? v.endingBalance : 0
+            v.gt_cin = v.grandTotal_cashIn
+            v.gt_cout = v.grandTotal_cashOut
+            v.gt_beg_bal = v.grandTotal_beginningBalance
+            v.gt_end_bal = v.grandTotal_endingBalance
+            v.gt_adjustment = v.grandTotal_adjustments
+            v.gt_withdrawals = v.grandTotal_withdrawals
+            v.gt_deposits = v.grandTotal_deposits
+
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+
+            v.grandTotal_beginningBalance = this.currencyPipe.transform(
+              v.grandTotal_beginningBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_endingBalance = this.currencyPipe.transform(
+              v.grandTotal_endingBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_cashIn = this.currencyPipe.transform(
+              v.grandTotal_cashIn,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_cashOut = this.currencyPipe.transform(
+              v.grandTotal_cashOut,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_deposits = this.currencyPipe.transform(
+              v.grandTotal_deposits,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_withdrawals = this.currencyPipe.transform(
+              v.grandTotal_withdrawals,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_adjustments = this.currencyPipe.transform(
+              v.grandTotal_adjustments,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.cashOut = this.currencyPipe.transform(
+              v.cashOut,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.cashIn = this.currencyPipe.transform(
+              v.cashIn,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.withdrawals = this.currencyPipe.transform(
+              v.withdrawals,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.deposits = this.currencyPipe.transform(
+              v.deposits,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.endingBalance = this.currencyPipe.transform(
+              v.endingBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.beginningBalance = this.currencyPipe.transform(
+              v.beginningBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.adjustments = this.currencyPipe.transform(
+              v.adjustments,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportPlayerActivity = []
+          this.reportPlayerActivity['ReportPlayerActivity'] = res
+          return new act.ReportPlayerActivitySuccess(this.reportPlayerActivity)
         }),
       )
     }),

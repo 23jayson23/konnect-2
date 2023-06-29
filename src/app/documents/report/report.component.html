@@ -45,10 +45,33 @@
                 </ng-container>
             </tr>
             <tr *ngIf="has_gt">
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
                 <td class="text-right md-text" [colspan]="padding">Grand Total</td>
                 <td class="text-center">{{gt_cin}}</td>
                 <td class="text-center">{{gt_cout}}</td>
             </tr>
+            <tr *ngIf="has_gt_activity">
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td [colspan]="padding"></td>
+                <td class="text-right md-text">Grand Total</td>
+                <td class="text-center">{{gt_beg_bal}}</td>
+                <td class="text-center">{{gt_deposits}}</td>
+                <td class="text-center">{{gt_withdrawals}}</td>
+                <td class="text-center">{{gt_cin_activity}}</td>
+                <td class="text-center">{{gt_cout_activity}}</td>
+                <td class="text-center">{{gt_adjustment_activity}}</td>
+                <td class="text-center">{{gt_end_bal}}</td>
+            </tr>
+            
         </tbody>
     </table>
     <table *ngIf="report_total" style="width:100%;" class="lg-text">

@@ -57,6 +57,7 @@ export class ReportTableComponent implements OnInit {
 
   filtered_wageringBalanceSummaryOverall: any = []
   filtered_wageringDetailedReport: any = []
+  filtered_playerActivityReport: any = []
   filtered_wageringBalanceSummaryAccount: any = []
   filtered_playerAccountSummary: any = []
   filtered_playerAccountDetailed: any = []
@@ -646,6 +647,89 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.alterationOwner.localeCompare(b.alterationOwner),
     },
   ]
+  Player_Activity = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Source Type',
+      dataIndex: 'sourceType',
+      class: 'text-center',
+      sortFn: (a, b) => a.sourceType.localeCompare(b.sourceType),
+    },
+    {
+      title: 'Beginning Balance',
+      dataIndex: 'beginningBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.beginningBalance - b.beginningBalance,
+    },
+    {
+      title: 'Deposit',
+      dataIndex: 'deposits',
+      class: 'text-center',
+      sortFn: (a, b) => a.deposits.localeCompare(b.deposits),
+    },
+    {
+      title: 'Withdrawals',
+      dataIndex: 'withdrawals',
+      class: 'text-center',
+      sortFn: (a, b) => a.withdrawals.localeCompare(b.withdrawals),
+    },
+    {
+      title: 'Cash In',
+      dataIndex: 'cashIn',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashIn.localeCompare(b.cashIn),
+    }
+    ,{
+      title: 'Cash Out',
+      dataIndex: 'cashOut',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashOut.localeCompare(b.cashOut),
+    },
+    {
+      title: 'Adjustment',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
+      title: 'Ending Balance',
+      dataIndex: 'endingBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.endingBalance - b.endingBalance,
+    },
+    
+  ]
   WATDetail = [
     {
       title: 'Gaming Area',
@@ -865,6 +949,7 @@ export class ReportTableComponent implements OnInit {
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
+  playerActivityData = []
   wageringBalanceSummaryAccountData = []
   playerAccountSummaryData = []
   playerAccountDetailedData = []
@@ -968,7 +1053,10 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '13') {
       this.getReportEL()
       this.report_fields = this.EL
-    } else if (tab === '15') {
+    } else if (tab === '14') {
+      this.getPlayerActivityReport()
+      this.report_fields = this.Player_Activity
+    }else if (tab === '15') {
       this.clickTab(this.currentTab)
     }
     this.currentSize = this.pageSize
@@ -1092,6 +1180,33 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringDetailedReportData = dataList.data
           this.filtered_wageringDetailedReport = this.wageringDetailedReportData
+        }
+      }, 250)
+    })
+  }
+  
+  getPlayerActivityReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportPlayerActivity({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getPlayerActivityReport)).subscribe(state => {
+      const dataList = state.ReportPlayerActivity
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          // this.playerActivityData = dataList.data
+          let tmpData = dataList.data
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.playerActivityData = dataList.data.slice(0, dataList.data.length - 1)
+          this.filtered_playerActivityReport = this.playerActivityData
         }
       }, 250)
     })
@@ -1460,10 +1575,12 @@ export class ReportTableComponent implements OnInit {
   JsonTable: any
   loadingJson: boolean = false
   has_gt: boolean = false
+  has_gt_activity: boolean = false
   padding: number = 0
 
   setJson(title, pdf?) {
     this.has_gt = false
+    this.has_gt_activity = false
     this.padding = 0
     if (this.sortField && this.sortOrder) {
       this.sortField = this.sortField.indexOf('Currency')
@@ -2114,6 +2231,59 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    }else if (this.tabSelected === '14') {
+      this.report
+        .getPlayerActivityReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.beginningBalance = this.misc.transformCurrency(v.beginningBalance)
+              v.endingBalance = this.misc.transformCurrency(v.endingBalance)
+              v.deposits = this.misc.transformCurrency(v.deposits)
+              v.withdrawals = this.misc.transformCurrency(v.withdrawals)
+              v.cashIn = this.misc.transformCurrency(v.cashIn)
+              v.cashOut = this.misc.transformCurrency(v.cashOut)
+              v.adjustments = this.misc.transformCurrency(v.adjustments)
+
+              return v
+            })
+            this.has_gt_activity = true
+            this.padding = 6
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.Player_Activity.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.Player_Activity.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else if (this.tabSelected === '15') {
       this.report
         .getReportLiabilityNew({
@@ -2332,6 +2502,17 @@ export class ReportTableComponent implements OnInit {
     if (this.has_gt) {
       csvStr += comma.repeat(this.padding - 1)
       csvStr += 'Grand Total,$' + this.grand_total.gt_cin + ',$' + this.grand_total.gt_cout + '\n'
+    }
+    if (this.has_gt_activity) {
+      csvStr += comma.repeat(this.padding - 1)
+      csvStr += 'Grand Total,$' 
+      + this.grand_total.gt_beg_bal 
+      + ',$' + this.grand_total.gt_deposits 
+      + ',$' + this.grand_total.gt_cin 
+      + ',$' + this.grand_total.gt_cout 
+      + ',$' + this.grand_total.gt_deposits 
+      + ',$' + this.grand_total.gt_withdrawals
+      + ',$' + this.grand_total.gt_adjustment + '\n'
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
 

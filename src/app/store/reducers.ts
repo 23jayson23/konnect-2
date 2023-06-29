@@ -107,6 +107,7 @@ export const getReportPlayerAccountDetailed = createSelector(
   getReportState,
   fromReport.getReportPlayerAccountDetailed,
 )
+export const getPlayerActivityReport = createSelector(getReportState, fromReport.getPlayerActivityReport)
 export const getReportLiability = createSelector(getReportState, fromReport.getReportLiability)
 export const getReportLiabilityNew = createSelector(
   getReportState,
