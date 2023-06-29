@@ -270,7 +270,11 @@ export class reportService {
     let date = new Date()
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
-    return this.http.getv2(`InternalReport/ActivityReports`, {
+    let url =
+      data.payload.type == 'DETAILED'
+        ? 'InternalReport/ActivityReports'
+        : 'InternalReport/ActivitySummaryReports'
+    return this.http.getv2(url, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',

@@ -529,7 +529,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.totalCashlessOut - b.totalCashlessOut,
     },
   ]
-  liabilitySummary = [
+  reportSummary = [
     {
       title: 'Category',
       dataIndex: 'CATEGORY',
@@ -1107,7 +1107,7 @@ export class ReportTableComponent implements OnInit {
       this.selected_day = start + '-' + end
     }
 
-    if (this.tabSelected === '15' && this.currentTab === 2) {
+    if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
     }
@@ -1211,6 +1211,8 @@ export class ReportTableComponent implements OnInit {
             } else {
               this.playerActivityData = []
             }
+          } else {
+            this.playerActivityData = dataHolder
           }
           this.filtered_playerActivityReport[this.tabType] = this.playerActivityData
         }
@@ -2299,6 +2301,167 @@ export class ReportTableComponent implements OnInit {
                 })
                 this.JsonData += '\n'
               })
+            } else if (this.currentTab === 2) {
+              this.JsonTable = [
+                {
+                  CATEGORY: 'Total Beginning Balance',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(
+                        data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL,
+                      ),
+                  MONTH_TO_DATE_TOTALS: isNaN(
+                    data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
+                  )
+                    ? data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(
+                    data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
+                  )
+                    ? data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+                {
+                  CATEGORY: 'Total Deposits',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalDeposits.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalDeposits.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Cash In',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashIn.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalCashIn.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalCashIn.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashIn.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashIn.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashIn.MONTH_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashIn.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashIn.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashIn.YEAR_TO_DATE_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Cash Out',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalCashlOut.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Withdrawals',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+                // {
+                //   CATEGORY: 'Total Adjustments',
+                //   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
+                //     ? data.data[0].totalAdjustments.CURRENT_DAY_TOTAL
+                //     : this.misc.transformCurrency(
+                //         data.data[0].totalAdjustments.CURRENT_DAY_TOTAL,
+                //       ),
+                //   MONTH_TO_DATE_TOTALS: isNaN(
+                //     data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+                //   )
+                //     ? data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
+                //     : this.misc.transformCurrency(
+                //         data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+                //       ),
+                //   PREVIOUS_YEAR_TOTALS: isNaN(
+                //     data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+                //   )
+                //     ? data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
+                //     : this.misc.transformCurrency(
+                //         data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+                //       ),
+                //   YEAR_TO_DATE_TOTALS: isNaN(
+                //     data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
+                //   )
+                //     ? data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
+                //     : this.misc.transformCurrency(
+                //         data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
+                //       ),
+                // },
+                {
+                  CATEGORY: 'Total Ending Balance',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalendingBalance.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(
+                        data.data[0].totalendingBalance.CURRENT_DAY_TOTAL,
+                      ),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
+              ]
+
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.reportSummary.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.reportSummary.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
             }
             this.printCSV(title, pdf)
           },
@@ -2473,11 +2636,11 @@ export class ReportTableComponent implements OnInit {
               this.loadingJson = false
               this.downloading = false
 
-              this.JsonFields = this.liabilitySummary.map(a => {
+              this.JsonFields = this.reportSummary.map(a => {
                 return a.title
               })
               this.JsonTable.forEach(element => {
-                this.JsonData += this.liabilitySummary.map(a => {
+                this.JsonData += this.reportSummary.map(a => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -2733,6 +2896,9 @@ export class ReportTableComponent implements OnInit {
       if (this.currentTab === 1) {
         this.report_fields = this.Player_Activity
         this.tabType = 'DETAILED'
+      } else if (this.currentTab === 2) {
+        this.report_fields = this.reportSummary
+        this.tabType = 'SUMMARY'
       }
 
       this.getPlayerActivityReport(this.tabType)
@@ -2741,7 +2907,7 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.liabilityNew
         this.tabType = 'DETAILED'
       } else if (this.currentTab === 2) {
-        this.report_fields = this.liabilitySummary
+        this.report_fields = this.reportSummary
         this.tabType = 'SUMMARY'
       }
 

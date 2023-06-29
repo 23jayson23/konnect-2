@@ -757,6 +757,257 @@ export class ReportEffects {
         map(res => {
           this.tabType = payload.payload.type
           if (this.tabType == 'SUMMARY') {
+            res.data = [
+              {
+                CATEGORY: 'Total Beginning Balance',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Deposits',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalDeposits.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalDeposits.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Cash In',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashIn.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalCashIn.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashIn.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashIn.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashIn.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashIn.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashIn.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashIn.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashIn.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashIn.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Cash Out',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalCashlOut.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlOut.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Withdrawals',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalWithdrawals.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalWithdrawals.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalWithdrawals.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalWithdrawals.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalWithdrawals.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              // {
+              //   CATEGORY: 'Total Adjustments',
+              //   CURRENT_DAY_TOTAL: isNaN(res.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
+              //     ? res.data[0].totalAdjustments.CURRENT_DAY_TOTAL
+              //     : this.currencyPipe.transform(
+              //         res.data[0].totalAdjustments.CURRENT_DAY_TOTAL,
+              //         'USD',
+              //         'symbol',
+              //         '1.2-2',
+              //       ),
+              //   MONTH_TO_DATE_TOTALS: isNaN(
+              //     res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+              //   )
+              //     ? res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
+              //     : this.currencyPipe.transform(
+              //         res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+              //         'USD',
+              //         'symbol',
+              //         '1.2-2',
+              //       ),
+              //   PREVIOUS_YEAR_TOTALS: isNaN(
+              //     res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+              //   )
+              //     ? res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
+              //     : this.currencyPipe.transform(
+              //         res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+              //         'USD',
+              //         'symbol',
+              //         '1.2-2',
+              //       ),
+              //   YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS)
+              //     ? res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
+              //     : this.currencyPipe.transform(
+              //         res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
+              //         'USD',
+              //         'symbol',
+              //         '1.2-2',
+              //       ),
+              // },
+              {
+                CATEGORY: 'Total Ending Balance',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalendingBalance.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalendingBalance.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+            ]
           } else {
             res.data = res.data.map(v => {
               // if data retrieved is object, return to 0
