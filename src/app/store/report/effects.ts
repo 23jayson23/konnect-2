@@ -11,7 +11,7 @@ import * as Reducers from 'src/app/store/reducers'
 import * as act from './actions'
 import { reportService } from 'src/app/services/report'
 import * as moment from 'moment'
-import { CurrencyPipe } from '@angular/common'
+import { CurrencyPipe, PercentPipe } from '@angular/common'
 import { MiscFunctions } from 'src/app/misc'
 
 @Injectable()
@@ -30,6 +30,7 @@ export class ReportEffects {
   reportWATSummaryOverall: [] = []
   reportUserAccessLogs: [] = []
   reportEL: [] = []
+  reportWatInRecon: [] = []
 
   multipleReportTabs = {
     ReportLiability: {},
@@ -45,6 +46,7 @@ export class ReportEffects {
     private rxStore: Store<any>,
     private notification: NzNotificationService,
     private currencyPipe: CurrencyPipe,
+    private percentPipe: PercentPipe,
     public misc: MiscFunctions,
   ) {}
 
@@ -1124,6 +1126,56 @@ export class ReportEffects {
           this.reportEL = []
           this.reportEL['ReportEL'] = res
           return new act.ReportELSuccess(this.reportEL)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportWatInRecon: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAT_IN_RECON),
+    map((action: act.ReportWatInRecon) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportWatInRecon(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+            v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
+            v.wat_in_system = typeof v.wat_in_system !== 'object' ? v.wat_in_system : 0
+            v.variance = typeof v.variance !== 'object' ? v.variance : 0
+            v.variancePctg = typeof v.variancePctg !== 'object' ? v.variancePctg : 0
+
+            v.wat_in_device = this.currencyPipe.transform(v.wat_in_device, 'USD', 'symbol', '1.2-2')
+            v.wat_in_system = this.currencyPipe.transform(v.wat_in_system, 'USD', 'symbol', '1.2-2')
+            v.variance = this.currencyPipe.transform(v.variance, 'USD', 'symbol', '1.2-2')
+            v.variancePctg = this.percentPipe.transform(v.variancePctg, '1.2-5')
+            v.total_wat_in_out_device = this.currencyPipe.transform(
+              v.total_wat_in_out_device,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_wat_in_out_system = this.currencyPipe.transform(
+              v.total_wat_in_out_system,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_variance = this.currencyPipe.transform(
+              v.total_variance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_variancePctg = this.percentPipe.transform(v.total_variancePctg, '1.2-5')
+            return v
+          })
+          this.reportWatInRecon = []
+          this.reportWatInRecon['ReportWatInRecon'] = res
+          return new act.ReportWatInReconSuccess(this.reportWatInRecon)
         }),
       )
     }),

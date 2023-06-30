@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { select, Store } from '@ngrx/store'
-import { DatePipe, CurrencyPipe } from '@angular/common'
+import { DatePipe, CurrencyPipe, PercentPipe } from '@angular/common'
 
 @Injectable({
   providedIn: 'root',
@@ -32,7 +32,11 @@ export class MiscFunctions {
     positive: 'Adjustment Positive',
     negative: 'Adjustment Negative',
   }
-  constructor(private store: Store<any>, public currencyPipe: CurrencyPipe) {}
+  constructor(
+    private store: Store<any>,
+    public currencyPipe: CurrencyPipe,
+    public percentPipe: PercentPipe,
+  ) {}
 
   cleanstring(str: string) {
     if (str) {
@@ -166,6 +170,15 @@ export class MiscFunctions {
     value = parseFloat(value)
     value = this.currencyPipe.transform(value, 'USD', 'symbol', '1.2-2')
     if (nosymbol) value = value.replace('$', '')
+    if (value !== undefined && value !== null) {
+      return value.toString().replace(/,/g, '')
+    } else {
+      return ''
+    }
+  }
+  transformPercent(value): string {
+    value = parseFloat(value)
+    value = this.percentPipe.transform(value, '1.2-5')
     if (value !== undefined && value !== null) {
       return value.toString().replace(/,/g, '')
     } else {

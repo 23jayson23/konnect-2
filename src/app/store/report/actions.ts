@@ -73,6 +73,10 @@ export const REPORT_EL = 'Get ReportEL'
 export const REPORT_EL_SUCCESSFUL = 'Get ReportEL Successful'
 export const REPORT_EL_UNSUCCESSFUL = 'Get ReportEL Unsuccessful'
 
+export const REPORT_WAT_IN_RECON = 'Get ReportWatInRecon'
+export const REPORT_WAT_IN_RECON_SUCCESSFUL = 'Get ReportWatInRecon Successful'
+export const REPORT_WAT_IN_RECON_UNSUCCESSFUL = 'Get ReportWatInRecon Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -300,6 +304,20 @@ export class ReportELUnSuccess implements Action {
   constructor() {}
 }
 
+/* WAT In Recon report */
+export class ReportWatInRecon implements Action {
+  readonly type = REPORT_WAT_IN_RECON
+  constructor(public payload: any) {}
+}
+export class ReportWatInReconSuccess implements Action {
+  readonly type = REPORT_WAT_IN_RECON_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportWatInReconUnSuccess implements Action {
+  readonly type = REPORT_WAT_IN_RECON_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -354,4 +372,7 @@ export type Actions =
   | ReportEL
   | ReportELSuccess
   | ReportELUnSuccess
+  | ReportWatInRecon
+  | ReportWatInReconSuccess
+  | ReportWatInReconUnSuccess
   | Reset

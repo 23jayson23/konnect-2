@@ -31,7 +31,13 @@ import { ReportEffects } from './store/report/effects'
 import { reportService } from './services/report'
 
 // locale resistration
-import { CurrencyPipe, DatePipe, registerLocaleData, DecimalPipe } from '@angular/common'
+import {
+  CurrencyPipe,
+  PercentPipe,
+  DatePipe,
+  registerLocaleData,
+  DecimalPipe,
+} from '@angular/common'
 import { default as localeEn } from '@angular/common/locales/en'
 import { NZ_I18N, en_US as localeZorro } from 'ng-zorro-antd'
 
@@ -115,6 +121,7 @@ const googleAPI = (appConfig: ConfigService) => {
     CustomHttpService,
     DatePipe,
     CurrencyPipe,
+    PercentPipe,
     DecimalPipe,
     Permission,
     {

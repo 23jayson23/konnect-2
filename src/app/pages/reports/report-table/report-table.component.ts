@@ -71,6 +71,7 @@ export class ReportTableComponent implements OnInit {
   filtered_WATSummaryOverall: any = []
   filtered_UserAccessLogs: any = []
   filtered_EL: any = []
+  filtered_watInRecon: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -947,6 +948,41 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.alterationOwner.localeCompare(b.alterationOwner),
     },
   ]
+  WATInRecon = [
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'deviceID',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceID.localeCompare(b.deviceID),
+    },
+    {
+      title: 'Total WAT In (Device)',
+      dataIndex: 'wat_in_device',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.wat_in_device - b.wat_in_device,
+    },
+    {
+      title: 'Total WAT In (System)',
+      dataIndex: 'wat_in_system',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.wat_in_system - b.wat_in_system,
+    },
+    {
+      title: 'Variance',
+      dataIndex: 'variance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.variance - b.variance,
+    },
+    {
+      title: 'Variance %',
+      dataIndex: 'variancePctg',
+      class: 'text-center',
+      sortFn: (a, b) => a.variancePctg.localeCompare(b.variancePctg),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
@@ -964,6 +1000,7 @@ export class ReportTableComponent implements OnInit {
   WATSummaryOverallData = []
   UserAccessLogsData = []
   ELData = []
+  watInReconData = []
 
   today = new Date()
   yesterday = new Date()
@@ -1058,6 +1095,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '13') {
       this.getReportEL()
       this.report_fields = this.EL
+    } else if (tab === '16') {
+      this.getReportWatInRecon()
+      this.report_fields = this.WATInRecon
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1503,6 +1543,32 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.ELData = dataList.data
           this.filtered_EL = this.ELData
+        }
+      }, 250)
+    })
+  }
+  getReportWatInRecon() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWatInRecon({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWatInRecon)).subscribe(state => {
+      const dataList = state.ReportWatInRecon
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.watInReconData = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_watInRecon = this.watInReconData
         }
       }, 250)
     })
@@ -2653,6 +2719,70 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '16') {
+      this.report
+        .getReportWatInRecon({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+              v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
+              v.wat_in_system = typeof v.wat_in_system !== 'object' ? v.wat_in_system : 0
+              v.variance = typeof v.variance !== 'object' ? v.variance : 0
+              v.variancePctg = typeof v.variancePctg !== 'object' ? v.variancePctg : 0
+              v.total_wat_in_out_device =
+                typeof v.total_wat_in_out_device !== 'object' ? v.total_wat_in_out_device : 0
+              v.total_wat_in_out_system =
+                typeof v.total_wat_in_out_system !== 'object' ? v.total_wat_in_out_system : 0
+              v.total_variance = typeof v.total_variance !== 'object' ? v.total_variance : 0
+              v.total_variancePctg =
+                typeof v.total_variancePctg !== 'object' ? v.total_variancePctg : 0
+
+              v.wat_in_device = this.misc.transformCurrency(v.wat_in_device)
+              v.wat_in_system = this.misc.transformCurrency(v.wat_in_system)
+              v.variance = this.misc.transformCurrency(v.variance)
+              v.variancePctg = this.misc.transformPercent(v.variancePctg)
+              v.total_wat_in_out_device = this.misc.transformCurrency(v.total_wat_in_out_device)
+              v.total_wat_in_out_system = this.misc.transformCurrency(v.total_wat_in_out_system)
+              v.total_variance = this.misc.transformCurrency(v.total_variance)
+              v.total_variancePctg = this.misc.transformPercent(v.total_variancePctg)
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 1
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.WATInRecon.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.WATInRecon.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -2663,6 +2793,9 @@ export class ReportTableComponent implements OnInit {
   JsonToCSV(title, pdf?) {
     if (this.tabSelected === '15') {
       title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
+    } else if (this.tabSelected === '14') {
+      title =
+        this.currentTab === 1 ? 'Player Activity Detailed Report' : 'Player Activity Summary Report'
     }
     this.downloading = true
     this.setOptions()
@@ -2711,6 +2844,17 @@ export class ReportTableComponent implements OnInit {
           '\n'
       } else if (this.tabSelected === '15') {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n'
+      } else if (this.tabSelected === '16') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.total_wat_in_out_device +
+          ',' +
+          this.grand_total.total_wat_in_out_system +
+          ',' +
+          this.grand_total.total_variance +
+          ',' +
+          this.grand_total.total_variancePctg +
+          '\n'
       }
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)

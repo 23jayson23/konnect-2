@@ -97,7 +97,11 @@ export class ReportsComponent implements OnInit {
       key: '15',
       code: 'liability',
     },
-    
+    {
+      name: 'WAT-In Recon Report',
+      key: '16',
+      code: 'wat_in_recon',
+    },
   ]
   keyword: any
   constructor(

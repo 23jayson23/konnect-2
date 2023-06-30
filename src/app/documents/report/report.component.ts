@@ -19,13 +19,7 @@ export class ReportComponent implements OnInit {
   @Input('aging_overview') aging_overview: any[]
   @Input('agingSub') agingSub: any[]
   @Input('has_gt') has_gt: boolean = false
-  @Input('gt_cin') gt_cin: any = ''
-  @Input('gt_cout') gt_cout: any = ''
-  @Input('gt_beg_bal') gt_beg_bal: any = ''
-  @Input('gt_end_bal') gt_end_bal: any = ''
-  @Input('gt_adjustment') gt_adjustment: any = ''
-  @Input('gt_withdrawals') gt_withdrawals: any = ''
-  @Input('gt_deposits') gt_deposits: any = ''
+  @Input('gt_data') gt_data: any = ''
   @Input('version_number') version_number: any = ''
   @Input('doc_gen') doc_gen: any = ''
   @Input('selected_day') selected_day: any = ''
