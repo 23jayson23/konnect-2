@@ -72,6 +72,7 @@ export class ReportTableComponent implements OnInit {
   filtered_UserAccessLogs: any = []
   filtered_EL: any = []
   filtered_watInRecon: any = []
+  filtered_watOutRecon: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -948,7 +949,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.alterationOwner.localeCompare(b.alterationOwner),
     },
   ]
-  WATInRecon = [
+  WATInOutRecon = [
     {
       title: 'Gaming Device ID',
       dataIndex: 'deviceID',
@@ -1001,6 +1002,7 @@ export class ReportTableComponent implements OnInit {
   UserAccessLogsData = []
   ELData = []
   watInReconData = []
+  watOutReconData = []
 
   today = new Date()
   yesterday = new Date()
@@ -1097,7 +1099,10 @@ export class ReportTableComponent implements OnInit {
       this.report_fields = this.EL
     } else if (tab === '16') {
       this.getReportWatInRecon()
-      this.report_fields = this.WATInRecon
+      this.report_fields = this.WATInOutRecon
+    } else if (tab === '17') {
+      this.getReportWatOutRecon()
+      this.report_fields = this.WATInOutRecon
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1569,6 +1574,32 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.watInReconData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_watInRecon = this.watInReconData
+        }
+      }, 250)
+    })
+  }
+  getReportWatOutRecon() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportWatOutRecon({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportWatOutRecon)).subscribe(state => {
+      const dataList = state.ReportWatOutRecon
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.watOutReconData = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_watOutRecon = this.watOutReconData
         }
       }, 250)
     })
@@ -2767,11 +2798,75 @@ export class ReportTableComponent implements OnInit {
             this.loadingJson = false
             this.downloading = false
 
-            this.JsonFields = this.WATInRecon.map(a => {
+            this.JsonFields = this.WATInOutRecon.map(a => {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.WATInRecon.map(a => {
+              this.JsonData += this.WATInOutRecon.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '17') {
+      this.report
+        .getReportWatOutRecon({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+              v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
+              v.wat_in_system = typeof v.wat_in_system !== 'object' ? v.wat_in_system : 0
+              v.variance = typeof v.variance !== 'object' ? v.variance : 0
+              v.variancePctg = typeof v.variancePctg !== 'object' ? v.variancePctg : 0
+              v.total_wat_in_out_device =
+                typeof v.total_wat_in_out_device !== 'object' ? v.total_wat_in_out_device : 0
+              v.total_wat_in_out_system =
+                typeof v.total_wat_in_out_system !== 'object' ? v.total_wat_in_out_system : 0
+              v.total_variance = typeof v.total_variance !== 'object' ? v.total_variance : 0
+              v.total_variancePctg =
+                typeof v.total_variancePctg !== 'object' ? v.total_variancePctg : 0
+
+              v.wat_in_device = this.misc.transformCurrency(v.wat_in_device)
+              v.wat_in_system = this.misc.transformCurrency(v.wat_in_system)
+              v.variance = this.misc.transformCurrency(v.variance)
+              v.variancePctg = this.misc.transformPercent(v.variancePctg)
+              v.total_wat_in_out_device = this.misc.transformCurrency(v.total_wat_in_out_device)
+              v.total_wat_in_out_system = this.misc.transformCurrency(v.total_wat_in_out_system)
+              v.total_variance = this.misc.transformCurrency(v.total_variance)
+              v.total_variancePctg = this.misc.transformPercent(v.total_variancePctg)
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 1
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.WATInOutRecon.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.WATInOutRecon.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
@@ -2844,7 +2939,7 @@ export class ReportTableComponent implements OnInit {
           '\n'
       } else if (this.tabSelected === '15') {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n'
-      } else if (this.tabSelected === '16') {
+      } else if (this.tabSelected === '16' || this.tabSelected === '17') {
         csvStr +=
           'Grand Total,' +
           this.grand_total.total_wat_in_out_device +

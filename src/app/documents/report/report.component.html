@@ -59,7 +59,7 @@
                 <td class="text-center">{{gt_data.gt_cin}}</td>
                 <td class="text-center">{{gt_data.gt_cout}}</td>
             </tr>
-            <tr *ngIf="has_gt && report_id === '16'">
+            <tr *ngIf="has_gt && (report_id === '16' || report_id === '17')">
                 <td class="text-right md-text">Grand Total</td>
                 <td class="text-center">{{gt_data.total_wat_in_out_device}}</td>
                 <td class="text-center">{{gt_data.total_wat_in_out_system}}</td>

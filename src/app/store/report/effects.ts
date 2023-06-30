@@ -31,6 +31,7 @@ export class ReportEffects {
   reportUserAccessLogs: [] = []
   reportEL: [] = []
   reportWatInRecon: [] = []
+  reportWatOutRecon: [] = []
 
   multipleReportTabs = {
     ReportLiability: {},
@@ -1176,6 +1177,56 @@ export class ReportEffects {
           this.reportWatInRecon = []
           this.reportWatInRecon['ReportWatInRecon'] = res
           return new act.ReportWatInReconSuccess(this.reportWatInRecon)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportWatOutRecon: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_WAT_OUT_RECON),
+    map((action: act.ReportWatOutRecon) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportWatOutRecon(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+            v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
+            v.wat_in_system = typeof v.wat_in_system !== 'object' ? v.wat_in_system : 0
+            v.variance = typeof v.variance !== 'object' ? v.variance : 0
+            v.variancePctg = typeof v.variancePctg !== 'object' ? v.variancePctg : 0
+
+            v.wat_in_device = this.currencyPipe.transform(v.wat_in_device, 'USD', 'symbol', '1.2-2')
+            v.wat_in_system = this.currencyPipe.transform(v.wat_in_system, 'USD', 'symbol', '1.2-2')
+            v.variance = this.currencyPipe.transform(v.variance, 'USD', 'symbol', '1.2-2')
+            v.variancePctg = this.percentPipe.transform(v.variancePctg, '1.2-5')
+            v.total_wat_in_out_device = this.currencyPipe.transform(
+              v.total_wat_in_out_device,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_wat_in_out_system = this.currencyPipe.transform(
+              v.total_wat_in_out_system,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_variance = this.currencyPipe.transform(
+              v.total_variance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.total_variancePctg = this.percentPipe.transform(v.total_variancePctg, '1.2-5')
+            return v
+          })
+          this.reportWatOutRecon = []
+          this.reportWatOutRecon['ReportWatOutRecon'] = res
+          return new act.ReportWatOutReconSuccess(this.reportWatOutRecon)
         }),
       )
     }),

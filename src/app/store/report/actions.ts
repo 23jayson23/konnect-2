@@ -77,6 +77,10 @@ export const REPORT_WAT_IN_RECON = 'Get ReportWatInRecon'
 export const REPORT_WAT_IN_RECON_SUCCESSFUL = 'Get ReportWatInRecon Successful'
 export const REPORT_WAT_IN_RECON_UNSUCCESSFUL = 'Get ReportWatInRecon Unsuccessful'
 
+export const REPORT_WAT_OUT_RECON = 'Get ReportWatOutRecon'
+export const REPORT_WAT_OUT_RECON_SUCCESSFUL = 'Get ReportWatOutRecon Successful'
+export const REPORT_WAT_OUT_RECON_UNSUCCESSFUL = 'Get ReportWatOutRecon Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -318,6 +322,20 @@ export class ReportWatInReconUnSuccess implements Action {
   constructor() {}
 }
 
+/* WAT Out Recon report */
+export class ReportWatOutRecon implements Action {
+  readonly type = REPORT_WAT_OUT_RECON
+  constructor(public payload: any) {}
+}
+export class ReportWatOutReconSuccess implements Action {
+  readonly type = REPORT_WAT_OUT_RECON_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportWatOutReconUnSuccess implements Action {
+  readonly type = REPORT_WAT_OUT_RECON_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -375,4 +393,7 @@ export type Actions =
   | ReportWatInRecon
   | ReportWatInReconSuccess
   | ReportWatInReconUnSuccess
+  | ReportWatOutRecon
+  | ReportWatOutReconSuccess
+  | ReportWatOutReconUnSuccess
   | Reset
