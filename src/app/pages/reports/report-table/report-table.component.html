@@ -1937,7 +1937,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of WATInOutRecon" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of WATInOutRecon" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
