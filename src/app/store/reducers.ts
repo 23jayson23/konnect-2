@@ -131,6 +131,10 @@ export const getReportUserAccessLogs = createSelector(
   getReportState,
   fromReport.getReportUserAccessLogs,
 )
+export const getSystemErrorsandExceptions = createSelector(
+  getReportState,
+  fromReport.getReportSystemErrorsandExceptions,
+)
 export const getReportEL = createSelector(getReportState, fromReport.getReportEL)
 export const getReportWatInRecon = createSelector(getReportState, fromReport.getReportWatInRecon)
 export const getReportWatOutRecon = createSelector(getReportState, fromReport.getReportWatOutRecon)

@@ -112,6 +112,11 @@ export class ReportsComponent implements OnInit {
       key: '18',
       code: 'failed_transactions',
     },
+    {
+      name: 'System Errors and Exception',
+      key: '19',
+      code: 'system_errors',
+    },
   ]
   keyword: any
   constructor(

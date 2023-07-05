@@ -85,6 +85,12 @@ export const REPORT_FAILED_TRANSACTIONS = 'Get ReportFailedTransactions'
 export const REPORT_FAILED_TRANSACTIONS_SUCCESSFUL = 'Get ReportFailedTransactions Successful'
 export const REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL = 'Get ReportFailedTransactions Unsuccessful'
 
+export const REPORT_SYSTEM_ERRORS_EXCEPTIONS = 'Get ReportSystemErrorsandExceptions'
+export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
+  'Get ReportSystemErrorsandExceptions Successful'
+export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL =
+  'Get ReportSystemErrorsandExceptions Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -297,6 +303,22 @@ export class ReportUserAccessLogsUnSuccess implements Action {
   readonly type = REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL
   constructor() {}
 }
+// System Errors and Exceptions
+
+export class ReportSystemErrorsandExceptions implements Action {
+  readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS
+  constructor(public payload: any) {}
+}
+export class ReportSystemErrorsandExceptionsSuccess implements Action {
+  readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL
+  constructor(public data: any) {
+    console.log(data)
+  }
+}
+export class ReportSystemErrorsandExceptionsUnSuccess implements Action {
+  readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL
+  constructor() {}
+}
 
 /* EL report */
 export class ReportEL implements Action {
@@ -381,6 +403,9 @@ export type Actions =
   | ReportPlayerActivity
   | ReportPlayerActivitySuccess
   | ReportPlayerActivityUnSuccess
+  | ReportSystemErrorsandExceptions
+  | ReportSystemErrorsandExceptionsUnSuccess
+  | ReportSystemErrorsandExceptionsSuccess
   | ReportLiability
   | ReportLiabilitySuccess
   | ReportLiabilityUnSuccess
