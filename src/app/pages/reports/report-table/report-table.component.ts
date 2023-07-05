@@ -73,6 +73,7 @@ export class ReportTableComponent implements OnInit {
   filtered_EL: any = []
   filtered_watInRecon: any = []
   filtered_watOutRecon: any = []
+  filtered_failedTransactions: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -984,6 +985,81 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.variancePctg.localeCompare(b.variancePctg),
     },
   ]
+  failedTransactions = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'Player First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Player Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'deviceId',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceId.localeCompare(b.deviceId),
+    },
+    {
+      title: 'Date & Time',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) =>
+        new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
+    },
+    {
+      title: 'Failed Transaction Amount',
+      dataIndex: 'failedTransAmount',
+      class: 'text-center',
+      sortFn: (a, b) => a.failedTransAmount.localeCompare(b.failedTransAmount),
+    },
+    {
+      title: 'Failed Transaction/Description',
+      dataIndex: 'failedTransDesc',
+      class: 'text-center',
+      sortFn: (a, b) => a.failedTransDesc.localeCompare(b.failedTransDesc),
+    },
+    {
+      title: 'Reason',
+      dataIndex: 'failedTransReason',
+      class: 'text-center',
+      sortFn: (a, b) => a.failedTransReason.localeCompare(b.failedTransReason),
+    },
+    {
+      title: 'Attempts',
+      dataIndex: 'attemptCount',
+      class: 'text-center',
+      sortFn: (a, b) => a.attemptCount.localeCompare(b.attemptCount),
+    },
+    {
+      title: 'SMIB ID',
+      dataIndex: 'SMIB_ID',
+      class: 'text-center',
+      sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   wageringDetailedReportData = []
@@ -1003,6 +1079,7 @@ export class ReportTableComponent implements OnInit {
   ELData = []
   watInReconData = []
   watOutReconData = []
+  failedTransactionsData = []
 
   today = new Date()
   yesterday = new Date()
@@ -1103,6 +1180,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '17') {
       this.getReportWatOutRecon()
       this.report_fields = this.WATInOutRecon
+    } else if (tab === '18') {
+      this.getFailedTransactions()
+      this.report_fields = this.failedTransactions
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1600,6 +1680,34 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.watOutReconData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_watOutRecon = this.watOutReconData
+        }
+      }, 250)
+    })
+  }
+  getFailedTransactions() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportFailedTransactions({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getFailedTransactions)).subscribe(state => {
+      const dataList = state.ReportFailedTransactions
+      setTimeout(() => {
+        if (dataList) {
+          console.log(dataList.data)
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          // this.grand_total_display = this.grand_total
+          // this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
+          this.failedTransactionsData = dataHolder
+          this.filtered_failedTransactions = this.failedTransactionsData
         }
       }, 250)
     })

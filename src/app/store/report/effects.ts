@@ -32,6 +32,7 @@ export class ReportEffects {
   reportEL: [] = []
   reportWatInRecon: [] = []
   reportWatOutRecon: [] = []
+  reportFailedTransactions: [] = []
 
   multipleReportTabs = {
     ReportLiability: {},
@@ -1227,6 +1228,47 @@ export class ReportEffects {
           this.reportWatOutRecon = []
           this.reportWatOutRecon['ReportWatOutRecon'] = res
           return new act.ReportWatOutReconSuccess(this.reportWatOutRecon)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportFailedTransactions: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_FAILED_TRANSACTIONS),
+    map((action: act.ReportFailedTransactions) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportFailedTransactions(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+            v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.failedTransReason = typeof v.failedTransReason !== 'object' ? v.failedTransReason : ''
+            v.failedTransDesc = typeof v.failedTransDesc !== 'object' ? v.failedTransDesc : ''
+            v.attemptCount = typeof v.attemptCount !== 'object' ? v.attemptCount : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+            v.SMIB_ID = typeof v.SMIB_ID !== 'object' ? v.SMIB_ID : ''
+            v.failedTransAmount = typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
+            v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+
+            v.failedTransAmount = this.currencyPipe.transform(
+              v.failedTransAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportFailedTransactions = []
+          this.reportFailedTransactions['ReportFailedTransactions'] = res
+          return new act.ReportFailedTransactionsSuccess(this.reportFailedTransactions)
         }),
       )
     }),

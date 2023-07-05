@@ -81,6 +81,10 @@ export const REPORT_WAT_OUT_RECON = 'Get ReportWatOutRecon'
 export const REPORT_WAT_OUT_RECON_SUCCESSFUL = 'Get ReportWatOutRecon Successful'
 export const REPORT_WAT_OUT_RECON_UNSUCCESSFUL = 'Get ReportWatOutRecon Unsuccessful'
 
+export const REPORT_FAILED_TRANSACTIONS = 'Get ReportFailedTransactions'
+export const REPORT_FAILED_TRANSACTIONS_SUCCESSFUL = 'Get ReportFailedTransactions Successful'
+export const REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL = 'Get ReportFailedTransactions Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -336,6 +340,20 @@ export class ReportWatOutReconUnSuccess implements Action {
   constructor() {}
 }
 
+/* Failed Transactions Report */
+export class ReportFailedTransactions implements Action {
+  readonly type = REPORT_FAILED_TRANSACTIONS
+  constructor(public payload: any) {}
+}
+export class ReportFailedTransactionsSuccess implements Action {
+  readonly type = REPORT_FAILED_TRANSACTIONS_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportFailedTransactionsUnSuccess implements Action {
+  readonly type = REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -396,4 +414,7 @@ export type Actions =
   | ReportWatOutRecon
   | ReportWatOutReconSuccess
   | ReportWatOutReconUnSuccess
+  | ReportFailedTransactions
+  | ReportFailedTransactionsSuccess
+  | ReportFailedTransactionsUnSuccess
   | Reset

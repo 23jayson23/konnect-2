@@ -107,6 +107,11 @@ export class ReportsComponent implements OnInit {
       key: '17',
       code: 'wat_out_recon',
     },
+    {
+      name: 'Failed Transactions Report',
+      key: '18',
+      code: 'failed_transactions',
+    },
   ]
   keyword: any
   constructor(
