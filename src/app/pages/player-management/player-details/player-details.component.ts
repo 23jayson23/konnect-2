@@ -1228,7 +1228,7 @@ export class PlayerDetailsComponent implements OnInit {
       enddate: '',
       limit: 10,
     }
-    console.log(this.date)
+
     if (Array.isArray(this.date) && this.date.length) {
       let date_format = 'YYYY-MM-DD'
       const start = moment(this.date[0]).format(date_format)
@@ -1278,7 +1278,6 @@ export class PlayerDetailsComponent implements OnInit {
       if (state.limitActList) {
         this.limitActList = state.limitActList
         this.filteredlimitActList = this.limitActList
-        console.log(this.filteredlimitActList)
       }
     })
   }
@@ -1675,7 +1674,6 @@ export class PlayerDetailsComponent implements OnInit {
             enddate: '',
           }
 
-    console.log(params)
     return this.playerService.getPlayerNotes(params, type).subscribe(
       async (data: any) => {
         this.notes = data.data

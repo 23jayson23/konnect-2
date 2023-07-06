@@ -96,7 +96,6 @@ export class settingsService {
     return this.http.get(`general/AdminSettings`)
   }
   updatetCutOff(params): Observable<any> {
-    console.log(params)
     return this.http.put(`general/AdminSettings`, params)
   }
   getUnderwritingVersions(): Observable<any> {

@@ -34,6 +34,7 @@ export class ReportEffects {
   reportSystemErrorsandExceptions: [] = []
   reportWatOutRecon: [] = []
   reportFailedTransactions: [] = []
+  reportAuditTrail: [] = []
 
   multipleReportTabs = {
     ReportLiability: {},
@@ -1313,6 +1314,81 @@ export class ReportEffects {
           return new act.ReportSystemErrorsandExceptionsSuccess(
             this.reportSystemErrorsandExceptions,
           )
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportAuditTrail: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_ATR),
+    map((action: act.ReportAuditTrail) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportAuditTrail(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+            v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+            v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
+            v.sourceType = typeof v.sourceType !== 'object' ? v.sourceType : ''
+            v.adjustmentDateTime =
+              typeof v.adjustmentDateTime !== 'object' ? v.adjustmentDateTime : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+            v.failedTransAmount = typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
+            v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+            // v.total_prevTotal_Amount = res.prevTotal_Amount
+            // v.total_adjustedTotal_Amount = res.adjustedTotal_Amount
+            // v.total_adjustedTotal_Amount = res.finalTotal_Amount
+            v.finalTransactionValue = this.currencyPipe.transform(
+              v.finalTransactionValue,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.adjustedTransactionValue = this.currencyPipe.transform(
+              v.adjustedTransactionValue,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.prevTransactionValue = this.currencyPipe.transform(
+              v.prevTransactionValue,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.prevTotal_Amount = this.currencyPipe.transform(
+              v.prevTotal_Amount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.adjustedTotal_Amount = this.currencyPipe.transform(
+              v.adjustedTotal_Amount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.finalTotal_Amount = this.currencyPipe.transform(
+              v.finalTotal_Amount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportAuditTrail = []
+          this.reportAuditTrail['ReportAuditTrail'] = res
+          return new act.ReportAuditTrailSuccess(this.reportAuditTrail)
         }),
       )
     }),

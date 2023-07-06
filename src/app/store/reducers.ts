@@ -112,6 +112,7 @@ export const getPlayerActivityReport = createSelector(
   fromReport.getPlayerActivityReport,
 )
 export const getReportLiability = createSelector(getReportState, fromReport.getReportLiability)
+export const getReportAuditTrail = createSelector(getReportState, fromReport.getReportAuditTrail)
 export const getReportLiabilityNew = createSelector(
   getReportState,
   fromReport.getReportLiabilityNew,

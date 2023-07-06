@@ -117,6 +117,11 @@ export class ReportsComponent implements OnInit {
       key: '19',
       code: 'system_errors',
     },
+    {
+      name: 'Audit Trail Report',
+      key: '20',
+      code: 'ATR',
+    },
   ]
   keyword: any
   constructor(

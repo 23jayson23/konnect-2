@@ -1,3 +1,4 @@
+import { AuditOutline } from '@ant-design/icons-angular/icons'
 import { Action } from '@ngrx/store'
 
 export const CMS_DETAILS = 'Get CMS Details'
@@ -84,6 +85,10 @@ export const REPORT_WAT_OUT_RECON_UNSUCCESSFUL = 'Get ReportWatOutRecon Unsucces
 export const REPORT_FAILED_TRANSACTIONS = 'Get ReportFailedTransactions'
 export const REPORT_FAILED_TRANSACTIONS_SUCCESSFUL = 'Get ReportFailedTransactions Successful'
 export const REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL = 'Get ReportFailedTransactions Unsuccessful'
+
+export const REPORT_ATR = 'Get AuditTrailReport'
+export const REPORT_ATR_SUCCESSFUL = 'Get AuditTrailReport Successful'
+export const REPORT_ATR_UNSUCCESSFUL = 'Get AuditTrailReport Unsuccessful'
 
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS = 'Get ReportSystemErrorsandExceptions'
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
@@ -311,9 +316,7 @@ export class ReportSystemErrorsandExceptions implements Action {
 }
 export class ReportSystemErrorsandExceptionsSuccess implements Action {
   readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL
-  constructor(public data: any) {
-    console.log(data)
-  }
+  constructor(public data: any) {}
 }
 export class ReportSystemErrorsandExceptionsUnSuccess implements Action {
   readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL
@@ -333,7 +336,21 @@ export class ReportELUnSuccess implements Action {
   readonly type = REPORT_EL_UNSUCCESSFUL
   constructor() {}
 }
-
+// Audit Trail Report
+export class ReportAuditTrail implements Action {
+  readonly type = REPORT_ATR
+  constructor(public payload: any) {}
+}
+export class ReportAuditTrailSuccess implements Action {
+  readonly type = REPORT_ATR_SUCCESSFUL
+  constructor(public data: any) {
+    console.log(data)
+  }
+}
+export class ReportAuditTrailUnSuccess implements Action {
+  readonly type = REPORT_ATR_UNSUCCESSFUL
+  constructor() {}
+}
 /* WAT In Recon report */
 export class ReportWatInRecon implements Action {
   readonly type = REPORT_WAT_IN_RECON
@@ -401,6 +418,9 @@ export type Actions =
   | ReportPlayerAccountDetailedSuccess
   | ReportPlayerAccountDetailedUnSuccess
   | ReportPlayerActivity
+  | ReportAuditTrail
+  | ReportAuditTrailSuccess
+  | ReportAuditTrailUnSuccess
   | ReportPlayerActivitySuccess
   | ReportPlayerActivityUnSuccess
   | ReportSystemErrorsandExceptions

@@ -75,6 +75,7 @@ export class ReportTableComponent implements OnInit {
   filtered_watOutRecon: any = []
   filtered_failedTransactions: any = []
   filtered_SystemErrors: any = []
+  filtered_Audit_Trail_Report: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -315,6 +316,94 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+  ]
+
+  AuditTrailReport = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionType - b.transactionType,
+    },
+    {
+      title: 'Adjustment Date',
+      dataIndex: 'adjustmentDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustmentDateTime.localeCompare(b.adjustmentDateTime),
+    },
+    {
+      title: 'Transaction Date and Time ',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Cashier ID',
+      dataIndex: 'cashierId',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierId - b.cashierId,
+    },
+    {
+      title: 'Source',
+      dataIndex: 'sourceType',
+      sortFn: (a, b) => a.sourceType - b.sourceType,
+      class: 'text-center',
+    },
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'deviceId',
+      className: 'amount',
+      sortFn: (a, b) => a.deviceId - b.deviceId,
+      class: 'text-center',
+    },
+    {
+      title: 'Previous Transaction Value',
+      dataIndex: 'prevTransactionValue',
+      class: 'text-center',
+      sortFn: (a, b) => a.prevTransactionValue.localeCompare(b.prevTransactionValue),
+    },
+    {
+      title: 'Adjustment Transaction Value',
+      dataIndex: 'adjustedTransactionValue',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustedTransactionValue.localeCompare(b.adjustedTransactionValue),
+    },
+    {
+      title: 'Final Transaction Value',
+      dataIndex: 'finalTransactionValue',
+      class: 'text-center',
+      sortFn: (a, b) => a.finalTransactionValue.localeCompare(b.finalTransactionValue),
     },
   ]
   playerAccountSummary = [
@@ -1158,6 +1247,7 @@ export class ReportTableComponent implements OnInit {
   watOutReconData = []
   failedTransactionsData = []
   System_Errors_and_Exceptions = []
+  Audit_Trail_Report = []
 
   today = new Date()
   yesterday = new Date()
@@ -1264,6 +1354,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '19') {
       this.getSystemErrorsandExceptions()
       this.report_fields = this.System_Errors_Exceptions
+    } else if (tab === '20') {
+      this.getAuditTrailReport()
+      this.report_fields = this.AuditTrailReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1806,7 +1899,6 @@ export class ReportTableComponent implements OnInit {
       const dataList = state.ReportSystemErrorsandExceptions
       setTimeout(() => {
         if (dataList) {
-          console.log(dataList.data)
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
@@ -1815,6 +1907,32 @@ export class ReportTableComponent implements OnInit {
           // this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
           this.System_Errors_and_Exceptions = dataHolder
           this.filtered_SystemErrors = this.System_Errors_and_Exceptions
+        }
+      }, 250)
+    })
+  }
+  getAuditTrailReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportAuditTrail({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportAuditTrail)).subscribe(state => {
+      const dataList = state.ReportAuditTrail
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.Audit_Trail_Report = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_Audit_Trail_Report = this.Audit_Trail_Report
         }
       }, 250)
     })
@@ -3216,6 +3334,68 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '20') {
+      this.report
+        .getReportAuditTrail({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+              v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
+              v.sourceType = typeof v.sourceType !== 'object' ? v.sourceType : ''
+              v.adjustmentDateTime =
+                typeof v.adjustmentDateTime !== 'object' ? v.adjustmentDateTime : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.failedTransAmount =
+                typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
+              v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+              v.total_prevTotal_Amount = data.prevTotal_Amount
+              v.total_adjustedTotal_Amount = data.adjustedTotal_Amount
+              v.total_adjustedTotal_Amount = data.finalTotal_Amount
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 11
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.AuditTrailReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.AuditTrailReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -3297,6 +3477,14 @@ export class ReportTableComponent implements OnInit {
           'Failed Transaction Count,' +
           this.grand_total.total +
           '\n'
+      } else if (this.tabSelected === '20') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.prevTotal_Amount +
+          ',' +
+          this.grand_total.adjustedTotal_Amount +
+          ',' +
+          this.grand_total.finalTotal_Amount
       }
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
