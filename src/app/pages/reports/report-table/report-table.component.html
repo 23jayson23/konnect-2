@@ -1937,7 +1937,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of WATInOutRecon" [nzColumnKey]="column.dataIndex"
+                <th *ngFor="let column of WATInOutRecon" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
                   [class]="column.class">{{ column.title }}</th>
               </tr>
             </thead>
@@ -2060,19 +2060,22 @@
                 <td>{{ data.lastName }}</td>
                 <td>{{ data.deviceId }}</td>
                 <td>{{ data.transactionDateTime }}</td>
-                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.failedTransAmount }}</td>
+                <td [class.text-danger]="false" [class.text-success]="false">{{ data.failedTransAmount }}</td>
                 <td>{{ data.failedTransDesc }}</td>
                 <td>{{ data.failedTransReason }}</td>
                 <td>{{ data.attemptCount }}</td>
                 <td>{{ data.SMIB_ID }}</td>
               </tr>
-              <!-- <tr *ngIf="sortTable.data.length > 0">
-                <td><b>Grand Total</b></td>
-                <td>{{grand_total_display.total_wat_in_out_device}}</td>
-                <td>{{grand_total_display.total_wat_in_out_system}}</td>
-                <td>{{grand_total_display.total_variance}}</td>
-                <td>{{grand_total_display.total_variancePctg}}</td>
-              </tr> -->
+              <tr *ngIf="sortTable.data.length > 0">
+                <td colspan="7"><b>Grand Total</b></td>
+                <td [class.text-danger]="false" [class.text-success]="false">{{ grand_total_display.grandTotal_Amount }}</td>
+                <td colspan="4"><b></b></td>
+              </tr>
+              <tr *ngIf="sortTable.data.length > 0">
+                <td colspan="7"><b>Failed Transaction Count</b></td>
+                <td [class.text-danger]="false" [class.text-success]="false">{{ grand_total_display.total }}</td>
+                <td colspan="4"><b></b></td>
+              </tr>
             </tbody>
           </nz-table>
         </div>

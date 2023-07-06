@@ -1257,9 +1257,15 @@ export class ReportEffects {
             v.SMIB_ID = typeof v.SMIB_ID !== 'object' ? v.SMIB_ID : ''
             v.failedTransAmount = typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
             v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
-
+            v.total = res.total
             v.failedTransAmount = this.currencyPipe.transform(
               v.failedTransAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.grandTotal_Amount = this.currencyPipe.transform(
+              v.grandTotal_Amount,
               'USD',
               'symbol',
               '1.2-2',

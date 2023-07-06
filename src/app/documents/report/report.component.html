@@ -66,6 +66,14 @@
                 <td class="text-center">{{gt_data.total_variance}}</td>
                 <td class="text-center">{{gt_data.total_variancePctg}}</td>
             </tr>
+            <tr *ngIf="has_gt && report_id === '18'">
+                <td class="text-right md-text" colspan="7">Grand Total</td>
+                <td class="text-center">{{gt_data.grandTotal_Amount}}</td>
+            </tr>
+            <tr *ngIf="has_gt && report_id === '18'">
+                <td class="text-right md-text" colspan="7">Failed Transaction Count</td>
+                <td class="text-center">{{gt_data.total}}</td>
+            </tr>
         </tbody>
     </table>
     <table *ngIf="report_total" style="width:100%;" class="lg-text">

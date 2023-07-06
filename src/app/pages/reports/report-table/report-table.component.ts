@@ -1699,14 +1699,12 @@ export class ReportTableComponent implements OnInit {
       const dataList = state.ReportFailedTransactions
       setTimeout(() => {
         if (dataList) {
-          console.log(dataList.data)
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
-          // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-          // this.grand_total_display = this.grand_total
-          // this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
-          this.failedTransactionsData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_failedTransactions = this.failedTransactionsData
         }
       }, 250)
@@ -2986,6 +2984,72 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '18') {
+      this.report
+        .getReportFailedTransactions({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.failedTransReason =
+                typeof v.failedTransReason !== 'object' ? v.failedTransReason : ''
+              v.failedTransDesc = typeof v.failedTransDesc !== 'object' ? v.failedTransDesc : ''
+              v.attemptCount = typeof v.attemptCount !== 'object' ? v.attemptCount : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.SMIB_ID = typeof v.SMIB_ID !== 'object' ? v.SMIB_ID : ''
+              v.failedTransAmount =
+                typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
+              v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+
+              v.failedTransAmount = this.misc.transformCurrency(v.failedTransAmount)
+              v.grandTotal_Amount = this.misc.transformCurrency(v.grandTotal_Amount)
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            this.grand_total = {
+              ...this.grand_total,
+              total: this.report_total.toString(),
+            }
+
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 7
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.failedTransactions.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.failedTransactions.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -3057,6 +3121,15 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.total_variance +
           ',' +
           this.grand_total.total_variancePctg +
+          '\n'
+      } else if (this.tabSelected === '18') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.grandTotal_Amount +
+          '\n' +
+          comma.repeat(this.padding - 1) +
+          'Failed Transaction Count,' +
+          this.grand_total.total +
           '\n'
       }
     }
