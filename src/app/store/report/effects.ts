@@ -31,6 +31,7 @@ export class ReportEffects {
   reportUserAccessLogs: [] = []
   reportEL: [] = []
   reportWatInRecon: [] = []
+  reportSystemErrorsandExceptions: [] = []
   reportWatOutRecon: [] = []
   reportFailedTransactions: [] = []
 
@@ -1275,6 +1276,43 @@ export class ReportEffects {
           this.reportFailedTransactions = []
           this.reportFailedTransactions['ReportFailedTransactions'] = res
           return new act.ReportFailedTransactionsSuccess(this.reportFailedTransactions)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportSystemErrosandExceptions: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_SYSTEM_ERRORS_EXCEPTIONS),
+    map((action: act.ReportSystemErrorsandExceptions) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportSystemErrorsandExceptions(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+            v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+            v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+            v.errorType = typeof v.errorType !== 'object' ? v.errorType : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+            v.SMIB_ID = typeof v.SMIB_ID !== 'object' ? v.SMIB_ID : ''
+            v.errorDesc = typeof v.errorDesc !== 'object' ? v.errorDesc : 0
+            v.attemptCount = typeof v.attemptCount !== 'object' ? v.attemptCount : ''
+
+            return v
+          })
+          this.reportSystemErrorsandExceptions = []
+          this.reportSystemErrorsandExceptions['ReportSystemErrorsandExceptions'] = res
+          return new act.ReportSystemErrorsandExceptionsSuccess(
+            this.reportSystemErrorsandExceptions,
+          )
         }),
       )
     }),

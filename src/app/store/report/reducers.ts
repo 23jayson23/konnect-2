@@ -25,6 +25,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_IN_RECON:
     case act.REPORT_WAT_OUT_RECON:
     case act.REPORT_FAILED_TRANSACTIONS:
+    case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS:
       return {
         ...state,
         loading: true,
@@ -48,6 +49,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_IN_RECON_SUCCESSFUL:
     case act.REPORT_WAT_OUT_RECON_SUCCESSFUL:
     case act.REPORT_FAILED_TRANSACTIONS_SUCCESSFUL:
+    case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -73,6 +75,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_WAT_IN_RECON_UNSUCCESSFUL:
     case act.REPORT_WAT_OUT_RECON_UNSUCCESSFUL:
     case act.REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL:
+    case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -102,3 +105,4 @@ export const getReportEL = (state: any) => state
 export const getReportWatInRecon = (state: any) => state
 export const getReportWatOutRecon = (state: any) => state
 export const getReportFailedTransactions = (state: any) => state
+export const getReportSystemErrorsandExceptions = (state: any) => state

@@ -74,6 +74,7 @@ export class ReportTableComponent implements OnInit {
   filtered_watInRecon: any = []
   filtered_watOutRecon: any = []
   filtered_failedTransactions: any = []
+  filtered_SystemErrors: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -906,6 +907,82 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.userGroup.localeCompare(b.userGroup),
     },
   ]
+
+  System_Errors_Exceptions = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+      // sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'deviceId',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceId.localeCompare(b.deviceId),
+    },
+    {
+      title: 'Transaction Number',
+      dataIndex: 'transactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionId.localeCompare(b.transactionId),
+    },
+    {
+      title: 'Date and Time',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Error Type',
+      dataIndex: 'errorType',
+      class: 'text-center',
+      sortFn: (a, b) => a.errorType.localeCompare(b.errorType),
+    },
+    {
+      title: 'Error Description',
+      dataIndex: 'errorDesc',
+      class: 'text-center',
+      sortFn: (a, b) => a.errorDesc.localeCompare(b.errorDesc),
+    },
+    {
+      title: 'Attempts',
+      dataIndex: 'attemptCount',
+      class: 'text-center',
+      sortFn: (a, b) => a.attemptCount.localeCompare(b.attemptCount),
+    },
+    {
+      title: 'SMIB ID / Socket ID',
+      dataIndex: 'SMIB_ID',
+      class: 'text-center',
+      sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
+    },
+  ]
   EL = [
     {
       title: 'Alteration Timestamp',
@@ -1080,6 +1157,7 @@ export class ReportTableComponent implements OnInit {
   watInReconData = []
   watOutReconData = []
   failedTransactionsData = []
+  System_Errors_and_Exceptions = []
 
   today = new Date()
   yesterday = new Date()
@@ -1183,6 +1261,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '18') {
       this.getFailedTransactions()
       this.report_fields = this.failedTransactions
+    } else if (tab === '19') {
+      this.getSystemErrorsandExceptions()
+      this.report_fields = this.System_Errors_Exceptions
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1706,6 +1787,34 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_failedTransactions = this.failedTransactionsData
+        }
+      }, 250)
+    })
+  }
+  getSystemErrorsandExceptions() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportSystemErrorsandExceptions({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getSystemErrorsandExceptions)).subscribe(state => {
+      const dataList = state.ReportSystemErrorsandExceptions
+      setTimeout(() => {
+        if (dataList) {
+          console.log(dataList.data)
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          // this.grand_total_display = this.grand_total
+          // this.failedTransactionsData = dataHolder.slice(0, dataHolder.length - 1)
+          this.System_Errors_and_Exceptions = dataHolder
+          this.filtered_SystemErrors = this.System_Errors_and_Exceptions
         }
       }, 250)
     })
@@ -3039,6 +3148,63 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.failedTransactions.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '19') {
+      this.report
+        .getReportSystemErrorsandExceptions({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+              v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+              v.errorType = typeof v.errorType !== 'object' ? v.errorType : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.SMIB_ID = typeof v.SMIB_ID !== 'object' ? v.SMIB_ID : ''
+              v.errorDesc = typeof v.errorDesc !== 'object' ? v.errorDesc : 0
+              v.attemptCount = typeof v.attemptCount !== 'object' ? v.attemptCount : ''
+
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 1
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.System_Errors_Exceptions.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.System_Errors_Exceptions.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
