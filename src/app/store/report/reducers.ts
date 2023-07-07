@@ -27,6 +27,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_FAILED_TRANSACTIONS:
     case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS:
     case act.REPORT_ATR:
+    case act.REPORT_CME:
       return {
         ...state,
         loading: true,
@@ -52,6 +53,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_FAILED_TRANSACTIONS_SUCCESSFUL:
     case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL:
     case act.REPORT_ATR_SUCCESSFUL:
+    case act.REPORT_CME_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -79,6 +81,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL:
     case act.REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL:
     case act.REPORT_ATR_UNSUCCESSFUL:
+    case act.REPORT_CME_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -110,3 +113,4 @@ export const getReportWatOutRecon = (state: any) => state
 export const getReportFailedTransactions = (state: any) => state
 export const getReportSystemErrorsandExceptions = (state: any) => state
 export const getReportAuditTrail = (state: any) => state
+export const getReportCME = (state: any) => state

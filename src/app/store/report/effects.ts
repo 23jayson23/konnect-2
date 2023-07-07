@@ -13,6 +13,7 @@ import { reportService } from 'src/app/services/report'
 import * as moment from 'moment'
 import { CurrencyPipe, PercentPipe } from '@angular/common'
 import { MiscFunctions } from 'src/app/misc'
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast'
 
 @Injectable()
 export class ReportEffects {
@@ -35,6 +36,7 @@ export class ReportEffects {
   reportWatOutRecon: [] = []
   reportFailedTransactions: [] = []
   reportAuditTrail: [] = []
+  reportCME: [] = []
 
   multipleReportTabs = {
     ReportLiability: {},
@@ -1314,6 +1316,218 @@ export class ReportEffects {
           return new act.ReportSystemErrorsandExceptionsSuccess(
             this.reportSystemErrorsandExceptions,
           )
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getReportCME: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_CME),
+    map((action: act.ReportCashlessMonthEndRecon) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getReportCME(payload).pipe(
+        map(res => {
+          res.data = [
+            {
+              CATEGORY: 'Previous Month Liability Balance',
+              MONTH_TO_DATE_TOTALS: isNaN(
+                res.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS,
+              )
+                ? res.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(
+                res.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS,
+              )
+                ? res.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Total Cashless Wagered In',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Total Cashless Wagering Out',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Total Liability to the Casino ',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Total Liability to the Patrons',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Grand Total Cashless Transactions',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+            {
+              CATEGORY: 'Grand Total Net Cashless Liability',
+              MONTH_TO_DATE_TOTALS: isNaN(res.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS)
+                ? res.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              YEAR_TO_DATE_TOTALS: isNaN(res.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS)
+                ? res.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+              PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS)
+                ? res.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS
+                : this.currencyPipe.transform(
+                    res.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                    'USD',
+                    'symbol',
+                    '1.2-2',
+                  ),
+            },
+          ]
+          this.reportCME = []
+          this.reportCME['ReportCashlessMonthEndRecon'] = res
+          return new act.ReportCashlessMonthEndReconSuccess(this.reportCME)
         }),
       )
     }),

@@ -122,6 +122,11 @@ export class ReportsComponent implements OnInit {
       key: '20',
       code: 'ATR',
     },
+    {
+      name: 'Cashless Month End Recon Report',
+      key: '21',
+      code: 'CME',
+    },
   ]
   keyword: any
   constructor(

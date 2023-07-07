@@ -137,6 +137,7 @@ export const getSystemErrorsandExceptions = createSelector(
   fromReport.getReportSystemErrorsandExceptions,
 )
 export const getReportEL = createSelector(getReportState, fromReport.getReportEL)
+export const getReportCME = createSelector(getReportState, fromReport.getReportCME)
 export const getReportWatInRecon = createSelector(getReportState, fromReport.getReportWatInRecon)
 export const getReportWatOutRecon = createSelector(getReportState, fromReport.getReportWatOutRecon)
 export const getFailedTransactions = createSelector(

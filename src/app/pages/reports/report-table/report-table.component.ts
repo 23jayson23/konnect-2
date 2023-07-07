@@ -76,6 +76,7 @@ export class ReportTableComponent implements OnInit {
   filtered_failedTransactions: any = []
   filtered_SystemErrors: any = []
   filtered_Audit_Trail_Report: any = []
+  filtered_CME
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -620,6 +621,32 @@ export class ReportTableComponent implements OnInit {
       className: 'amount',
       class: 'text-center',
       sortFn: (a, b) => a.totalCashlessOut - b.totalCashlessOut,
+    },
+  ]
+  CashlessMonthEnd = [
+    {
+      title: 'Category',
+      dataIndex: 'CATEGORY',
+      class: 'text-center',
+      sortFn: (a, b) => a.CATEGORY.localeCompare(b.CATEGORY),
+    },
+    {
+      title: 'Month to Date Totals',
+      dataIndex: 'MONTH_TO_DATE_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.MONTH_TO_DATE_TOTALS.localCompare(b.MONTH_TO_DATE_TOTALS),
+    },
+    {
+      title: 'Previous Year Total',
+      dataIndex: 'YEAR_TO_DATE_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.YEAR_TO_DATE_TOTALS.localCompare(b.YEAR_TO_DATE_TOTALS),
+    },
+    {
+      title: 'Year To Date Totals',
+      dataIndex: 'PREVIOUS_YEAR_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.PREVIOUS_YEAR_TOTALS.localCompare(b.PREVIOUS_YEAR_TOTALS),
     },
   ]
   reportSummary = [
@@ -1248,6 +1275,7 @@ export class ReportTableComponent implements OnInit {
   failedTransactionsData = []
   System_Errors_and_Exceptions = []
   Audit_Trail_Report = []
+  CashlessMonthEndRecon = []
 
   today = new Date()
   yesterday = new Date()
@@ -1357,6 +1385,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '20') {
       this.getAuditTrailReport()
       this.report_fields = this.AuditTrailReport
+    } else if (tab == '21') {
+      this.getCashlessMonthEnd()
+      this.report_fields = this.CashlessMonthEnd
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1407,6 +1438,10 @@ export class ReportTableComponent implements OnInit {
     }
 
     if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
+      start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
+      this.selected_day = start
+    }
+    if (this.getCashlessMonthEnd) {
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
     }
@@ -1537,6 +1572,29 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringBalanceSummaryAccountData = dataList.data
           this.filtered_wageringBalanceSummaryAccount = this.wageringBalanceSummaryAccountData
+        }
+      }, 250)
+    })
+  }
+  getCashlessMonthEnd() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCashlessMonthEndRecon({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getReportCME)).subscribe(state => {
+      const dataList = state.ReportCashlessMonthEndRecon
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.CashlessMonthEndRecon = dataList.data
+          this.filtered_CME = this.CashlessMonthEndRecon
         }
       }, 250)
     })
@@ -3385,6 +3443,169 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.AuditTrailReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '21') {
+      this.report
+        .getReportCME({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = [
+              {
+                CATEGORY: 'Previous Month Liability Balance',
+                MONTH_TO_DATE_TOTALS: isNaN(
+                  data.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS,
+                )
+                  ? data.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].prevMonthLiabilityBalance.MONTH_TO_DATE_TOTALS,
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(
+                  data.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS,
+                )
+                  ? data.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].prevMonthLiabilityBalance.YEAR_TO_DATE_TOTALS,
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(
+                  data.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS,
+                )
+                  ? data.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].prevMonthLiabilityBalance.PREVIOUS_YEAR_TOTALS,
+                    ),
+              },
+              {
+                CATEGORY: 'Total Cashless Wagered In',
+                MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS)
+                  ? data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessIn.MONTH_TO_DATE_TOTALS),
+                YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS)
+                  ? data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessIn.YEAR_TO_DATE_TOTALS),
+                PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS)
+                  ? data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS),
+              },
+              {
+                CATEGORY: 'Total Cashless Wagering Out',
+                MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
+                  ? data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS),
+                YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS)
+                  ? data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessOut.YEAR_TO_DATE_TOTALS),
+                PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS)
+                  ? data.data[0].totalCashlessOut.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS),
+              },
+              {
+                CATEGORY: 'Total Liability to the Casino ',
+                MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS)
+                  ? data.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCasinoLiability.MONTH_TO_DATE_TOTALS,
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS)
+                  ? data.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCasinoLiability.YEAR_TO_DATE_TOTALS,
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS)
+                  ? data.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCasinoLiability.PREVIOUS_YEAR_TOTALS,
+                    ),
+              },
+              {
+                CATEGORY: 'Total Liability to the Patrons',
+                MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS)
+                  ? data.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalPatronLiability.MONTH_TO_DATE_TOTALS,
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS)
+                  ? data.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalPatronLiability.YEAR_TO_DATE_TOTALS,
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS)
+                  ? data.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalPatronLiability.PREVIOUS_YEAR_TOTALS,
+                    ),
+              },
+              {
+                CATEGORY: 'Grand Total Cashless Transactions',
+                MONTH_TO_DATE_TOTALS: isNaN(
+                  data.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS,
+                )
+                  ? data.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCashlessTransaction.MONTH_TO_DATE_TOTALS,
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(
+                  data.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS,
+                )
+                  ? data.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCashlessTransaction.YEAR_TO_DATE_TOTALS,
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(
+                  data.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS,
+                )
+                  ? data.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].totalCashlessTransaction.PREVIOUS_YEAR_TOTALS,
+                    ),
+              },
+              {
+                CATEGORY: 'Grand Total-Net Cashless Liability',
+                MONTH_TO_DATE_TOTALS: isNaN(data.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS)
+                  ? data.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].netCashlessLiability.MONTH_TO_DATE_TOTALS,
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(data.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS)
+                  ? data.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].netCashlessLiability.YEAR_TO_DATE_TOTALS,
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS)
+                  ? data.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS
+                  : this.misc.transformCurrency(
+                      data.data[0].netCashlessLiability.PREVIOUS_YEAR_TOTALS,
+                    ),
+              },
+            ]
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.CashlessMonthEnd.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CashlessMonthEnd.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

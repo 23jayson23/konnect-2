@@ -90,6 +90,10 @@ export const REPORT_ATR = 'Get AuditTrailReport'
 export const REPORT_ATR_SUCCESSFUL = 'Get AuditTrailReport Successful'
 export const REPORT_ATR_UNSUCCESSFUL = 'Get AuditTrailReport Unsuccessful'
 
+export const REPORT_CME = 'Get CashlessMonthEndRecon'
+export const REPORT_CME_SUCCESSFUL = 'Get CashlessMonthEndRecon Successful'
+export const REPORT_CME_UNSUCCESSFUL = 'Get CashlessMonthEndRecon Unsuccessful'
+
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS = 'Get ReportSystemErrorsandExceptions'
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
   'Get ReportSystemErrorsandExceptions Successful'
@@ -343,9 +347,7 @@ export class ReportAuditTrail implements Action {
 }
 export class ReportAuditTrailSuccess implements Action {
   readonly type = REPORT_ATR_SUCCESSFUL
-  constructor(public data: any) {
-    console.log(data)
-  }
+  constructor(public data: any) {}
 }
 export class ReportAuditTrailUnSuccess implements Action {
   readonly type = REPORT_ATR_UNSUCCESSFUL
@@ -393,6 +395,20 @@ export class ReportFailedTransactionsUnSuccess implements Action {
   constructor() {}
 }
 
+// Cashless Month End
+export class ReportCashlessMonthEndRecon implements Action {
+  readonly type = REPORT_CME
+  constructor(public payload: any) {}
+}
+export class ReportCashlessMonthEndReconSuccess implements Action {
+  readonly type = REPORT_CME_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportCashlessMonthEndReconUnSuccess implements Action {
+  readonly type = REPORT_CME_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -419,6 +435,9 @@ export type Actions =
   | ReportPlayerAccountDetailedUnSuccess
   | ReportPlayerActivity
   | ReportAuditTrail
+  | ReportCashlessMonthEndRecon
+  | ReportCashlessMonthEndReconSuccess
+  | ReportCashlessMonthEndReconUnSuccess
   | ReportAuditTrailSuccess
   | ReportAuditTrailUnSuccess
   | ReportPlayerActivitySuccess
