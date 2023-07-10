@@ -76,7 +76,8 @@ export class ReportTableComponent implements OnInit {
   filtered_failedTransactions: any = []
   filtered_SystemErrors: any = []
   filtered_Audit_Trail_Report: any = []
-  filtered_CME
+  filtered_CME:any = []
+  filtered_CashierTransaction:any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -903,6 +904,85 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.CASHIER.localeCompare(b.CASHIER),
     },
   ]
+  CashierTransactionReport = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Cashier ID',
+      dataIndex: 'cashierId',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierId.localeCompare(b.cashierId),
+    },
+    {
+      title: 'Cashier Name',
+      dataIndex: 'cashierName',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierName.localeCompare(b.cashierName),
+    },
+    {
+      title: 'Player Card No',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Date and Time',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Transaction Details',
+      dataIndex: 'transactionDetails',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDetails.localeCompare(b.transactionDetails),
+    },{
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+    },
+    {
+      title: 'Debit',
+      dataIndex: 'debit',
+      class: 'text-center',
+      sortFn: (a, b) => a.debit.localeCompare(b.debit),
+    },
+    {
+      title: 'Credit',
+      dataIndex: 'credit',
+      class: 'text-center',
+      sortFn: (a, b) => a.credit.localeCompare(b.credit),
+    },
+    {
+      title: 'Trasaction Total',
+      dataIndex: 'transactionTotal',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionTotal.localeCompare(b.transactionTotal),
+    },
+  ]
   WATSummaryGaming = [
     {
       title: 'Gaming Area',
@@ -1276,6 +1356,7 @@ export class ReportTableComponent implements OnInit {
   System_Errors_and_Exceptions = []
   Audit_Trail_Report = []
   CashlessMonthEndRecon = []
+  CTRData = []
 
   today = new Date()
   yesterday = new Date()
@@ -1388,6 +1469,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '21') {
       this.getCashlessMonthEnd()
       this.report_fields = this.CashlessMonthEnd
+    }else if( tab === '22'){
+      this.getCashierTransactionReport()
+      this.report_fields = this.CashierTransactionReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1722,6 +1806,33 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.CSDData = dataList.data
           this.filtered_CSD = this.CSDData
+        }
+      }, 250)
+    })
+  }
+  getCashierTransactionReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCashierTransactions({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe(state => {
+      const dataList = state.ReportCashierTransaction
+      setTimeout(() => {
+        if (dataList) {
+           
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.CTRData = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_CashierTransaction = this.CTRData
         }
       }, 250)
     })
@@ -3617,6 +3728,65 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '22'){
+      this.report
+        .getCashierTransactionReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+            v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+            v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : 0
+            v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.transactionDetails = typeof v.transactionDetails !== 'object' ? v.transactionDetails : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.debit = this.misc.transformCurrency(v.debit)
+            v.credit = this.misc.transformCurrency(v.credit)
+            v.transactionTotal = this.misc.transformCurrency(v.transactionTotal)
+            v.debit_Total = this.misc.transformCurrency(v.debit_Total)
+            v.credit_Total = this.misc.transformCurrency(v.credit_Total)
+            v.transaction_Total = this.misc.transformCurrency(v.transaction_Total)
+  
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.CashierTransactionReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CashierTransactionReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -3706,6 +3876,15 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.adjustedTotal_Amount +
           ',' +
           this.grand_total.finalTotal_Amount
+      }
+      else if (this.tabSelected === '22') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.debit_Total +
+          ',' +
+          this.grand_total.credit_Total +
+          ',' +
+          this.grand_total.transaction_Total
       }
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)

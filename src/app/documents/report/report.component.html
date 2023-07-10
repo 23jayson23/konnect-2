@@ -80,6 +80,12 @@
                 <td class="text-center">{{gt_data.adjustedTotal_Amount}}</td>
                 <td class="text-center">{{gt_data.finalTotal_Amount}}</td>
             </tr>
+            <tr *ngIf="has_gt && report_id === '22'">
+                <td class="text-right md-text" colspan="10">Grand Total</td>
+                <td class="text-center">{{gt_data.debit_Total}}</td>
+                <td class="text-center">{{gt_data.credit_Total}}</td>
+                <td class="text-center">{{gt_data.transaction_Total}}</td>
+            </tr>
         </tbody>
     </table>
     <table *ngIf="report_total" style="width:100%;" class="lg-text">

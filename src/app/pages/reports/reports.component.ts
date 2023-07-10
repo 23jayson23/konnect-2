@@ -127,6 +127,11 @@ export class ReportsComponent implements OnInit {
       key: '21',
       code: 'CME',
     },
+    {
+      name: 'Cashier Transaction Report',
+      key: '22',
+      code: 'CTR',
+    },
   ]
   keyword: any
   constructor(

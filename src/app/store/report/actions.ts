@@ -94,6 +94,10 @@ export const REPORT_CME = 'Get CashlessMonthEndRecon'
 export const REPORT_CME_SUCCESSFUL = 'Get CashlessMonthEndRecon Successful'
 export const REPORT_CME_UNSUCCESSFUL = 'Get CashlessMonthEndRecon Unsuccessful'
 
+export const REPORT_CASHIER_TRANSACTION = 'Get CashierTransactionReport'
+export const REPORT_CASHIER_TRANSACTION_SUCCESSFUL = 'Get CashierTransactionReport Successful'
+export const REPORT_CASHIER_TRANSACTION_UNSUCCESSFUL = 'Get CashierTransactionReport Unsuccessful'
+
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS = 'Get ReportSystemErrorsandExceptions'
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
   'Get ReportSystemErrorsandExceptions Successful'
@@ -394,6 +398,23 @@ export class ReportFailedTransactionsUnSuccess implements Action {
   readonly type = REPORT_FAILED_TRANSACTIONS_UNSUCCESSFUL
   constructor() {}
 }
+// Caashier Transaction Report
+
+export class ReportCashierTransactions implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION
+  constructor(public payload: any) {}
+}
+export class ReportCashierTransactionsSuccess implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION_SUCCESSFUL
+  constructor(public data: any) {
+    console.log(data)
+  }
+}
+export class ReportCashierTransactionsUnSuccess implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION_UNSUCCESSFUL
+  constructor() {}
+}
+
 
 // Cashless Month End
 export class ReportCashlessMonthEndRecon implements Action {
@@ -435,6 +456,9 @@ export type Actions =
   | ReportPlayerAccountDetailedUnSuccess
   | ReportPlayerActivity
   | ReportAuditTrail
+  | ReportCashierTransactions
+  | ReportCashierTransactionsSuccess
+  | ReportCashierTransactionsUnSuccess
   | ReportCashlessMonthEndRecon
   | ReportCashlessMonthEndReconSuccess
   | ReportCashlessMonthEndReconUnSuccess
