@@ -2262,10 +2262,10 @@
                   </nz-form-item> -->
                 </div>
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getReportAuditTrail();">Go</button>
+                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getAuditTrailReport();">Go</button>
                 </div>
                 <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';getReportAuditTrail();">Reset</button>
+                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';getAuditTrailReport();">Reset</button>
                 </div>  
               </div>
             </div>

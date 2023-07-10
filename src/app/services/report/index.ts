@@ -374,7 +374,6 @@ export class reportService {
     })
   }
   getReportCME(data?): Observable<any> {
-    console.log(data)
     let date = new Date()
     let options = data.payload.options
     let startdate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
