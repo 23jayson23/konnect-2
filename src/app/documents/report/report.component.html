@@ -44,7 +44,7 @@
                     <td [class]="r.class">{{ data[r.dataIndex] }}</td>
                 </ng-container>
             </tr>
-            <tr *ngIf="has_gt && report_id === '14'">
+            <tr *ngIf="has_gt && report_id === '14' && gt_data">
                 <td class="text-right md-text" colspan="6">Grand Total</td>
                 <td class="text-center">{{gt_data.gt_beg_bal}}</td>
                 <td class="text-center">{{gt_data.gt_deposits}}</td>
@@ -54,27 +54,27 @@
                 <td class="text-center">{{gt_data.gt_adjustment}}</td>
                 <td class="text-center">{{gt_data.gt_end_bal}}</td>
             </tr>
-            <tr *ngIf="has_gt && report_id === '15'">
+            <tr *ngIf="has_gt && report_id === '15' && gt_data">
                 <td class="text-right md-text" colspan="8">Grand Total</td>
                 <td class="text-center">{{gt_data.gt_cin}}</td>
                 <td class="text-center">{{gt_data.gt_cout}}</td>
             </tr>
-            <tr *ngIf="has_gt && (report_id === '16' || report_id === '17')">
+            <tr *ngIf="has_gt && (report_id === '16' || report_id === '17') && gt_data">
                 <td class="text-right md-text">Grand Total</td>
                 <td class="text-center">{{gt_data.total_wat_in_out_device}}</td>
                 <td class="text-center">{{gt_data.total_wat_in_out_system}}</td>
                 <td class="text-center">{{gt_data.total_variance}}</td>
                 <td class="text-center">{{gt_data.total_variancePctg}}</td>
             </tr>
-            <tr *ngIf="has_gt && report_id === '18'">
+            <tr *ngIf="has_gt && report_id === '18' && gt_data">
                 <td class="text-right md-text" colspan="7">Grand Total</td>
                 <td class="text-center">{{gt_data.grandTotal_Amount}}</td>
             </tr>
-            <tr *ngIf="has_gt && report_id === '18'">
+            <tr *ngIf="has_gt && report_id === '18' && gt_data">
                 <td class="text-right md-text" colspan="7">Failed Transaction Count</td>
                 <td class="text-center">{{gt_data.total}}</td>
             </tr>
-            <tr *ngIf="has_gt && report_id === '20'">
+            <tr *ngIf="has_gt && report_id === '20' && gt_data">
                 <td class="text-right md-text" colspan="11">Grand Total</td>
                 <td class="text-center">{{gt_data.prevTotal_Amount}}</td>
                 <td class="text-center">{{gt_data.adjustedTotal_Amount}}</td>
