@@ -1441,10 +1441,6 @@ export class ReportTableComponent implements OnInit {
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
     }
-    if (this.getCashlessMonthEnd) {
-      start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
-      this.selected_day = start
-    }
 
     if (this.search == true) this.pageIndex = 1
     this.search = false
