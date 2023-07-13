@@ -53,7 +53,7 @@ export class ReportsComponent implements OnInit {
       code: 'liability',
     },
     {
-      name: 'Cashier Summary and Detail Reports',
+      name: 'Cashier Detail Reports',
       key: '7',
       code: 'csd',
     },
@@ -131,6 +131,10 @@ export class ReportsComponent implements OnInit {
       name: 'Cashier Transaction Report',
       key: '22',
       code: 'CTR',
+    },{
+      name: 'Cashier Summary Report',
+      key: '23',
+      code: 'CSR',
     },
   ]
   keyword: any

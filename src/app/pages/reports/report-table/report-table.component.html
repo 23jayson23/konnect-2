@@ -1668,9 +1668,7 @@
                     <td >{{grand_total_display.gt_cout}}</td>
                   </tr>
                 </tbody>
-                <tfooter>
-                  
-                </tfooter>
+
               </nz-table>
             </nz-tab>
             <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('15', 2)">
@@ -2540,6 +2538,176 @@
       </div>
     </div>
 
+    <!-- Cashier Summary Report -->
+    <div *ngIf="tabSelected=='23' && permission.hasAccessTo('CSR','R')">
+      <div class="row align-items-center mb-3">
+        <div class="d-flex col-md-9 col-xl-10">
+          <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+            nzType="arrow-left" nzTheme="outline"></i></button>
+          <div class="page-title fw-500 text-dark">Cashier Summary Report</div>
+        </div>
+        <div class="col-md-3 col-xl-2 text-right">
+          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+            [nzDropdownMenu]="menu">
+            <div class="button-inner">
+              Export
+              <!-- <i nz-icon nzType="export"></i> -->
+              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+              </button>
+          <nz-dropdown-menu #menu="nzDropdownMenu">
+            <ul nz-menu>
+              <li nz-menu-item (click)="JsonToCSV('Cashier Summary Report')">
+                <a><i nz-icon nzType="file"></i> CSV</a>
+              </li>
+              <li nz-menu-item (click)="JsonToCSV('Cashier Summmary Report',true)" *ngIf="hasPdf">
+                <a><i nz-icon nzType="file"></i> PDF</a>
+              </li>
+            </ul>
+          </nz-dropdown-menu>
+        </div>
+      </div>
+      <div class="card" >
+        <div class="card-body">
+          <nz-tabset>
+            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('23', 1)">
+              <div class="row justify-content-between mb-3">
+                <div class="col-xl-7">
+                  <div class="row">
+                    <div class="col-xs-12 col-md-6 col">
+                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                        (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    </div> 
+                    <!-- <div class="col-xl-5 pr-0">
+                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                        [(ngModel)]="filterBy" nzSize="large">
+                        <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                      </nz-select>
+                    </div>  -->
+                  </div>
+                </div>
+                <div class="col-xl-5">
+                  <div class="row">
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
+                      <!-- <nz-form-item class="table-search">
+                        <nz-input-group nzPrefixIcon="search">
+                          <input nz-input [(ngModel)]="keyword" 
+                            [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 1)" nzSize="large" />
+                        </nz-input-group>
+                      </nz-form-item> -->
+                    </div>
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; clickTab('23', 1)"  >Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';clickTab('23', 1)">Reset</button>
+                    </div>  
+                  </div>
+                </div>
+              </div>
+              <nz-table
+              #sortTable
+              class="table overflow-auto" 
+              nzShowSizeChanger
+              [nzData]="filtered_newCSRNewData"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <th *ngFor="let column of CashierSummary" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
+                      [class]="column.class">{{ column.title }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data">
+                    <td>{{ data.cashierId }}</td>
+                    <td>{{ data.cashierName }}</td>
+                    <td>{{ data.cashier_totalDebit }}</td>
+                    <td>{{ data.cashier_totalCredit }}</td>
+                    <td>{{ data.cashier_transactionTotal }}</td>
+                  </tr>
+                </tbody>
+
+              </nz-table>
+            </nz-tab>
+            <nz-tab nzTitle="Overall" (nzClick)="resetFilter(); clickTab('23', 2)">
+              <div class="row justify-content-between mb-3">
+                <div class="col-xl-7">
+                  <div class="row">
+                    <div class="col-xs-12 col-md-6 col">
+                      <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                    </div> 
+                    <!-- <div class="col-xl-5 pr-0">
+                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                        [(ngModel)]="filterBy" nzSize="large">
+                        <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                      </nz-select>
+                    </div>  -->
+                  </div>
+                </div>
+                <div class="col-xl-5">
+                  <div class="row">
+                    <div [ngClass]="keyword || dateSet ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
+                      <!-- <nz-form-item class="table-search">
+                        <nz-input-group nzPrefixIcon="search">
+                          <input nz-input [(ngModel)]="keyword" 
+                            [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 2)" nzSize="large" />
+                        </nz-input-group>
+                      </nz-form-item> -->
+                    </div>
+                    <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; clickTab('23', 2);"  >Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';clickTab('23', 2);">Reset</button>
+                    </div>  
+                  </div>
+                </div>
+              </div>
+              <nz-table
+              #sortTable
+              class="table overflow-auto" 
+              nzShowSizeChanger
+              [nzData]="filtered_latest_data"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <th *ngFor="let column of CashierSummaryOverall" [nzColumnKey]="column.dataIndex"
+                      [class]="column.class">{{ column.title }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of filtered_latest_data.data">
+                    <td>{{ data.CATEGORY}}</td>
+                    <td>{{ data.CURRENT_DAY_TOTAL }}</td>
+                    <td>{{ data.MONTH_TO_DATE_TOTALS }}</td>
+                    <td>{{ data.YEAR_TO_DATE_TOTALS }}</td>
+                    <td>{{ data.PREVIOUS_YEAR_TOTALS }}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-tab>
+          </nz-tabset>
+        </div>
+      </div>
+    </div>
   </div>
   <app-report
     hidden

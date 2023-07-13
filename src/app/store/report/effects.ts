@@ -38,10 +38,13 @@ export class ReportEffects {
   reportAuditTrail: [] = []
   reportCME: [] = []
   reportCTR: [] = []
-
+  reportCashierSummaryReport: [] = []
+  CSROverallData = []
+  newCSROverallData = []
   multipleReportTabs = {
     ReportLiability: {},
     PlayerActivity: {},
+    CashierSummary:{},
   }
   tabType = ''
 
@@ -1674,4 +1677,46 @@ export class ReportEffects {
       )
     }),
   )
+  @Effect()
+  getReportCashierSummary: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_CASHIER_SUMMARY),
+    map((action: act.ReportCashierSummary) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getCashierSummaryReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
+            v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
+            v.cashier_transactionTotal = this.currencyPipe.transform(
+              v.cashier_transactionTotal,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.cashier_totalCredit = this.currencyPipe.transform(
+              v.cashier_totalCredit,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.cashier_totalDebit = this.currencyPipe.transform(
+              v.cashier_totalDebit,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.reportCashierSummaryReport = []  
+          this.reportCashierSummaryReport['ReportCashierSummary'] = res
+          return new act.ReportCashierSummarySuccess(this.reportCashierSummaryReport)
+        }),
+      )
+    }),
+  )
+  
 }
