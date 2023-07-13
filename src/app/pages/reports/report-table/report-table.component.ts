@@ -16,7 +16,7 @@ import { differenceInCalendarDays, parseJSON } from 'date-fns'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
-import { map } from 'rxjs/operators'
+
 
 @Component({
   selector: 'app-report-table',
