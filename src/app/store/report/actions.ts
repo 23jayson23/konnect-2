@@ -94,6 +94,14 @@ export const REPORT_CME = 'Get CashlessMonthEndRecon'
 export const REPORT_CME_SUCCESSFUL = 'Get CashlessMonthEndRecon Successful'
 export const REPORT_CME_UNSUCCESSFUL = 'Get CashlessMonthEndRecon Unsuccessful'
 
+export const REPORT_CASHIER_TRANSACTION = 'Get CashierTransactionReport'
+export const REPORT_CASHIER_TRANSACTION_SUCCESSFUL = 'Get CashierTransactionReport Successful'
+export const REPORT_CASHIER_TRANSACTION_UNSUCCESSFUL = 'Get CashierTransactionReport Unsuccessful'
+
+export const REPORT_CASHIER_SUMMARY = 'Get CashierSummaryReport'
+export const REPORT_CASHIER_SUMMARY_SUCCESSFUL = 'Get CashierSummaryReport Successful'
+export const REPORT_CASHIER_SUMMARY_UNSUCCESSFUL = 'Get CashierSummaryReport Unsuccessful'
+
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS = 'Get ReportSystemErrorsandExceptions'
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
   'Get ReportSystemErrorsandExceptions Successful'
@@ -312,8 +320,8 @@ export class ReportUserAccessLogsUnSuccess implements Action {
   readonly type = REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL
   constructor() {}
 }
-// System Errors and Exceptions
 
+// System Errors and Exceptions
 export class ReportSystemErrorsandExceptions implements Action {
   readonly type = REPORT_SYSTEM_ERRORS_EXCEPTIONS
   constructor(public payload: any) {}
@@ -353,6 +361,7 @@ export class ReportAuditTrailUnSuccess implements Action {
   readonly type = REPORT_ATR_UNSUCCESSFUL
   constructor() {}
 }
+
 /* WAT In Recon report */
 export class ReportWatInRecon implements Action {
   readonly type = REPORT_WAT_IN_RECON
@@ -395,6 +404,20 @@ export class ReportFailedTransactionsUnSuccess implements Action {
   constructor() {}
 }
 
+// Caashier Transaction Report
+export class ReportCashierTransactions implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION
+  constructor(public payload: any) {}
+}
+export class ReportCashierTransactionsSuccess implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportCashierTransactionsUnSuccess implements Action {
+  readonly type = REPORT_CASHIER_TRANSACTION_UNSUCCESSFUL
+  constructor() {}
+}
+
 // Cashless Month End
 export class ReportCashlessMonthEndRecon implements Action {
   readonly type = REPORT_CME
@@ -406,6 +429,20 @@ export class ReportCashlessMonthEndReconSuccess implements Action {
 }
 export class ReportCashlessMonthEndReconUnSuccess implements Action {
   readonly type = REPORT_CME_UNSUCCESSFUL
+  constructor() {}
+}
+
+// Cashier Summary Report
+export class ReportCashierSummary implements Action {
+  readonly type = REPORT_CASHIER_SUMMARY
+  constructor(public payload: any) {}
+}
+export class ReportCashierSummarySuccess implements Action {
+  readonly type = REPORT_CASHIER_SUMMARY_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportCashierSummaryUnSuccess implements Action {
+  readonly type = REPORT_CASHIER_SUMMARY_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -435,6 +472,9 @@ export type Actions =
   | ReportPlayerAccountDetailedUnSuccess
   | ReportPlayerActivity
   | ReportAuditTrail
+  | ReportCashierTransactions
+  | ReportCashierTransactionsSuccess
+  | ReportCashierTransactionsUnSuccess
   | ReportCashlessMonthEndRecon
   | ReportCashlessMonthEndReconSuccess
   | ReportCashlessMonthEndReconUnSuccess
@@ -452,6 +492,9 @@ export type Actions =
   | ReportLiabilityNewSuccess
   | ReportLiabilityNewUnSuccess
   | ReportCSD
+  | ReportCashierSummary
+  | ReportCashierSummarySuccess
+  | ReportCashierSummaryUnSuccess
   | ReportCSDSuccess
   | ReportCSDUnSuccess
   | ReportSA

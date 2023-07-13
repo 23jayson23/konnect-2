@@ -76,7 +76,12 @@ export class ReportTableComponent implements OnInit {
   filtered_failedTransactions: any = []
   filtered_SystemErrors: any = []
   filtered_Audit_Trail_Report: any = []
-  filtered_CME
+  filtered_CME: any = []
+  filtered_CashierTransaction: any = []
+  filtered_CashierSummary_Overall: any = []
+  filtered_newCSRNewData: any = []
+  filtered_latest_data: any = []
+  overallusedata: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -559,6 +564,70 @@ export class ReportTableComponent implements OnInit {
         new Date(a.transactionDateTime).getTime() - new Date(b.transactionDateTime).getTime(),
     },
   ]
+  CashierSummaryOverall = [
+    {
+      title: 'Category',
+      dataIndex: 'CATEGORY',
+      class: 'text-center',
+      sortFn: (a, b) => a.CATEGORY.localeCompare(b.CATEGORY),
+    },
+    {
+      title: 'Current Day Total Total',
+      dataIndex: 'CURRENT_DAY_TOTAL',
+      class: 'text-center',
+      sortFn: (a, b) => a.CURRENT_DAY_TOTAL.localeCompare(b.CURRENT_DAY_TOTAL),
+    },
+    {
+      title: 'Month To Date Total',
+      dataIndex: 'MONTH_TO_DATE_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.MONTH_TO_DATE_TOTALS.localeCompare(b.MONTH_TO_DATE_TOTALS),
+    },
+    {
+      title: 'Year To Date Total',
+      dataIndex: 'YEAR_TO_DATE_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.YEAR_TO_DATE_TOTALS.localeCompare(b.YEAR_TO_DATE_TOTALS),
+    },
+    {
+      title: 'Previous Year Total',
+      dataIndex: 'PREVIOUS_YEAR_TOTALS',
+      class: 'text-center',
+      sortFn: (a, b) => a.PREVIOUS_YEAR_TOTALS.localeCompare(b.PREVIOUS_YEAR_TOTALS),
+    },
+  ]
+  CashierSummary = [
+    {
+      title: 'Cashier ID',
+      dataIndex: 'cashierId',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierId.localeCompare(b.cashierId),
+    },
+    {
+      title: 'Cashier Name',
+      dataIndex: 'cashierName',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierName.localeCompare(b.cashierName),
+    },
+    {
+      title: 'Total Debit',
+      dataIndex: 'cashier_totalDebit',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashier_totalDebit.localeCompare(b.cashier_totalDebit),
+    },
+    {
+      title: 'Total Credit',
+      dataIndex: 'cashier_totalCredit',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashier_totalCredit.localeCompare(b.cashier_totalCredit),
+    },
+    {
+      title: 'Total Transaction',
+      dataIndex: 'cashier_transactionTotal',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashier_transactionTotal.localeCompare(b.cashier_transactionTotal),
+    },
+  ]
   liabilityNew = [
     {
       title: 'Property ID',
@@ -903,6 +972,86 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.CASHIER.localeCompare(b.CASHIER),
     },
   ]
+  CashierTransactionReport = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Cashier ID',
+      dataIndex: 'cashierId',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierId.localeCompare(b.cashierId),
+    },
+    {
+      title: 'Cashier Name',
+      dataIndex: 'cashierName',
+      class: 'text-center',
+      sortFn: (a, b) => a.cashierName.localeCompare(b.cashierName),
+    },
+    {
+      title: 'Player Card No',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Date and Time',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Transaction Details',
+      dataIndex: 'transactionDetails',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDetails.localeCompare(b.transactionDetails),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+    },
+    {
+      title: 'Debit',
+      dataIndex: 'debit',
+      class: 'text-center',
+      sortFn: (a, b) => a.debit.localeCompare(b.debit),
+    },
+    {
+      title: 'Credit',
+      dataIndex: 'credit',
+      class: 'text-center',
+      sortFn: (a, b) => a.credit.localeCompare(b.credit),
+    },
+    {
+      title: 'Trasaction Total',
+      dataIndex: 'transactionTotal',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionTotal.localeCompare(b.transactionTotal),
+    },
+  ]
   WATSummaryGaming = [
     {
       title: 'Gaming Area',
@@ -1023,7 +1172,6 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.userGroup.localeCompare(b.userGroup),
     },
   ]
-
   System_Errors_Exceptions = [
     {
       title: 'Property ID',
@@ -1276,6 +1424,10 @@ export class ReportTableComponent implements OnInit {
   System_Errors_and_Exceptions = []
   Audit_Trail_Report = []
   CashlessMonthEndRecon = []
+  CTRData = []
+  CSRNewData = []
+  CSROverallData = []
+  newDataSummaryReport = []
 
   today = new Date()
   yesterday = new Date()
@@ -1317,7 +1469,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   // If report has multiple tabs, add the id in array
-  multipleTabs = ['14', '15']
+  multipleTabs = ['14', '15', '23']
   tabType = ''
   changeTab(tab) {
     if (this.tabSelected != tab) {
@@ -1388,6 +1540,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '21') {
       this.getCashlessMonthEnd()
       this.report_fields = this.CashlessMonthEnd
+    } else if (tab === '22') {
+      this.getCashierTransactionReport()
+      this.report_fields = this.CashierTransactionReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1699,6 +1854,90 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  getCashierSummaryReport(type) {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCashierSummary({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+        type,
+      }),
+    )
+    this.store.pipe(select(Reducers.getCashierSummaryReport)).subscribe(state => {
+      const dataList = state.ReportCashierSummary
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          if (this.tabType == 'SUMMARY') {
+            if (tmpData.length > 0) {
+              this.CSRNewData = dataHolder.slice(0, dataHolder.length - 1)
+              this.filtered_newCSRNewData = this.CSRNewData
+            }
+          } else if (this.tabType == 'OVERALL') {
+            this.CSROverallData = tmpData.slice(tmpData.length - 1)[0]
+            this.filtered_CashierSummary_Overall = this.CSROverallData
+            let x = [this.filtered_CashierSummary_Overall]
+
+            let y = x.map(res => {
+              res.data = [
+                {
+                  CATEGORY: 'Total Debit',
+                  CURRENT_DAY_TOTAL: isNaN(res.totalDebit.CURRENT_DAY_TOTAL)
+                    ? res.totalDebit.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(res.totalDebit.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(res.totalDebit.MONTH_TO_DATE_TOTALS)
+                    ? res.totalDebit.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.totalDebit.MONTH_TO_DATE_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(res.totalDebit.YEAR_TO_DATE_TOTALS)
+                    ? res.totalDebit.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.totalDebit.YEAR_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(res.totalDebit.PREVIOUS_YEAR_TOTALS)
+                    ? res.totalDebit.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(res.totalDebit.PREVIOUS_YEAR_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Credit',
+                  CURRENT_DAY_TOTAL: isNaN(res.totalCredit.CURRENT_DAY_TOTAL)
+                    ? res.totalCredit.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(res.totalCredit.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(res.totalCredit.MONTH_TO_DATE_TOTALS)
+                    ? res.totalCredit.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.totalCredit.MONTH_TO_DATE_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(res.totalCredit.YEAR_TO_DATE_TOTALS)
+                    ? res.totalCredit.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.totalCredit.YEAR_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(res.totalCredit.PREVIOUS_YEAR_TOTALS)
+                    ? res.totalCredit.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(res.totalCredit.PREVIOUS_YEAR_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Transaction',
+                  CURRENT_DAY_TOTAL: isNaN(res.transactionTotal.CURRENT_DAY_TOTAL)
+                    ? res.transactionTotal.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(res.transactionTotal.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(res.transactionTotal.MONTH_TO_DATE_TOTALS)
+                    ? res.transactionTotal.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.transactionTotal.MONTH_TO_DATE_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(res.transactionTotal.YEAR_TO_DATE_TOTALS)
+                    ? res.transactionTotal.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(res.transactionTotal.YEAR_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(res.transactionTotal.PREVIOUS_YEAR_TOTALS)
+                    ? res.transactionTotal.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(res.transactionTotal.PREVIOUS_YEAR_TOTALS),
+                },
+              ]
+              return (this.filtered_latest_data = res)
+            })
+          }
+        }
+      }, 250)
+    })
+  }
   getReportCSD() {
     this.setOptions()
     this.store.dispatch(
@@ -1718,6 +1957,32 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.CSDData = dataList.data
           this.filtered_CSD = this.CSDData
+        }
+      }, 250)
+    })
+  }
+  getCashierTransactionReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCashierTransactions({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe(state => {
+      const dataList = state.ReportCashierTransaction
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display = this.grand_total
+          this.CTRData = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_CashierTransaction = this.CTRData
         }
       }, 250)
     })
@@ -3613,6 +3878,128 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '22') {
+      this.report
+        .getCashierTransactionReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : 0
+              v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.transactionDetails =
+                typeof v.transactionDetails !== 'object' ? v.transactionDetails : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.debit = this.misc.transformCurrency(v.debit)
+              v.credit = this.misc.transformCurrency(v.credit)
+              v.transactionTotal = this.misc.transformCurrency(v.transactionTotal)
+              v.debit_Total = this.misc.transformCurrency(v.debit_Total)
+              v.credit_Total = this.misc.transformCurrency(v.credit_Total)
+              v.transaction_Total = this.misc.transformCurrency(v.transaction_Total)
+
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.CashierTransactionReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CashierTransactionReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '23') {
+      this.report
+        .getCashierSummaryReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+            type: this.currentTab === 1 ? 'SUMMARY' : 'OVERALL',
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            if (this.currentTab === 1) {
+              let tmpData = data.data
+              this.JsonTable = data.data.map(v => {
+                // if data retrieved is object, return to 0
+                v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
+                v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
+                v.cashier_transactionTotal = this.misc.transformCurrency(v.cashier_transactionTotal)
+                v.cashier_totalDebit = this.misc.transformCurrency(v.cashier_totalDebit)
+                v.cashier_totalCredit = this.misc.transformCurrency(v.cashier_totalCredit)
+                return v
+              })
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.CashierSummary.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.CashierSummary.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            } else if (this.currentTab === 2) {
+              this.JsonTable = this.filtered_latest_data.data.map(res => {
+                return res
+              })
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.CashierSummaryOverall.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.CashierSummaryOverall.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            }
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -3702,6 +4089,14 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.adjustedTotal_Amount +
           ',' +
           this.grand_total.finalTotal_Amount
+      } else if (this.tabSelected === '22') {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.debit_Total +
+          ',' +
+          this.grand_total.credit_Total +
+          ',' +
+          this.grand_total.transaction_Total
       }
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
@@ -3903,6 +4298,15 @@ export class ReportTableComponent implements OnInit {
       }
 
       this.getReportLiabilityNew(this.tabType)
+    } else if (page === '23') {
+      if (this.currentTab === 1) {
+        this.report_fields = this.CashierSummary
+        this.tabType = 'SUMMARY'
+      } else if (this.currentTab === 2) {
+        this.report_fields = this.CashierSummaryOverall
+        this.tabType = 'OVERALL'
+      }
+      this.getCashierSummaryReport(this.tabType)
     }
   }
 
