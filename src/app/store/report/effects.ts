@@ -945,45 +945,41 @@ export class ReportEffects {
                       '1.2-2',
                     ),
               },
-              // {
-              //   CATEGORY: 'Total Adjustments',
-              //   CURRENT_DAY_TOTAL: isNaN(res.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
-              //     ? res.data[0].totalAdjustments.CURRENT_DAY_TOTAL
-              //     : this.currencyPipe.transform(
-              //         res.data[0].totalAdjustments.CURRENT_DAY_TOTAL,
-              //         'USD',
-              //         'symbol',
-              //         '1.2-2',
-              //       ),
-              //   MONTH_TO_DATE_TOTALS: isNaN(
-              //     res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
-              //   )
-              //     ? res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
-              //     : this.currencyPipe.transform(
-              //         res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
-              //         'USD',
-              //         'symbol',
-              //         '1.2-2',
-              //       ),
-              //   PREVIOUS_YEAR_TOTALS: isNaN(
-              //     res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
-              //   )
-              //     ? res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
-              //     : this.currencyPipe.transform(
-              //         res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
-              //         'USD',
-              //         'symbol',
-              //         '1.2-2',
-              //       ),
-              //   YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS)
-              //     ? res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
-              //     : this.currencyPipe.transform(
-              //         res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
-              //         'USD',
-              //         'symbol',
-              //         '1.2-2',
-              //       ),
-              // },
+              {
+                CATEGORY: 'Total Adjustments',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalAdjustments.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalAdjustments.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
               {
                 CATEGORY: 'Total Ending Balance',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalendingBalance.CURRENT_DAY_TOTAL)

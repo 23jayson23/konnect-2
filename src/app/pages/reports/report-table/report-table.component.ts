@@ -3000,6 +3000,7 @@ export class ReportTableComponent implements OnInit {
             options: this.options,
             sortColumn: this.sortField,
             sortType: this.sortOrder,
+            type: this.currentTab === 1 ? 'DETAILED' : 'SUMMARY',
           },
         })
         .subscribe(
@@ -3145,35 +3146,27 @@ export class ReportTableComponent implements OnInit {
                         data.data[0].totalWithdrawals.YEAR_TO_DATE_TOTALS,
                       ),
                 },
-                // {
-                //   CATEGORY: 'Total Adjustments',
-                //   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
-                //     ? data.data[0].totalAdjustments.CURRENT_DAY_TOTAL
-                //     : this.misc.transformCurrency(
-                //         data.data[0].totalAdjustments.CURRENT_DAY_TOTAL,
-                //       ),
-                //   MONTH_TO_DATE_TOTALS: isNaN(
-                //     data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
-                //   )
-                //     ? data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
-                //     : this.misc.transformCurrency(
-                //         data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
-                //       ),
-                //   PREVIOUS_YEAR_TOTALS: isNaN(
-                //     data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
-                //   )
-                //     ? data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
-                //     : this.misc.transformCurrency(
-                //         data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
-                //       ),
-                //   YEAR_TO_DATE_TOTALS: isNaN(
-                //     data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
-                //   )
-                //     ? data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
-                //     : this.misc.transformCurrency(
-                //         data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
-                //       ),
-                // },
+                {
+                  CATEGORY: 'Total Adjustments',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalAdjustments.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalAdjustments.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalAdjustments.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalAdjustments.MONTH_TO_DATE_TOTALS,
+                      ),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalAdjustments.PREVIOUS_YEAR_TOTALS,
+                      ),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(
+                        data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
+                      ),
+                },
                 {
                   CATEGORY: 'Total Ending Balance',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
@@ -4031,16 +4024,16 @@ export class ReportTableComponent implements OnInit {
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.selected_day ? 'Date/Time Period: ' + this.selected_day + '\n' : ''
     csvStr += 'Document Generated: ' + this.doc_gen + '\n'
-    csvStr += '\n\n'
+    csvStr += '\n'
     csvStr += title + '\n\n'
     if (start && end) {
-      this.dateHeader = 'From ' + start + ' To ' + end + '\n'
+      // this.dateHeader = 'From ' + start + ' To ' + end + '\n'
       csvStr += this.dateHeader
     }
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
-    if (this.has_gt) {
+    if (this.has_gt && this.grand_total) {
       csvStr += comma.repeat(this.padding - 1)
       if (this.tabSelected === '14') {
         csvStr +=
@@ -4098,6 +4091,8 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.transaction_Total
       }
+    } else if (this.has_gt && !this.grand_total) {
+      csvStr += 'No Data,'
     }
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
     this.report_data = this.JsonTable

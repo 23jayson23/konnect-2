@@ -33,12 +33,15 @@
         </tbody>
     </table>
     <table class="bordered-table">
-        <thead>
+        <tbody>
             <tr>
                 <th *ngFor="let column of report_fields" [class]="column.class">{{ column.title }}</th>
             </tr>
-        </thead>
+        </tbody>
         <tbody>
+            <tr *ngIf="report_data.length == 0">
+                <td style="border-color: black; color: red; font-size: 2em" class="text-center" colspan="99">NO DATA</td>
+            </tr>
              <tr *ngFor="let data of report_data">
                 <ng-container *ngFor="let r of report_fields">
                     <td [class]="r.class">{{ data[r.dataIndex] }}</td>
