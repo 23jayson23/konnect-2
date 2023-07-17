@@ -394,6 +394,12 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
     },
     {
+      title: 'Adjustment Note',
+      dataIndex: 'adjustmentNote',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustmentNote.localeCompare(b.adjustmentNote),
+    },
+    {
       title: 'Previous Transaction Value',
       dataIndex: 'prevTransactionValue',
       class: 'text-center',
@@ -410,12 +416,6 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'finalTransactionValue',
       class: 'text-center',
       sortFn: (a, b) => a.finalTransactionValue.localeCompare(b.finalTransactionValue),
-    },
-    {
-      title: 'Adjustment Note',
-      dataIndex: 'adjustmentNote',
-      class: 'text-center',
-      sortFn: (a, b) => a.adjustmentNote.localeCompare(b.adjustmentNote),
     },
   ]
   playerAccountSummary = [
