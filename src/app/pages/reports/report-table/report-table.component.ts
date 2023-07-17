@@ -1332,6 +1332,41 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.variancePctg.localeCompare(b.variancePctg),
     },
   ]
+  WATOutRecon = [
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'deviceID',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceID.localeCompare(b.deviceID),
+    },
+    {
+      title: 'Total WAT Out (Device)',
+      dataIndex: 'wat_in_device',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.wat_in_device - b.wat_in_device,
+    },
+    {
+      title: 'Total WAT Out (System)',
+      dataIndex: 'wat_in_system',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.wat_in_system - b.wat_in_system,
+    },
+    {
+      title: 'Variance',
+      dataIndex: 'variance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.variance - b.variance,
+    },
+    {
+      title: 'Variance %',
+      dataIndex: 'variancePctg',
+      class: 'text-center',
+      sortFn: (a, b) => a.variancePctg.localeCompare(b.variancePctg),
+    },
+  ]
   failedTransactions = [
     {
       title: 'Property ID',
@@ -1533,7 +1568,7 @@ export class ReportTableComponent implements OnInit {
       this.report_fields = this.WATInOutRecon
     } else if (tab === '17') {
       this.getReportWatOutRecon()
-      this.report_fields = this.WATInOutRecon
+      this.report_fields = this.WATOutRecon
     } else if (tab === '18') {
       this.getFailedTransactions()
       this.report_fields = this.failedTransactions
@@ -3513,11 +3548,11 @@ export class ReportTableComponent implements OnInit {
             this.loadingJson = false
             this.downloading = false
 
-            this.JsonFields = this.WATInOutRecon.map(a => {
+            this.JsonFields = this.WATOutRecon.map(a => {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.WATInOutRecon.map(a => {
+              this.JsonData += this.WATOutRecon.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
