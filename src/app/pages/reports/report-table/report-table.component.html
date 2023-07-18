@@ -44,7 +44,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWageringBalanceSummaryOverall() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -148,7 +148,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWageringDetailedReport() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -259,7 +259,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWageringBalanceSummaryAccount() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -365,7 +365,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportPlayerAccountSummary() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -470,7 +470,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportPlayerAccountDetailed() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -575,7 +575,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportLiability() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -682,7 +682,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportCSD() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -787,7 +787,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportSA() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -891,7 +891,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWATDetail() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -997,7 +997,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWATSummaryGaming() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1099,7 +1099,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWATSummaryOverall() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1201,7 +1201,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportUserAccessLogs() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1308,7 +1308,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportEL() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1414,7 +1414,7 @@
                     <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? clickTab('14', 1) : ''"></nz-range-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1497,6 +1497,7 @@
                     <div class="col-xs-12 col-md-6 col">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                        (ngModelChange)="!dateSet == '' ? clickTab('14', 2) : ''"
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1602,7 +1603,7 @@
                     <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? clickTab('15', 1) : ''"></nz-range-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1677,7 +1678,8 @@
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="!dateSet == '' ? clickTab('15', 2) : ''"></nz-date-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1782,7 +1784,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWatInRecon() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1892,7 +1894,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getReportWatOutRecon() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2003,6 +2005,7 @@
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getFailedTransactions() : ''"
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2122,7 +2125,8 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (nzOnCalendarChange)="onCalendarChange($event)"
+                    (ngModelChange)="dateRange == '' ? getSystemErrorsandExceptions() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2239,7 +2243,8 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (nzOnCalendarChange)="onCalendarChange($event)"
+                    (ngModelChange)="dateRange == '' ? getAuditTrailReport() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2357,7 +2362,8 @@
               <div class="row">
                 <div class="col-xs-12 col-md-6 col">
                   <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                    [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                    [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
+                    (ngModelChange)="!dateSet ? getCashlessMonthEnd() : ''"></nz-date-picker>
                 </div>
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2464,7 +2470,7 @@
                 <div class="col-xs-12 col-md-6 col">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getCashierTransactionReport() : ''"></nz-range-picker>
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2582,8 +2588,8 @@
                     <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (nzOnCalendarChange)="onCalendarChange($event)"></nz-range-picker>
-                    </div> 
+                        (ngModelChange)="dateRange == '' ? clickTab('23', 1) : ''"></nz-range-picker>
+                    </div>
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                         [(ngModel)]="filterBy" nzSize="large">
@@ -2647,7 +2653,8 @@
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
+                        (ngModelChange)="!dateSet ? clickTab('23', 2) : ''"></nz-date-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
