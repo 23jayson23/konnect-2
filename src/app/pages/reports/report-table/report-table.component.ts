@@ -882,6 +882,12 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.gamingDeviceId.localeCompare(b.gamingDeviceId),
     },
     {
+      title: 'Source Type',
+      dataIndex: 'sourceType',
+      class: 'text-center',
+      sortFn: (a, b) => a.sourceType.localeCompare(b.sourceType),
+    },
+    {
       title: 'Beginning Balance',
       dataIndex: 'beginningBalance',
       className: 'amount',
@@ -3064,6 +3070,7 @@ export class ReportTableComponent implements OnInit {
                 v.cashIn = this.misc.transformCurrency(v.cashIn)
                 v.cashOut = this.misc.transformCurrency(v.cashOut)
                 v.adjustments = this.misc.transformCurrency(v.adjustments)
+                if (v.propertyId) v.sourceType = 'KOIN'
 
                 v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
                 v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)
@@ -3078,7 +3085,7 @@ export class ReportTableComponent implements OnInit {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               // if has grand total return true
               this.has_gt = true
-              this.padding = 6
+              this.padding = 7
 
               this.loadingJson = false
               this.downloading = false
