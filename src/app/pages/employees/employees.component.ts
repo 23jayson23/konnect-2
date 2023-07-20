@@ -613,6 +613,13 @@ export class EmployeesComponent implements OnInit {
     }
     this.UserModal = true
   }
+  isUserModified = false
+  isGroupModified = false
+  isRoleModified = false
+  previousValue: any = {}
+  getPreviousValue(data) {
+    this.previousValue = data
+  }
   addUserOk(): void {
     for (const i in this.form.controls) {
       this.form.controls[i].markAsDirty()
@@ -661,6 +668,7 @@ export class EmployeesComponent implements OnInit {
   groupTitle: any
   addGroup(groupData?): void {
     this.editGroupForm = {}
+    this.isGroupModified = false
     this.groupTitle = 'Add Group'
     if (groupData) {
       this.editGroupForm.GroupId = groupData.groupsId
@@ -693,6 +701,7 @@ export class EmployeesComponent implements OnInit {
   allowedPermissions = []
 
   addRole(roleData?): void {
+    this.isRoleModified = false
     this.allowedPermissions = []
     this.addPermCheck = []
     this.modules = []
@@ -761,6 +770,7 @@ export class EmployeesComponent implements OnInit {
     this.getModuleList()
     this.isListRole = false
     this.isFormRole = true
+    this.getPreviousValue(roleData)
     // this.RoleModal = true
   }
 
