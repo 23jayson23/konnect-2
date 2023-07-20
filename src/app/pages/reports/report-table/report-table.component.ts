@@ -3070,7 +3070,6 @@ export class ReportTableComponent implements OnInit {
                 v.cashIn = this.misc.transformCurrency(v.cashIn)
                 v.cashOut = this.misc.transformCurrency(v.cashOut)
                 v.adjustments = this.misc.transformCurrency(v.adjustments)
-                if (v.propertyId) v.sourceType = 'KOIN'
 
                 v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
                 v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)
