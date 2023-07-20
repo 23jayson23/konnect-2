@@ -169,7 +169,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'groupsId',
       width: '120px',
-      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsId.localeCompare(b.groupsId),
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsId.localeCompare(b.groupsId, 'en', { numeric: true }),
       sortDirections: ['ascend', 'descend', null],
       class: 'text-center',
     },
