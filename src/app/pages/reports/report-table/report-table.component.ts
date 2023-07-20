@@ -858,19 +858,19 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
     },
     {
-      title: 'Card Number',
+      title: 'Player Card Number',
       dataIndex: 'playerCardNumber',
       class: 'text-center',
       sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
     },
     {
-      title: 'First Name',
+      title: 'Player First Name',
       dataIndex: 'firstName',
       class: 'text-center',
       sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
     },
     {
-      title: 'Last Name',
+      title: 'Player Last Name',
       dataIndex: 'lastName',
       class: 'text-center',
       sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
@@ -901,12 +901,6 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.deposits.localeCompare(b.deposits),
     },
     {
-      title: 'Withdrawals',
-      dataIndex: 'withdrawals',
-      class: 'text-center',
-      sortFn: (a, b) => a.withdrawals.localeCompare(b.withdrawals),
-    },
-    {
       title: 'Cash In',
       dataIndex: 'cashIn',
       class: 'text-center',
@@ -917,6 +911,12 @@ export class ReportTableComponent implements OnInit {
       dataIndex: 'cashOut',
       class: 'text-center',
       sortFn: (a, b) => a.cashOut.localeCompare(b.cashOut),
+    },
+    {
+      title: 'Withdrawals',
+      dataIndex: 'withdrawals',
+      class: 'text-center',
+      sortFn: (a, b) => a.withdrawals.localeCompare(b.withdrawals),
     },
     {
       title: 'Adjustment',
