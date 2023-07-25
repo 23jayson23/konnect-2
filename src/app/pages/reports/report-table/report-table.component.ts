@@ -678,7 +678,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
     },
     {
-      title: 'Wallet',
+      title: 'Wagering Instrument Type',
       dataIndex: 'wageringInstrumentType',
       class: 'text-center',
       sortFn: (a, b) => a.wageringInstrumentType.localeCompare(b.wageringInstrumentType),
