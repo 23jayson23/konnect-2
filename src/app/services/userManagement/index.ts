@@ -12,7 +12,7 @@ export class userManagementService {
   constructor(private http: CustomHttpService, private router: Router) {}
 
   getEventLogList(payload): Observable<any> {
-    return this.http.get(`Dashboard/EventLog/${payload}`)
+    return this.http.get(`user/GetUserDetailsById/${payload}`)
   }
   getUserList(): Observable<any> {
     return this.http.get(`user/GetUserList`)

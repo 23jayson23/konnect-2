@@ -74,33 +74,33 @@ export class ActivityHistoryComponent implements OnInit {
   activityCols = [
     {
       title: 'Code',
-      dataIndex: 'Name',
-      sortFn: (a, b) => a.Name.localeCompare(b.Name),
+      dataIndex: 'code',
+      sortFn: (a, b) => a.code.localeCompare(b.code),
     },
     {
       title: 'Description',
-      dataIndex: 'Description',
-      sortFn: (a, b) => a.Description.localeCompare(b.Description),
+      dataIndex: 'description',
+      sortFn: (a, b) => a.description.localeCompare(b.description),
     },
     {
       title: 'Category',
-      dataIndex: 'Category',
-      sortFn: (a, b) => a.Category.localeCompare(b.Category),
+      dataIndex: 'category',
+      sortFn: (a, b) => a.category.localeCompare(b.category),
     },
     {
       title: 'Processed By',
-      dataIndex: 'Actor',
-      sortFn: (a, b) => a.Actor.localeCompare(b.Actor),
+      dataIndex: 'processedBy',
+      sortFn: (a, b) => a.processedBy.localeCompare(b.processedBy),
     },
     {
       title: 'Date Transaction',
-      dataIndex: 'ActionDate',
-      sortFn: (a, b) => a.ActionDate.localeCompare(b.ActionDate),
+      dataIndex: 'transactionDate',
+      sortFn: (a, b) => a.transactionDate.localeCompare(b.transactionDate),
     },
     {
       title: 'IP Address',
-      dataIndex: 'ipAddress',
-      sortFn: (a, b) => a.ipAddress.localeCompare(b.ipAddress),
+      dataIndex: 'ip',
+      sortFn: (a, b) => a.ip.localeCompare(b.ip),
     },
   ]
   id: any = ''
@@ -138,12 +138,13 @@ export class ActivityHistoryComponent implements OnInit {
   getEventLogList(id) {
     this.store.dispatch(new UserManagementActions.EventLogList(id))
     this.store.pipe(select(Reducers.getEventLogList)).subscribe(state => {
-      this.eventLogList = state.EventLog
-      this.filteredEventLogList = this.eventLogList
-      if (state) {
-        this.username = state.Username
-        this.useriname = state.Initial
-        this.userfname = state.PlayerName
+      if (state.EventLog) {
+        this.eventLogList = state.EventLog.userActivityLog
+        this.filteredEventLogList = this.eventLogList
+        let fullName = state.EventLog.firstName + ' ' + state.EventLog.lastName
+        this.username = state.EventLog.username
+        this.useriname = state.EventLog.firstName[0] + ' ' + state.EventLog.lastName[0]
+        this.userfname = fullName
       }
     })
   }
@@ -161,7 +162,7 @@ export class ActivityHistoryComponent implements OnInit {
         keys:
           this.filterBy.length > 0
             ? this.filterBy
-            : ['Name', 'Description', 'Actor', 'Category', 'ipAddress', 'ActionDate'],
+            : ['code', 'description', 'processedBy', 'category', 'ip', 'transactionDate'],
       }
       if (this.dateRange.length > 0) {
         this.onChange(this.dateRange, this.eventLogList)
@@ -188,7 +189,7 @@ export class ActivityHistoryComponent implements OnInit {
     let date_format = 'YYYY-MM-DD'
     const start = moment(result[0]).format(date_format)
     const end = moment(result[1]).format(date_format)
-    let field = 'ActionDate'
+    let field = 'transactionDate'
     this.filteredTable =
       result.length > 0
         ? table.filter(a => {
@@ -212,7 +213,7 @@ export class ActivityHistoryComponent implements OnInit {
     this.JsonData = ''
     this.filteredEventLogList.forEach(element => {
       this.JsonData += this.activityCols.map(a => {
-        return element[a.dataIndex] ? element[a.dataIndex] : ','
+        return element[a.dataIndex] ? element[a.dataIndex].replace(/\n/gm, ' ') : ''
       })
       this.JsonData += '\n'
     })
@@ -228,12 +229,7 @@ export class ActivityHistoryComponent implements OnInit {
     const comma = ','
     this.report_title = title
     var csvStr = ''
-    csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
-      comma.repeat(cols) +
-      this.config.getConfig().title +
-      ' v' +
-      this.version
+    csvStr += moment(this.today).format('YYYY-MM-DD hh:mm A')
     csvStr += '\n\n'
     csvStr += title + '\n\n'
     this.dateHeader = ''

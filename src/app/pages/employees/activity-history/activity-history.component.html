@@ -113,12 +113,12 @@
                 </thead>
                 <tbody>
                 <tr *ngFor="let data of activity.data" [nzLoading]="loading">
-                    <td>{{ data.Name }}</td>
-                    <td>{{ data.Description }}</td>
-                    <td>{{ data.Category }}</td>
-                    <td>{{ data.Actor }}</td>
-                    <td>{{ data.ActionDate }}</td>
-                    <td>{{ data.ipAddress }}</td>
+                    <td>{{ data.code }}</td>
+                    <td>{{ data.description }}</td>
+                    <td>{{ data.category }}</td>
+                    <td>{{ data.processedBy }}</td>
+                    <td>{{ data.transactionDate }}</td>
+                    <td>{{ data.ip }}</td>
                 </tr>
                 </tbody>
             </nz-table>

@@ -33,10 +33,7 @@ export class UserManagementEffects {
     switchMap(([payload, settings]) => {
       return this.userManagementService.getEventLogList(payload).pipe(
         map(res => {
-          res.EventLog = res.data.map(v => {
-            v.ActionDate = v.ActionDate ? moment(v.ActionDate).format('YYYY-MM-DD hh:mm:ss A') : ''
-            return v
-          })
+          res.EventLog = res.data
           return new act.EventLogListSuccess(res)
         }),
         catchError(error => {
