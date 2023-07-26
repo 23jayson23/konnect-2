@@ -4067,20 +4067,12 @@ export class ReportTableComponent implements OnInit {
     this.doc_gen = moment().format('DD-MM-YYYY HH:mm:ss')
   }
   printCSV(title, pdf?) {
+    this.updateDateTime()
     let date = this.dateRange
     let date_format = 'DD-MM-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const comma = ','
-    // this.doc_gen = moment(this.today).format('YYYY-MM-DD HH:mm:ss')
-
-    // Update the current date and time initially
-    this.updateDateTime()
-
-    // Update the current date and time every second (1000 ms)
-    const updateInterval = setInterval(() => {
-      this.updateDateTime()
-    }, 1000)
 
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
@@ -4174,9 +4166,6 @@ export class ReportTableComponent implements OnInit {
         }
       }, 500)
     }
-    // Clear the interval when the CSV generation is complete (optional)
-    // Assuming the CSV is generated and user downloads it
-    clearInterval(updateInterval)
   }
 
   agingColumn: any = []
