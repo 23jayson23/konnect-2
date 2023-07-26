@@ -4065,7 +4065,7 @@ export class ReportTableComponent implements OnInit {
 
   // Function to update the current date and time in doc_gen
   updateDateTime() {
-    this.doc_gen = moment().format('DD-MM-YYYY HH:mm:ss A')
+    this.doc_gen = moment().format('DD-MM-YYYY HH:mm:ss')
   }
   printCSV(title, pdf?) {
     let date = this.dateRange
@@ -4073,7 +4073,7 @@ export class ReportTableComponent implements OnInit {
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const comma = ','
-    // this.doc_gen = moment(this.today).format('YYYY-MM-DD HH:mm:ss A')
+    // this.doc_gen = moment(this.today).format('YYYY-MM-DD HH:mm:ss')
 
     // Update the current date and time initially
     this.updateDateTime()
@@ -4283,7 +4283,7 @@ export class ReportTableComponent implements OnInit {
     var csvStr = ''
     const cols = this.report_fields.length - 2
     csvStr +=
-      moment(this.today).format('DD-MM-YYYY HH:mm:ss A') +
+      moment(this.today).format('DD-MM-YYYY HH:mm:ss') +
       comma.repeat(cols) +
       this.metadata.title +
       this.version
