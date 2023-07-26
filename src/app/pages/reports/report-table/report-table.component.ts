@@ -21,6 +21,7 @@ import { ConfigService } from 'src/app/services/config.service'
   selector: 'app-report-table',
   templateUrl: './report-table.component.html',
   styleUrls: ['./report-table.component.scss'],
+  template: '<p>The military time is: {{ militaryTime }}</p>',
 })
 export class ReportTableComponent implements OnInit {
   metadata
@@ -4058,14 +4059,28 @@ export class ReportTableComponent implements OnInit {
     this.setOptions()
     this.setJson(title, pdf)
   }
+
   doc_gen = ''
+
+  // Function to update the current date and time in doc_gen
+  updateDateTime() {
+    this.doc_gen = moment().format('DD-MM-YYYY HH:mm:ss')
+  }
   printCSV(title, pdf?) {
     let date = this.dateRange
-    let date_format = 'YYYY-MM-DD'
+    let date_format = 'DD-MM-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const comma = ','
-    this.doc_gen = moment(this.today).format('YYYY-MM-DD hh:mm A')
+    // this.doc_gen = moment(this.today).format('YYYY-MM-DD HH:mm:ss')
+
+    // Update the current date and time initially
+    this.updateDateTime()
+
+    // Update the current date and time every second (1000 ms)
+    const updateInterval = setInterval(() => {
+      this.updateDateTime()
+    }, 1000)
 
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
@@ -4159,7 +4174,11 @@ export class ReportTableComponent implements OnInit {
         }
       }, 500)
     }
+    // Clear the interval when the CSV generation is complete (optional)
+    // Assuming the CSV is generated and user downloads it
+    clearInterval(updateInterval)
   }
+
   agingColumn: any = []
   agingOverviewTbl: any = []
   agingCurrency: any = []
@@ -4258,12 +4277,12 @@ export class ReportTableComponent implements OnInit {
     this.report_fields = this.report_fields.filter(x => x.title !== 'Detail - CSV')
     this.report_data = this.filtered_aging_data
     this.report_total = null
-    const date = this.agingDate ? moment(this.agingDate).format('YYYY-MM-DD') : ''
+    const date = this.agingDate ? moment(this.agingDate).format('DD-MM-YYYY') : ''
     const comma = ','
     var csvStr = ''
     const cols = this.report_fields.length - 2
     csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
+      moment(this.today).format('DD-MM-YYYY HH:mm:ss') +
       comma.repeat(cols) +
       this.metadata.title +
       this.version
