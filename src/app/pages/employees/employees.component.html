@@ -96,7 +96,8 @@
                       nzType="link"
                       class="text-secondary"
                       *ngIf="userUpd"
-                      (click)="addUser(data)"
+                      (click)="addUser(data);
+                      getPreviousValue(data)"
                       ><i nz-icon nzType="edit" nzTheme="outline"></i
                     ></a>
                     <nz-divider nzType="vertical"></nz-divider>
@@ -848,6 +849,7 @@
             <nz-select
               nzSize="large"
               nzPlaceHolder="Select Role"
+              [(ngModel)]="addUserForm.rolesId"
               (ngModelChange)="isUserModified = addUserForm.rolesId != previousValue.rolesId"
               formControlName="role"
             >
@@ -867,6 +869,7 @@
             <nz-select
               nzSize="large"
               nzPlaceHolder="Select Status"
+              [(ngModel)]="addUserForm.status"
               (ngModelChange)="isUserModified = addUserForm.status != previousValue.status"
               formControlName="status"
             >
@@ -904,7 +907,7 @@
         !addUserForm.firstName ||
         !addUserForm.lastName ||
         !addUserForm.username ||
-        !addUserForm.rolesId  ||
+        !addUserForm.rolesId ||
         !isUserModified
       "
       (click)="addUserOk()"

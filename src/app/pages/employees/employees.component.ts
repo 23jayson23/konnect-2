@@ -61,6 +61,7 @@ interface RoleDataItem {
 })
 export class EmployeesComponent implements OnInit {
   confirmModal?: NzModalRef
+  isEdit = false
   public selectedValue = 'Role'
   resetUsername: any
   resetSuccessData = {
@@ -597,8 +598,16 @@ export class EmployeesComponent implements OnInit {
   viewUser(userData?): void {
     this.router.navigate([`/users/view-user/activity-history`, userData.userId])
   }
+  isUserModified = false
+  isGroupModified = false
+  isRoleModified = false
+  previousValue: any = {}
+  getPreviousValue(data) {
+    this.previousValue = data
+  }
   addUser(userData?): void {
     this.addUserForm = {}
+    this.isUserModified = false
     if (userData) {
       this.addUserForm.userId = userData.userId
       this.addUserForm.rolesId = userData.userRoleId
@@ -610,15 +619,10 @@ export class EmployeesComponent implements OnInit {
       this.addUserForm.dob = userData.dob ? moment(userData.dob).format('YYYY-MM-DD') : ''
       this.addUserForm.title = userData.title
       this.addUserForm.status = userData.status
+    } else {
+      this.isEdit = true
     }
     this.UserModal = true
-  }
-  isUserModified = false
-  isGroupModified = false
-  isRoleModified = false
-  previousValue: any = {}
-  getPreviousValue(data) {
-    this.previousValue = data
   }
   addUserOk(): void {
     for (const i in this.form.controls) {
@@ -663,6 +667,7 @@ export class EmployeesComponent implements OnInit {
 
   addUserCancel(): void {
     this.addUserForm = {}
+    this.isEdit = false
     this.UserModal = false
   }
   groupTitle: any
