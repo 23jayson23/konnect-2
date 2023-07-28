@@ -61,10 +61,6 @@
                 <nz-form-item>
                   <nz-form-label class="label" >Badge Number</nz-form-label>
                   <div class="text-dark font-size-16">{{userInfo.badgeNumber}}</div>
-
-                  <!-- <nz-form-control nzErrorTip="Please input your badge number"> -->
-                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge" nzBorderless/>
-                  <!-- </nz-form-control> -->
                 </nz-form-item>
 
               </div>
