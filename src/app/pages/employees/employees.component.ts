@@ -111,7 +111,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'firstName',
       width: '120px',
-      sortFn: (a: UserDataItem, b: UserDataItem) => a.firstName.localeCompare(b.firstName),
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.firstName.trim().localeCompare(b.firstName.trim()),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -119,7 +120,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'lastName',
       width: '120px',
-      sortFn: (a: UserDataItem, b: UserDataItem) => a.lastName.localeCompare(b.lastName),
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.lastName.trim().localeCompare(b.lastName.trim()),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -127,7 +129,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'username',
       width: '200px',
-      sortFn: (a: UserDataItem, b: UserDataItem) => a.username.localeCompare(b.username),
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.username.trim().localeCompare(b.username.trim()),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -135,7 +138,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'roleName',
       width: '100px',
-      sortFn: (a: UserDataItem, b: UserDataItem) => a.roleName.localeCompare(b.roleName),
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.roleName.trim().localeCompare(b.roleName.trim()),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -143,7 +147,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'groupName',
       width: '100px',
-      sortFn: (a: UserDataItem, b: UserDataItem) => a.groupName.localeCompare(b.groupName),
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.groupName.trim().localeCompare(b.groupName.trim()),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -180,7 +185,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'groupsCode',
       width: '120px',
-      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsCode.localeCompare(b.groupsCode),
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsCode.trim().localeCompare(b.groupsCode.trim()),
       sortDirections: ['ascend', 'descend', null],
       class: 'text-center',
     },
@@ -189,7 +195,8 @@ export class EmployeesComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'groupsName',
       width: '120px',
-      sortFn: (a: GroupDataItem, b: GroupDataItem) => a.groupsName.localeCompare(b.groupsName),
+      sortFn: (a: GroupDataItem, b: GroupDataItem) =>
+        a.groupsName.trim().localeCompare(b.groupsName.trim()),
       sortDirections: ['ascend', 'descend', null],
       class: 'text-center',
     },
@@ -199,7 +206,7 @@ export class EmployeesComponent implements OnInit {
       dataIndex: 'groupsDescription',
       width: '150px',
       sortFn: (a: GroupDataItem, b: GroupDataItem) =>
-        a.groupsDescription.localeCompare(b.groupsDescription),
+        a.groupsDescription.trim().localeCompare(b.groupsDescription.trim()),
       sortDirections: ['ascend', 'descend', null],
       class: 'text-center',
     },
