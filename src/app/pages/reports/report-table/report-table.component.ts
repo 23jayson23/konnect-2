@@ -3727,9 +3727,14 @@ export class ReportTableComponent implements OnInit {
               v.failedTransAmount =
                 typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
               v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
-              v.total_prevTotal_Amount = data.prevTotal_Amount
-              v.total_adjustedTotal_Amount = data.adjustedTotal_Amount
-              v.total_adjustedTotal_Amount = data.finalTotal_Amount
+
+              v.prevTotal_Amount = this.misc.transformCurrency(v.prevTotal_Amount)
+              v.adjustedTotal_Amount = this.misc.transformCurrency(v.adjustedTotal_Amount)
+              v.finalTotal_Amount = this.misc.transformCurrency(v.finalTotal_Amount)
+
+              v.prevTransactionValue = this.misc.transformCurrency(v.prevTransactionValue)
+              v.adjustedTransactionValue = this.misc.transformCurrency(v.adjustedTransactionValue)
+              v.finalTransactionValue = this.misc.transformCurrency(v.finalTransactionValue)
               return v
             })
             this.grand_total = tmpData.slice(tmpData.length - 1)[0]
