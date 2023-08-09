@@ -12,6 +12,7 @@ import * as moment from 'moment'
 import { CompassOutline } from '@ant-design/icons-angular/icons'
 import { DatePipe, CurrencyPipe } from '@angular/common'
 import session from 'store'
+import { formatDate } from '@angular/common'
 import { differenceInCalendarDays, parseJSON } from 'date-fns'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { MiscFunctions } from 'src/app/misc'
@@ -39,6 +40,8 @@ export class ReportTableComponent implements OnInit {
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
+
+  CurrentDateTime: string
   hasPdf = true
   pageSize = 10
   pageTotal = 0
@@ -4048,7 +4051,12 @@ export class ReportTableComponent implements OnInit {
     this.report_title = title
   }
   overallPMF: any
+  formattedDate: any
   JsonToCSV(title, pdf?) {
+    // Get the current date
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+
     if (this.tabSelected === '15') {
       title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
     } else if (this.tabSelected === '14') {
@@ -4154,7 +4162,7 @@ export class ReportTableComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.click()
     } else {
       setTimeout(() => {
@@ -4289,7 +4297,8 @@ export class ReportTableComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = this.report_title + '.csv'
+      hiddenElement.download =
+        this.report_title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.click()
     } else {
       setTimeout(() => {
@@ -4320,6 +4329,7 @@ export class ReportTableComponent implements OnInit {
       this.sortOrder = 'DESC'
     }
     this.pageSize = pageSize
+
     this.pageIndex = pageIndex
     this.changeTab(this.tabSelected)
   }
