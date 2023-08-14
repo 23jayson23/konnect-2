@@ -3809,7 +3809,7 @@ export class ReportTableComponent implements OnInit {
                   : this.misc.transformCurrency(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS),
               },
               {
-                CATEGORY: 'Total Cashless Wagering Out',
+                CATEGORY: 'Total Cashless Wagered Out',
                 MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
                   ? data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
                   : this.misc.transformCurrency(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS),

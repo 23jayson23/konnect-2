@@ -1390,7 +1390,7 @@ export class ReportEffects {
                   ),
             },
             {
-              CATEGORY: 'Total Cashless Wagering Out',
+              CATEGORY: 'Total Cashless Wagered Out',
               MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
                 ? res.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
                 : this.currencyPipe.transform(
