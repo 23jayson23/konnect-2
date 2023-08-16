@@ -4311,13 +4311,16 @@ export class ReportTableComponent implements OnInit {
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
-    this.sortField = sortField ? sortField : ''
-    if (sortOrder == 'descend') {
-      this.sortOrder = 'DESC'
-    } else if (sortOrder == 'ascend') {
-      this.sortOrder = 'ASC'
-    } else {
-      this.sortOrder = 'DESC'
+    this.sortField =
+      sortField && sortField != 'propertyId' && sortField != 'propertyName' ? sortField : ''
+    if (sortField != 'propertyId' && sortField != 'propertyName') {
+      if (sortOrder == 'descend') {
+        this.sortOrder = 'DESC'
+      } else if (sortOrder == 'ascend') {
+        this.sortOrder = 'ASC'
+      } else {
+        this.sortOrder = 'DESC'
+      }
     }
     this.pageSize = pageSize
     this.pageIndex = pageIndex
