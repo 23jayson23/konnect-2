@@ -43,6 +43,22 @@ const s3 = {
             SECRET: "wJRz98PKuKGGeXQA",
             API_KEY: "ACS5PUXBZ3802Y25"
         }
+    },
+    "acres": {
+        url: {
+            dev: 'kontrol-acres-dev.koinmobility.com'
+        },
+        dist_id: {
+            dev: 'E3965NS8RGIGJJ'
+        },
+        api: {
+            dev: 'https://konnectapi-acres-dev.koinmobility.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
     }
 
 }
