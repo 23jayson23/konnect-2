@@ -1640,7 +1640,7 @@ export class ReportTableComponent implements OnInit {
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
       end = moment(date[1]).format(date_format)
-      this.selected_day = start + '-' + end
+      this.selected_day = start + ';' + end
     }
 
     if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
@@ -3817,7 +3817,7 @@ export class ReportTableComponent implements OnInit {
                   : this.misc.transformCurrency(data.data[0].totalCashlessIn.PREVIOUS_YEAR_TOTALS),
               },
               {
-                CATEGORY: 'Total Cashless Wagering Out',
+                CATEGORY: 'Total Cashless Wagered Out',
                 MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS)
                   ? data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS
                   : this.misc.transformCurrency(data.data[0].totalCashlessOut.MONTH_TO_DATE_TOTALS),
@@ -4075,28 +4075,42 @@ export class ReportTableComponent implements OnInit {
 
   doc_gen = ''
 
-  // Function to update the current date and time in doc_gen
   updateDateTime() {
-    this.doc_gen = moment().format('DD-MM-YYYY HH:mm:ss')
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
   }
+  period = ''
   printCSV(title, pdf?) {
     this.updateDateTime()
+
     let date = this.dateRange
-    let date_format = 'DD-MM-YYYY'
+    let date_format = 'MMMM-DD-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const comma = ','
+    let splitDays = this.selected_day.split(';')
+    this.period =
+      splitDays.length == 1 && splitDays[0]
+        ? moment(splitDays)
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : start && end
+        ? moment(splitDays[0])
+            .format(date_format)
+            .replace(/(-)/g, ' ') +
+          ' - ' +
+          moment(splitDays[1])
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : ''
 
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
-    csvStr += this.selected_day ? 'Date/Time Period: ' + this.selected_day + '\n' : ''
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
     csvStr += 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += '\n'
     csvStr += title + '\n\n'
-    if (start && end) {
-      // this.dateHeader = 'From ' + start + ' To ' + end + '\n'
-      csvStr += this.dateHeader
-    }
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
