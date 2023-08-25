@@ -1497,7 +1497,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   getVersion() {
-    this.version = 'KK v1.01.01(C)'
+    this.version = 'KK v1.01.01(D)'
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
     // })
