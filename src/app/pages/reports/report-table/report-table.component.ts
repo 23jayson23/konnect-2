@@ -1642,7 +1642,10 @@ export class ReportTableComponent implements OnInit {
       end = moment(date[1]).format(date_format)
       this.selected_day = start + ';' + end
     }
-
+    if (this.multipleTabs.indexOf(this.tabSelected) == 0 && this.currentTab === 1) {
+      start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
+      this.selected_day = start
+    }
     if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
@@ -4368,7 +4371,6 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.reportSummary
         this.tabType = 'SUMMARY'
       }
-
       this.getPlayerActivityReport(this.tabType)
     } else if (page === '15') {
       if (this.currentTab === 1) {
@@ -4378,7 +4380,6 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.reportSummary
         this.tabType = 'SUMMARY'
       }
-
       this.getReportLiabilityNew(this.tabType)
     } else if (page === '23') {
       if (this.currentTab === 1) {
