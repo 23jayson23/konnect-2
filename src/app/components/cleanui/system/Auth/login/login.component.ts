@@ -163,6 +163,10 @@ export class LoginComponent implements OnInit {
     let dailyReset = this.settings['DAILY_LIMIT_PASSWORD']
 
     if (this.email.invalid || this.password.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['USERNAME_LABEL']} is required. Please try again`,
+      }
       return
     }
     const payload = {
