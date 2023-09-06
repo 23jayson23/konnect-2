@@ -111,7 +111,7 @@ export class MiscFunctions {
   }
 
   noSymbols(e) {
-    return e.replace(/[^a-zA-Z0-9 ]/g, '')
+    return e.value.replace(/[^a-zA-Z0-9 ]/g, '')
   }
 
   convertTens(num) {
