@@ -936,7 +936,7 @@
             <span class="text-gray-7">Group Code</span>
             <input
               type="text"
-              (keyup)="isGroupModified = true"
+              (keyup)="isGroupModified = true; removeSymbols($event)"
               nz-input
               nzSize="large"
               placeholder="Group Code"
