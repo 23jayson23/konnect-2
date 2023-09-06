@@ -110,6 +110,10 @@ export class MiscFunctions {
     }
   }
 
+  noSymbols(e) {
+    return e.replace(/[^a-zA-Z0-9 ]/g, '')
+  }
+
   convertTens(num) {
     if (num.length == 2 && num[0] == 0) return this.ones[num[1]]
     if (num < 10) return this.ones[num]
