@@ -162,7 +162,19 @@ export class LoginComponent implements OnInit {
     let timeout = this.settings['USER_LOCK_TIMEOUT']
     let dailyReset = this.settings['DAILY_LIMIT_PASSWORD']
 
-    if (this.email.invalid || this.password.invalid) {
+    if (this.email.invalid && this.password.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['USERNAME_LABEL']} and ${this.settings['PASSWORD_LABEL']}. is required. Please try again.`,
+      }
+      return
+    } else if (this.password.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['PASSWORD_LABEL']} is required. Please try again`,
+      }
+      return
+    } else if (this.email.invalid) {
       this.error = {
         show: 'error',
         message: `${this.settings['USERNAME_LABEL']} is required. Please try again`,
