@@ -482,12 +482,21 @@ export class SettingsComponent implements OnInit {
       data.push(this.cutoff[8])
     }
 
-    return this.settings
-      .updatetCutOff(data.length ? data : this.cutoff)
-      .subscribe(async (data: any) => {
-        this.notification.success('Success', `${data.message}`)
-        this.getCurrentCutoff()
-      })
+    if (
+      this.cutoff[3].pas_value == this.cutoff[4].pas_value ||
+      this.cutoff[5].pas_value == this.cutoff[6].pas_value ||
+      this.cutoff[7].pas_value == this.cutoff[8].pas_value
+    ) {
+      this.notification.error('Error', 'Start time and End time should not be the same')
+      this.getCurrentCutoff()
+    } else {
+      return this.settings
+        .updatetCutOff(data.length ? data : this.cutoff)
+        .subscribe(async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          this.getCurrentCutoff()
+        })
+    }
   }
 
   filterIpAddress() {
