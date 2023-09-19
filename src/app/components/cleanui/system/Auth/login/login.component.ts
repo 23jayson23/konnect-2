@@ -29,7 +29,7 @@ export class LoginComponent implements OnInit {
   form_loading: boolean = true
   isShown = false
   metadata
-  version = 'KK v1.01.01(D)'
+  version = 'KK v1.07.01(E)'
   interval: any
   timeLeft: any
   isRemember: boolean = false
