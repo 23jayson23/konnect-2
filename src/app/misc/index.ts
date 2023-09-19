@@ -111,7 +111,8 @@ export class MiscFunctions {
   }
 
   noSymbols(e) {
-    return e.value.replace(/[^a-zA-Z0-9 ]/g, '')
+    console.log(e.target.value.replace(/[^a-zA-Z0-9 ]/g, ''))
+    return e.target.value.replace(/[^a-zA-Z0-9 ]/g, '')
   }
 
   convertTens(num) {

@@ -1187,4 +1187,8 @@ export class EmployeesComponent implements OnInit {
       this.filterGroup(result)
     }
   }
+
+  removeSymbols(e) {
+    this.editGroupForm.GroupCode = this.misc.noSymbols(e)
+  }
 }
