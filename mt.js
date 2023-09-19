@@ -59,6 +59,22 @@ const s3 = {
             SECRET: "wJRz98PKuKGGeXQA",
             API_KEY: "ACS5PUXBZ3802Y25"
         }
+    },
+    "ardent": {
+        url: {
+            dev: 'kontrol-ardent-dev.koinmobility.com'
+        },
+        dist_id: {
+            dev: 'EC9VLV4QSM9VV'
+        },
+        api: {
+            dev: 'https://konnectapi-ardent-dev.koinmobility.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
     }
 
 }
