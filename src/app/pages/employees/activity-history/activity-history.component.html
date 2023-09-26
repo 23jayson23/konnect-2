@@ -25,6 +25,7 @@
           </div>
         </div>
       </div>
+
       <div class="card">
         <div class="card-body">
             <!-- <div class="row">
@@ -38,30 +39,27 @@
         
                 </div>
             </div> -->
-            <div class="row" hidden>
-                <div class="col-xl-4">
-                  <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
-                    [(ngModel)]="filterBy" nzSize="large">
-                    <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
-                    <nz-option *ngFor="let item of activityCols" [nzLabel]="item.title" [nzValue]="item.dataIndex">
-                    </nz-option>
-                  </nz-select>
-                </div>
-                <div class="col-xl-4">
-                  <nz-form-item class="table-search">
-                    <nz-input-group nzSuffixIcon="search">
-                      <input nz-input [(ngModel)]="eventFilter" (ngModelChange)="filterEventLog()"
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item>
-                </div>
-            </div>
-            <div class="row">
-              <div class="col-xl-3">
-                <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="dateRange" (ngModelChange)="filterEventLog()">
+            
+            <div class="row mb-3">    
+              <div class="col-4">
+                <nz-range-picker class="w-100" nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="dateRange" (ngModelChange)="filterEventLog()">
                 </nz-range-picker>
               </div>
-              <div class="col-xl-3">
+              <div></div>
+
+              <div class="col-8 text-right">
+                <div class="row">
+                  <div [ngClass]="dateRange.length>0 ? 'col-xl-8' : 'col-xl-8' "></div>
+                  <div class="col-4">
+                    <button nz-button nzSize="large" nzType="primary" [ngClass]="dateRange.length>0 ? 'mr-3' : 'mr-0' " (click)="search = true;onCalendarChange(dateRange);"  >Go</button>
+                    <button nz-button  *ngIf="dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];filterGroup();">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-4">
                 <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                   [(ngModel)]="filterBy" nzSize="large">
                   <!-- [nzMaxTagPlaceholder]="tagPlaceHolder" -->
@@ -69,7 +67,7 @@
                   </nz-option>
                 </nz-select>
               </div>
-              <div class="col-xl-3">
+              <div class="col-4">
                 <nz-form-item class="table-search">
                   <nz-input-group nzSuffixIcon="search">
                     <input nz-input [(ngModel)]="eventFilter" (ngModelChange)="filterEventLog()"
@@ -77,7 +75,7 @@
                   </nz-input-group>
                 </nz-form-item>
               </div>
-              <div class="col-xl-3 text-right">
+              <div class="col  text-right">
                 <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                   [nzDropdownMenu]="menu">
                   <div class="button-inner">
@@ -103,6 +101,7 @@
                 </nz-dropdown-menu>
               </div>
             </div>
+              
             <nz-table nzShowSizeChanger class="table" #activity [nzData]="filteredEventLogList"
                 [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
                 <thead>
@@ -127,3 +126,7 @@
 </div>
 <app-activity-log hidden id="reportpdf" report_title="{{report_title}}" [report_fields]="activityCols" [report_data]="report_data" [dateHeader]="dateHeader"></app-activity-log>
 <button id='printPDF' hidden printTitle="{{report_title+' - '+config.getConfig().title+' v'+version}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>
+    
+
+
+
