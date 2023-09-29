@@ -75,6 +75,7 @@ export class EmployeesComponent implements OnInit {
   modules = {}
   downloading: boolean = false
   dateRange: any = []
+  selected_day: any = ''
   pageIndex = 1
   keyword: any = ''
   defFilterBy: any = []
@@ -1050,10 +1051,21 @@ export class EmployeesComponent implements OnInit {
   }
   options: any
   setOptions() {
+    let start = '',
+      end = ''
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
-    const start = date[0] ? moment(date[0]).format(date_format) : ''
-    const end = date[1] ? moment(date[1]).format(date_format) : ''
+
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+      this.selected_day = start + ';' + end
+    }
+    // const start = date[0] ? moment(date[0]).format(date_format) : ''
+    // const end = date[1] ? moment(date[1]).format(date_format) : ''
 
     if (this.search == true) this.pageIndex = 1
     this.search = false
@@ -1137,28 +1149,52 @@ export class EmployeesComponent implements OnInit {
     this.report_title = title
   }
   today = new Date()
-  version: any = ''
+  version: any = 'KK v1.07.01(E)'
   dateHeader: any = ''
+
+  doc_gen = ''
+
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
+
+  period = ''
   printCSV(title, pdf?) {
+    this.updateDateTime()
+
     let date = this.dateRange
-    let date_format = 'YYYY-MM-DD'
+    let date_format = 'MMMM-DD-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const cols = this.JsonFields.length - 2
     const comma = ','
 
+    let splitDays = this.selected_day.split(';')
+    this.period =
+      splitDays.length == 1 && splitDays[0]
+        ? moment(splitDays)
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : start && end
+        ? moment(splitDays[0])
+            .format(date_format)
+            .replace(/(-)/g, ' ') +
+          ' - ' +
+          moment(splitDays[1])
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : ''
     var csvStr = ''
-    csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
-      comma.repeat(cols) +
-      this.metadata.title +
-      this.version
-    csvStr += '\n\n'
-    csvStr += title + '\n\n'
-    if (start && end) {
-      this.dateHeader = 'From ' + start + ' To ' + end + '\n'
-      csvStr += this.dateHeader
-    }
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : '' + '\n\n'
+
+    // if (start && end) {
+    //   this.dateHeader = 'Date/Time Period ' + start + ' - ' + end + '\n'
+    //   csvStr += this.dateHeader
+    // }
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
@@ -1170,6 +1206,8 @@ export class EmployeesComponent implements OnInit {
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
       hiddenElement.download = title + '.csv'
+      hiddenElement.style.verticalAlign = 'sub'
+      console.log(hiddenElement.style.verticalAlign)
       hiddenElement.click()
     } else {
       setTimeout(() => {

@@ -33,6 +33,7 @@ export class ActivityHistoryComponent implements OnInit {
   filterBy: [] = []
   search: any
   username: any
+  selected_day: any = ''
   userfname: any
   useriname: any
   downloading: boolean = false
@@ -186,9 +187,22 @@ export class ActivityHistoryComponent implements OnInit {
   }
 
   onChange(result: Date[], table): void {
+    let start = '',
+      end = ''
+    let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
-    const start = moment(result[0]).format(date_format)
-    const end = moment(result[1]).format(date_format)
+
+    // const start = moment(result[0]).format(date_format)
+    // const end = moment(result[1]).format(date_format)
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+      this.selected_day = start + ';' + end
+    }
+
     let field = 'transactionDate'
     this.filteredTable =
       result.length > 0
@@ -220,23 +234,41 @@ export class ActivityHistoryComponent implements OnInit {
     this.JsonTable = this.filteredEventLogList
     this.printCSV(title, pdf)
   }
+  doc_gen = ''
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
+  period = ''
   printCSV(title, pdf?) {
+    this.updateDateTime()
     let date = this.dateRange
-    let date_format = 'YYYY-MM-DD'
+    let date_format = 'MMMM-DD-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
-    const cols = this.JsonFields.length - 2
     const comma = ','
-    this.report_title = title
+    let splitDays = this.selected_day.split(';')
+    this.period =
+      splitDays.length == 1 && splitDays[0]
+        ? moment(splitDays)
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : start && end
+        ? moment(splitDays[0])
+            .format(date_format)
+            .replace(/(-)/g, ' ') +
+          ' - ' +
+          moment(splitDays[1])
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : ''
     var csvStr = ''
-    csvStr += moment(this.today).format('YYYY-MM-DD hh:mm A')
-    csvStr += '\n\n'
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += '\n'
     csvStr += title + '\n\n'
-    this.dateHeader = ''
-    if (start && end) {
-      this.dateHeader = 'From ' + start + ' To ' + end + '\n'
-      csvStr += this.dateHeader
-    }
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
