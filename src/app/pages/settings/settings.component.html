@@ -2,6 +2,7 @@
 <div class="card">
   <div class="card-body">
     <nz-tabset>
+      
       <nz-tab nzTitle="General" *ngIf="permission.hasAccessTo('general','R')" (nzClick)="clickTab(1)" >
         <div class="inner-tab">
           <nz-tabset>
