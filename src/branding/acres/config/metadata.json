@@ -1,6 +1,6 @@
 {
     "mode": "dev",
-    "client": "konnect-kontrol",
+    "client": "acres",
     "title": "Konnect Kontrol",
     "home": {
       "title" : "Konnect Kontrol"

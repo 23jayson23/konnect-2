@@ -147,7 +147,9 @@
 
   --kit-logo-margin: 1rem auto 2rem auto;
   --kit-logo-max-width: 200px;
+  --kit-logo2-max-width: 125px;
   --kit-logo-side-max-height: 50px;
+  --kit-logo2-side-max-height: 25px;
 
   --kit-font-family: 'Chivo', sans-serif;
   --kit-secondary-font-family: 'Nunito Sans', sans-serif;
@@ -156,9 +158,11 @@
   --kit-action-icon: #056937;
 
   --logo: url('../../assets/images/logo/logo.png');
+  --logo2: url('../../assets/images/logo/logo2.png');
   --logo-height: 60px;
   --login-bg: url('../../assets/images/background/background.jpg');
   --inner-logo: url('../../assets/images/logo/logo.png');
+  --inner-logo2: url('../../assets/images/logo/logo2.png');
 
   --kit-notification-logo: url('../../assets/images/logo/email-logo.png');
   --kit-notification-background: url('../../assets/images/notification-header-bg.png');

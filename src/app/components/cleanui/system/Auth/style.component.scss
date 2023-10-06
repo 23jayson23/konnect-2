@@ -57,6 +57,15 @@
     min-height: var(--logo-height);
   }
 
+  .logo2 {
+    margin: $logo-margin;
+    max-width: $logo2-width;
+    background-image: var(--logo2);
+    background-repeat: no-repeat;
+    background-size: contain;
+    min-height: var(--logo-height);
+  }
+
   display: flex;
   flex-direction: column;
   justify-content: center;
