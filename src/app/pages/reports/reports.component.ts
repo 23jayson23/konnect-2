@@ -50,7 +50,7 @@ export class ReportsComponent implements OnInit {
     {
       name: 'Liability Report (Old report)',
       key: '6',
-      code: 'liability',
+      code: 'liability_old',
     },
     {
       name: 'Cashier Detail Reports',
