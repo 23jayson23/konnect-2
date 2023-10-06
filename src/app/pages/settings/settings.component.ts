@@ -747,10 +747,10 @@ export class SettingsComponent implements OnInit {
     return this.settings.updateLoginType(data).subscribe(
       async (x: any) => {
         this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
-          this.notification.success('Success', `${data.message}`)
           this.edit = false
           if (this.authSettings.SESSION_TIMEOUT) {
             this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
+            this.notification.success('Success', `${data.message}`)
           }
           this.getAuthSettings()
         })
