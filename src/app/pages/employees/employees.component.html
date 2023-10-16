@@ -938,7 +938,7 @@
     </form>
   </div>
   <div *nzModalFooter>
-    <button nz-button nzType="default" class="text-gray-7" (click)="addUserCancel(); isUserModified = false">Cancel</button>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addUserCancel(); isUserModified = true">Cancel</button>
     <button
       *ngIf="metadata.client != 'emerald'"
       nz-button

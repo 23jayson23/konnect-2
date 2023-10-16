@@ -797,8 +797,8 @@ export class EmployeesComponent implements OnInit {
 
   getPerm(module) {
     let perms = ['|R', '|E', '|A', '|D', '|P']
-    if ((module >= 1 && module <= 4) || module == 6 || module == 10 || module == 16)
-      perms = ['|R', '|E', '|A', '|D']
+    if (module >= 1 && module <= 4) perms = ['|R', '|E', '|A', '|P']
+    else if (module == 6 || module == 10 || module == 16) perms = ['|R', '|E', '|A', '|D']
     else if (
       (module >= 5 && module <= 9) ||
       module == 14 ||
