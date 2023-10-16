@@ -139,6 +139,7 @@ export class SettingsComponent implements OnInit {
       class: 'text-center',
     },
   ]
+
   filtered_ReportingTimeColumn: any = []
 
   message = ''
@@ -1090,7 +1091,9 @@ export class SettingsComponent implements OnInit {
           .replace(/([A-Z])/g, ' $1')
           .trim()
       })
-      this.filtered_ReportingTimeColumn = data.data
+      this.filtered_ReportingTimeColumn = data.data.sort((a, b) =>
+        a.reportLabel.localeCompare(b.reportLabel),
+      )
     })
   }
 
