@@ -1493,6 +1493,7 @@ export class ReportTableComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.changeTab(params.id)
     })
+
     this.getVersion()
   }
 
@@ -4107,7 +4108,6 @@ export class ReportTableComponent implements OnInit {
             .format(date_format)
             .replace(/(-)/g, ' ')
         : ''
-
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
