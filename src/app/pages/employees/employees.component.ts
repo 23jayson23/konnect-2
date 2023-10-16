@@ -1094,45 +1094,88 @@ export class EmployeesComponent implements OnInit {
   report_data: any = []
   report_total: any = []
   setJson(title, pdf?) {
-    this.report_fields = this.listOfColumnGroup
-    if (this.sortField && this.sortOrder) {
-      this.sortField = this.sortField.indexOf('Currency')
-        ? this.sortField.replace('Currency', '')
-        : this.sortField
-      let isNumber = false
-      if (isNumber) {
-        this.filteredTable = this.filteredTable
-          .slice()
-          .sort((a, b) =>
-            this.sortOrder == 'ascend'
-              ? a[this.sortField] - b[this.sortField]
-              : b[this.sortField] - a[this.sortField],
-          )
-      } else {
-        this.filteredTable = this.filteredTable
-          .slice()
-          .sort((a, b) =>
-            this.sortOrder == 'ascend'
-              ? a[this.sortField].localeCompare(b[this.sortField])
-              : b[this.sortField].localeCompare(a[this.sortField]),
-          )
+    if (title == 'Users') {
+      this.report_fields = this.listOfColumnUser
+      if (this.sortField && this.sortOrder) {
+        this.sortField = this.sortField.indexOf('Currency')
+          ? this.sortField.replace('Currency', '')
+          : this.sortField
+        let isNumber = false
+        if (isNumber) {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField] - b[this.sortField]
+                : b[this.sortField] - a[this.sortField],
+            )
+        } else {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField].localeCompare(b[this.sortField])
+                : b[this.sortField].localeCompare(a[this.sortField]),
+            )
+        }
       }
-    }
-    this.loadingJson = true
-    this.JsonData = ''
-    this.JsonTable = this.filteredGroupList
-    this.loadingJson = false
-    this.downloading = false
+      this.loadingJson = true
+      this.JsonData = ''
+      this.JsonTable = this.filteredUserList
+      this.loadingJson = false
+      this.downloading = false
 
-    this.JsonFields = this.listOfColumnGroup.map(a => {
-      return a.title
-    })
-    this.JsonTable.forEach(element => {
-      this.JsonData += this.listOfColumnGroup.map(a => {
-        return element[a.dataIndex]
+      this.JsonFields = this.listOfColumnUser.map(a => {
+        return a.title
       })
-      this.JsonData += '\n'
-    })
+      this.JsonTable.forEach(element => {
+        this.JsonData += this.listOfColumnUser.map(a => {
+          return element[a.dataIndex]
+        })
+        this.JsonData += '\n'
+      })
+    } else if (title == 'Groups') {
+      this.report_fields = this.listOfColumnGroup
+      if (this.sortField && this.sortOrder) {
+        this.sortField = this.sortField.indexOf('Currency')
+          ? this.sortField.replace('Currency', '')
+          : this.sortField
+        let isNumber = false
+        if (isNumber) {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField] - b[this.sortField]
+                : b[this.sortField] - a[this.sortField],
+            )
+        } else {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField].localeCompare(b[this.sortField])
+                : b[this.sortField].localeCompare(a[this.sortField]),
+            )
+        }
+      }
+      this.loadingJson = true
+      this.JsonData = ''
+      this.JsonTable = this.filteredGroupList
+      this.loadingJson = false
+      this.downloading = false
+
+      this.JsonFields = this.listOfColumnGroup.map(a => {
+        return a.title
+      })
+      this.JsonTable.forEach(element => {
+        this.JsonData += this.listOfColumnGroup.map(a => {
+          return element[a.dataIndex]
+        })
+        this.JsonData += '\n'
+      })
+    }
+
     this.printCSV(title, pdf)
     this.report_title = title
   }
