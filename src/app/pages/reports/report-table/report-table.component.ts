@@ -1062,7 +1062,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.credit.localeCompare(b.credit),
     },
     {
-      title: 'Trasaction Total',
+      title: 'Transaction Total',
       dataIndex: 'transactionTotal',
       class: 'text-center',
       sortFn: (a, b) => a.transactionTotal.localeCompare(b.transactionTotal),
