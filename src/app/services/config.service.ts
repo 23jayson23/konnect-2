@@ -6,6 +6,23 @@ import { Observable } from 'rxjs'
 export class ConfigService {
   private appConfig
   public metaConfig
+  private CMSDetails = [
+    {
+      program: 'ardent',
+      code: 'ARDENT',
+      version: 'V1',
+    },
+    {
+      program: 'konami',
+      code: 'SYNKROSV2',
+      version: 'v2',
+    },
+    {
+      program: 'acres',
+      code: 'ACRESV3',
+      version: 'v3',
+    },
+  ]
 
   constructor(private http: HttpClient) {}
 
@@ -28,6 +45,24 @@ export class ConfigService {
 
   getAppMetadata(): Observable<any> {
     return this.http.get('/assets/config/metadata.json')
+  }
+
+  getCMS() {
+    let cms = [
+      {
+        program: '',
+        code: '',
+        version: '',
+      },
+    ]
+    if (this.appConfig) {
+      cms = this.CMSDetails.filter(c => {
+        return c.program == this.appConfig.program
+      })
+    } else {
+      cms = []
+    }
+    return cms ? cms[0] : []
   }
 
   loadAppMetadata() {

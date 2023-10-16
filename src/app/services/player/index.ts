@@ -5,10 +5,15 @@ import { HttpClient } from '@angular/common/http'
 import store from 'store'
 import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
+import { ConfigService } from '../config.service'
 
 @Injectable()
 export class playerService {
-  constructor(private http: CustomHttpService, private router: Router) {}
+  constructor(
+    private http: CustomHttpService,
+    private router: Router,
+    private config: ConfigService,
+  ) {}
 
   getPlayerList(params): Observable<any> {
     return this.http.post(`dashboard/Patron`, {
@@ -190,7 +195,10 @@ export class playerService {
     return this.http.get(`Dashboard/GetNotificationHistoryByLogId/${params.data}`)
   }
   getCMSStatus(params): Observable<any> {
-    let param = params.filter ? '?filter=CMS_CODE|' + params.filter + ':CMS_VERSION|v2' : ''
+    let cms = this.config.getCMS()
+    let param = params.filter
+      ? `?filter=CMS_CODE|${params.filter}:CMS_VERSION|${cms['version']}`
+      : ''
     return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
   }
   getWalletStatus(params): Observable<any> {

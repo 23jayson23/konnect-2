@@ -5,15 +5,21 @@ import { HttpClient } from '@angular/common/http'
 import store from 'store'
 import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
+import { ConfigService } from '../config.service'
 
 @Injectable()
 export class reportService {
-  constructor(private http: CustomHttpService, private router: Router) {}
+  constructor(
+    private http: CustomHttpService,
+    private router: Router,
+    private config: ConfigService,
+  ) {}
 
   CMSDetails(data?): Observable<any> {
+    let cms = this.config.getCMS()
     return this.http.getv2(`dashboard/RetrieveCMSDetails`, {
       params: {
-        filter: 'CMS_CODE|SYNKROSV2:CMS_VERSION|v2',
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}`,
         startdate: '',
         enddate: '',
         page: '',

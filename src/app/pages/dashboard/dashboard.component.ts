@@ -422,7 +422,8 @@ export class DashboardComponent implements OnInit {
   }
   getCMSStatus() {
     this.graphList.CMS = []
-    let filter = { filter: 'SYNKROSV2' }
+    let cms = this.config.getCMS()
+    let filter = { filter: cms['code'] }
 
     return this.playerService.getCMSStatus(filter).subscribe(async (data: any) => {
       let cms = data.data[0]
