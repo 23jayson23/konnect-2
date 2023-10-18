@@ -886,12 +886,6 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.gamingDeviceId.localeCompare(b.gamingDeviceId),
     },
     {
-      title: 'Source Type',
-      dataIndex: 'sourceType',
-      class: 'text-center',
-      sortFn: (a, b) => a.sourceType.localeCompare(b.sourceType),
-    },
-    {
       title: 'Beginning Balance',
       dataIndex: 'beginningBalance',
       className: 'amount',
@@ -3092,7 +3086,7 @@ export class ReportTableComponent implements OnInit {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               // if has grand total return true
               this.has_gt = true
-              this.padding = 7
+              this.padding = 6
 
               this.loadingJson = false
               this.downloading = false
