@@ -62,13 +62,16 @@ const s3 = {
     },
     "ardent": {
         url: {
-            dev: 'kontrol-ardent-dev.koinmobility.com'
+            dev: 'kontrol-ardent-dev.koinmobility.com',
+            qa: 'kontrol-ardent-qa.koinmobility.com',
         },
         dist_id: {
-            dev: 'EC9VLV4QSM9VV'
+            dev: 'EC9VLV4QSM9VV',
+            qa: 'E38YKSZQ6885G'
         },
         api: {
             dev: 'https://konnectapi-ardent-dev.koinmobility.com/kontrol',
+            qa: 'https://konnectapi-ardent-qa.koinmobility.com/kontrol',
         }[env],
         encryption: {
             ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
