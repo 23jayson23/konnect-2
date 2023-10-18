@@ -39,6 +39,10 @@ export class ConfigService {
       })
   }
 
+  getVersion() {
+    return this.appConfig.version
+  }
+
   getConfig() {
     return this.appConfig ? this.appConfig : ''
   }
