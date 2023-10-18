@@ -39,8 +39,12 @@ export class ConfigService {
       })
   }
 
-  getVersion() {
+  getProgramVersion() {
     return this.appConfig.version
+  }
+
+  getVersion() {
+    return '.01(G)'
   }
 
   getConfig() {
