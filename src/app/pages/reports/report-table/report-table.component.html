@@ -1473,7 +1473,6 @@
                     <td>{{ data.firstName }}</td>
                     <td>{{ data.lastName }}</td>
                     <td>{{ data.gamingDeviceId }}</td>
-                    <td>{{ data.sourceType }}</td>
                     <td>{{ data.beginningBalance }}</td>
                     <td>{{ data.deposits }}</td>
                     <td>{{ data.cashIn }}</td>
@@ -1483,7 +1482,7 @@
                     <td>{{ data.endingBalance }}</td>
                   </tr>
                   <tr *ngIf="sortTable.data.length > 0">
-                    <td colspan="7"><b>Grand Total</b></td>
+                    <td colspan="6"><b>Grand Total</b></td>
                     <td >{{grand_total_display.gt_beg_bal}}</td>
                     <td >{{grand_total_display.gt_deposits}}</td>
                     <td >{{grand_total_display.gt_cin}}</td>
@@ -2307,6 +2306,7 @@
                 <td>{{ data.adjustmentDateTime }}</td>
                 <td>{{ data.transactionDateTime }}</td>
                 <td>{{ data.cashierId }}</td>
+                <td>{{ data.sourceType}}</td>
                 <td>{{ data.deviceId }}</td>
                 <td>{{ data.adjustmentNote}}</td>
                 <td>{{ data.prevTransactionValue }}</td>
