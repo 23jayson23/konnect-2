@@ -49,7 +49,7 @@ export class DashboardTableComponent implements OnInit {
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
-  hasPdf = false
+  hasPdf = true
   pageSize = 10
   pageTotal = 0
   pageIndex = 1
@@ -125,7 +125,7 @@ export class DashboardTableComponent implements OnInit {
       class: 'text-center',
     },
     {
-      title: 'Type',
+      title: 'Transaction Type',
       dataIndex: 'TRANSACTION_TYPE',
       sortFn: (a, b) => a.TRANSACTION_TYPE - b.TRANSACTION_TYPE,
       class: 'text-center',
@@ -197,7 +197,6 @@ export class DashboardTableComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.CMSDetails()
     this.graphDisplay()
   }
 
@@ -217,7 +216,8 @@ export class DashboardTableComponent implements OnInit {
     this.keyword = ''
     this.dateRange = []
     this.filterBy = []
-    this.pageIndex = 1
+    this.report_fields = this.CMSDetailsColumn
+    this.CMSDetails()
   }
   selectedStat: any = 'All'
   changePaymentTab(api) {
@@ -283,15 +283,17 @@ export class DashboardTableComponent implements OnInit {
       const dataList = state.CMSDetails
       setTimeout(() => {
         if (dataList) {
-          this.report_total = dataList.cmsTransactionsList.length
-          this.pageTotal = dataList.cmsTransactionsList.length
-          this.CMSDetailsData = dataList.cmsTransactionsList
-          this.filtered_CMSDetails = this.CMSDetailsData
           this.transactionList = [
             parseInt(dataList.activeTrans),
             parseInt(dataList.cancelledTrans),
             parseInt(dataList.pendingTrans),
           ]
+          this.report_total =
+            this.transactionList[0] + this.transactionList[1] + this.transactionList[2]
+          this.pageTotal =
+            this.transactionList[0] + this.transactionList[1] + this.transactionList[2]
+          this.CMSDetailsData = dataList.cmsTransactionsList
+          this.filtered_CMSDetails = this.CMSDetailsData
           this.transactionTotal = this.transactionList.reduce((total, count) => (total += count), 0)
 
           this.graphDisplay()
@@ -408,6 +410,8 @@ export class DashboardTableComponent implements OnInit {
           let list = data.data[0].cmsDetails.cmsTransactionsList
           this.report_total = list.length
           this.JsonTable = list.map(v => {
+            v.FIRST_NAME = typeof v.FIRST_NAME != 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
             v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
             v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
             v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION).format('YYYY-MM-DD hh:mm:ss A')
