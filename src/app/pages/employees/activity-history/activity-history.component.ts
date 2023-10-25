@@ -127,8 +127,10 @@ export class ActivityHistoryComponent implements OnInit {
       this.id = params.id
       this.getEventLogList(params.id)
     })
+    this.getVersion()
   }
   getVersion() {
+    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
     return
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   this.version = data.data[0].BUILD
@@ -233,6 +235,8 @@ export class ActivityHistoryComponent implements OnInit {
     })
     this.JsonTable = this.filteredEventLogList
     this.printCSV(title, pdf)
+
+    this.report_title = title
   }
   doc_gen = ''
   updateDateTime() {
