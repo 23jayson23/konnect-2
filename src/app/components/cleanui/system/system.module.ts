@@ -11,6 +11,7 @@ import { Error500Component } from './Errors/500/500.component'
 import { Error403Component } from './Errors/403/Error403.component'
 import { FooterComponent } from '../layout/Auth/Footer/footer.component'
 import { ErrorMessageComponent } from 'src/app/components/cleanui/error-message/error-message.component'
+import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 
 const COMPONENTS = [
   ForgotPasswordComponent,
@@ -28,5 +29,6 @@ const COMPONENTS = [
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
   declarations: [...COMPONENTS],
   exports: [...COMPONENTS],
+  providers: [IdleTimeoutService],
 })
 export class SystemModule {}

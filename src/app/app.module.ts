@@ -53,6 +53,7 @@ import { AgmDrawingModule } from '@agm/drawing'
 import { NgIdleKeepaliveModule } from '@ng-idle/keepalive'
 
 import { HammerModule } from '@angular/platform-browser'
+import { IdleTimeoutService } from './services/idle-timeout.service'
 
 const LOCALE_PROVIDERS = [
   { provide: LOCALE_ID, useValue: 'en' },
@@ -129,6 +130,7 @@ const googleAPI = (appConfig: ConfigService) => {
       useClass: AuthInterceptor,
       multi: true,
     },
+    IdleTimeoutService,
     // // fake http interceptors
     // {
     //   provide: HTTP_INTERCEPTORS,
