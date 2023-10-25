@@ -9,13 +9,13 @@
     <table class="bordered-table">
         <thead>
             <tr>
-                <th *ngFor="let column of report_fields" [class]="column.class">{{ column.title }}</th>
+                <th style="text-align: center; border: 2px solid black;" *ngFor="let column of report_fields" [class]="column.class">{{ column.title }}</th>
             </tr>
         </thead>
         <tbody>
              <tr *ngFor="let data of report_data">
                 <ng-container *ngFor="let r of report_fields">
-                    <td [class]="r.class">{{ data[r.dataIndex] }}</td>
+                    <td [class]="r.class" style="text-align: center; border: 2px solid black;">{{ data[r.dataIndex] }}</td>
                 </ng-container>
             </tr>
         </tbody>

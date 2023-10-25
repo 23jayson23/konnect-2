@@ -44,7 +44,7 @@ export class ActivityHistoryComponent implements OnInit {
   dateRange: any = [Date, Date]
   today = new Date()
   filteredTable: any = []
-  version: any = ''
+  version: any = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
   report_title: any = ''
   report_fields: any = []
   report_data: any = []
