@@ -13,6 +13,7 @@ import store from 'store'
 import { ConfigService } from 'src/app/services/config.service'
 import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
+import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 
 declare const google
 @Component({
@@ -231,6 +232,7 @@ export class SettingsComponent implements OnInit {
     private loader: MapsAPILoader,
     private config: ConfigService,
     private localService: LocalService,
+    private idleService: IdleTimeoutService,
   ) {}
 
   ngOnInit(): void {
@@ -750,7 +752,7 @@ export class SettingsComponent implements OnInit {
         this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
           this.edit = false
           if (this.authSettings.SESSION_TIMEOUT) {
-            this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
+            this.idleService.setIdle(this.authSettings.SESSION_TIMEOUT)
             this.notification.success('Success', `${data.message}`)
           }
           this.getAuthSettings()

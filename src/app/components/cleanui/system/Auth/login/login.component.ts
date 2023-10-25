@@ -16,6 +16,7 @@ import store from 'store'
 import { LocalService } from 'src/app/services/local.service'
 import { ConfigService } from 'src/app/services/config.service'
 import { jwtAuthService } from 'src/app/services/jwt'
+import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 
 @Component({
   selector: 'cui-system-login',
@@ -70,6 +71,7 @@ export class LoginComponent implements OnInit {
     private config: ConfigService,
     private jwtAuthService: jwtAuthService,
     private route: ActivatedRoute,
+    private idle: IdleTimeoutService,
   ) {
     this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
       this.logo = state.logo
@@ -145,6 +147,7 @@ export class LoginComponent implements OnInit {
       this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
     } else {
       this.notification.success('Logged In', ``)
+      this.idle.setIdle(this.settings['SESSION_TIMEOUT'])
       this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
     }
     this.error = {

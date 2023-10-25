@@ -26,6 +26,7 @@ import russian from './locales/ru-RU'
 import chinese from './locales/zh-CN'
 import { NzModalFooterDirective } from 'ng-zorro-antd'
 import { LocalService } from './services/local.service'
+import { IdleTimeoutService } from './services/idle-timeout.service'
 
 const locales = {
   'en-US': english,
@@ -73,6 +74,7 @@ export class AppComponent implements OnInit {
     private idle: Idle,
     private keepalive: Keepalive,
     private localService: LocalService,
+    private idleService: IdleTimeoutService,
   ) {
     // this.getCssStyles()
     ;(<any>window).onmessage = this.messageHandler.bind(this)
@@ -107,51 +109,10 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     // this.getCssStyles()
-    this.settings = this.permission.loginSettings()
+    this.settings =
+      JSON.parse(this.localService.getJsonValue('settings')) || this.permission.loginSettings()
     if (this.settings['SESSION_TIMEOUT']) {
-      const timer = this.settings['SESSION_TIMEOUT']
-      this.permission.idleTimeOut(timer)
-      // sets an idle timeout of 5 seconds, for testing purposes.
-      this.idle.setIdle(timer * 60 * 1000)
-      // sets a timeout period of 5 seconds. after 10 seconds of inactivity, the user will be considered timed out.
-      this.idle.setTimeout(5)
-      // sets the default interrupts, in this case, things like clicks, scrolls, touches to the document
-      this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES)
-
-      this.idle.onIdleEnd.subscribe(() => {
-        this.idleState = 'No longer this.idle.'
-        this.reset()
-      })
-
-      this.idle.onTimeout.subscribe(() => {
-        this.idleState = 'Timed out!'
-        this.timedOut = true
-        this.router.navigate(['/'])
-      })
-
-      this.idle.onIdleStart.subscribe(() => {
-        this.idleState = "You've gone idle!"
-      })
-
-      this.idle.onTimeoutWarning.subscribe(countdown => {
-        this.idleState = 'You will time out in ' + countdown + ' seconds!'
-      })
-
-      // sets the ping interval to 15 seconds
-      this.keepalive.interval(15)
-
-      this.keepalive.onPing.subscribe(() => (this.lastPing = new Date()))
-      this.jwtAuthService
-        .currentAccount(this.localService.getJsonValue('userInfo'))
-        .subscribe(userLoggedIn => {
-          if (userLoggedIn) {
-            this.idle.watch()
-            this.timedOut = false
-          } else {
-            this.idle.stop()
-          }
-        })
-      // console.log(this.idleState)
+      this.idleService.setIdle(this.settings['SESSION_TIMEOUT'])
     }
 
     this.router.events
