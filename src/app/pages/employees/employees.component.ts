@@ -1232,13 +1232,13 @@ export class EmployeesComponent implements OnInit {
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += 'Document Generated: ' + this.doc_gen + '\n'
-    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : '' + '\n\n'
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : '' + '\n'
+    csvStr += title + '\n\n'
 
     // if (start && end) {
     //   this.dateHeader = 'Date/Time Period ' + start + ' - ' + end + '\n'
     //   csvStr += this.dateHeader
     // }
-
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
