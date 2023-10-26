@@ -366,7 +366,15 @@ export class EmployeesComponent implements OnInit {
 
   ngOnInit(): void {
     this.getReadAccess()
-    this.clickTab('1')
+    let tabToSelect = '1'
+    if (this.permission.hasAccessTo('users', 'R')) {
+      tabToSelect = '1'
+    } else if (this.permission.hasAccessTo('groups', 'R')) {
+      tabToSelect = '2'
+    } else if (this.permission.hasAccessTo('roles', 'R')) {
+      tabToSelect = '3'
+    }
+    this.clickTab(tabToSelect)
     this.settings = this.permission.loginSettings()
     this.userAdd = this.permission.hasAccessTo('users', 'A')
     this.userDel = this.permission.hasAccessTo('users', 'D')
