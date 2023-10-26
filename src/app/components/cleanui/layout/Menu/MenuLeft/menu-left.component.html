@@ -57,7 +57,7 @@
               </div>
             <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: menuDataActivated, level: 0}"></ng-container>
             <ng-template #menuTpl let-menuDataActivated let-level="level">
-              <!-- main menu items -->
+              <!-- main menu items -->   
               <div class='middle-menu'>
                 <ng-container *ngFor="let item of menuDataActivated">
                   <ng-container *ngIf="!item.roles || item.roles.includes(role)">
@@ -116,7 +116,7 @@
                   </span>
                 </li> -->
                 <li nz-menu-item nz-tooltip nzTooltipPlacement="right" *ngIf="permission.hasAccessTo('settings','R')"
-                  [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings">
+                  [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings" [nzSelected]="true">
                   <div [ngStyle]="{'padding-left.px': '0'}">
                     <img class="item-icon" src="/assets/icons/icon-settings.svg"/>
 
