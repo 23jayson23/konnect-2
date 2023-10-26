@@ -238,7 +238,21 @@ export class SettingsComponent implements OnInit {
   ngOnInit(): void {
     this.linelimit_read = this.permission.hasAccessTo('sett_line_activity', 'R')
     this.linelimit_edit = this.permission.hasAccessTo('sett_line_activity', 'E')
-    this.clickTab(1)
+    let tabToSelect = 1
+    if (this.permission.hasAccessTo('general', 'R')) {
+      tabToSelect = 1
+    } else if (this.permission.hasAccessTo('ip_whitelisting', 'R')) {
+      tabToSelect = 2
+    } else if (this.permission.hasAccessTo('authentication', 'R')) {
+      tabToSelect = 3
+    } else if (this.permission.hasAccessTo('notification', 'R')) {
+      tabToSelect = 4
+    } else if (this.permission.hasAccessTo('cut_off', 'R')) {
+      tabToSelect = 6
+    } else if (this.permission.hasAccessTo('reporting_time', 'R')) {
+      tabToSelect = 10
+    }
+    this.clickTab(tabToSelect)
     // this.setCurrentPosition()
     this.metadata = this.config.getMetadataConfig()
     this.card_tier_opt =
