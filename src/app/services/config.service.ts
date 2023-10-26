@@ -44,7 +44,7 @@ export class ConfigService {
   }
 
   getVersion() {
-    return '.01(G)'
+    return '.01(H)'
   }
 
   getConfig() {
