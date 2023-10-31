@@ -212,8 +212,7 @@ export class LoginComponent implements OnInit {
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
           this.error = {
             show: 'error',
-            message: `You have had too many failed login attempts within a short period of time. Please try again in
-            ${remaining} ${mes}`,
+            message: `Something went wrong with the provided credentials, please try again.`,
           }
           // this.notification.warning(
           //   'Too Many Failed Login Attempts',
