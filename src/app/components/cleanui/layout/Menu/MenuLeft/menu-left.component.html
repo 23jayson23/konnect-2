@@ -116,7 +116,7 @@
                   </span>
                 </li> -->
                 <li nz-menu-item nz-tooltip nzTooltipPlacement="right" *ngIf="permission.hasAccessTo('settings','R')"
-                  [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings" [nzSelected]="true">
+                  [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings" [nzSelected]="settingsSelected">
                   <div [ngStyle]="{'padding-left.px': '0'}">
                     <img class="item-icon" src="/assets/icons/icon-settings.svg"/>
 
