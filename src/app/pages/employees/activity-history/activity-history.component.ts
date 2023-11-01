@@ -221,7 +221,11 @@ export class ActivityHistoryComponent implements OnInit {
     this.filteredEventLogList = this.filteredTable
   }
 
+  formattedDate: any
   JsonToCSV(title, pdf?) {
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+
     this.downloading = false
     this.JsonFields = this.activityCols.map(a => {
       return a.title
@@ -283,7 +287,7 @@ export class ActivityHistoryComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.click()
     } else {
       setTimeout(() => {
