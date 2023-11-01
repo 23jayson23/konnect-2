@@ -4,6 +4,7 @@ import { LocalService } from './local.service'
 import { Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { jwtAuthService } from './jwt'
+import { NzNotificationService } from 'ng-zorro-antd'
 
 @Injectable()
 export class IdleTimeoutService {
@@ -13,55 +14,81 @@ export class IdleTimeoutService {
     private localService: LocalService,
     private router: Router,
     private jwtAuthService: jwtAuthService,
-  ) {}
-
-  idleState = ''
-  timedOut = false
-  lastPing?: Date = null
-
-  reset() {
-    this.idle.watch()
-    this.timedOut = false
-  }
-
-  setIdle(timer) {
-    this.idle.setIdle(2)
-    this.idle.setTimeout(parseInt(timer) * 60)
-    console.log(`Idle time of ${this.idle.getTimeout()} seconds is set`)
-    this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES)
-
-    this.idle.onIdleStart.subscribe(() => {
+    private notification: NzNotificationService,
+  ) {
+    this.watcherStart = this.idle.onIdleStart.subscribe(async () => {
       this.idleState = "You've gone idle!"
-      console.log(this.idleState)
     })
 
-    this.idle.onIdleEnd.subscribe(() => {
+    this.watcherEnd = this.idle.onIdleEnd.subscribe(async () => {
       this.idleState = 'No longer this idle.'
-      console.log(this.idleState)
       this.reset()
     })
 
-    this.idle.onTimeout.subscribe(() => {
+    this.watcherTimeout = this.idle.onTimeout.subscribe(async () => {
       this.idleState = 'Timed out!'
-      console.log(this.idleState)
-      this.timedOut = true
       this.jwtAuthService.logout()
       this.localService.setJsonValue('sessionId', '')
       this.localService.setJsonValue('userInfo', '')
       this.router.navigate(['/auth/login'])
+      this.notification.warning('Timeout', `You have been successfully logged out`)
     })
 
-    this.idle.onTimeoutWarning.subscribe(countdown => {
-      this.idleState = 'You will time out in ' + countdown + ' seconds!'
+    this.watcherWarning = this.idle.onTimeoutWarning.subscribe(async countdown => {
+      if (this.idle.getTimeout() * 0.2 == countdown) {
+        this.notification.warning(
+          'Timeout',
+          `You will be logged out in ${this.convertSeconds(countdown)}`,
+          { nzKey: 'timeout' },
+        )
+      }
     })
+  }
+
+  idleState = ''
+  lastPing?: Date = null
+  watcherStart: any
+  watcherEnd: any
+  watcherTimeout: any
+  watcherWarning: any
+
+  reset() {
+    this.idle.watch()
+  }
+
+  idleStop() {
+    this.idle.stop()
+  }
+
+  async setIdle(timer) {
+    this.idle.setIdle(2)
+    this.idle.setTimeout(parseInt(timer) * 60)
+    this.idle.setInterrupts(DEFAULT_INTERRUPTSOURCES)
 
     this.keepalive.interval(15)
     this.keepalive.onPing.subscribe(() => (this.lastPing = new Date()))
 
     if (this.localService.getJsonValue('userInfo')) {
-      this.idle.watch()
+      this.reset()
     } else {
-      this.idle.stop()
+      this.idleStop()
+    }
+  }
+
+  convertSeconds(seconds) {
+    let minutes = seconds / 60
+    let hours = minutes / 60
+
+    if (minutes < 1) {
+      return `${seconds} seconds`
+    } else {
+      if (hours < 1) {
+        return `${parseInt(minutes.toFixed(0))} ${minutes > 1 ? 'minutes' : 'minute'}`
+      } else {
+        return `${parseInt(hours.toFixed(0))} ${hours > 1 ? 'hours' : 'hour'}${
+          minutes % 60 == 0 ? '.' : ` and ${minutes % 60} ${minutes > 1 ? 'minutes' : 'minute'}.`
+        }`
+      }
     }
   }
 }
