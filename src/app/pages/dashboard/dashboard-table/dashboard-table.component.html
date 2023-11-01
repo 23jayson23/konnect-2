@@ -117,4 +117,4 @@
 </div>
 
   <app-dashboard-pdf hidden id="reportpdf" report_title="{{report_title}}" [version_number]="version" [doc_gen]="doc_gen"[report_fields]="report_fields" [report_data]="report_data" [report_total]="report_total" [dateHeader]="dateHeader" ></app-dashboard-pdf>
-  <button id='printPDF' hidden printTitle="{{report_title+' - '+metadata.title+' '+version}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>
+  <button id='printPDF' hidden printTitle="{{report_title+' - '+metadata.title+' '+version+' '+formattedDate}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>

@@ -441,11 +441,16 @@ export class DashboardTableComponent implements OnInit {
     this.report_title = title
   }
   overallPMF: any
+  formattedDate: any
   JsonToCSV(title, pdf?) {
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+
     this.downloading = true
     this.setOptions()
     this.setJson(title, pdf)
   }
+
   printCSV(title, pdf?) {
     this.updateDateTime()
 
@@ -475,7 +480,7 @@ export class DashboardTableComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.click()
     } else {
       setTimeout(() => {
