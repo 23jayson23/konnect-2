@@ -1212,7 +1212,10 @@ export class EmployeesComponent implements OnInit {
   }
 
   period = ''
+  formattedDate: any
   printCSV(title, pdf?) {
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
     this.updateDateTime()
 
     let date = this.dateRange
@@ -1256,9 +1259,8 @@ export class EmployeesComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.style.verticalAlign = 'sub'
-      console.log(hiddenElement.style.verticalAlign)
       hiddenElement.click()
     } else {
       setTimeout(() => {

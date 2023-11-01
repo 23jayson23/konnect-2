@@ -125,7 +125,7 @@
       </div>
 </div>
 <app-activity-log hidden id="reportpdf" report_title="{{report_title}}" [report_fields]="activityCols" [version_number]="version" [selected_day]="selected_day" [period]="period" [doc_gen]="doc_gen" [report_data]="report_data" [dateHeader]="dateHeader"></app-activity-log>
-<button id='printPDF' hidden printTitle="{{report_title+' - '+config.getConfig().title+' v'+version}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>
+<button id='printPDF' hidden printTitle="{{report_title+' - '+version + ' - '+formattedDate}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>
     
 
 
