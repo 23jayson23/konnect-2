@@ -110,6 +110,7 @@ export class LoginComponent implements OnInit {
     this.getIPAddress()
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || this.misc.landingPage
     this.checkIfAlreadyLoggedIn()
+    this.idle.setIdle(0)
   }
 
   checkIfAlreadyLoggedIn() {
