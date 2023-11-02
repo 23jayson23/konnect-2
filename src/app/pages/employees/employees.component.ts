@@ -814,7 +814,7 @@ export class EmployeesComponent implements OnInit {
       (module >= 18 && module <= 20)
     )
       perms = ['|R']
-    else if ((module >= 11 && module <= 13) || module == 15) perms = ['|R', '|E']
+    else if ((module >= 11 && module <= 13) || module == 15 || module == 45) perms = ['|R', '|E']
     this.allowedPermissions.map(a => {
       if (a.module == module) perms.push(a.perms)
     })

@@ -10,6 +10,7 @@ import { NzTableQueryParams } from 'ng-zorro-antd'
 import { playerService } from 'src/app/services/player'
 import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
+import { MiscFunctions } from 'src/app/misc'
 
 interface DataItem {
   playercardnumber: string
@@ -35,6 +36,7 @@ export class PlayersComponent implements OnInit {
     public currencyPipe: CurrencyPipe,
     private config: ConfigService,
     public datePipe: DatePipe,
+    public misc: MiscFunctions,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -47,6 +49,7 @@ export class PlayersComponent implements OnInit {
   pageTotal = 0
   pageIndex = 1
   today = new Date()
+  dateRange: any = [Date, Date]
   statColors: any = []
 
   ngOnInit(): void {
@@ -56,39 +59,52 @@ export class PlayersComponent implements OnInit {
   }
   listOfColumn = [
     {
-      title: 'Player Card Number',
+      title: 'Account Number',
       sortOrder: null,
-      dataIndex: 'cwapatronid',
-      sortFn: (a, b) => a.cwapatronid - b.cwapatronid,
+      dataIndex: 'accountNumber',
+      sortFn: (a, b) => a.accountNumber - b.accountNumber,
       sortDirections: ['ascend', 'descend', null],
     },
     {
       title: 'First Name',
       sortOrder: null,
-      dataIndex: 'firstname',
-      sortFn: (a, b) => a.firstname.localeCompare(b.firstname),
+      dataIndex: 'firstName',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
       sortDirections: ['ascend', 'descend', null],
     },
     {
       title: 'Last Name',
       sortOrder: null,
-      dataIndex: 'lastname',
-      sortFn: (a, b) => a.lastname.localeCompare(b.lastname),
+      dataIndex: 'lastName',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
       sortDirections: ['ascend', 'descend', null],
     },
-    // {
-    //   title: 'Line Accepted',
-    //   sortOrder: null,
-    //   dataIndex: 'LineAccepted',
-    //   sortFn: (a, b) => a.LineAccepted - b.LineAccepted,
-    //   sortDirections: ['ascend', 'descend', null],
-    //   class: 'text-right',
-    // },
     {
-      title: 'Date Created',
+      title: 'Payment Options Available',
       sortOrder: null,
-      dataIndex: 'created',
-      sortFn: (a, b) => a.created.localeCompare(b.created),
+      dataIndex: 'paymentOptionsAvailable',
+      sortFn: (a, b) => a.paymentOptionsAvailable.localeCompare(b.paymentOptionsAvailable),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Markertrax Limit',
+      sortOrder: null,
+      dataIndex: 'markertraxLimit',
+      sortFn: (a, b) => a.markertraxLimit.localeCompare(b.markertraxLimit),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Account Creation Date',
+      sortOrder: null,
+      dataIndex: 'accountCreationDate',
+      sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Transaction Date',
+      sortOrder: null,
+      dataIndex: 'lastTransactionDate',
+      sortFn: (a, b) => a.lastTransactionDate.localeCompare(b.lastTransactionDate),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -100,32 +116,64 @@ export class PlayersComponent implements OnInit {
     },
   ]
   options: any = ''
+  sortField: any
+  sortOrder: any
 
-  getPlayerList(params) {
-    // this.store.dispatch(new PlayerActions.PlayerList())
-    // this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
-    //   this.playerList = []
-    //   this.playerList = state.PlayerList
+  setOptions() {
+    let start = '',
+      end = ''
+    let date = this.dateRange
+    let date_format = 'YYYY-MM-DD'
 
-    //   setTimeout(() => {
-    //     this.filterPlayer()
-    //   }, 1000)
-    // })
-    return this.playerService.getPlayerList(params).subscribe(res => {
-      this.pageTotal = res.total
-      res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
-      res.data = res.data.map(v => {
-        v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-        v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
-        v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
-        return v
-      })
-      res.data = res.data.sort((a, b) => {
-        return new Date(`${a.created}`).getTime() > new Date(`${b.created}`).getTime() ? -1 : 1
-      })
-      this.playerList = res.data
-      this.filteredPlayerList = res.data
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+    }
+    this.options = {
+      filter: '',
+      value: this.playerFilter,
+      startdate: '',
+      enddate: '',
+    }
+  }
+
+  getPlayerList() {
+    this.setOptions()
+    this.store.dispatch(
+      new PlayerActions.PlayerList({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
+      this.playerList = state.PlayerList
+      this.filteredPlayerList = state.PlayerList
+      // setTimeout(() => {
+      //   this.filterPlayer()
+      // }, 25)
     })
+
+    // return this.playerService.getPlayerList(params).subscribe(res => {
+    //   this.pageTotal = res.total
+    //   res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
+    //   res.data = res.data.map(v => {
+    //     v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
+    //     v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
+    //     v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
+    //     return v
+    //   })
+    //   res.data = res.data.sort((a, b) => {
+    //     return new Date(`${a.created}`).getTime() > new Date(`${b.created}`).getTime() ? -1 : 1
+    //   })
+    //   this.playerList = res.data
+    //   this.filteredPlayerList = res.data
+    // })
   }
   filterPlayer() {
     const options = {
@@ -152,16 +200,24 @@ export class PlayersComponent implements OnInit {
         })
       : lists
     this.optionsFilter = options.keys.join('|')
-    this.getPlayerList({
-      value: this.playerFilter,
-      filter: this.optionsFilter,
-    })
+    this.getPlayerList()
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
+    this.sortField =
+      sortField && sortField != 'propertyId' && sortField != 'propertyName' ? sortField : ''
+    if (sortField != 'propertyId' && sortField != 'propertyName') {
+      if (sortOrder == 'descend') {
+        this.sortOrder = 'DESC'
+      } else if (sortOrder == 'ascend') {
+        this.sortOrder = 'ASC'
+      } else {
+        this.sortOrder = 'DESC'
+      }
+    }
     this.pageSize = pageSize
     this.pageIndex = pageIndex
     let parameters = {
@@ -169,7 +225,7 @@ export class PlayersComponent implements OnInit {
       value: this.playerFilter,
       filter: this.optionsFilter || [],
     }
-    this.getPlayerList(parameters)
+    this.getPlayerList()
   }
   JsonFields: any = []
   JsonData: any = ''

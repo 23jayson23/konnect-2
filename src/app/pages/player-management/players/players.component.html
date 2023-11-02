@@ -28,7 +28,7 @@
     </div>
     
     <div class="row">
-      <div class="col-xl-3">
+      <!-- <div class="col-xl-3">
         <nz-select
           style="width: '100%'"
           [nzMaxTagCount]="2"
@@ -39,7 +39,7 @@
         >
           <nz-option *ngFor="let item of listOfColumn" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
         </nz-select>
-      </div>
+      </div> -->
       <div class="col-xl-3">
         <nz-form-item >
           <nz-input-group nzPrefixIcon="search" >
@@ -69,12 +69,14 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of sortTable.data">
-          <td>{{ data.CWA_PATRON_ID }}</td>
-          <td>{{ data.FirstName }}</td>
-          <td>{{ data.LastName }}</td>
-          <!-- <td class="text-right">{{ data.LineAccepted | currency }}</td> -->
-          <td>{{ data.created }}</td>
-          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.Status }}</td>
+          <td>{{ data.accountNumber }}</td>
+          <td>{{ data.firstName }}</td>
+          <td>{{ data.lastName }}</td>
+          <td>{{ data.paymentOptionsAvailable }}</td>
+          <td>{{ data.markertraxLimit }}</td>
+          <td>{{ data.accountCreationDate }}</td>
+          <td>{{ data.lastTransactionDate }}</td>
+          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
           <td>
              <nz-space>
               <a nz-button nzType="link" class="text-dark" [routerLink]="['/customer-management/customer-details', data.CUSTOMER_ID]"><i nz-icon nzType="eye" nzTheme="outline"></i></a>

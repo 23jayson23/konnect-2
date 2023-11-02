@@ -82,7 +82,7 @@ export const PATRON_NOTIF_LIST_UNSUCCESSFUL = 'Patron History Unsuccessful'
 /* player list */
 export class PlayerList implements Action {
   readonly type = PLAYER_LIST
-  constructor() {}
+  constructor(public data: any) {}
 }
 export class PlayerListSuccess implements Action {
   readonly type = PLAYER_LIST_SUCCESSFUL

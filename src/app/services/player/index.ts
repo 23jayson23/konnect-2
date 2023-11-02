@@ -16,14 +16,19 @@ export class playerService {
   ) {}
 
   getPlayerList(params): Observable<any> {
-    return this.http.post(`dashboard/Patron`, {
-      filter: params.filter ? (params.filter.length ? params.filter : '') : 'customerid',
-      value: params.value || params.data || '',
-      startdate: params.filter == 'created' ? params.value : '',
-      enddate: params.filter == 'created' ? params.value : '',
-      page: params.pageIndex || 1,
-      limit: params.pageSize || 10,
-    })
+    let filter = params.data.options
+      ? params.data.options.filter.length
+        ? params.data.options.filter
+        : ''
+      : 'customerid'
+    let value = params.value || params.data.options.value || ''
+    let startdate = params.data.options.startdate
+    let enddate = params.data.options.enddate
+    let page = params.pageIndex || 1
+    let limit = params.pageSize || 10
+    let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}`
+
+    return this.http.get(`InternalReport/PlayerList${parameters}`)
   }
 
   getPlayerDetails(params): Observable<any> {

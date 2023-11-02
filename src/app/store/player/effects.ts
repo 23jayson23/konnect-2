@@ -51,14 +51,12 @@ export class PlayertEffects {
     switchMap(([payload, settings]) => {
       return this.playerService.getPlayerList(payload).pipe(
         map(res => {
-          res.data = res.data.filter(x => x.status !== 'New Patron' && x.status !== 'For Migration')
           res.data = res.data.map(v => {
-            v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-            v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
+            v.status = v.status == 'A' ? 'Active' : 'Inactive'
             return v
           })
           this.playerList = []
-          this.playerList['PlayerList'] = res
+          this.playerList['PlayerList'] = res.data
           return new act.PlayerListSuccess(this.playerList)
         }),
       )
