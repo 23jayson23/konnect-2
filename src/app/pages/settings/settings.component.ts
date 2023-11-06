@@ -9,7 +9,6 @@ import Fuse from 'fuse.js'
 import { Permission } from 'src/app/services/permission/index'
 import { MiscFunctions } from 'src/app/misc/index'
 import { MapsAPILoader } from '@agm/core'
-import store from 'store'
 import { ConfigService } from 'src/app/services/config.service'
 import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
@@ -22,6 +21,8 @@ declare const google
   styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent implements OnInit {
+  limitDateBy: string = 'daily'
+  isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
   viewUnderwriting: boolean = false

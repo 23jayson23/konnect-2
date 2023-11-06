@@ -173,6 +173,101 @@
                 </tbody>
               </nz-table>
             </nz-tab>
+
+            <nz-tab nzTitle="Property Limits" *ngIf="permission.hasAccessTo('reporting_time','R')" (nzClick)="clickTab(11)">
+              <div id="authentication">
+                <div class="row item">
+                  <div class="col-md-12 col-lg-4">
+                    <span class="text-gray-7 text-uppercase text-bold">Limit Date By</span>
+                  </div>
+                  <div class="col-md-12 col-lg-4">
+                    <div class="segmented-controls">
+                      <input id="daily" name="limitDateBy" (click)="limitDateBy = 'daily'" type="radio" [checked]="limitDateBy == 'daily'">
+                      <label for="daily">Daily</label>
+                      <input id="monthly" name="limitDateBy" (click)="limitDateBy = 'monthly'" type="radio" [checked]="limitDateBy == 'monthly'">
+                      <label for="monthly">Monthly</label>
+                    </div>
+                  </div>
+                </div>
+                <nz-divider></nz-divider>
+                <div class="row item">
+                  <div class="col-md-12 col-lg-4">
+                  </div>
+                  <div class="col-md-12 col-lg-4">
+                    <nz-space *ngIf="isEdit">
+                      <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                        <span style="font-weight: 400">Save Changes</span>
+                      </a>
+                      <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                        <span style="font-weight: 400">Cancel</span>
+                      </a>
+                    </nz-space>
+                    <nz-space *ngIf="!isEdit">
+                      <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                        <span style="font-weight: 400">Edit</span>
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                      </a>
+                    </nz-space>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <span class="text-gray-7 text-uppercase text-bold">Game Type</span>
+                  </div>
+                  <div class="col-md-6 col-lg-4">
+                    <span class="text-gray-7 text-uppercase text-bold">Amount</span>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Table Games</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Slot Machines</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Online Betting</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">IGaming</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                  </div>
+                </div>
+              </div>
+            </nz-tab>
              <!--  -->
           </nz-tabset>
         </div>
