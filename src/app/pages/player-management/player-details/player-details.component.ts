@@ -84,8 +84,6 @@ export class PlayerDetailsComponent implements OnInit {
   public notifSearchActive = false
   public markerAdjModal = false
   public eventHistoryModal = false
-  loadWalletModal = false
-  loadWalletSuccessModal = false
   noteTitle: any = ''
   noteDesc: any = ''
   notesFilter: any = ''
