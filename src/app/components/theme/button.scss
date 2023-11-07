@@ -13,7 +13,7 @@ a {
 
 .ant-btn {
   // text-transform: uppercase;
-  font-weight: 600 !important;
+  font-weight: 400 !important;
   border-radius: 10px !important;
 
   &[nztype='primary'] {
@@ -68,6 +68,11 @@ a {
       border-color: $gray-2 !important;
     }
   }
+
+  &.btn-outline {
+    background: transparent !important;
+    color: var(--kit-color-primary) !important;
+  }
 }
 
 .ant-btn-lg {
@@ -107,6 +112,10 @@ a.text-primary:hover {
   padding: 6.4px 15px;
   font-size: 14px;
   font-weight: 300;
+
+  &[nztype='primary'] {
+    box-shadow: none !important;
+  }
 
   .button-inner {
     display: flex;

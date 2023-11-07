@@ -6,11 +6,12 @@ import { NzModalService } from 'ng-zorro-antd/modal'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import Fuse from 'fuse.js'
-import { NzTableQueryParams } from 'ng-zorro-antd'
+import { NzMessageService, NzTableQueryParams } from 'ng-zorro-antd'
 import { playerService } from 'src/app/services/player'
 import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
 import { MiscFunctions } from 'src/app/misc'
+import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
 
 interface DataItem {
   playercardnumber: string
@@ -28,6 +29,9 @@ interface DataItem {
 export class PlayersComponent implements OnInit {
   metadata
   optionsFilter: any
+  isVisible = false
+  isTableVisible = false
+  isConfirmationVisible = false
   constructor(
     private modal: NzModalService,
     private store: Store<any>,
@@ -37,6 +41,7 @@ export class PlayersComponent implements OnInit {
     private config: ConfigService,
     public datePipe: DatePipe,
     public misc: MiscFunctions,
+    private msg: NzMessageService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -261,5 +266,39 @@ export class PlayersComponent implements OnInit {
     hiddenElement.target = '_blank'
     hiddenElement.download = title + '.csv'
     hiddenElement.click()
+  }
+
+  upload(): void {
+    this.isVisible = true
+  }
+
+  submitCSV(): void {
+    this.isVisible = false
+    this.isTableVisible = true
+  }
+
+  uploadCSV(): void {
+    this.isConfirmationVisible = true
+  }
+  yes(): void {
+    this.isConfirmationVisible = false
+  }
+
+  handleCancel(): void {
+    this.isVisible = false
+    this.isTableVisible = false
+    this.isConfirmationVisible = false
+  }
+
+  handleChange({ file, fileList }: NzUploadChangeParam): void {
+    const status = file.status
+    if (status !== 'uploading') {
+      console.log(file, fileList)
+    }
+    if (status === 'done') {
+      this.msg.success(`${file.name} file uploaded successfully.`)
+    } else if (status === 'error') {
+      this.msg.error(`${file.name} file upload failed.`)
+    }
   }
 }
