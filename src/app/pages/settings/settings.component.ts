@@ -765,10 +765,10 @@ export class SettingsComponent implements OnInit {
       async (x: any) => {
         this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
           this.edit = false
+          this.notification.success('Success', `${data.message}`)
           if (this.authSettings.SESSION_TIMEOUT) {
             this.idleService.watcherEnd.subscribe()
             this.idleService.setIdle(this.authSettings.SESSION_TIMEOUT)
-            this.notification.success('Success', `${data.message}`)
           }
           this.getAuthSettings()
         })
