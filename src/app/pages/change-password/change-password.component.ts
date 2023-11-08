@@ -140,6 +140,12 @@ export class ChangePasswordComponent implements OnInit {
               field: [],
             }
             this.notification.success('Success', `${this.settings['PASSWORD_LABEL']} Updated!`)
+            this.passwordInfo = {
+              userName: this.userData.userName,
+              oldPassword: '',
+              newPassword: '',
+              confirmPassword: '',
+            }
           }
         },
         error => {
@@ -158,12 +164,6 @@ export class ChangePasswordComponent implements OnInit {
           ;(this.error.show = 'error'), (this.error.message = msg)
         },
       )
-      this.passwordInfo = {
-        userName: this.userData.userName,
-        oldPassword: '',
-        newPassword: '',
-        confirmPassword: '',
-      }
       this.passwordCondition = {
         condition1: false,
         condition2: false,
