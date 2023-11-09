@@ -1,21 +1,47 @@
-
 <div class="card" *ngIf="permission.hasAccessTo('players','R')">
   <div class="card-body">
     <div class="row align-items-center mb-3">
-      <div class="d-flex col-md-9 col-xl-10">
+      <div class="d-flex col-md-7 col-xl-8">
         <div class="page-title fw-500 text-dark">Players</div>
       </div>
-      <div class="col-md-3 col-xl-2 text-right" >
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-          [nzDropdownMenu]="menu">
+      <div class="col-md-5 col-xl-4 text-right">
+        <button nz-button nzSize="large" nzType="primary" class="export-btn mr-2 btn-outline" (click)="upload()">
+          <div class="button-inner">
+            Upload
+            <svg style="margin-left: 10px" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_1637_3225)">
+                <path
+                  d="M18.75 21H5.25C5.05109 21 4.86032 20.921 4.71967 20.7803C4.57902 20.6397 4.5 20.4489 4.5 20.25V3.75C4.5 3.55109 4.57902 3.36032 4.71967 3.21967C4.86032 3.07902 5.05109 3 5.25 3H14.25L19.5 8.25V20.25C19.5 20.4489 19.421 20.6397 19.2803 20.7803C19.1397 20.921 18.9489 21 18.75 21Z"
+                  stroke="#41BD8F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.25 3V8.25H19.5" stroke="#41BD8F" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M9.75 13.5L12 11.25L14.25 13.5" stroke="#41BD8F" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <path d="M12 17.25V11.25" stroke="#41BD8F" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </g>
+              <defs>
+                <clipPath id="clip0_1637_3225">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </div>
+        </button>
+        <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn" [nzDropdownMenu]="menu">
           <div class="button-inner">
             Export
-            <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5"
+                stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </div>            
+          </div>
         </button>
         <nz-dropdown-menu #menu="nzDropdownMenu">
           <ul nz-menu>
@@ -26,7 +52,7 @@
         </nz-dropdown-menu>
       </div>
     </div>
-    
+
     <div class="row">
       <!-- <div class="col-xl-3">
         <nz-select
@@ -41,29 +67,22 @@
         </nz-select>
       </div> -->
       <div class="col-xl-3">
-        <nz-form-item >
-          <nz-input-group nzPrefixIcon="search" >
-            <input nz-input [(ngModel)]="playerFilter" [ngModelOptions]="{standalone: true}" placeholder="Search" (ngModelChange)="filterPlayer()" nzSize="large"/>
+        <nz-form-item>
+          <nz-input-group nzPrefixIcon="search">
+            <input nz-input [(ngModel)]="playerFilter" [ngModelOptions]="{standalone: true}" placeholder="Search"
+              (ngModelChange)="filterPlayer()" nzSize="large" />
           </nz-input-group>
         </nz-form-item>
       </div>
-    
+
     </div>
-    <nz-table
-      class="table"
-      #sortTable
-      [nzData]="filteredPlayerList"
-      [nzFrontPagination]="false"
-      nzSize="small"
-      nzShowSizeChanger="true"
-      [nzPageSizeOptions] = "[10, 20, 50, 100]"
-      [nzTotal]="pageTotal"
-      [nzPageSize]="pageSize"
-      [nzPageIndex]="pageIndex"
-      (nzQueryParams)="onQueryParamsChange($event)">
+    <nz-table class="table" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
+      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
+      [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)">
       <thead>
         <tr>
-          <th *ngFor="let column of listOfColumn"  [class]="column.class"  [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn"  >{{ column.title }}</th>
+          <th *ngFor="let column of listOfColumn" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
+            [nzSortFn]="column.sortFn">{{ column.title }}</th>
           <th>Action</th>
         </tr>
       </thead>
@@ -78,8 +97,10 @@
           <td>{{ data.lastTransactionDate }}</td>
           <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
           <td>
-             <nz-space>
-              <a nz-button nzType="link" class="text-dark" [routerLink]="['/customer-management/customer-details', data.CUSTOMER_ID]"><i nz-icon nzType="eye" nzTheme="outline"></i></a>
+            <nz-space>
+              <a nz-button nzType="link" class="text-dark"
+                [routerLink]="['/customer-management/customer-details', data.CUSTOMER_ID]"><i nz-icon nzType="eye"
+                  nzTheme="outline"></i></a>
               <!-- [routerLink]="['/player-management/player-details', data.patronId]" -->
               <!-- <nz-divider nzType="vertical"></nz-divider>
               <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
@@ -90,3 +111,83 @@
     </nz-table>
   </div>
 </div>
+<nz-modal [(nzVisible)]="isVisible" nzCloseIcon="">
+  <div nzModalContent class="px-3 pt-3">
+    <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
+    <nz-upload [nzMultiple]="true" nzAction="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+      (nzChange)="handleChange($event)" nzAccept=".csv">
+      <div class="upload-container">
+
+        <p class="ant-upload-drag-icon">
+          UPLOAD
+          <img src="./assets/icons/icon-FileArrowUp.svg">
+        </p>
+        <p class="ant-upload-text">File Type: .csv</p>
+      </div>
+    </nz-upload>
+  </div>
+
+  <ng-container *nzModalFooter>
+    <div class="text-center">
+      <button class="ant-btn" (click)="handleCancel()">Cancel</button>
+      <button class="ant-btn ant-btn-primary" (click)="submitCSV()">Upload</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<nz-modal [(nzVisible)]="isTableVisible" nzCloseIcon="" nzClassName="table-modal">
+  <div nzModalContent>
+    <nz-table class="table" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
+      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
+      [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)" class="mb-0">
+      <thead>
+        <tr>
+          <th *ngFor="let column of listOfColumn" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
+            [nzSortFn]="column.sortFn">{{ column.title }}</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of sortTable.data" class="highlighted">
+          <td>{{ data.accountNumber }}</td>
+          <td>{{ data.firstName }}</td>
+          <td>{{ data.lastName }}</td>
+          <td>{{ data.paymentOptionsAvailable }}</td>
+          <td>{{ data.markertraxLimit }}</td>
+          <td>{{ data.accountCreationDate }}</td>
+          <td>{{ data.lastTransactionDate }}</td>
+          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
+          <td>
+            <nz-space>
+              <a nz-button nzType="link" class="text-dark"
+                [routerLink]="['/customer-management/customer-details', data.CUSTOMER_ID]"><i nz-icon nzType="eye"
+                  nzTheme="outline"></i></a>
+              <!-- [routerLink]="['/player-management/player-details', data.patronId]" -->
+              <!-- <nz-divider nzType="vertical"></nz-divider>
+              <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+  <ng-container *nzModalFooter>
+    <div style="text-align: center;">
+      <button class="ant-btn" (click)="handleCancel()">Cancel</button>
+      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()">Upload</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<nz-modal [(nzVisible)]="isConfirmationVisible" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
+  <div nzModalContent class="text-center font-size-20">
+    <p class="mb-0">The highlighted players are <strong class="text-danger">NOT</strong> in the system. Are you sure you want to
+      upload them?</p>
+  </div>
+  <ng-container *nzModalFooter>
+    <div class="text-center">
+      <button class="ant-btn" (click)="handleCancel()">No</button>
+      <button class="ant-btn ant-btn-primary" (click)="yes()">Yes</button>
+    </div>
+  </ng-container>
+</nz-modal>
