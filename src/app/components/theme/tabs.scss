@@ -57,6 +57,60 @@
   }
 }
 
+.tab-default {
+  .ant-tabs-ink-bar {
+    background: $primary !important;
+    right: unset !important;
+  }
+  .ant-tabs-tab {
+    text-transform: unset !important;
+    text-align: left !important;
+    padding: 1rem 1.25rem !important;
+    margin: 0 !important;
+    min-width: unset !important;
+
+    &:hover {
+      color: $primary !important;
+    }
+  }
+  .ant-tabs-tab.ant-tabs-tab-active {
+    color: $dark !important;
+    background: none !important;
+
+    .tab-icon img {
+      opacity: 1;
+    }
+  }
+
+  .tab-icon {
+    margin-right: 8px;
+    display: inline-block;
+    width: 25px;
+
+    img {
+      opacity: 0.5;
+    }
+  }
+  .ant-tabs-left-content {
+    padding-left: 0 !important;
+    z-index: 10;
+    position: relative;
+  }
+  .ant-tabs-extra-content {
+    float: unset !important;
+
+    .left-tab-input {
+      margin-right: 0.5rem !important;
+    }
+  }
+
+  &.notification {
+    .ant-tabs-tab {
+      border-bottom: 1px solid #e4e9ea;
+    }
+  }
+}
+
 .ant-tabs-tab {
   text-transform: uppercase;
   color: rgba($dark, 0.7);

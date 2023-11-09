@@ -71,6 +71,7 @@ export class PlayerDetailsComponent implements OnInit {
   limitActivityEdit = false
   clicked = false
   hasPdf = false
+  isEdit = false
   public paymentModal = false
   public cashoutModal = false
   public cashoutPinModal = false

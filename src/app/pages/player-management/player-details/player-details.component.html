@@ -191,8 +191,84 @@
             <div class="col-xl-12 col-lg-12">
               <div class="card">
                 <div class="card-body">
-                  <nz-tabset>
-                    <nz-tab nzTitle="Personal Info"></nz-tab>
+                  <nz-tabset class="tab-default">
+                    <nz-tab nzTitle="Personal Info">
+                      <div id="patron_info">
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-8">
+                          </div>
+                          <div class="col-md-12 col-lg-4">
+                            <nz-space *ngIf="isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Name</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="John Michaels" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">John Michaels</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Address</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="Las Vegas, Nevada" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">Las Vegas, Nevada</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Status</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4 player-details">
+                            <span
+                              *ngIf="!isEdit"
+                              class="badge-status font-size-10 text-capitalize"
+                              [style.background-color]="statColors[playerStatusLower]">
+                              {{playerStatus}}
+                            </span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Email</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="jmichaels@outlook.com" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">jmichaels@outlook.com</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Mobile Number</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="+1 1 189 1238 1232" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">+1 189 1238 1232</span>
+                          </div>
+                        </div>
+                      </div>
+                    </nz-tab>
                     <nz-tab nzTitle="Limits"></nz-tab>
                     <nz-tab nzTitle="Exclusions"></nz-tab>
                     <nz-tab nzTitle="KYC Documents"></nz-tab>
