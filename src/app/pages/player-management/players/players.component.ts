@@ -281,6 +281,7 @@ export class PlayersComponent implements OnInit {
     this.isConfirmationVisible = true
   }
   yes(): void {
+    this.isTableVisible = false
     this.isConfirmationVisible = false
   }
 
