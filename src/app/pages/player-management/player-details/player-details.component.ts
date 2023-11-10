@@ -634,22 +634,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.store.pipe(select(Reducers.getPlayerDetails)).subscribe(state => {
       this.playerData = state.PlayerList
       this.currentid = this.id
-      this.playerData = {
-        Message: '',
-        Page: '1',
-        data: [
-          {
-            accountNumber: '20614278',
-            firstName: 'Mark',
-            lastName: 'Adriano',
-            paymentOptionsAvailable: [],
-            markertraxLimit: '0',
-            accountCreationDate: '06/11/2023 7:49:34 pm',
-            lastTransactionDate: '',
-            status: 'A',
-          },
-        ],
-      }
       setTimeout(() => {
         if (this.playerData) {
           this.patronInfo()
