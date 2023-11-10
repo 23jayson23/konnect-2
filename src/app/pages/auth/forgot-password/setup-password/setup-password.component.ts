@@ -153,4 +153,9 @@ export class SetupPasswordComponent implements OnInit {
         )
     }
   }
+  cancel() {
+    this.localService.setJsonValue('sessionId', '')
+    this.localService.setJsonValue('userInfo', '')
+    this.router.navigate(['auth/login'])
+  }
 }
