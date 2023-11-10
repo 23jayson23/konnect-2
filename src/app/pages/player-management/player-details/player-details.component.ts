@@ -72,6 +72,10 @@ export class PlayerDetailsComponent implements OnInit {
   clicked = false
   hasPdf = false
   isEdit = false
+  limitDateBy: string = 'daily'
+  seDayLimit: string = '30'
+  bannedPatron: boolean = false
+  sePatron: boolean = false
   public paymentModal = false
   public cashoutModal = false
   public cashoutPinModal = false
@@ -570,8 +574,7 @@ export class PlayerDetailsComponent implements OnInit {
   statusOptions: any = [
     { code: 'active', desc: 'Active' },
     { code: 'inactive', desc: 'Inactive' },
-    { code: 'manual closed', desc: 'Manual Closed' },
-    { code: 'player bankruptcy', desc: 'Player Bankruptcy' },
+    { code: 'banned', desc: 'Banned' },
   ]
   statusAdLine: any = [
     { code: 'APPROVE', desc: 'Approve' },

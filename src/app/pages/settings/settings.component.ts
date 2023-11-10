@@ -22,6 +22,7 @@ declare const google
 })
 export class SettingsComponent implements OnInit {
   limitDateBy: string = 'daily'
+  seDayLimit: string = '30'
   isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
