@@ -94,6 +94,13 @@ export class MiscFunctions {
     else return newstr
   }
 
+  ipAddressChecker(e) {
+    let allowed = ['Backspace', 'Enter', 'Delete', 'Tab', '0']
+    let hasDecimal = false
+    hasDecimal = e.key === '.' ? (e.target.value.split('.').length === 4 ? false : true) : false
+    return allowed.indexOf(e.key) >= 0 || !!Number(e.key) || hasDecimal
+  }
+
   numbersOnly(e) {
     let allowed = ['Backspace', 'Enter', 'Delete', 'Tab', '0']
     return allowed.indexOf(e.key) >= 0 || !!Number(e.key)

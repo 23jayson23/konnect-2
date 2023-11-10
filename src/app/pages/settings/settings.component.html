@@ -649,11 +649,11 @@
         <div nz-row>
           <div nz-col [nzSpan]="ipEdit?15:23" class="mr-4">
             <span class="text-gray-7">IP Address</span>
-            <input type="text" nz-input nzSize="large" placeholder="IP Address" [(ngModel)]="newIPAddress" [ngModelOptions]="{standalone: true}" />
+            <input type="text" nz-input nzSize="large" placeholder="IP Address" (keydown)="misc.ipAddressChecker($event)" (keyup)="onIpChange(); isIpModified = true" [(ngModel)]="newIPAddress" [ngModelOptions]="{standalone: true}" />
           </div>
           <div  *ngIf="ipEdit" nz-col nzSpan="4" class="mr-4">
             <span class="text-gray-7">Status</span>
-            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="newIPStat=$event"  [ngModelOptions]="{standalone: true}" ></nz-switch>
+            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="newIPStat=$event; isIpModified = true"  [ngModelOptions]="{standalone: true}" ></nz-switch>
           </div>
         </div>
       </nz-form-item>
@@ -661,7 +661,7 @@
         <div nz-row>
           <div nz-col nzSpan="23" class="mr-4">
             <span class="text-gray-7">Description</span>
-            <input type="text" nz-input nzSize="large" placeholder="Description" [(ngModel)]="newIPDesc"
+            <input type="text" nz-input nzSize="large" (keyup)="isIpModified = true" placeholder="Description" [(ngModel)]="newIPDesc"
               [ngModelOptions]="{standalone: true}" />
           </div>
         </div>
@@ -670,7 +670,7 @@
   </div>
   <div *nzModalFooter>
     <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false">Cancel</button>
-    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!newIPAddress">Save</button>
+    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpValid || !isIpModified || !newIPAddress || !newIPDesc">Save</button>
   </div>
 </nz-modal>
 <nz-modal nzWidth="auto" nzVisible="{{viewUnderwriting}}" 

@@ -1130,4 +1130,11 @@ export class SettingsComponent implements OnInit {
         },
       )
   }
+
+  isIpValid = false
+  isIpModified = false
+  onIpChange() {
+    let ipCheck = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
+    this.isIpValid = this.newIPAddress.match(ipCheck)
+  }
 }
