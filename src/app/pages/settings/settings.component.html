@@ -269,7 +269,7 @@
               </div>
             </nz-tab>
 
-            <nz-tab nzTitle="Self-Exclusion" *ngIf="false" (nzClick)="clickTab(12)">
+            <nz-tab nzTitle="Self-Exclusion" *ngIf="true" (nzClick)="clickTab(12)">
               <div id="authentication">
                 <div class="row item">
                   <div class="col-md-12 col-lg-4">
@@ -300,10 +300,7 @@
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <nz-radio-group class="radio-group checkmark w-100 d-flex">
-                      <label nz-radio [nzDisabled]="!isEdit" nzValue="enable">Enable</label>
-                      <label nz-radio [nzDisabled]="!isEdit" nzValue="disable">Disable</label>
-                    </nz-radio-group>
+                    <span class="text-dark">Enabled</span>
                   </div>
                 </div>
                 <nz-divider></nz-divider>
@@ -311,20 +308,29 @@
                   <div class="col-md-6 col-lg-4">
                     <div class="col-lg-4"></div>
                     <div class="col-md-12 col-lg-8">
-                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion Date & Time Limit</span>
+                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion Day Limit</span>
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <nz-date-picker
-                      [nzDisabled]="!isEdit"
-                      class="mr-4"
-                      nzFormat="dd/MM/YYYY"
-                    ></nz-date-picker>
-                    <nz-time-picker
-                      [nzDisabled]="!isEdit"
-                      [nzUse12Hours]="true"
-                      nzFormat="h:mm a"
-                    ></nz-time-picker>
+                    <div *ngIf="isEdit">
+                      <button nz-button nz-dropdown [nzDropdownMenu]="menu">
+                        {{ seDayLimit }}
+                        <span nz-icon nzType="down"></span>
+                      </button>
+                      <nz-dropdown-menu #menu="nzDropdownMenu">
+                        <ul nz-menu nzSelectable>
+                          <li [nzValue]="0" [nzLabel]="0" (click)="seDayLimit = '0'" nz-menu-item>0</li>
+                          <li [nzValue]="30" [nzLabel]="30" (click)="seDayLimit = '30'" nz-menu-item>30</li>
+                          <li [nzValue]="90" [nzLabel]="90" (click)="seDayLimit = '90'" nz-menu-item>90</li>
+                          <li [nzValue]="180" [nzLabel]="180" (click)="seDayLimit = '180'" nz-menu-item>180</li>
+                          <li [nzValue]="365" [nzLabel]="365" (click)="seDayLimit = '365'" nz-menu-item>365</li>
+                        </ul>
+                      </nz-dropdown-menu>
+                    </div>
+                    <button *ngIf="!isEdit" nz-button>
+                      {{ seDayLimit }}
+                    </button>
+                    <span class="ml-2 text-dark">days</span>
                   </div>
                 </div>
               </div>

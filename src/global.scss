@@ -173,3 +173,9 @@ nz-footer {
     margin-right: 6px;
   }
 }
+.ant-switch {
+  background-color: #ededed !important;
+}
+.ant-switch.ant-switch-checked {
+  background-color: #0fd089 !important;
+}

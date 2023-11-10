@@ -70,6 +70,12 @@ export class PlayerDetailsComponent implements OnInit {
   limitActivityAdd = false
   limitActivityEdit = false
   clicked = false
+  hasPdf = false
+  isEdit = false
+  limitDateBy: string = 'daily'
+  seDayLimit: string = '30'
+  bannedPatron: boolean = false
+  sePatron: boolean = false
   public paymentModal = false
   public cashoutModal = false
   public cashoutPinModal = false
@@ -228,19 +234,13 @@ export class PlayerDetailsComponent implements OnInit {
     },
     {
       icon: 'icon-player-info',
-      name: 'Customer Profile',
+      name: 'Patron Info',
       code: 'patron_info',
       key: '2',
     },
-    // {
-    //   icon: 'icon-underwriting',
-    //   name: 'Underwriting',
-    //   code: 'underwriting',
-    //   key: '8',
-    // },
     {
       icon: 'icon-player-activity',
-      name: 'Customer Activity',
+      name: 'Player Activity',
       code: 'player_activity',
       key: '3',
     },
@@ -267,6 +267,12 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'Statements',
       code: 'statement',
       key: '7',
+    },
+    {
+      icon: 'icon-underwriting',
+      name: 'Underwriting',
+      code: 'underwriting',
+      key: '8',
     },
     {
       icon: 'icon-statements',
@@ -568,8 +574,7 @@ export class PlayerDetailsComponent implements OnInit {
   statusOptions: any = [
     { code: 'active', desc: 'Active' },
     { code: 'inactive', desc: 'Inactive' },
-    { code: 'manual closed', desc: 'Manual Closed' },
-    { code: 'player bankruptcy', desc: 'Player Bankruptcy' },
+    { code: 'banned', desc: 'Banned' },
   ]
   statusAdLine: any = [
     { code: 'APPROVE', desc: 'Approve' },
@@ -606,7 +611,7 @@ export class PlayerDetailsComponent implements OnInit {
       this.id = params.id
       this.makePaymentForm.employee = params.id
       this.getPlayerDetails()
-      this.selectedTab = '3'
+      this.selectedTab = '2'
     })
     this.notesDel = this.permission.hasAccessTo('patron_notes', 'D')
     this.has_card_tier = this.metadata.client == 'gsr' || this.metadata.client == 'emerald'
@@ -643,19 +648,19 @@ export class PlayerDetailsComponent implements OnInit {
 
   patronInfo() {
     let data = this.playerData['data'].find(k => {
-      return k.CUSTOMER_ID == this.currentid
+      console.log(k.accountNumber)
+      return k.accountNumber == this.currentid
     })
 
-    this.playerStatus =
-      data.Status == 'P' ? 'Pending' : data.Status == 'Active' ? 'Active' : 'Deleted'
+    this.playerStatus = data.status == 'P' ? 'Pending' : data.status == 'A' ? 'Active' : 'Deleted'
     this.playerStatusLower = this.playerStatus.toLowerCase()
     this.newPlayerStatus = this.playerStatusLower
-    this.playerName = data.FirstName + ' ' + data.LastName
-    this.playerIName = data.FirstName[0] + data.LastName[0]
-    this.playerFName = data.FirstName
-    this.playerLName = data.LastName
-    this.playerEmail = data.Email
-    this.playerCard = data.CWA_PATRON_ID
+    this.playerName = data.firstName + ' ' + data.lastName
+    this.playerIName = data.firstName[0] + data.lastName[0]
+    this.playerFName = data.firstName
+    this.playerLName = data.lastName
+    this.playerEmail = data.email
+    this.playerCard = data.accountNumber
     this.markerId = data.markerId
 
     if (

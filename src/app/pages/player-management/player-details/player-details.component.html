@@ -1,24 +1,49 @@
 <div class="card p-0">
   <div class="card-body p-0">
     <div class="row p-4 d-flex justify-content-between align-items-center text-dark">
+      <div class="d-flex col-md-9 col-xl-10">
+        <button nz-button nzType="link" routerLink="/customer-management/customers" class="btn-back"><i nz-icon
+          nzType="arrow-left" nzTheme="outline"></i></button>
+        <div class="page-title fw-500 text-dark">Player Details</div>
+      </div>
+      <div *ngIf="false" class="col-md-3 col-xl-2 text-right">
+        <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+          [nzDropdownMenu]="menu">
+          <div class="button-inner">
+            Export
+            <!-- <i nz-icon nzType="export"></i> -->
+            <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+            </button>
+        <nz-dropdown-menu #menu="nzDropdownMenu">
+          <ul nz-menu>
+            <li nz-menu-item (click)="JsonToCSV('Player Details')">
+              <a><i nz-icon nzType="file"></i> CSV</a>
+            </li>
+            <li nz-menu-item (click)="JsonToCSV('Player Details',true)" *ngIf="hasPdf">
+              <a><i nz-icon nzType="file"></i> PDF</a>
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+      </div>
       <div class="col-md-9 col-lg-9">
         <div class="row d-flex justify-content-between align-items-center text-dark">
           <div class="col-md-8 col-lg-9 ">
             <div class="d-flex align-items-center">
               <nz-avatar class="font-size-30" [nzText]="playerIName" [nzSize]="70"></nz-avatar>
               <div class="player-details ml-4">
-                <div class="badge-status font-size-10 text-uppercase" [style.background-color]="statColors[playerStatusLower]">{{playerStatus}}</div>
                 <div class="font-weight-bold font-size-24">{{playerName}}</div>
-                <div class="text-gray-7 font-size-12">
-                  <i nz-icon class="mr-2" nzType="mail" nzTheme="outline"></i>
-                  {{playerEmail}}
-                </div>
+                <div class="badge-status font-size-10 text-capitalize" [style.background-color]="statColors[playerStatusLower]">{{playerStatus}}</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-md-4 col-lg-3 text-dark border-left p-4">
+      <div class="col-md-4 col-lg-3 text-dark p-4">
         <span class="text-gray-7 font-size-12 text-uppercase"> Player Card # </span> <br>
         <span class="font-weight-bold font-size-24">{{playerCard}} </span>
       </div>
@@ -166,57 +191,282 @@
             <div class="col-xl-12 col-lg-12">
               <div class="card">
                 <div class="card-body">
-                  <div class="d-flex justify-content-between mb-3" >
-                    <div class="font-size-18 fw-500 text-dark ">Customer Profile</div>
-                    <div class="d-flex align-items-center">
-                      <div class="text-gray-7 font-size-14 mx-4">Status</div>
-                      <div *ngIf="!(permission.hasAccessTo('patron_info','P') && !(playerStatus=='Manual Closed' || playerStatus=='Player Bankruptcy'))" class="badge-status" [style.background-color]="statColors[playerStatusLower]">{{playerStatus}}</div>
-                      <a *ngIf="(permission.hasAccessTo('patron_info','P') && !(playerStatus=='Manual Closed' || playerStatus=='Player Bankruptcy'))" nz-dropdown [nzDropdownMenu]="menu" class="badge-status" [style.background-color]="statColors[playerStatusLower]">
-                        {{playerStatus}}
-                        <i nz-icon nzType="down"></i>
-                      </a>
-                      <nz-dropdown-menu #menu="nzDropdownMenu" [(ngModel)]="newPlayerStatus" >
-                        <ul nz-menu nzSelectable *ngFor="let item of statusOptions">
-                          <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="clicked=false;changeStat(item.code)">{{item.desc}}</li>
-                        </ul>
-                        <!-- <nz-select nzSize="small" [(ngModel)]="newPlayerStatus" class="text-uppercase" >
-                          <nz-option *ngFor="let item of statusOptions" [nzValue]="item.code" [nzLabel]="item.desc"></nz-option>
-                        </nz-select> -->
-                      </nz-dropdown-menu>
-                    </div>
-                  </div>
-
-                  <!-- <nz-list class="no-border" nzBordered="false">
-                          <nz-list-item *ngFor="let data of dataList">
-                              <div>{{data.title}}</div>
-                              <div class="data">{{data.value}}</div>
-                          </nz-list-item>
-                        </nz-list> -->
-
-                  <div class="row">
-                    <div class="col-xl-6 col-lg-6">
-                      <div class="row bg-even">
-                        <div class="col-lg-12 d-flex" *ngFor="let data of dataList1">
-                          <label class="text-gray-7 w-50">{{data.title}}</label>
-                          <div class="text-right text-dark w-50"w>{{data.value}}</div>
+                  <nz-tabset class="tab-default">
+                    <nz-tab nzTitle="Personal Info">
+                      <div id="patron_info">
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-8">
+                          </div>
+                          <div class="col-md-12 col-lg-4">
+                            <nz-space *ngIf="isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Name</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="John Michaels" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">John Michaels</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Address</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="Las Vegas, Nevada" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">Las Vegas, Nevada</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Status</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4 player-details">
+                            <div *ngIf="isEdit">
+                              <a nz-dropdown [nzDropdownMenu]="menu" class="badge-status" [style.background-color]="statColors[playerStatusLower]">
+                                {{playerStatus}}
+                                <i nz-icon nzType="down"></i>
+                              </a>
+                              <nz-dropdown-menu #menu="nzDropdownMenu" [(ngModel)]="newPlayerStatus" >
+                                <ul nz-menu nzSelectable *ngFor="let item of statusOptions">
+                                  <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="clicked = false; changeStat(item.code)">{{item.desc}}</li>
+                                </ul>
+                              </nz-dropdown-menu>
+                            </div>
+                            <span
+                              *ngIf="!isEdit"
+                              class="badge-status text-capitalize"
+                              [style.background-color]="statColors[playerStatusLower]">
+                              {{playerStatus}}
+                            </span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Email</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="jmichaels@outlook.com" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">jmichaelsoutlook.com</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Mobile Number</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <input *ngIf="isEdit" nz-input value="+1 1 189 1238 1232" nzSize="large"/>
+                            <span *ngIf="!isEdit" class="text-dark">+1 189 1238 1232</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-
-                    <div class="col-xl-6 col-lg-6">
-                      <div class="row bg-even">
-                        <div class="col-lg-12 d-flex" *ngFor="let data of dataList2">
-                          <label class="text-gray-7 w-50">{{data.title}}</label>
-                          <div class="text-right text-dark w-50">{{data.value}}</div>
+                    </nz-tab>
+                    <nz-tab nzTitle="Limits">
+                      <div id="patron_info">
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-4">
+                            <span class="text-gray-7 text-uppercase text-bold">Limit Date By</span>
+                          </div>
+                          <div class="col-md-12 col-lg-4">
+                            <div class="segmented-controls">
+                              <input id="daily" name="limitDateBy" (click)="limitDateBy = 'daily'" type="radio" [checked]="limitDateBy == 'daily'">
+                              <label for="daily">Daily</label>
+                              <input id="monthly" name="limitDateBy" (click)="limitDateBy = 'monthly'" type="radio" [checked]="limitDateBy == 'monthly'">
+                              <label for="monthly">Monthly</label>
+                            </div>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-4">
+                          </div>
+                          <div class="col-md-12 col-lg-4">
+                            <nz-space *ngIf="isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7 text-uppercase text-bold">Game Type</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7 text-uppercase text-bold">Amount</span>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7 text-uppercase">Table Games</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
+                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7 text-uppercase">Slot Machines</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
+                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7 text-uppercase">Online Betting</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
+                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7 text-uppercase">IGaming</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
+                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <!-- <div class="row" *ngIf="permission.hasAccessTo('patron_info','P') && !(playerStatus=='Manual Closed' || playerStatus=='Player Bankruptcy')">
-                    <div class="col-xl-12 col-lg-12  text-right" >
-                      <button class="ant-btn-lg" style="max-width: 200px;" nz-button nzBlock nzType="primary" (click)="changeStatus=true">Change Status</button>
-                    </div>
-                  </div> -->
+                    </nz-tab>
+                    <nz-tab nzTitle="Exclusions">
+                      <div id="patron_info">
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-8">
+                          </div>
+                          <div class="col-md-12 col-lg-4">
+                            <nz-space *ngIf="isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
+                          </div>
+                        </div>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7">Banned</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <nz-switch
+                              [disabled]="!isEdit"
+                              nzSize="large"
+                              [ngModel]="bannedPatron"
+                              (ngModelChange)="bannedPatron = !bannedPatron"
+                              [ngModelOptions]="{standalone: true}">
+                            </nz-switch>
+                            <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7">Self-Exclusion</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <nz-switch
+                              [disabled]="!isEdit"
+                              nzSize="large"
+                              [ngModel]="sePatron"
+                              (ngModelChange)="sePatron = !sePatron"
+                              [ngModelOptions]="{standalone: true}">
+                            </nz-switch>
+                            <span class="ml-2 text-dark text-capitalize">{{sePatron ? 'Enabled' : 'Disabled'}}</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <div class="col-lg-4"></div>
+                            <div class="col-md-12 col-lg-8">
+                              <span class="text-gray-7">Self-Exclusion Day Limit</span>
+                            </div>
+                          </div>
+                          <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                            <div *ngIf="isEdit">
+                              <button nz-button nz-dropdown [nzDropdownMenu]="menu">
+                                {{ seDayLimit }}
+                                <span nz-icon nzType="down"></span>
+                              </button>
+                              <nz-dropdown-menu #menu="nzDropdownMenu">
+                                <ul nz-menu nzSelectable>
+                                  <li [nzValue]="0" [nzLabel]="0" (click)="seDayLimit = '0'" nz-menu-item>0</li>
+                                  <li [nzValue]="30" [nzLabel]="30" (click)="seDayLimit = '30'" nz-menu-item>30</li>
+                                  <li [nzValue]="90" [nzLabel]="90" (click)="seDayLimit = '90'" nz-menu-item>90</li>
+                                  <li [nzValue]="180" [nzLabel]="180" (click)="seDayLimit = '180'" nz-menu-item>180</li>
+                                  <li [nzValue]="365" [nzLabel]="365" (click)="seDayLimit = '365'" nz-menu-item>365</li>
+                                </ul>
+                              </nz-dropdown-menu>
+                            </div>
+                            <button *ngIf="!isEdit" nz-button>
+                              {{ seDayLimit }}
+                            </button>
+                            <span class="ml-2 text-dark">days</span>
+                          </div>
+                        </div>
+                      </div>
+                    </nz-tab>
+                    <nz-tab nzTitle="KYC Documents"></nz-tab>
+                  </nz-tabset>
                 </div>
               </div>
             </div>
