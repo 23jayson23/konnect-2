@@ -992,12 +992,13 @@
             <span class="text-gray-7">Group Code</span>
             <input
               type="text"
-              (keyup)="isGroupModified = true; removeSymbols($event)"
+              (keyup)="isGroupModified = true;"
               nz-input
               nzSize="large"
               placeholder="Group Code"
               [(ngModel)]="editGroupForm.GroupCode"
               [ngModelOptions]="{ standalone: true }"
+              [ngClass]="{ 'error-border': invalidFormatError }"
             />
           </div>
           <div nz-col nzSpan="11" class="mr-4">
@@ -1048,6 +1049,9 @@
       Submit
     </button>
   </div>
+    <div *ngIf="invalidFormatError" class=" text-danger text-center" style="font-size: 20px">
+      Invalid format
+    </div>
 </nz-modal>
 
 <!-- operator reset password -->
