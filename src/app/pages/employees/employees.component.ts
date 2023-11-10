@@ -74,6 +74,7 @@ export class EmployeesComponent implements OnInit {
   }
   modules = {}
   downloading: boolean = false
+  invalidFormatError = false
   dateRange: any = []
   selected_day: any = ''
   pageIndex = 1
@@ -703,6 +704,13 @@ export class EmployeesComponent implements OnInit {
   }
 
   addGroupOk(): void {
+    const alphanumericRegex = /^[a-zA-Z0-9]\\S+$/
+
+    if (!alphanumericRegex.test(this.editGroupForm.GroupCode)) {
+      this.invalidFormatError = true
+      return
+    }
+    this.invalidFormatError = false
     this.editGroupForm.GroupProgramId = this.editGroupForm.GroupProgramId
       ? this.editGroupForm.GroupProgramId
       : '-1'
@@ -1279,7 +1287,7 @@ export class EmployeesComponent implements OnInit {
     }
   }
 
-  removeSymbols(e) {
-    this.editGroupForm.GroupCode = this.misc.noSymbols(e)
-  }
+  // removeSymbols(e) {
+  //   this.editGroupForm.GroupCode = this.misc.noSymbols(e)
+  // }
 }
