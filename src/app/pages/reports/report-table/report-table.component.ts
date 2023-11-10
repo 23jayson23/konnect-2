@@ -116,6 +116,10 @@ export class ReportTableComponent implements OnInit {
   report_id: string = ''
   selected_day: any = ''
 
+  startDateExport: any = ''
+  endDateExport: any = ''
+  selectedDayExport: any = ''
+
   tot_arr = [
     // {
     //   code: 'CurrentDate',
@@ -1629,8 +1633,12 @@ export class ReportTableComponent implements OnInit {
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
 
-    start = this.misc.defaultReportStartDate
     end = this.misc.defaultReportEndDate
+
+    start = this.dateSet
+      ? moment(this.dateSet).format(date_format)
+      : this.misc.defaultReportStartDate
+    this.selected_day = start
 
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
@@ -1642,6 +1650,7 @@ export class ReportTableComponent implements OnInit {
       this.selected_day = start
     }
     if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
+      console.log(this.dateSet)
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
     }
@@ -1685,6 +1694,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
       const dataList = state.ReportWageringBalanceSummaryOverall
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1708,6 +1719,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe(state => {
       const dataList = state.ReportWageringDetailedReport
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1732,12 +1745,14 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getPlayerActivityReport)).subscribe(state => {
       const dataList = state.PlayerActivity
+      this.startDateExport = this.selected_day
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList[this.tabType].total
           let dataHolder = dataList[this.tabType].data
           let tmpData = dataHolder
           if (this.tabType == 'DETAILED') {
+            this.endDateExport = this.selected_day
             if (tmpData.length > 0) {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               this.grand_total_display = this.grand_total
@@ -1746,6 +1761,7 @@ export class ReportTableComponent implements OnInit {
               this.playerActivityData = []
             }
           } else {
+            this.endDateExport = ''
             this.playerActivityData = dataHolder
           }
           this.filtered_playerActivityReport[this.tabType] = this.playerActivityData
@@ -1766,6 +1782,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe(state => {
       const dataList = state.ReportWageringBalanceSummaryAccount
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1776,6 +1794,7 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+
   getCashlessMonthEnd() {
     this.setOptions()
     this.store.dispatch(
@@ -1789,6 +1808,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportCME)).subscribe(state => {
       const dataList = state.ReportCashlessMonthEndRecon
+      this.startDateExport = this.selected_day
+      this.endDateExport = this.selected_day
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1812,6 +1833,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe(state => {
       const dataList = state.ReportPlayerAccountSummary
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1835,6 +1858,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe(state => {
       const dataList = state.ReportPlayerAccountDetailed
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1858,6 +1883,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
       const dataList = state.ReportLiability['Old']
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -1882,6 +1909,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe(state => {
       const dataList = state.ReportLiability
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList[this.tabType].total
@@ -1917,17 +1946,20 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getCashierSummaryReport)).subscribe(state => {
       const dataList = state.ReportCashierSummary
+      this.startDateExport = this.options.startdate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
           if (this.tabType == 'SUMMARY') {
+            this.endDateExport = this.options.enddate
             if (tmpData.length > 0) {
               this.CSRNewData = dataHolder.slice(0, dataHolder.length - 1)
               this.filtered_newCSRNewData = this.CSRNewData
             }
           } else if (this.tabType == 'OVERALL') {
+            this.endDateExport = ''
             this.CSROverallData = tmpData.slice(tmpData.length - 1)[0]
             this.filtered_CashierSummary_Overall = this.CSROverallData
             let x = [this.filtered_CashierSummary_Overall]
@@ -2000,6 +2032,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportCSD)).subscribe(state => {
       const dataList = state.ReportCSD
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2023,6 +2057,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe(state => {
       const dataList = state.ReportCashierTransaction
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -2049,6 +2085,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportSA)).subscribe(state => {
       const dataList = state.ReportSA
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2072,6 +2110,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWATDetail)).subscribe(state => {
       const dataList = state.ReportWATDetail
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2095,6 +2135,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe(state => {
       const dataList = state.ReportWATSummaryGaming
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2118,6 +2160,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWATSummaryOverall)).subscribe(state => {
       const dataList = state.ReportWATSummaryOverall
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2141,6 +2185,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe(state => {
       const dataList = state.ReportUserAccessLogs
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2164,6 +2210,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportEL)).subscribe(state => {
       const dataList = state.ReportEL
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.report_total = dataList.Totaldata
@@ -2187,6 +2235,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWatInRecon)).subscribe(state => {
       const dataList = state.ReportWatInRecon
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -2213,6 +2263,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportWatOutRecon)).subscribe(state => {
       const dataList = state.ReportWatOutRecon
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -2239,6 +2291,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getFailedTransactions)).subscribe(state => {
       const dataList = state.ReportFailedTransactions
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -2265,6 +2319,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getSystemErrorsandExceptions)).subscribe(state => {
       const dataList = state.ReportSystemErrorsandExceptions
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -2292,6 +2348,8 @@ export class ReportTableComponent implements OnInit {
     )
     this.store.pipe(select(Reducers.getReportAuditTrail)).subscribe(state => {
       const dataList = state.ReportAuditTrail
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
@@ -4067,7 +4125,7 @@ export class ReportTableComponent implements OnInit {
         this.currentTab === 1 ? 'Player Activity Detailed Report' : 'Player Activity Summary Report'
     }
     this.downloading = true
-    this.setOptions()
+    // this.setOptions()
     this.setJson(title, pdf)
   }
 
@@ -4082,15 +4140,17 @@ export class ReportTableComponent implements OnInit {
   printCSV(title, pdf?) {
     this.updateDateTime()
 
-    let date = this.dateRange
+    let date = this.startDateExport == '1970-1-1' ? [] : [this.startDateExport, this.endDateExport]
     let date_format = 'MMMM-DD-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const comma = ','
     let splitDays = this.selected_day.split(';')
     this.period =
-      splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays)
+      date.length == 0
+        ? ''
+        : splitDays.length == 1 && splitDays[0]
+        ? moment(splitDays[0])
             .format(date_format)
             .replace(/(-)/g, ' ')
         : start && end
