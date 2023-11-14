@@ -269,6 +269,7 @@ export class PlayersComponent implements OnInit {
   }
 
   upload(): void {
+    this.csvData = []
     this.isVisible = true
   }
 
@@ -311,6 +312,7 @@ export class PlayersComponent implements OnInit {
 
   getFiles(event) {
     let files = event.target.files
+    this.csvData = []
     this.filesCount = files.length
     for (let i = 0; i < files.length; i++) {
       let file = files[i]
@@ -346,7 +348,12 @@ export class PlayersComponent implements OnInit {
   containsObject(obj, list) {
     let exist = false
     for (let x in list) {
-      if (list[x].playerId == obj.playerId) {
+      if (
+        list[x].playerId == obj.playerId &&
+        list[x].firstName == obj.firstName &&
+        list[x].lastName == obj.lastName &&
+        list[x].dob == obj.dob
+      ) {
         exist = true
       }
     }

@@ -115,12 +115,11 @@
   <div nzModalContent class="px-3 pt-3">
     <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
     <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
-      <input hidden type="file" (change)="getFiles($event)" multiple accept=".csv,text/csv">
+      <input hidden type="file" (change)="getFiles($event)" accept=".csv,text/csv">
       <p class="ant-upload-drag-icon m-0">
         {{!uploadError ? 'UPLOAD' : 'REUPLOAD'}}
         <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
       </p>
-      <span class="ant-upload-text">{{filesCount ? filesCount > 1 ? filesCount + ' files' : filesCount + ' file' : ''}}</span>
       <p class="ant-upload-text m-0">{{!uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.'}}</p>
     </label>
   </div>
@@ -128,7 +127,7 @@
   <ng-container *nzModalFooter>
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" [disabled]="uploadError" (click)="submitCSV()">Upload</button>
+      <button class="ant-btn ant-btn-primary" [disabled]="uploadError || csvData.length == 0" (click)="submitCSV()">Upload</button>
     </div>
   </ng-container>
 </nz-modal>
