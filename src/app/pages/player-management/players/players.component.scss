@@ -17,6 +17,23 @@ nz-table {
     color: #505050;
     font-size: 18px;
   }
+
+  span {
+    color: #505050;
+  }
+}
+
+.upload-error {
+  border: 2px dashed #e14d4d;
+
+  .ant-upload-drag-icon,
+  .ant-upload-text {
+    color: #e14d4d !important;
+  }
+
+  span {
+    color: #e14d4d !important;
+  }
 }
 
 .highlighted {
