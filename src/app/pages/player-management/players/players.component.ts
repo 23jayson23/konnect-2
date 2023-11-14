@@ -302,4 +302,83 @@ export class PlayersComponent implements OnInit {
       this.msg.error(`${file.name} file upload failed.`)
     }
   }
+
+  uploadError = false
+  filesCount = 0
+  requiredHeaders = ['Player ID', 'First Name', 'Last Name', 'DOB', 'Status']
+  headerFields = ['playerId', 'firstName', 'lastName', 'dob', 'status']
+  csvData = []
+
+  getFiles(event) {
+    let files = event.target.files
+    this.filesCount = files.length
+    for (let i = 0; i < files.length; i++) {
+      let file = files[i]
+      let isCSV = this.checkIfCSV(file)
+      if (isCSV) {
+        let fileReader = new FileReader()
+        fileReader.onload = e => {
+          let data = e.target.result.toString().split('\r\n')
+          let header = data[0].split(',')
+
+          let isHeaderSame = this.headerChecker(header)
+
+          if (isHeaderSame) {
+            for (let i = 1; i < data.length; i++) {
+              let player = data[i].split(',')
+              let csvData = {}
+              for (let j = 0; j < this.headerFields.length; j++) {
+                csvData[this.headerFields[j]] = player[j]
+              }
+              if (!this.containsObject(csvData, this.csvData)) this.csvData.push(csvData)
+            }
+          } else {
+            this.uploadError = true
+          }
+        }
+        fileReader.readAsText(file)
+      } else {
+        return
+      }
+    }
+  }
+
+  containsObject(obj, list) {
+    let exist = false
+    for (let x in list) {
+      if (list[x].playerId == obj.playerId) {
+        exist = true
+      }
+    }
+
+    if (exist) {
+      return true
+    } else {
+      return false
+    }
+  }
+
+  checkIfCSV(file) {
+    if (file.type != 'text/csv') {
+      this.uploadError = true
+      return false
+    }
+
+    this.uploadError = false
+    return true
+  }
+
+  headerChecker(header) {
+    if (this.requiredHeaders.length != header.length) {
+      return false
+    }
+
+    for (let i = 0; i < header.length; i++) {
+      if (header[i] != this.requiredHeaders[i]) {
+        return false
+      }
+    }
+
+    return true
+  }
 }

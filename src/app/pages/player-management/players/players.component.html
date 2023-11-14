@@ -114,23 +114,21 @@
 <nz-modal [(nzVisible)]="isVisible" nzCloseIcon="">
   <div nzModalContent class="px-3 pt-3">
     <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
-    <nz-upload [nzMultiple]="true" nzAction="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-      (nzChange)="handleChange($event)" nzAccept=".csv">
-      <div class="upload-container">
-
-        <p class="ant-upload-drag-icon">
-          UPLOAD
-          <img src="./assets/icons/icon-FileArrowUp.svg">
-        </p>
-        <p class="ant-upload-text">File Type: .csv</p>
-      </div>
-    </nz-upload>
+    <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
+      <input hidden type="file" (change)="getFiles($event)" multiple accept=".csv,text/csv">
+      <p class="ant-upload-drag-icon m-0">
+        {{!uploadError ? 'UPLOAD' : 'REUPLOAD'}}
+        <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
+      </p>
+      <span class="ant-upload-text">{{filesCount ? filesCount > 1 ? filesCount + ' files' : filesCount + ' file' : ''}}</span>
+      <p class="ant-upload-text m-0">{{!uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.'}}</p>
+    </label>
   </div>
 
   <ng-container *nzModalFooter>
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" (click)="submitCSV()">Upload</button>
+      <button class="ant-btn ant-btn-primary" [disabled]="uploadError" (click)="submitCSV()">Upload</button>
     </div>
   </ng-container>
 </nz-modal>
