@@ -178,16 +178,6 @@
         </div>
 
         <div *ngIf="tab.key == '2' && permission.hasAccessTo('groups', 'R')">
-          <div class="row mb-3">
-            <div class="col-8 text-right">
-              <div class="row">
-                <div [ngClass]="dateRange.length>0 ? 'col-xl-8' : 'col-xl-8' "></div>
-                <div class="col-4">
-                  <button nz-button  *ngIf="dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];filterGroup();">Reset</button>
-                </div>
-              </div>
-            </div>
-          </div>
           <div class="row">
             <div class="col-4">
               <nz-select
