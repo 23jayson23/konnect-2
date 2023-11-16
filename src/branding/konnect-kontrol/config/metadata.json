@@ -34,7 +34,7 @@
     "dashboard": {
       "doughnut": {
         "backgroundColors": ["#0FD089", "#EA8A35", "#F84343", "#A69E9E"],
-        "labels": ["Active", "Declined", "Refused", "Blocked"],
+        "labels": ["Active", "Pending", "Suspended", "Closed"],
        "centerTextFill": "#4C4C4C",
        "centerTextLabelStyle": "bold 10px Lexend",
        "centerTextLabel": "TOTAL",

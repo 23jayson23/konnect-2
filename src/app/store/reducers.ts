@@ -45,6 +45,7 @@ export const loginSettings = createSelector(getUserState, fromUser.loginSettings
 export const getPlayerState = createFeatureSelector<any>('player')
 export const getPlayerList = createSelector(getPlayerState, fromPlayer.getPlayerList)
 export const getPlayerDetails = createSelector(getPlayerState, fromPlayer.getPlayerDetails)
+export const getPlayerLimits = createSelector(getPlayerState, fromPlayer.getPlayerLimits)
 export const getPlayerFeeInfo = createSelector(getPlayerState, fromPlayer.getPlayerFeeInfo)
 export const getPlayerMarkerInfo = createSelector(getPlayerState, fromPlayer.getPlayerMarkerInfo)
 export const getPlayerActList = createSelector(getPlayerState, fromPlayer.getPlayerActList)

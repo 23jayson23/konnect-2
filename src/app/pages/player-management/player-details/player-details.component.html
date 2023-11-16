@@ -192,14 +192,14 @@
               <div class="card">
                 <div class="card-body">
                   <nz-tabset class="tab-default">
-                    <nz-tab nzTitle="Personal Info">
+                    <nz-tab (nzClick)="clickPersonalTab('1')" nzTitle="Personal Info">
                       <div id="patron_info">
                         <div class="row item">
                           <div class="col-md-12 col-lg-8">
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="updatePlayerDetails()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
@@ -207,7 +207,7 @@
                               </a>
                             </nz-space>
                             <nz-space *ngIf="!isEdit">
-                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; changeStat(playerStatus)">
                                 <span style="font-weight: 400">Edit</span>
                                 <i nz-icon nzType="edit" nzTheme="outline"></i>
                               </a>
@@ -216,11 +216,25 @@
                         </div>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
-                            <span class="text-gray-7">Name</span>
+                            <span class="text-gray-7">First Name</span>
                           </div>
                           <div class="col-md-6 col-lg-4">
-                            <input *ngIf="isEdit" nz-input value="John Michaels" nzSize="large"/>
-                            <span *ngIf="!isEdit" class="text-dark">John Michaels</span>
+                            <nz-form-item>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="playerFName" nzSize="large"/>
+                            </nz-form-item>
+                            <span *ngIf="!isEdit" class="text-dark">{{playerFName}}</span>
+                          </div>
+                        </div>
+                        <nz-divider></nz-divider>
+                        <div class="row item">
+                          <div class="col-md-6 col-lg-4">
+                            <span class="text-gray-7">Last Name</span>
+                          </div>
+                          <div class="col-md-6 col-lg-4">
+                            <nz-form-item>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="playerLName" nzSize="large"/>
+                            </nz-form-item>
+                            <span *ngIf="!isEdit" class="text-dark">{{playerLName}}</span>
                           </div>
                         </div>
                         <nz-divider></nz-divider>
@@ -229,8 +243,10 @@
                             <span class="text-gray-7">Address</span>
                           </div>
                           <div class="col-md-6 col-lg-4">
-                            <input *ngIf="isEdit" nz-input value="Las Vegas, Nevada" nzSize="large"/>
-                            <span *ngIf="!isEdit" class="text-dark">Las Vegas, Nevada</span>
+                            <nz-form-item>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="playerAddress" nzSize="large"/>
+                            </nz-form-item>
+                            <span *ngIf="!isEdit" class="text-dark">{{playerAddress}}</span>
                           </div>
                         </div>
                         <nz-divider></nz-divider>
@@ -240,13 +256,13 @@
                           </div>
                           <div class="col-md-6 col-lg-4 player-details">
                             <div *ngIf="isEdit">
-                              <a nz-dropdown [nzDropdownMenu]="menu" class="badge-status" [style.background-color]="statColors[playerStatusLower]">
-                                {{playerStatus}}
+                              <a nz-dropdown [nzDropdownMenu]="menu" class="badge-status" [style.background-color]="statColors[newPlayerStatus.toLowerCase()]">
+                                {{newPlayerStatus}}
                                 <i nz-icon nzType="down"></i>
                               </a>
                               <nz-dropdown-menu #menu="nzDropdownMenu" [(ngModel)]="newPlayerStatus" >
                                 <ul nz-menu nzSelectable *ngFor="let item of statusOptions">
-                                  <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="clicked = false; changeStat(item.code)">{{item.desc}}</li>
+                                  <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="changeStat(item.code)">{{item.desc}}</li>
                                 </ul>
                               </nz-dropdown-menu>
                             </div>
@@ -264,8 +280,10 @@
                             <span class="text-gray-7">Email</span>
                           </div>
                           <div class="col-md-6 col-lg-4">
-                            <input *ngIf="isEdit" nz-input value="jmichaels@outlook.com" nzSize="large"/>
-                            <span *ngIf="!isEdit" class="text-dark">jmichaelsoutlook.com</span>
+                            <nz-form-item>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="playerEmail" nzSize="large"/>
+                            </nz-form-item>
+                            <span *ngIf="!isEdit" class="text-dark">{{playerEmail}}</span>
                           </div>
                         </div>
                         <nz-divider></nz-divider>
@@ -274,13 +292,25 @@
                             <span class="text-gray-7">Mobile Number</span>
                           </div>
                           <div class="col-md-6 col-lg-4">
-                            <input *ngIf="isEdit" nz-input value="+1 1 189 1238 1232" nzSize="large"/>
-                            <span *ngIf="!isEdit" class="text-dark">+1 189 1238 1232</span>
+                            <form nz-form role="form" [formGroup]="form">
+                              <nz-form-item>
+                                <input
+                                  *ngIf="isEdit"
+                                  maxlength="14"
+                                  (keyup)="misc.reformstring($event, '', form.controls['mobile'])"
+                                  (keydown)="misc.numbersOnly($event)"
+                                  nz-input
+                                  nzSize="large"
+                                  [(ngModel)]="mobileNumber"
+                                  formControlName="mobile"/>
+                              </nz-form-item>
+                            </form>
+                            <span *ngIf="!isEdit" class="text-dark">{{mobileNumber}}</span>
                           </div>
                         </div>
                       </div>
                     </nz-tab>
-                    <nz-tab nzTitle="Limits">
+                    <nz-tab (nzClick)="clickPersonalTab('2')" nzTitle="Limits">
                       <div id="patron_info">
                         <div class="row item">
                           <div class="col-md-12 col-lg-4">
@@ -301,7 +331,7 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="updatePlayerLimits()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
@@ -332,8 +362,23 @@
                             </div>
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
-                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                            <input
+                              *ngIf="isEdit"
+                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['TABLE'].dailyMaxAmount : limitsEdit['TABLE'].monthlyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <span class="text-dark" *ngIf="!isEdit">{{
+                              limits['TABLE'] ?
+                                limitDateBy == 'daily' ?
+                                  limits['TABLE'].dailyMaxAmount
+                                  : limits['TABLE'].monthlyMaxAmount
+                              : '$0.00'
+                            }}</span>
                           </div>
                         </div>
                         <div class="row item">
@@ -344,8 +389,23 @@
                             </div>
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
-                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                            <input
+                              *ngIf="isEdit"
+                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['SLOT'].dailyMaxAmount : limitsEdit['SLOT'].monthlyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <span class="text-dark" *ngIf="!isEdit">{{
+                              limits['SLOT'] ?
+                                limitDateBy == 'daily' ?
+                                  limits['SLOT'].dailyMaxAmount
+                                  : limits['SLOT'].monthlyMaxAmount
+                              : '$0.00'
+                            }}</span>
                           </div>
                         </div>
                         <div class="row item">
@@ -356,8 +416,23 @@
                             </div>
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
-                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                            <input
+                              *ngIf="isEdit"
+                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['ONLINE'].dailyMaxAmount : limitsEdit['ONLINE'].monthlyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <span class="text-dark" *ngIf="!isEdit">{{
+                              limits['ONLINE'] ?
+                                limitDateBy == 'daily' ?
+                                  limits['ONLINE'].dailyMaxAmount
+                                  : limits['ONLINE'].monthlyMaxAmount
+                              : '$0.00'
+                            }}</span>
                           </div>
                         </div>
                         <div class="row item">
@@ -368,13 +443,28 @@
                             </div>
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                            <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0"  nzSize="large" style="width: 75px!important;" />
-                            <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                            <input
+                              *ngIf="isEdit"
+                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['IGAMING'].dailyMaxAmount : limitsEdit['IGAMING'].monthlyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <span class="text-dark" *ngIf="!isEdit">{{
+                              limits['IGAMING'] ?
+                                limitDateBy == 'daily' ?
+                                  limits['IGAMING'].dailyMaxAmount
+                                  : limits['IGAMING'].monthlyMaxAmount
+                              : '$0.00'
+                            }}</span>
                           </div>
                         </div>
                       </div>
                     </nz-tab>
-                    <nz-tab nzTitle="Exclusions">
+                    <nz-tab (nzClick)="clickPersonalTab('3')" nzTitle="Exclusions">
                       <div id="patron_info">
                         <div class="row item">
                           <div class="col-md-12 col-lg-8">
@@ -408,7 +498,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="bannedPatron"
-                              (ngModelChange)="bannedPatron = !bannedPatron"
+                              (ngModelChange)="bannedPatron = !bannedPatron;updatePatronStatus()"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
@@ -465,7 +555,7 @@
                         </div>
                       </div>
                     </nz-tab>
-                    <nz-tab nzTitle="KYC Documents"></nz-tab>
+                    <nz-tab (nzClick)="clickPersonalTab('4')" nzTitle="KYC Documents"></nz-tab>
                   </nz-tabset>
                 </div>
               </div>

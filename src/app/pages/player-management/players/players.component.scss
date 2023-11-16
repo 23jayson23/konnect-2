@@ -36,6 +36,11 @@ nz-table {
   }
 }
 
+tr th,
+tr td {
+  text-align: center;
+}
+
 .highlighted {
   td {
     background-color: #ffdcdc;

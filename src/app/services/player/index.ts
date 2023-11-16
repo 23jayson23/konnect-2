@@ -28,18 +28,40 @@ export class playerService {
     let limit = params.pageSize || 10
     let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}`
 
-    return this.http.get(`InternalReport/PlayerList${parameters}`)
+    return this.http.get(`Patron/PlayerList${parameters}`)
   }
 
   getPlayerDetails(params): Observable<any> {
     // return this.http.get(`dashboard/Patron/${params.data}`)
-    return this.http.post('dashboard/Patron', {
-      filter: '',
-      value: '',
-      startdate: '',
-      enddate: '',
-      page: params.pageIndex || 1,
-      limit: params.pageSize || 10,
+    return this.http.get(`Patron/GetPatronByPlayerId/${params.data}`)
+  }
+
+  updatePlayerDetails(params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronInfo`, {
+      playerId: params.playerId,
+      firstName: params.firstName,
+      lastName: params.lastName,
+      address1: params.address1,
+      email: params.email,
+      mobileNo: params.mobileNo,
+      status: params.status,
+    })
+  }
+
+  updatePlayerLimits(id, gameType, params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronLimits`, {
+      playerId: id,
+      dailyMaxAmount: params.dailyMaxAmount,
+      monthlyMaxAmount: params.monthlyMaxAmount,
+      gameTypeId: params.gameTypeId,
+      gameType,
+    })
+  }
+
+  updatePatronStatus(params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronStatus`, {
+      playerId: params.playerId,
+      status: params.status,
     })
   }
 
@@ -52,6 +74,10 @@ export class playerService {
       page: '1',
       limit: '10',
     })
+  }
+
+  getPlayerLimits(params): Observable<any> {
+    return this.http.get(`Patron/GetPatronLimitsById/${params.data}`)
   }
 
   // getPlayerMarkerInfo(params): Observable<any> {

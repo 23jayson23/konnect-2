@@ -8,6 +8,7 @@ export function reducer(state = initialState, action: act.Actions): object {
       return initialState //Always return the initial state
     case act.PLAYER_LIST:
     case act.PLAYER_DETAILS:
+    case act.PLAYER_LIMITS:
     case act.PLAYER_FEE_INFO:
     case act.PLAYER_MARKER_INFO:
     case act.MAKE_PAYMENT:
@@ -31,6 +32,7 @@ export function reducer(state = initialState, action: act.Actions): object {
       }
     case act.PLAYER_LIST_SUCCESSFUL:
     case act.PLAYER_DETAILS_SUCCESSFUL:
+    case act.PLAYER_LIMITS_SUCCESSFUL:
     case act.PLAYER_FEE_INFO_SUCCESSFUL:
     case act.PLAYER_MARKER_INFO_SUCCESSFUL:
     case act.MAKE_PAYMENT_SUCCESSFUL:
@@ -56,6 +58,7 @@ export function reducer(state = initialState, action: act.Actions): object {
       }
     case act.PLAYER_LIST_UNSUCCESSFUL:
     case act.PLAYER_DETAILS_UNSUCCESSFUL:
+    case act.PLAYER_LIMITS_UNSUCCESSFUL:
     case act.PLAYER_FEE_INFO_UNSUCCESSFUL:
     case act.MAKE_PAYMENT_UNSUCCESSFUL:
     case act.MAKE_ADJUSTMENT_UNSUCCESSFUL:
@@ -85,6 +88,7 @@ export function reducer(state = initialState, action: act.Actions): object {
 
 export const getPlayerList = (state: any) => state
 export const getPlayerDetails = (state: any) => state
+export const getPlayerLimits = (state: any) => state
 export const getPlayerFeeInfo = (state: any) => state
 export const getPlayerMarkerInfo = (state: any) => (state.authorized ? state.playerMarkerInfo : [])
 
