@@ -692,6 +692,12 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
 
+  firstName
+  lastName
+  email
+  mobile
+  address
+
   patronInfo() {
     let data = this.playerData['data'].find(k => {
       return k.accountNumber == this.currentid
@@ -709,6 +715,12 @@ export class PlayerDetailsComponent implements OnInit {
     this.markerId = data.markerId
     this.mobileNumber = data.mobileNumber
     this.playerAddress = data.address1
+
+    this.firstName = data.firstName
+    this.lastName = data.lastName
+    this.email = data.email
+    this.mobile = data.mobileNumber
+    this.address = data.address1
   }
 
   patronLimits() {
@@ -721,6 +733,16 @@ export class PlayerDetailsComponent implements OnInit {
       this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount.split('$')[1]
       this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount.split('$')[1]
     })
+  }
+
+  resetDetailsDefault() {
+    this.firstName = this.playerFName
+    this.lastName = this.playerLName
+    this.email = this.playerEmail
+    this.mobile = this.mobileNumber
+    this.address = this.playerAddress
+
+    this.isEdit = false
   }
 
   limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
@@ -1901,10 +1923,10 @@ export class PlayerDetailsComponent implements OnInit {
   updatePlayerDetails() {
     let data = {
       playerId: this.id,
-      firstName: this.playerFName,
-      lastName: this.playerLName,
-      address1: this.playerAddress,
-      email: this.playerEmail,
+      firstName: this.firstName,
+      lastName: this.lastName,
+      address1: this.address,
+      email: this.email,
       mobileNo: this.form.controls['mobile'].value,
       status: this.newPlayerStatus,
     }
