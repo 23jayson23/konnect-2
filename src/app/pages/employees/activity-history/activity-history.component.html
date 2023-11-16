@@ -42,17 +42,22 @@
             
             <div class="row mb-3">    
               <div class="col-4">
-                <nz-range-picker class="w-100" nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="dateRange" (ngModelChange)="filterEventLog()">
-                </nz-range-picker>
-              </div>
-              <div></div>
+                <nz-range-picker 
+                class="w-100" 
+                nzFormat="yyyy-MM-dd" 
+                nzSize="large" [(ngModel)]="dateRange" 
+                z-range-picker  nzFormat="yyyy-MM-dd" 
+                nzSize="large"
+                [(ngModel)]="dateRange">
+              </nz-range-picker>
+            </div>
 
               <div class="col-8 text-right">
                 <div class="row">
                   <div [ngClass]="dateRange.length>0 ? 'col-xl-8' : 'col-xl-8' "></div>
                   <div class="col-4">
-                    <button nz-button nzSize="large" nzType="primary" [ngClass]="dateRange.length>0 ? 'mr-3' : 'mr-0' " (click)="search = true;onCalendarChange(dateRange);"  >Go</button>
-                    <button nz-button  *ngIf="dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];filterGroup();">Reset</button>
+                    <button nz-button nzSize="large" nzType="primary" [ngClass]="dateRange.length>0 ? 'mr-3' : 'mr-0' " (click)="search = true; filterEventLog()"  >Go</button>
+                    <button nz-button  *ngIf="dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];filterEventLog();">Reset</button>
                   </div>
                 </div>
               </div>
@@ -103,11 +108,11 @@
             </div>
               
             <nz-table nzShowSizeChanger class="table" #activity [nzData]="filteredEventLogList"
-                [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
+              [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
                 <thead>
                 <tr>
                     <th *ngFor="let column of activityCols" [(nzSortOrder)]="column.sortOrder" [nzWidth]="column.width"
-                    [nzSortFn]="column.sortFn">{{ column.title }}</th>
+                      [nzSortFn]="column.sortFn">{{ column.title }}</th>
                 </tr>
                 </thead>
                 <tbody>
