@@ -76,7 +76,7 @@
       </div>
 
     </div>
-    <nz-table class="table" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
+    <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
       nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
       [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)">
       <thead>
@@ -134,7 +134,7 @@
 
 <nz-modal [(nzVisible)]="isTableVisible" nzCloseIcon="" nzClassName="table-modal">
   <div nzModalContent>
-    <nz-table class="table" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
+    <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
       nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
       [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)" class="mb-0">
       <thead>
