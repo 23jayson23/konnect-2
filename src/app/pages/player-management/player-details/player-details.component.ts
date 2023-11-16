@@ -723,6 +723,25 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
 
+  limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
+
+  resetLimitsDefault() {
+    for (let i = 0; i < this.limitsGameType.length; i++) {
+      if (this.limits[this.limitsGameType[i]]) {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limits[
+          this.limitsGameType[i]
+        ].dailyMaxAmount.split('$')[1]
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limits[
+          this.limitsGameType[i]
+        ].monthlyMaxAmount.split('$')[1]
+      } else {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
+      }
+    }
+    this.isEdit = false
+  }
+
   getFeeInfo(): void {
     this.thresholdConfig = {}
     this.store.dispatch(new PlayerActions.PlayerFeeInfo(this.playerCard))

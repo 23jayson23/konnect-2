@@ -334,7 +334,7 @@
                               <a nz-button nzType="link" class="text-dark active-text" (click)="updatePlayerLimits()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
                                 <span style="font-weight: 400">Cancel</span>
                               </a>
                             </nz-space>
@@ -363,8 +363,18 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <input
-                              *ngIf="isEdit"
-                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['TABLE'].dailyMaxAmount : limitsEdit['TABLE'].monthlyMaxAmount"
+                              *ngIf="isEdit && limitDateBy == 'daily'"
+                              [(ngModel)]="limitsEdit['TABLE'].dailyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <input
+                              *ngIf="isEdit && limitDateBy == 'monthly'"
+                              [(ngModel)]="limitsEdit['TABLE'].monthlyMaxAmount"
                               (keydown)="misc.numbersOnly($event)"
                               nz-input
                               ng-pattern="/^\d+$/"
@@ -390,8 +400,18 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <input
-                              *ngIf="isEdit"
-                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['SLOT'].dailyMaxAmount : limitsEdit['SLOT'].monthlyMaxAmount"
+                              *ngIf="isEdit && limitDateBy == 'daily'"
+                              [(ngModel)]="limitsEdit['SLOT'].dailyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <input
+                              *ngIf="isEdit && limitDateBy == 'monthly'"
+                              [(ngModel)]="limitsEdit['SLOT'].monthlyMaxAmount"
                               (keydown)="misc.numbersOnly($event)"
                               nz-input
                               ng-pattern="/^\d+$/"
@@ -417,8 +437,18 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <input
-                              *ngIf="isEdit"
-                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['ONLINE'].dailyMaxAmount : limitsEdit['ONLINE'].monthlyMaxAmount"
+                              *ngIf="isEdit && limitDateBy == 'daily'"
+                              [(ngModel)]="limitsEdit['ONLINE'].dailyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <input
+                              *ngIf="isEdit && limitDateBy == 'monthly'"
+                              [(ngModel)]="limitsEdit['ONLINE'].monthlyMaxAmount"
                               (keydown)="misc.numbersOnly($event)"
                               nz-input
                               ng-pattern="/^\d+$/"
@@ -444,8 +474,18 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <input
-                              *ngIf="isEdit"
-                              [(ngModel)]="limitDateBy == 'daily' ? limitsEdit['IGAMING'].dailyMaxAmount : limitsEdit['IGAMING'].monthlyMaxAmount"
+                              *ngIf="isEdit && limitDateBy == 'daily'"
+                              [(ngModel)]="limitsEdit['IGAMING'].dailyMaxAmount"
+                              (keydown)="misc.numbersOnly($event)"
+                              nz-input
+                              ng-pattern="/^\d+$/"
+                              onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                              placeholder="0"
+                              nzSize="large"
+                              style="width: 75px!important;"/>
+                            <input
+                              *ngIf="isEdit && limitDateBy == 'monthly'"
+                              [(ngModel)]="limitsEdit['IGAMING'].monthlyMaxAmount"
                               (keydown)="misc.numbersOnly($event)"
                               nz-input
                               ng-pattern="/^\d+$/"
