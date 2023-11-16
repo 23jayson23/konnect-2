@@ -602,13 +602,19 @@ export class EmployeesComponent implements OnInit {
     switch (key) {
       case '1':
         this.getUserList()
+        this.userFilter = ''
+        this.filterBy = []
         this.getCurrRoleList()
         break
       case '2':
         this.getGroupList()
+        this.groupFilter = ''
+        this.filterBy = []
         break
       case '3':
         this.getRoleList()
+        this.roleFilter = ''
+        this.filterBy = []
         break
     }
   }
