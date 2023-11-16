@@ -13,6 +13,7 @@ import { ConfigService } from 'src/app/services/config.service'
 import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
 import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
+import { CurrencyPipe } from '@angular/common'
 
 declare const google
 @Component({
@@ -235,6 +236,7 @@ export class SettingsComponent implements OnInit {
     private config: ConfigService,
     private localService: LocalService,
     private idleService: IdleTimeoutService,
+    public currencyPipe: CurrencyPipe,
   ) {}
 
   ngOnInit(): void {
@@ -253,6 +255,10 @@ export class SettingsComponent implements OnInit {
       tabToSelect = 6
     } else if (this.permission.hasAccessTo('reporting_time', 'R')) {
       tabToSelect = 10
+    } else if (true) {
+      tabToSelect = 11
+    } else if (true) {
+      tabToSelect = 12
     }
     this.clickTab(tabToSelect)
     // this.setCurrentPosition()
@@ -265,6 +271,7 @@ export class SettingsComponent implements OnInit {
 
   clickTab(id) {
     this.edit = false
+    console.log(id)
     switch (id) {
       case 1:
         this.getCurrentTimezone()
@@ -298,6 +305,12 @@ export class SettingsComponent implements OnInit {
         this.getApprovalSetting()
         break
       case 10:
+        this.getReportingTime()
+        break
+      case 11:
+        this.getLimits()
+        break
+      case 12:
         this.getReportingTime()
         break
     }
@@ -1137,5 +1150,99 @@ export class SettingsComponent implements OnInit {
   onIpChange() {
     let ipCheck = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
     this.isIpValid = this.newIPAddress.match(ipCheck)
+  }
+
+  limitGameType = 'TABLE'
+  limits = {}
+  limitsEdit = {
+    SLOT: {
+      gameTypeId: '1',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    TABLE: {
+      gameTypeId: '2',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    ONLINE: {
+      gameTypeId: '3',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    IGAMING: {
+      gameTypeId: '4',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+  }
+  limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
+
+  getLimits() {
+    return this.settings.getLimits().subscribe(async (data: any) => {
+      data.data.map(d => {
+        this.limits[d.gameType] = {
+          dailyMaxAmount: this.currencyPipe.transform(d.dailyMaxAmount, 'USD', 'symbol', '1.2-2'),
+          monthlyMaxAmount: this.currencyPipe.transform(
+            d.monthlyMaxAmount,
+            'USD',
+            'symbol',
+            '1.2-2',
+          ),
+        }
+        this.limitsEdit[d.gameType].dailyMaxAmount = this.limits[d.gameType].dailyMaxAmount.split(
+          '$',
+        )[1]
+        this.limitsEdit[d.gameType].monthlyMaxAmount = this.limits[
+          d.gameType
+        ].monthlyMaxAmount.split('$')[1]
+      })
+    })
+  }
+
+  resetLimitsDefault() {
+    for (let i = 0; i < this.limitsGameType.length; i++) {
+      if (this.limits[this.limitsGameType[i]]) {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limits[
+          this.limitsGameType[i]
+        ].dailyMaxAmount.split('$')[1]
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limits[
+          this.limitsGameType[i]
+        ].monthlyMaxAmount.split('$')[1]
+      } else {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
+      }
+    }
+    this.isEdit = false
+  }
+
+  updateLimits() {
+    if (this.limitGameType != '') {
+      console.log(this.limitsEdit[this.limitGameType])
+      return this.settings
+        .updateLimits(this.limitGameType, this.limitsEdit[this.limitGameType])
+        .subscribe(async () => {
+          switch (this.limitGameType) {
+            case 'TABLE':
+              this.limitGameType = 'SLOT'
+              break
+            case 'SLOT':
+              this.limitGameType = 'ONLINE'
+              break
+            case 'ONLINE':
+              this.limitGameType = 'IGAMING'
+              break
+            case 'IGAMING':
+              this.limitGameType = ''
+              break
+          }
+          this.updateLimits()
+        })
+    } else {
+      this.limitGameType = 'TABLE'
+      this.getLimits()
+      this.isEdit = false
+    }
   }
 }

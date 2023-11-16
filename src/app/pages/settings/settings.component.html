@@ -195,10 +195,10 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                      <a nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
-                      <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                      <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
                         <span style="font-weight: 400">Cancel</span>
                       </a>
                     </nz-space>
@@ -226,8 +226,31 @@
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
-                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'daily'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['TABLE'].dailyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'monthly'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['TABLE'].monthlyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">{{
+                      limits['TABLE'] ?
+                        limitDateBy == 'daily' ?
+                          limits['TABLE'].dailyMaxAmount
+                          : limits['TABLE'].monthlyMaxAmount
+                      : '$0.00'
+                     }}</span>
                   </div>
                 </div>
                 <div class="row item">
@@ -238,8 +261,31 @@
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
-                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'daily'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['SLOT'].dailyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'monthly'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['SLOT'].monthlyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">{{
+                      limits['SLOT'] ?
+                        limitDateBy == 'daily' ?
+                          limits['SLOT'].dailyMaxAmount
+                          : limits['SLOT'].monthlyMaxAmount
+                      : '$0.00'
+                     }}</span>
                   </div>
                 </div>
                 <div class="row item">
@@ -250,8 +296,31 @@
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
-                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'daily'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['ONLINE'].dailyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'monthly'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['ONLINE'].monthlyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">{{
+                      limits['ONLINE'] ?
+                        limitDateBy == 'daily' ?
+                          limits['ONLINE'].dailyMaxAmount
+                          : limits['ONLINE'].monthlyMaxAmount
+                      : '$0.00'
+                     }}</span>
                   </div>
                 </div>
                 <div class="row item">
@@ -262,8 +331,31 @@
                     </div>
                   </div>
                   <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <input *ngIf="isEdit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
-                    <span class="text-dark" *ngIf="!isEdit">$ 12,320.00</span>
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'daily'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['IGAMING'].dailyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <input
+                      *ngIf="isEdit && limitDateBy == 'monthly'"
+                      placeholder="0"
+                      [(ngModel)]="limitsEdit['IGAMING'].monthlyMaxAmount"
+                      (keydown)="misc.numbersOnly($event)"
+                      nz-input ng-pattern="/^\d+$/"
+                      onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                      nzSize="large"
+                      style="width: 75px!important;" />
+                    <span class="text-dark" *ngIf="!isEdit">{{
+                      limits['IGAMING'] ?
+                        limitDateBy == 'daily' ?
+                          limits['IGAMING'].dailyMaxAmount
+                          : limits['IGAMING'].monthlyMaxAmount
+                      : '$0.00'
+                     }}</span>
                   </div>
                 </div>
               </div>
