@@ -1155,12 +1155,12 @@ export class SettingsComponent implements OnInit {
   limits = {}
   limitsEdit = {
     SLOT: {
-      gameTypeId: '2',
+      gameTypeId: '1',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     },
     TABLE: {
-      gameTypeId: '1',
+      gameTypeId: '2',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     },

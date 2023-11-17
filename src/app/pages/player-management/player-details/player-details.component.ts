@@ -18,6 +18,7 @@ import { Permission } from 'src/app/services/permission'
 import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
+import { settingsService } from 'src/app/services/settings'
 
 interface PlayerActList {
   created: string
@@ -621,6 +622,7 @@ export class PlayerDetailsComponent implements OnInit {
     private notification: NzNotificationService,
     private config: ConfigService,
     private playerService: playerService,
+    private settings: settingsService,
     private localService: LocalService,
     private fb: FormBuilder,
     private modal: NzModalService,
@@ -1976,12 +1978,29 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
 
+  globalExclusion
+  exclusionSwitch(on) {
+    if (on) {
+      this.settings.getExclusion().subscribe(async e => {
+        let exclusion = e.data.filter(ex => {
+          return ex.settingCode == 'SELF_EXCLUSION'
+        })
+        this.globalExclusion = exclusion[0].settingValue
+        console.log(
+          'Is Global Exclusion Higher? ' +
+            (parseInt(this.globalExclusion) > parseInt(this.seDayLimit)),
+        )
+      })
+    }
+  }
+
   selfExcludeDays(days) {
     this.seDayLimit = days
     if (days == '0') {
       this.sePatron = false
     } else {
       this.sePatron = true
+      this.exclusionSwitch(true)
     }
   }
 
