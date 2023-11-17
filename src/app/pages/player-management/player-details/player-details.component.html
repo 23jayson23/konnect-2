@@ -495,7 +495,7 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = false">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="updatePatronStatus(); updatePatronExclusion()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
@@ -522,7 +522,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="bannedPatron"
-                              (ngModelChange)="bannedPatron = !bannedPatron;updatePatronStatus()"
+                              (ngModelChange)="bannedPatron = !bannedPatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
@@ -557,17 +557,17 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <div *ngIf="isEdit">
-                              <button nz-button nz-dropdown [nzDropdownMenu]="menu">
+                              <button nz-button nz-dropdown [nzDropdownMenu]="menu" [(ngModel)]="seDayLimit">
                                 {{ seDayLimit }}
                                 <span nz-icon nzType="down"></span>
                               </button>
                               <nz-dropdown-menu #menu="nzDropdownMenu">
                                 <ul nz-menu nzSelectable>
-                                  <li [nzValue]="0" [nzLabel]="0" (click)="seDayLimit = '0'" nz-menu-item>0</li>
-                                  <li [nzValue]="30" [nzLabel]="30" (click)="seDayLimit = '30'" nz-menu-item>30</li>
-                                  <li [nzValue]="90" [nzLabel]="90" (click)="seDayLimit = '90'" nz-menu-item>90</li>
-                                  <li [nzValue]="180" [nzLabel]="180" (click)="seDayLimit = '180'" nz-menu-item>180</li>
-                                  <li [nzValue]="365" [nzLabel]="365" (click)="seDayLimit = '365'" nz-menu-item>365</li>
+                                  <li [nzValue]="0" (click)="selfExcludeDays('0')" [nzLabel]="0" nz-menu-item>0</li>
+                                  <li [nzValue]="30" (click)="selfExcludeDays('30')" [nzLabel]="30" nz-menu-item>30</li>
+                                  <li [nzValue]="90" (click)="selfExcludeDays('90')" [nzLabel]="90" nz-menu-item>90</li>
+                                  <li [nzValue]="180" (click)="selfExcludeDays('180')" [nzLabel]="180" nz-menu-item>180</li>
+                                  <li [nzValue]="365" (click)="selfExcludeDays('365')" [nzLabel]="365" nz-menu-item>365</li>
                                 </ul>
                               </nz-dropdown-menu>
                             </div>

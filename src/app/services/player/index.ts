@@ -65,6 +65,13 @@ export class playerService {
     })
   }
 
+  updatePatronExclusion(params): Observable<any> {
+    return this.http.post('Patron/PatronSelfExclusion', {
+      playerId: params.playerId,
+      noOfDays: params.days,
+    })
+  }
+
   getPlayerFeeInfo(params): Observable<any> {
     return this.http.post(`dashboard/Transaction`, {
       filter: 'CWA_PATRON_ID',

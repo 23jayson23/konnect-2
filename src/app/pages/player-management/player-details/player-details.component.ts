@@ -1971,6 +1971,27 @@ export class PlayerDetailsComponent implements OnInit {
       status: this.bannedPatron ? 'BANNED' : '',
     }
     return this.playerService.updatePatronStatus(data).subscribe(async e => {
+      this.getPlayerDetails()
+      this.isEdit = false
+    })
+  }
+
+  selfExcludeDays(days) {
+    this.seDayLimit = days
+    if (days == '0') {
+      this.sePatron = false
+    } else {
+      this.sePatron = true
+    }
+  }
+
+  updatePatronExclusion() {
+    let data = {
+      playerId: this.id,
+      days: this.seDayLimit,
+    }
+    return this.playerService.updatePatronExclusion(data).subscribe(async e => {
+      this.getPlayerDetails()
       this.isEdit = false
     })
   }
