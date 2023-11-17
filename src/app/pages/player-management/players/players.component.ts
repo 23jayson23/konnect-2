@@ -64,7 +64,7 @@ export class PlayersComponent implements OnInit {
   }
   listOfColumn = [
     {
-      title: 'Account Number',
+      title: 'Player ID',
       sortOrder: null,
       dataIndex: 'accountNumber',
       sortFn: (a, b) => a.accountNumber - b.accountNumber,
@@ -85,31 +85,10 @@ export class PlayersComponent implements OnInit {
       sortDirections: ['ascend', 'descend', null],
     },
     {
-      title: 'Payment Options Available',
-      sortOrder: null,
-      dataIndex: 'paymentOptionsAvailable',
-      sortFn: (a, b) => a.paymentOptionsAvailable.localeCompare(b.paymentOptionsAvailable),
-      sortDirections: ['ascend', 'descend', null],
-    },
-    {
-      title: 'Markertrax Limit',
-      sortOrder: null,
-      dataIndex: 'markertraxLimit',
-      sortFn: (a, b) => a.markertraxLimit.localeCompare(b.markertraxLimit),
-      sortDirections: ['ascend', 'descend', null],
-    },
-    {
-      title: 'Account Creation Date',
+      title: 'Enrollment Date',
       sortOrder: null,
       dataIndex: 'accountCreationDate',
       sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
-      sortDirections: ['ascend', 'descend', null],
-    },
-    {
-      title: 'Last Transaction Date',
-      sortOrder: null,
-      dataIndex: 'lastTransactionDate',
-      sortFn: (a, b) => a.lastTransactionDate.localeCompare(b.lastTransactionDate),
       sortDirections: ['ascend', 'descend', null],
     },
     {
