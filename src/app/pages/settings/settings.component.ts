@@ -1155,12 +1155,12 @@ export class SettingsComponent implements OnInit {
   limits = {}
   limitsEdit = {
     SLOT: {
-      gameTypeId: '1',
+      gameTypeId: '2',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     },
     TABLE: {
-      gameTypeId: '2',
+      gameTypeId: '1',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     },
@@ -1218,7 +1218,6 @@ export class SettingsComponent implements OnInit {
 
   updateLimits() {
     if (this.limitGameType != '') {
-      console.log(this.limitsEdit[this.limitGameType])
       return this.settings
         .updateLimits(this.limitGameType, this.limitsEdit[this.limitGameType])
         .subscribe(async () => {
