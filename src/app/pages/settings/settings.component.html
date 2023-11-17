@@ -174,7 +174,7 @@
               </nz-table>
             </nz-tab>
 
-            <nz-tab nzTitle="Property Limits" *ngIf="true" (nzClick)="clickTab(11)">
+            <nz-tab nzTitle="Property Limits" *ngIf="permission.hasAccessTo('global_limits','R')" (nzClick)="clickTab(11)">
               <div id="authentication">
                 <div class="row item">
                   <div class="col-md-12 col-lg-4">
@@ -195,15 +195,15 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
+                      <a *ngIf="permission.hasAccessTo('global_limits','E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
-                      <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
+                      <a *ngIf="permission.hasAccessTo('global_limits','E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
                         <span style="font-weight: 400">Cancel</span>
                       </a>
                     </nz-space>
                     <nz-space *ngIf="!isEdit">
-                      <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                      <a *ngIf="permission.hasAccessTo('global_limits','E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
                         <span style="font-weight: 400">Edit</span>
                         <i nz-icon nzType="edit" nzTheme="outline"></i>
                       </a>
@@ -353,7 +353,7 @@
               </div>
             </nz-tab>
 
-            <nz-tab nzTitle="Self-Exclusion" *ngIf="true" (nzClick)="clickTab(12)">
+            <nz-tab nzTitle="Self-Exclusion" *ngIf="permission.hasAccessTo('global_exclusion','R')" (nzClick)="clickTab(12)">
               <div id="authentication">
                 <div class="row item">
                   <div class="col-md-12 col-lg-4">
@@ -361,15 +361,15 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a nz-button nzType="link" class="text-dark active-text" (click)="updateExclusion()">
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="updateExclusion()">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
-                      <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; excludeDefault()">
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; excludeDefault()">
                         <span style="font-weight: 400">Cancel</span>
                       </a>
                     </nz-space>
                     <nz-space *ngIf="!isEdit">
-                      <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
                         <span style="font-weight: 400">Edit</span>
                         <i nz-icon nzType="edit" nzTheme="outline"></i>
                       </a>
