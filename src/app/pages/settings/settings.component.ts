@@ -310,7 +310,7 @@ export class SettingsComponent implements OnInit {
         this.getLimits()
         break
       case 12:
-        this.getReportingTime()
+        this.getExclusion()
         break
     }
   }
@@ -1242,5 +1242,36 @@ export class SettingsComponent implements OnInit {
       this.getLimits()
       this.isEdit = false
     }
+  }
+
+  getExclusion() {
+    return this.settings.getExclusion().subscribe(async data => {
+      let exclusion = data.data.filter(e => {
+        if (e.settingCode == 'SELF_EXCLUSION') {
+          return e
+        }
+      })
+      this.seDayLimit = exclusion[0].settingValue
+      this.newDay = exclusion[0].settingValue
+    })
+  }
+
+  updateExclusion() {
+    let data = {
+      days: this.newDay,
+      code: 'SELF_EXCLUSION',
+    }
+    return this.settings.updateExclusion(data).subscribe(async e => {
+      this.getExclusion()
+      this.isEdit = false
+    })
+  }
+
+  newDay
+  excludeDefault() {
+    this.newDay = this.seDayLimit
+  }
+  selfExcludeDays(days) {
+    this.newDay = days
   }
 }

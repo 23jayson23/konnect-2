@@ -144,4 +144,13 @@ export class settingsService {
       gameType,
     })
   }
+  getExclusion(): Observable<any> {
+    return this.http.get('General/GlobalSelfExclusion')
+  }
+  updateExclusion(params): Observable<any> {
+    return this.http.put('General/GlobalSelfExclusion', {
+      settingValue: params.days,
+      settingCode: params.code,
+    })
+  }
 }
