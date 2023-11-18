@@ -1261,10 +1261,16 @@ export class SettingsComponent implements OnInit {
       days: this.newDay,
       code: 'SELF_EXCLUSION',
     }
-    return this.settings.updateExclusion(data).subscribe(async e => {
-      this.getExclusion()
-      this.isEdit = false
-    })
+    return this.settings.updateExclusion(data).subscribe(
+      async e => {
+        this.getExclusion()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
   }
 
   newDay

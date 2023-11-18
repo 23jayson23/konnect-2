@@ -1932,10 +1932,16 @@ export class PlayerDetailsComponent implements OnInit {
       mobileNo: this.form.controls['mobile'].value,
       status: this.newPlayerStatus,
     }
-    return this.playerService.updatePlayerDetails(data).subscribe(async () => {
-      this.getPlayerDetails()
-      this.isEdit = false
-    })
+    return this.playerService.updatePlayerDetails(data).subscribe(
+      async e => {
+        this.getPlayerDetails()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
   }
 
   limitGameType = 'TABLE'
@@ -1972,10 +1978,16 @@ export class PlayerDetailsComponent implements OnInit {
       playerId: this.id,
       status: this.bannedPatron ? 'BANNED' : '',
     }
-    return this.playerService.updatePatronStatus(data).subscribe(async e => {
-      this.getPlayerDetails()
-      this.isEdit = false
-    })
+    return this.playerService.updatePatronStatus(data).subscribe(
+      async e => {
+        this.getPlayerDetails()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
   }
 
   globalExclusion
@@ -2009,10 +2021,16 @@ export class PlayerDetailsComponent implements OnInit {
       playerId: this.id,
       days: this.seDayLimit,
     }
-    return this.playerService.updatePatronExclusion(data).subscribe(async e => {
-      this.getPlayerDetails()
-      this.isEdit = false
-    })
+    return this.playerService.updatePatronExclusion(data).subscribe(
+      async e => {
+        this.notification.success('Success', `${e.message}`)
+        this.getPlayerDetails()
+        this.isEdit = false
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
   }
 
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
