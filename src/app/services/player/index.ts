@@ -72,6 +72,14 @@ export class playerService {
     })
   }
 
+  getPatronExisting(params): Observable<any> {
+    return this.http.post('Patron/PatronExisting', params.list)
+  }
+
+  bulkBanned(params): Observable<any> {
+    return this.http.put('Patron/BulkBanned', params.list)
+  }
+
   getPlayerFeeInfo(params): Observable<any> {
     return this.http.post(`dashboard/Transaction`, {
       filter: 'CWA_PATRON_ID',

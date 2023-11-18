@@ -81,8 +81,10 @@
       [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)">
       <thead>
         <tr>
-          <th *ngFor="let column of listOfColumn" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
-            [nzSortFn]="column.sortFn">{{ column.title }}</th>
+          <ng-container *ngFor="let column of listOfColumn">
+            <th *ngIf="column.upload == 1 || column.upload == 2" style="font-weight: bold" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
+              [nzSortFn]="column.sortFn">{{ column.title }}</th>
+          </ng-container>
           <th>Action</th>
         </tr>
       </thead>
@@ -112,7 +114,7 @@
   <div nzModalContent class="px-3 pt-3">
     <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
     <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
-      <input hidden type="file" (change)="getFiles($event)" accept=".csv,text/csv">
+      <input hidden type="file" (change)="getFiles($event)" onclick="this.value=null" accept=".csv,text/csv">
       <p class="ant-upload-drag-icon m-0">
         {{!uploadError ? 'UPLOAD' : 'REUPLOAD'}}
         <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
@@ -124,44 +126,34 @@
   <ng-container *nzModalFooter>
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" [disabled]="uploadError || csvData.length == 0" (click)="submitCSV()">Upload</button>
+      <button class="ant-btn ant-btn-primary" nz-button [nzLoading]="isLoading" [disabled]="uploadError || errorFromApi || csvData.length == 0" (click)="submitCSV()">Upload</button>
     </div>
   </ng-container>
 </nz-modal>
 
 <nz-modal [(nzVisible)]="isTableVisible" nzCloseIcon="" nzClassName="table-modal">
   <div nzModalContent>
-    <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
-      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
-      [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)" class="mb-0">
+    <nz-table class="table overflow-auto" #sortTable [nzData]="dataFromCSV" [nzFrontPagination]="true" nzSize="small"
+      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageUploadTotal" [nzPageSize]="pageUploadSize"
+      [nzPageIndex]="pageUploadIndex" class="mb-0">
       <thead>
-        <tr>
-          <th *ngFor="let column of listOfColumn" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
-            [nzSortFn]="column.sortFn">{{ column.title }}</th>
-          <th>Action</th>
+        <tr style="font-size: 12px">
+          <ng-container *ngFor="let column of listOfColumn">
+            <!-- [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn" -->
+            <th *ngIf="column.upload == 1 || column.upload == 3" style="font-weight: bold" [class]="column.class">{{ column.title }}</th>
+          </ng-container>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of sortTable.data" class="highlighted">
-          <td>{{ data.accountNumber }}</td>
-          <td>{{ data.firstName }}</td>
-          <td>{{ data.lastName }}</td>
-          <td>{{ data.paymentOptionsAvailable }}</td>
-          <td>{{ data.markertraxLimit }}</td>
-          <td>{{ data.accountCreationDate }}</td>
-          <td>{{ data.lastTransactionDate }}</td>
-          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
-          <td>
-            <nz-space>
-              <a nz-button nzType="link" class="text-dark"
-                [routerLink]="['/customer-management/customer-details', data.accountNumber]"><i nz-icon nzType="eye"
-                  nzTheme="outline"></i></a>
-              <!-- [routerLink]="['/player-management/player-details', data.patronId]" -->
-              <!-- <nz-divider nzType="vertical"></nz-divider>
-              <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
-            </nz-space>
-          </td>
-        </tr>
+        <ng-container *ngFor="let data of sortTable.data">
+          <tr style="font-size: 12px;" [ngClass]="{'highlighted': !data.existing}">
+            <td>{{ data.playerId }}</td>
+            <td>{{ data.firstName }}</td>
+            <td>{{ data.lastName }}</td>
+            <td>{{ data.dob }}</td>
+            <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status.toUpperCase() }}</td>
+          </tr>
+        </ng-container>
       </tbody>
     </nz-table>
   </div>

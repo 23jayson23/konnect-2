@@ -6,7 +6,7 @@ import { NzModalService } from 'ng-zorro-antd/modal'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import Fuse from 'fuse.js'
-import { NzMessageService, NzTableQueryParams } from 'ng-zorro-antd'
+import { NzMessageService, NzNotificationService, NzTableQueryParams } from 'ng-zorro-antd'
 import { playerService } from 'src/app/services/player'
 import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
@@ -42,6 +42,7 @@ export class PlayersComponent implements OnInit {
     public datePipe: DatePipe,
     public misc: MiscFunctions,
     private msg: NzMessageService,
+    private notification: NzNotificationService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -69,6 +70,7 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'accountNumber',
       sortFn: (a, b) => a.accountNumber - b.accountNumber,
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
     {
       title: 'First Name',
@@ -76,6 +78,7 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'firstName',
       sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
     {
       title: 'Last Name',
@@ -83,6 +86,7 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'lastName',
       sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
     {
       title: 'Enrollment Date',
@@ -90,6 +94,15 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'accountCreationDate',
       sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
       sortDirections: ['ascend', 'descend', null],
+      upload: 2,
+    },
+    {
+      title: 'Date Of Birth',
+      sortOrder: null,
+      dataIndex: 'dob',
+      sortFn: (a, b) => a.dob.localeCompare(b.dob),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 3,
     },
     {
       title: 'Status',
@@ -97,6 +110,7 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'status',
       sortFn: (a, b) => a.status.localeCompare(b.status),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
   ]
   options: any = ''
@@ -253,16 +267,40 @@ export class PlayersComponent implements OnInit {
   }
 
   submitCSV(): void {
+    this.pageUploadTotal = this.csvData.length
     this.isVisible = false
     this.isTableVisible = true
   }
 
   uploadCSV(): void {
-    this.isConfirmationVisible = true
+    for (let i = 0; i < this.dataFromCSV.length; i++) {
+      if (!this.dataFromCSV[i].existing) {
+        this.isConfirmationVisible = true
+        return
+      } else {
+        this.yes()
+        return
+      }
+    }
   }
-  yes(): void {
-    this.isTableVisible = false
-    this.isConfirmationVisible = false
+  yes() {
+    let data = this.dataFromCSV.filter(a => a.existing)
+    let list = data.map(l => {
+      return { playerId: l.playerId }
+    })
+    return this.playerService.bulkBanned({ list }).subscribe(
+      async upload => {
+        this.getPlayerList()
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.success('Success', `${upload.message}`)
+      },
+      error => {
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
   }
 
   handleCancel(): void {
@@ -288,8 +326,16 @@ export class PlayersComponent implements OnInit {
   requiredHeaders = ['Player ID', 'First Name', 'Last Name', 'DOB', 'Status']
   headerFields = ['playerId', 'firstName', 'lastName', 'dob', 'status']
   csvData = []
+  pageUploadIndex = 1
+  pageUploadSize = 10
+  pageUploadTotal = 0
+  isLoading = false
+  errorFromApi = false
+  dataFromCSV = []
+  hasNonExistent = false
 
   getFiles(event) {
+    this.isLoading = true
     let files = event.target.files
     this.csvData = []
     this.filesCount = files.length
@@ -311,17 +357,44 @@ export class PlayersComponent implements OnInit {
               for (let j = 0; j < this.headerFields.length; j++) {
                 csvData[this.headerFields[j]] = player[j]
               }
+              csvData['existing'] = false
               if (!this.containsObject(csvData, this.csvData)) this.csvData.push(csvData)
             }
           } else {
             this.uploadError = true
           }
+          this.checkPatronExisting()
         }
         fileReader.readAsText(file)
       } else {
+        this.isLoading = false
         return
       }
     }
+  }
+
+  checkPatronExisting() {
+    let list = this.csvData
+    return this.playerService.getPatronExisting({ list }).subscribe(
+      async existing => {
+        this.dataFromCSV = existing.data.map((e, index) => {
+          e.firstName = list[index].firstName
+          e.lastName = list[index].lastName
+          e.dob = list[index].lastName
+          e.status = list[index].status
+          e.existing = e.existing == 'true' ? true : false
+          return e
+        })
+        console.log(this.dataFromCSV)
+        this.dataFromCSV.sort((a, b) => (a.existing ? 1 : -1))
+
+        this.isLoading = false
+      },
+      error => {
+        this.errorFromApi = true
+        this.isLoading = false
+      },
+    )
   }
 
   containsObject(obj, list) {
