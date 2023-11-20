@@ -281,6 +281,7 @@ export class SettingsComponent implements OnInit {
         this.enableSelfIP = this.loginSettings['ALLOW_SELF_WHITELIST'] == 'true' ? true : false
         this.getCurrentIP()
         this.getIPAddress()
+        this.keyword = ''
         break
       case 3:
         this.getAuthSettings()
