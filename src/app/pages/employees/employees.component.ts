@@ -1255,7 +1255,7 @@ export class EmployeesComponent implements OnInit {
         : ''
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
-    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : '' + '\n'
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
     csvStr += 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += title + '\n\n'
 
