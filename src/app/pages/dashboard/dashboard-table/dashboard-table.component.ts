@@ -414,7 +414,7 @@ export class DashboardTableComponent implements OnInit {
             v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
             v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
             v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
-            v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION)
+            // v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION)
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
 
             return v
