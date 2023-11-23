@@ -13,6 +13,11 @@ export class ConfigService {
       version: 'V1',
     },
     {
+      program: 'ardent-bmm',
+      code: 'ARDENT',
+      version: 'V1',
+    },
+    {
       program: 'konami',
       code: 'SYNKROSV2',
       version: 'v2',
