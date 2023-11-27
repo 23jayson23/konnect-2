@@ -586,6 +586,28 @@ export class PlayerDetailsComponent implements OnInit {
       monthlyMaxAmount: '0.00',
     },
   }
+  limitsEditDisplay = {
+    SLOT: {
+      gameTypeId: '1',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    TABLE: {
+      gameTypeId: '2',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    ONLINE: {
+      gameTypeId: '3',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    IGAMING: {
+      gameTypeId: '4',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+  }
 
   thresholdConfig = {}
   printed: Boolean = false
@@ -729,11 +751,14 @@ export class PlayerDetailsComponent implements OnInit {
     let data = this.playerLimits['data']
     data.map(d => {
       this.limits[d.gameType] = {
-        dailyMaxAmount: d.dailyMaxAmount,
-        monthlyMaxAmount: d.monthlyMaxAmount,
+        dailyMaxAmount: this.currencyPipe.transform(d.dailyMaxAmount, 'USD', 'symbol', '1.2-2'),
+        monthlyMaxAmount: this.currencyPipe.transform(d.monthlyMaxAmount, 'USD', 'symbol', '1.2-2'),
       }
-      this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount.split('$')[1]
-      this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount.split('$')[1]
+      this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+      this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+
+      this.limitsEditDisplay[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+      this.limitsEditDisplay[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
     })
   }
 
@@ -752,12 +777,12 @@ export class PlayerDetailsComponent implements OnInit {
   resetLimitsDefault() {
     for (let i = 0; i < this.limitsGameType.length; i++) {
       if (this.limits[this.limitsGameType[i]]) {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limits[
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limitsEditDisplay[
           this.limitsGameType[i]
-        ].dailyMaxAmount.split('$')[1]
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limits[
+        ].dailyMaxAmount
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limitsEditDisplay[
           this.limitsGameType[i]
-        ].monthlyMaxAmount.split('$')[1]
+        ].monthlyMaxAmount
       } else {
         this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
         this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
@@ -1968,6 +1993,8 @@ export class PlayerDetailsComponent implements OnInit {
         })
     } else {
       this.limitGameType = 'TABLE'
+      this.notification.success('Success', `Successfully updated Patron Limits.`)
+      this.resetLimitsDefault()
       this.getPlayerLimits()
       this.isEdit = false
     }

@@ -1176,6 +1176,28 @@ export class SettingsComponent implements OnInit {
       monthlyMaxAmount: '0.00',
     },
   }
+  limitsEditDisplay = {
+    SLOT: {
+      gameTypeId: '1',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    TABLE: {
+      gameTypeId: '2',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    ONLINE: {
+      gameTypeId: '3',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    IGAMING: {
+      gameTypeId: '4',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+  }
   limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
 
   getLimits() {
@@ -1190,12 +1212,11 @@ export class SettingsComponent implements OnInit {
             '1.2-2',
           ),
         }
-        this.limitsEdit[d.gameType].dailyMaxAmount = this.limits[d.gameType].dailyMaxAmount.split(
-          '$',
-        )[1]
-        this.limitsEdit[d.gameType].monthlyMaxAmount = this.limits[
-          d.gameType
-        ].monthlyMaxAmount.split('$')[1]
+        this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+        this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+
+        this.limitsEditDisplay[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+        this.limitsEditDisplay[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
       })
     })
   }
@@ -1203,12 +1224,12 @@ export class SettingsComponent implements OnInit {
   resetLimitsDefault() {
     for (let i = 0; i < this.limitsGameType.length; i++) {
       if (this.limits[this.limitsGameType[i]]) {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limits[
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limitsEditDisplay[
           this.limitsGameType[i]
-        ].dailyMaxAmount.split('$')[1]
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limits[
+        ].dailyMaxAmount
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limitsEditDisplay[
           this.limitsGameType[i]
-        ].monthlyMaxAmount.split('$')[1]
+        ].monthlyMaxAmount
       } else {
         this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
         this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
@@ -1240,6 +1261,8 @@ export class SettingsComponent implements OnInit {
         })
     } else {
       this.limitGameType = 'TABLE'
+      this.notification.success('Success', `Successfully updated Global Property Limits.`)
+      this.resetLimitsDefault()
       this.getLimits()
       this.isEdit = false
     }
