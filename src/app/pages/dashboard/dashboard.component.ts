@@ -500,12 +500,12 @@ export class DashboardComponent implements OnInit {
 
       this.CMSCashInData = {
         properties: cms.dashboard_cmsList,
-        total: cms.cashInAmount.total,
+        total: cms.cashInAmount.total ? cms.cashInAmount.total : '0',
       }
 
       this.CMSCashOutData = {
         properties: cms.dashboard_cmsList,
-        total: cms.cashOutAmount.total,
+        total: cms.cashOutAmount.total ? cms.cashOutAmount.total : '0',
       }
     })
   }
@@ -515,12 +515,12 @@ export class DashboardComponent implements OnInit {
 
       this.WalletCashInData = {
         properties: wallet.dashboard_cmsList,
-        total: wallet.cashInAmount.total,
+        total: wallet.cashInAmount.total ? wallet.cashInAmount.total : '0',
       }
 
       this.WalletCashOutData = {
         properties: wallet.dashboard_cmsList,
-        total: wallet.cashOutAmount.total,
+        total: wallet.cashOutAmount.total ? wallet.cashOutAmount.total : '0',
       }
     })
   }
