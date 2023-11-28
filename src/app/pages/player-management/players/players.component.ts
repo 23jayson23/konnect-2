@@ -247,21 +247,22 @@ export class PlayersComponent implements OnInit {
   report_title: any = ''
   formattedDate: any
   JsonToCSV(title, pdf?) {
-    this.JsonFields = this.listOfColumn.map(a => {
-      return a.title
+    this.JsonFields = this.listOfColumn.filter(a => {
+      return a.upload == 1 || a.upload == 2
     })
+    this.JsonFields = this.JsonFields.map(a => a.title)
     this.JsonData = ''
     this.filteredPlayerList.forEach((element: any) => {
       this.JsonData +=
-        element.CWA_PATRON_ID +
+        element.accountNumber +
         ',' +
-        element.FirstName +
+        element.firstName +
         ',' +
-        element.LastName +
+        element.lastName +
         ',' +
-        element.created +
+        element.accountCreationDate +
         ',' +
-        element.Status +
+        element.status +
         '\n'
     })
 
