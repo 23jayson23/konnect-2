@@ -143,10 +143,10 @@
                 </td>
                 <td *ngIf="userDel || userUpd">
                   <nz-space>
-                    <a nz-button nzType="link" class="text-secondary" (click)="resetPassword(data)" *ngIf="data.status == 'active'">
+                    <a nz-button nzType="link" class="text-secondary" (click)="resetPassword(data)" [disabled]="data.status != 'active'">
                       <i nz-icon nzType="lock" nzTheme="outline"></i>
                     </a>
-                    <nz-divider nzType="vertical" *ngIf="data.status == 'active' && userUpd"></nz-divider>
+                    <nz-divider nzType="vertical"></nz-divider>
                     <a
                       nz-button
                       nzType="link"
