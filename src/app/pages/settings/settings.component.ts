@@ -113,12 +113,12 @@ export class SettingsComponent implements OnInit {
     {
       title: 'IP Address',
       dataIndex: 'IPAddress',
-      sortFn: (a, b) => a.IPAddress.localeCompare(b.IPAddress),
+      sortFn: (a, b) => a.iP_ADDRESS.localeCompare(b.iP_ADDRESS),
     },
     {
       title: 'Description',
       dataIndex: 'Description',
-      sortFn: (a, b) => a.Description.localeCompare(b.Description),
+      sortFn: (a, b) => a.description.localeCompare(b.description),
     },
     {
       title: 'Date Transaction',
@@ -128,7 +128,7 @@ export class SettingsComponent implements OnInit {
     {
       title: 'Processed By',
       dataIndex: 'CreateBy',
-      sortFn: (a, b) => a.CreateBy.localeCompare(b.CreateBy),
+      sortFn: (a, b) => a.processeD_BY.localeCompare(b.processeD_BY),
     },
   ]
   ReportingTimeColumn = [
