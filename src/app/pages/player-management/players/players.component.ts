@@ -57,11 +57,20 @@ export class PlayersComponent implements OnInit {
   today = new Date()
   dateRange: any = [Date, Date]
   statColors: any = []
-
+  version: any = ''
+  report_data: any = []
   ngOnInit(): void {
     this.metadata.dashboard.doughnut.labels.map((l, i) => {
       this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
     })
+    this.getVersion()
+  }
+
+  getVersion() {
+    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+    // return this.report.releaseVersion().subscribe(async (data: any) => {
+    //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
+    // })
   }
   listOfColumn = [
     {
@@ -225,11 +234,20 @@ export class PlayersComponent implements OnInit {
     }
     this.getPlayerList()
   }
+  doc_gen = ''
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
+
   JsonFields: any = []
   JsonData: any = ''
   JsonTable: any
   loadingJson: boolean = false
-  JsonToCSV(title) {
+  report_title: any = ''
+  formattedDate: any
+  JsonToCSV(title, pdf?) {
     this.JsonFields = this.listOfColumn.map(a => {
       return a.title
     })
@@ -247,18 +265,46 @@ export class PlayersComponent implements OnInit {
         element.Status +
         '\n'
     })
-    var csvStr = `${this.metadata.title},,,,,${moment(this.today).format('YYYY-MM-DD')}\n\n`
+
+    this.report_title = title
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+    this.updateDateTime()
+
+    let date = this.dateRange
+    let date_format = 'MMMM-DD-YYYY'
+    const start = date[0] ? moment(date[0]).format(date_format) : ''
+    const end = date[1] ? moment(date[1]).format(date_format) : ''
+    const comma = ','
+
+    var csvStr = ''
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += '\n'
+    csvStr += title + '\n\n'
+
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
-    if (csvStr != '') {
-      csvStr = csvStr.substring(0, csvStr.length - 1)
-    }
 
-    var hiddenElement = document.createElement('a')
-    hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
-    hiddenElement.target = '_blank'
-    hiddenElement.download = title + '.csv'
-    hiddenElement.click()
+    if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
+    this.report_data = this.JsonTable
+    if (!pdf) {
+      var hiddenElement = document.createElement('a')
+      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
+      hiddenElement.target = '_blank'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
+      hiddenElement.style.verticalAlign = 'sub'
+      hiddenElement.click()
+    } else {
+      setTimeout(() => {
+        if (this.report_data) {
+          const style = document.createElement('style')
+          style.innerHTML = `@media print { @page { size: landscape; margin: 0; } }`
+          document.head.appendChild(style)
+          document.getElementById('printPDF').click()
+        }
+      }, 500)
+    }
   }
 
   upload(): void {
