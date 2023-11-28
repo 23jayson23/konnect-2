@@ -1,0 +1,19 @@
+import { Component, Input, OnInit } from '@angular/core'
+
+@Component({
+  selector: 'app-players-pdf',
+  templateUrl: './players.component.html',
+  styleUrls: ['./players.component.scss'],
+})
+export class PlayersPDFComponent implements OnInit {
+  @Input('pdf_title') pdf_title: any = ''
+  @Input('pdf_data') pdf_data: any[]
+  @Input('pdf_fields') pdf_fields: any[]
+  @Input('version_number') version_number: any = ''
+  @Input('doc_gen') doc_gen: any = ''
+  @Input('period') period: any = ''
+
+  constructor() {}
+
+  ngOnInit(): void {}
+}

@@ -1,0 +1,23 @@
+<div>
+    <table>
+        <tr><td>Version Number: {{version_number}}</td></tr>
+        <tr *ngIf="period"><td>Date/Time Period: {{period}}</td></tr>
+        <tr><td>Document Generated: {{doc_gen}}</td></tr>
+        <tr><td class="lg-text">{{pdf_title}}</td></tr>
+    </table>
+    <table class="bordered-table">
+        <thead>
+            <tr>
+                <th *ngFor="let column of pdf_fields" [class]="column.class">{{ column.title }}</th>
+            </tr>
+        </thead>
+        <tbody>
+             <tr *ngFor="let data of pdf_data">
+                <ng-container *ngFor="let r of pdf_fields">
+                    <td [class]="r.class">{{ data[r.dataIndex] }}</td>
+                </ng-container>
+            </tr>
+        </tbody>
+    </table>
+</div>
+

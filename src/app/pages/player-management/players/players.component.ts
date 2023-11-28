@@ -58,7 +58,9 @@ export class PlayersComponent implements OnInit {
   dateRange: any = [Date, Date]
   statColors: any = []
   version: any = ''
-  report_data: any = []
+  pdf_data: any = []
+  pdf_fields: any = []
+  period: any = ''
   ngOnInit(): void {
     this.metadata.dashboard.doughnut.labels.map((l, i) => {
       this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
@@ -244,14 +246,22 @@ export class PlayersComponent implements OnInit {
   JsonData: any = ''
   JsonTable: any
   loadingJson: boolean = false
-  report_title: any = ''
+  pdf_title: any = ''
   formattedDate: any
   JsonToCSV(title, pdf?) {
     this.JsonFields = this.listOfColumn.filter(a => {
       return a.upload == 1 || a.upload == 2
     })
+    this.pdf_fields = this.JsonFields
+
     this.JsonFields = this.JsonFields.map(a => a.title)
     this.JsonData = ''
+
+    this.JsonTable = this.filteredPlayerList.map(value => {
+      value.status = value.status.toUpperCase()
+      return value
+    })
+
     this.filteredPlayerList.forEach((element: any) => {
       this.JsonData +=
         element.accountNumber +
@@ -266,7 +276,7 @@ export class PlayersComponent implements OnInit {
         '\n'
     })
 
-    this.report_title = title
+    this.pdf_title = title
     var currentDate = new Date()
     this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
     this.updateDateTime()
@@ -287,7 +297,7 @@ export class PlayersComponent implements OnInit {
     csvStr += this.JsonData
 
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
-    this.report_data = this.JsonTable
+    this.pdf_data = this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
@@ -297,7 +307,7 @@ export class PlayersComponent implements OnInit {
       hiddenElement.click()
     } else {
       setTimeout(() => {
-        if (this.report_data) {
+        if (this.pdf_data) {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0; } }`
           document.head.appendChild(style)

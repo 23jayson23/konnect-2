@@ -9,8 +9,9 @@ import { PlayerDetailsComponent } from './player-details/player-details.componen
 import { NgxPrintModule } from 'ngx-print'
 import { ReceiptComponent } from 'src/app/documents/receipt/receipt.component'
 import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
+import { PlayersPDFComponent } from 'src/app/documents/players/players.component'
 @NgModule({
-  declarations: [PlayersComponent, PlayerDetailsComponent, ReceiptComponent],
+  declarations: [PlayersComponent, PlayerDetailsComponent, ReceiptComponent, PlayersPDFComponent],
   imports: [
     CommonModule,
     PlayerManagementRoutingModule,
