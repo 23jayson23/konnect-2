@@ -95,6 +95,13 @@ export class LoginComponent implements OnInit {
         password: ['', [Validators.required]],
       })
     }
+
+    if (localStorage.getItem('timeout') == 'true') {
+      this.notification.warning('Timeout', `You have been successfully logged out`, {
+        nzDuration: 0,
+      })
+      localStorage.setItem('timeout', '')
+    }
   }
 
   get email() {

@@ -27,11 +27,13 @@ export class IdleTimeoutService {
 
     this.watcherTimeout = this.idle.onTimeout.subscribe(async () => {
       this.idleState = 'Timed out!'
-      this.jwtAuthService.logout()
+      // this.jwtAuthService.logout()
       this.localService.setJsonValue('sessionId', '')
       this.localService.setJsonValue('userInfo', '')
-      this.router.navigate(['/auth/login'])
-      this.notification.warning('Timeout', `You have been successfully logged out`)
+      this.router.navigate(['/auth/login']).then(() => {
+        localStorage.setItem('timeout', 'true')
+        window.location.reload()
+      })
     })
 
     this.watcherWarning = this.idle.onTimeoutWarning.subscribe(async countdown => {
