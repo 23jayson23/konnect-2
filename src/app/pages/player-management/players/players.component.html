@@ -48,6 +48,9 @@
             <li nz-menu-item (click)="JsonToCSV('PlayerList')">
               <a><i nz-icon nzType="file"></i> CSV</a>
             </li>
+            <li nz-menu-item (click)="JsonToCSV('PlayerList', true)">
+              <a><i nz-icon nzType="file"></i> PDF</a>
+            </li>
           </ul>
         </nz-dropdown-menu>
       </div>
@@ -177,3 +180,16 @@
     </div>
   </ng-container>
 </nz-modal>
+
+<app-players-pdf
+  hidden
+  id="pdfexport"
+  pdf_title="{{pdf_title}}"
+  [version_number]="version"
+  [doc_gen]="doc_gen"
+  [pdf_fields]="pdf_fields"
+  [pdf_data]="pdf_data"
+  [period]="period"
+>
+</app-players-pdf>
+<button id='printPDF' hidden printTitle="{{pdf_title+' '+version+' '+formattedDate}}" useExistingCss="true" printSectionId="pdfexport" ngxPrint></button>
