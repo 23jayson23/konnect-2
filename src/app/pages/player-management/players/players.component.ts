@@ -205,8 +205,7 @@ export class PlayersComponent implements OnInit {
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
-    this.sortField =
-      sortField && sortField != 'propertyId' && sortField != 'propertyName' ? sortField : ''
+    this.sortField = sortField == null ? 'accountCreationDate' : sortField
     if (sortField != 'propertyId' && sortField != 'propertyName') {
       if (sortOrder == 'descend') {
         this.sortOrder = 'DESC'

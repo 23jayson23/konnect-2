@@ -82,8 +82,8 @@
       <thead>
         <tr>
           <ng-container *ngFor="let column of listOfColumn">
-            <th *ngIf="column.upload == 1 || column.upload == 2" style="font-weight: bold" [class]="column.class" [(nzSortOrder)]="column.sortOrder"
-              [nzSortFn]="column.sortFn">{{ column.title }}</th>
+            <th *ngIf="column.upload == 1 || column.upload == 2" style="font-weight: bold" [class]="column.class" [nzColumnKey]="column.dataIndex"
+              [nzSortFn]="true">{{ column.title }}</th>
           </ng-container>
           <th>Action</th>
         </tr>

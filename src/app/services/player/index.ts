@@ -24,9 +24,11 @@ export class playerService {
     let value = params.value || params.data.options.value || ''
     let startdate = params.data.options.startdate
     let enddate = params.data.options.enddate
-    let page = params.pageIndex || 1
-    let limit = params.pageSize || 10
-    let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}`
+    let page = params.data.pageIndex || 1
+    let limit = params.data.pageSize || 10
+    let sortColumn = params.data.sortColumn
+    let sortType = params.data.sortType
+    let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}&sortColumn=${sortColumn}&sortType=${sortType}`
 
     return this.http.get(`Patron/PlayerList${parameters}`)
   }
