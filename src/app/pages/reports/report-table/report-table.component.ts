@@ -1633,7 +1633,9 @@ export class ReportTableComponent implements OnInit {
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
 
-    end = this.misc.defaultReportEndDate
+    end = moment(this.misc.defaultReportEndDate)
+      .add(1, 'days')
+      .format(date_format)
 
     start = this.dateSet
       ? moment(this.dateSet).format(date_format)
@@ -1642,7 +1644,9 @@ export class ReportTableComponent implements OnInit {
 
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
-      end = moment(date[1]).format(date_format)
+      end = moment(date[1])
+        .add(1, 'days')
+        .format(date_format)
       this.selected_day = start + ';' + end
     }
     if (this.multipleTabs.indexOf(this.tabSelected) == 0 && this.currentTab === 1) {
