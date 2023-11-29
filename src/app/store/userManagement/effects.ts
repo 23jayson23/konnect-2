@@ -56,6 +56,10 @@ export class UserManagementEffects {
       return this.userManagementService.getUserList().pipe(
         map(res => {
           res.Users = res.data.map(v => {
+            v.createdDate = v.createdDate ? v.createdDate : ''
+            v.lastLogin = v.lastLogin ? v.lastLogin : ''
+            v.passwordChangeDate = v.passwordChangeDate ? v.passwordChangeDate : ''
+            v.updateDate = v.updateDate ? v.updateDate : ''
             v.status = v.status === 'A' ? 'active' : 'inactive'
             return v
           })

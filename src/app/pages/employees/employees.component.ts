@@ -32,6 +32,9 @@ interface UserDataItem {
   roleName: string
   groupName: string
   createdDate: string
+  lastLogin: string
+  passwordChangeDate: string
+  updateDate: string
   status: string
 }
 
@@ -157,8 +160,33 @@ export class EmployeesComponent implements OnInit {
       title: 'Date Created',
       sortOrder: null,
       dataIndex: 'createdDate',
-      width: '150px',
+      width: '180px',
       sortFn: (a: UserDataItem, b: UserDataItem) => a.createdDate.localeCompare(b.createdDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Login',
+      sortOrder: null,
+      dataIndex: 'lastLogin',
+      width: '180px',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.lastLogin.localeCompare(b.lastLogin),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Password Change',
+      sortOrder: null,
+      dataIndex: 'passwordChangeDate',
+      width: '200px',
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.passwordChangeDate.localeCompare(b.passwordChangeDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Date Deactivated',
+      sortOrder: null,
+      dataIndex: 'updateDate',
+      width: '180px',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.updateDate.localeCompare(b.updateDate),
       sortDirections: ['ascend', 'descend', null],
     },
     {
