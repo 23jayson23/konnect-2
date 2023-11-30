@@ -502,7 +502,7 @@
                   </thead>
 
                   <tbody *ngFor="let ml of moduleList">
-                    <tr class="group-header">
+                    <tr class="group-header" *ngIf="ml.status == 'A'">
                       <td class="text-center checkbox-input">
                         <input
                           type="checkbox"
@@ -573,7 +573,7 @@
                       *ngFor="let s of ml.subModules"
                       [class.hidden]="addPermCheck.includes(ml.moduleId + '|R')"
                     >
-                      <tr>
+                      <tr *ngIf="s.status == 'A'">
                         <td colspan="2" class="text-gray-7">{{ s.moduleDescription }}</td>
                         <td class="text-center checkbox-input">
                           <input
@@ -676,106 +676,108 @@
                           <span></span>
                         </td>
                       </tr>
-                      <tr class="submodule" *ngFor="let sm of s.subModules">
-                        <td colspan="2">{{ sm.moduleDescription }}</td>
-                        <td class="text-center checkbox-input">
-                          <input
-                            type="checkbox"
-                            [(ngModel)]="modules[sm.moduleName + '|R']"
-                            [ngModelOptions]="{ standalone: true }"
-                            [checked]="
-                              addPermCheck.includes(s.moduleId + '|R') &&
-                              addPermCheck.includes(sm.moduleId + '|R') &&
-                              modules[ml.moduleName + '|R']
-                            "
-                            (click)="permChange($event, sm.moduleId, '|R');isRoleModified = true"
-                            [disabled]="
-                              !modules[ml.moduleName + '|R'] ||
-                              !addPermCheck.includes(s.moduleId + '|R') ||
-                              !sm.moduleAllowedPermission.includes('R')
-                            "
-                          />
-                          <span></span>
-                        </td>
-                        <td class="text-center checkbox-input">
-                          <input
-                            type="checkbox"
-                            [(ngModel)]="modules[sm.moduleName + '|E']"
-                            [ngModelOptions]="{ standalone: true }"
-                            [checked]="
-                              addPermCheck.includes(s.moduleId + '|E') &&
-                              addPermCheck.includes(sm.moduleId + '|E') &&
-                              modules[ml.moduleName + '|E']
-                            "
-                            (click)="permChange($event, sm.moduleId, '|E');isRoleModified = true"
-                            [disabled]="
-                              !modules[ml.moduleName + '|E'] ||
-                              !addPermCheck.includes(s.moduleId + '|E') ||
-                              !sm.moduleAllowedPermission.includes('E')
-                            "
-                          />
-                          <span></span>
-                        </td>
-                        <td class="text-center checkbox-input">
-                          <input
-                            type="checkbox"
-                            [(ngModel)]="modules[sm.moduleName + '|A']"
-                            [ngModelOptions]="{ standalone: true }"
-                            [checked]="
-                              addPermCheck.includes(s.moduleId + '|A') &&
-                              addPermCheck.includes(sm.moduleId + '|A') &&
-                              modules[ml.moduleName + '|A']
-                            "
-                            (click)="permChange($event, sm.moduleId, '|A');isRoleModified = true"
-                            [disabled]="
-                              !modules[ml.moduleName + '|A'] ||
-                              !addPermCheck.includes(s.moduleId + '|A') ||
-                              !sm.moduleAllowedPermission.includes('A')
-                            "
-                          />
-                          <span></span>
-                        </td>
-                        <td class="text-center checkbox-input">
-                          <input
-                            type="checkbox"
-                            [(ngModel)]="modules[sm.moduleName + '|D']"
-                            [ngModelOptions]="{ standalone: true }"
-                            [checked]="
-                              addPermCheck.includes(s.moduleId + '|D') &&
-                              addPermCheck.includes(sm.moduleId + '|D') &&
-                              modules[ml.moduleName + '|D']
-                            "
-                            (click)="permChange($event, sm.moduleId, '|D');isRoleModified = true"
-                            [disabled]="
-                              !modules[ml.moduleName + '|D'] ||
-                              !addPermCheck.includes(s.moduleId + '|D') ||
-                              !sm.moduleAllowedPermission.includes('D')
-                            "
-                          />
-                          <span></span>
-                        </td>
-                        <td class="text-center checkbox-input">
-                          <input
-                            type="checkbox"
-                            [(ngModel)]="modules[sm.moduleName + '|P']"
-                            [ngModelOptions]="{ standalone: true }"
-                            [checked]="
-                              addPermCheck.includes(s.moduleId + '|P') &&
-                              addPermCheck.includes(sm.moduleId + '|P') &&
-                              modules[ml.moduleName + '|P']
-                            "
-                            (click)="
-                              permChange($event, sm.moduleId, '|P', '', ml.moduleId, s.moduleId);isRoleModified = true
-                            "
-                            [disabled]="
-                              !modules[ml.moduleName + '|P'] ||
-                              !addPermCheck.includes(s.moduleId + '|P') ||
-                              !sm.moduleAllowedPermission.includes('P')
-                            "
-                          />
-                          <span></span>
-                        </td>
-                      </tr>
+                      <ng-container *ngFor="let sm of s.subModules">
+                        <tr class="submodule" *ngIf="sm.status == 'A'">
+                          <td colspan="2">{{ sm.moduleDescription }}</td>
+                          <td class="text-center checkbox-input">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="modules[sm.moduleName + '|R']"
+                              [ngModelOptions]="{ standalone: true }"
+                              [checked]="
+                                addPermCheck.includes(s.moduleId + '|R') &&
+                                addPermCheck.includes(sm.moduleId + '|R') &&
+                                modules[ml.moduleName + '|R']
+                              "
+                              (click)="permChange($event, sm.moduleId, '|R');isRoleModified = true"
+                              [disabled]="
+                                !modules[ml.moduleName + '|R'] ||
+                                !addPermCheck.includes(s.moduleId + '|R') ||
+                                !sm.moduleAllowedPermission.includes('R')
+                              "
+                            />
+                            <span></span>
+                          </td>
+                          <td class="text-center checkbox-input">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="modules[sm.moduleName + '|E']"
+                              [ngModelOptions]="{ standalone: true }"
+                              [checked]="
+                                addPermCheck.includes(s.moduleId + '|E') &&
+                                addPermCheck.includes(sm.moduleId + '|E') &&
+                                modules[ml.moduleName + '|E']
+                              "
+                              (click)="permChange($event, sm.moduleId, '|E');isRoleModified = true"
+                              [disabled]="
+                                !modules[ml.moduleName + '|E'] ||
+                                !addPermCheck.includes(s.moduleId + '|E') ||
+                                !sm.moduleAllowedPermission.includes('E')
+                              "
+                            />
+                            <span></span>
+                          </td>
+                          <td class="text-center checkbox-input">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="modules[sm.moduleName + '|A']"
+                              [ngModelOptions]="{ standalone: true }"
+                              [checked]="
+                                addPermCheck.includes(s.moduleId + '|A') &&
+                                addPermCheck.includes(sm.moduleId + '|A') &&
+                                modules[ml.moduleName + '|A']
+                              "
+                              (click)="permChange($event, sm.moduleId, '|A');isRoleModified = true"
+                              [disabled]="
+                                !modules[ml.moduleName + '|A'] ||
+                                !addPermCheck.includes(s.moduleId + '|A') ||
+                                !sm.moduleAllowedPermission.includes('A')
+                              "
+                            />
+                            <span></span>
+                          </td>
+                          <td class="text-center checkbox-input">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="modules[sm.moduleName + '|D']"
+                              [ngModelOptions]="{ standalone: true }"
+                              [checked]="
+                                addPermCheck.includes(s.moduleId + '|D') &&
+                                addPermCheck.includes(sm.moduleId + '|D') &&
+                                modules[ml.moduleName + '|D']
+                              "
+                              (click)="permChange($event, sm.moduleId, '|D');isRoleModified = true"
+                              [disabled]="
+                                !modules[ml.moduleName + '|D'] ||
+                                !addPermCheck.includes(s.moduleId + '|D') ||
+                                !sm.moduleAllowedPermission.includes('D')
+                              "
+                            />
+                            <span></span>
+                          </td>
+                          <td class="text-center checkbox-input">
+                            <input
+                              type="checkbox"
+                              [(ngModel)]="modules[sm.moduleName + '|P']"
+                              [ngModelOptions]="{ standalone: true }"
+                              [checked]="
+                                addPermCheck.includes(s.moduleId + '|P') &&
+                                addPermCheck.includes(sm.moduleId + '|P') &&
+                                modules[ml.moduleName + '|P']
+                              "
+                              (click)="
+                                permChange($event, sm.moduleId, '|P', '', ml.moduleId, s.moduleId);isRoleModified = true
+                              "
+                              [disabled]="
+                                !modules[ml.moduleName + '|P'] ||
+                                !addPermCheck.includes(s.moduleId + '|P') ||
+                                !sm.moduleAllowedPermission.includes('P')
+                              "
+                            />
+                            <span></span>
+                          </td>
+                        </tr>
+                      </ng-container>
                     </ng-container>
                   </tbody>
                 </nz-table>
