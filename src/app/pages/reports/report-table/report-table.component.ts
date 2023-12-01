@@ -1645,7 +1645,7 @@ export class ReportTableComponent implements OnInit {
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
       end =
-        this.tabSelected != 16 && this.tabSelected != 17
+        this.tabSelected == 20
           ? moment(date[1])
               .add(1, 'days')
               .format(date_format)

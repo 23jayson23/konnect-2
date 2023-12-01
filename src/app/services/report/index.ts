@@ -33,7 +33,7 @@ export class reportService {
   getReportWageringBalanceSummaryOverall(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WageringBalanceSummaryOverall`, {
       params: {
         filter: options ? options.filter : '',
@@ -50,7 +50,7 @@ export class reportService {
   getReportWageringDetailedReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WageringDetailedReportPerAccount`, {
       params: {
         filter: options ? options.filter : '',
@@ -67,7 +67,7 @@ export class reportService {
   getReportWageringBalanceSummaryAccount(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WageringBalanceSummaryPerAccount`, {
       params: {
         filter: options ? options.filter : '',
@@ -84,7 +84,7 @@ export class reportService {
   getReportPlayerAccountSummary(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/PlayerAccountSummary`, {
       params: {
         filter: options ? options.filter : '',
@@ -101,7 +101,7 @@ export class reportService {
   getReportPlayerAccountDetailed(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/PlayerAccountDetails`, {
       params: {
         filter: options ? options.filter : '',
@@ -118,7 +118,7 @@ export class reportService {
   getReportLiability(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/LiabilityReports`, {
       params: {
         filter: options ? options.filter : '',
@@ -135,7 +135,7 @@ export class reportService {
   getReportLiabilityNew(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     let url =
       data.payload.type == 'DETAILED'
         ? 'InternalReport/LiabilityReports'
@@ -156,7 +156,7 @@ export class reportService {
   getReportCSD(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashierDetailedReports`, {
       params: {
         filter: options ? options.filter : '',
@@ -173,7 +173,7 @@ export class reportService {
   getReportSA(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/SystemAlterationLog`, {
       params: {
         filter: options ? options.filter : '',
@@ -190,7 +190,7 @@ export class reportService {
   getReportWATDetail(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WatDetailReport`, {
       params: {
         filter: options ? options.filter : '',
@@ -207,7 +207,7 @@ export class reportService {
   getReportWATSummaryGaming(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WatSummaryReportByGamingArea`, {
       params: {
         filter: options ? options.filter : '',
@@ -224,7 +224,7 @@ export class reportService {
   getReportWATSummaryOverall(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WatSummaryReportOverall`, {
       params: {
         filter: options ? options.filter : '',
@@ -241,7 +241,7 @@ export class reportService {
   getReportUserAccessLogs(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/UserAccessLogs`, {
       params: {
         filter: options ? options.filter : '',
@@ -258,7 +258,7 @@ export class reportService {
   getReportEL(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/DataAlterationLog`, {
       params: {
         filter: options ? options.filter : '',
@@ -275,7 +275,7 @@ export class reportService {
   getPlayerActivityReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     let url =
       data.payload.type == 'DETAILED'
         ? 'InternalReport/ActivityReports'
@@ -330,7 +330,7 @@ export class reportService {
   getReportFailedTransactions(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/FailedTransactionReport`, {
       params: {
         filter: options ? options.filter : '',
@@ -348,7 +348,7 @@ export class reportService {
   getReportSystemErrorsandExceptions(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/SystemErrorAndExceptionReport`, {
       params: {
         filter: options ? options.filter : '',
@@ -399,7 +399,7 @@ export class reportService {
   getCashierTransactionReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashierTransactionReports`, {
       params: {
         filter: options ? options.filter : '',
@@ -417,7 +417,7 @@ export class reportService {
   getCashierSummaryReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashierSummaryReports`, {
       params: {
         filter: options ? options.filter : '',
