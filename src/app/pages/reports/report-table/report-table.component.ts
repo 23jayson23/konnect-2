@@ -1644,9 +1644,12 @@ export class ReportTableComponent implements OnInit {
 
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
-      end = moment(date[1])
-        .add(1, 'days')
-        .format(date_format)
+      end =
+        this.tabSelected != 16 && this.tabSelected != 17
+          ? moment(date[1])
+              .add(1, 'days')
+              .format(date_format)
+          : moment(date[1]).format(date_format)
       this.selected_day = start + ';' + end
     }
     if (this.multipleTabs.indexOf(this.tabSelected) == 0 && this.currentTab === 1) {

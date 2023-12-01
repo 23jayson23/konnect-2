@@ -296,7 +296,7 @@ export class reportService {
   getReportWatInRecon(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WatInReconReport`, {
       params: {
         filter: options ? options.filter : '',
@@ -313,7 +313,7 @@ export class reportService {
   getReportWatOutRecon(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/WatOutReconReport`, {
       params: {
         filter: options ? options.filter : '',
