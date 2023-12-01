@@ -285,7 +285,7 @@ export class reportService {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
         startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
+        enddate: '',
         page: data.payload.page,
         limit: data.payload.limit,
         sortColumn: data.payload.sortColumn,
@@ -382,7 +382,7 @@ export class reportService {
   getReportCME(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let startdate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    let startdate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashlessMonthEndReconReport`, {
       params: {
         filter: options ? options.filter : '',
