@@ -3785,7 +3785,12 @@ export class ReportTableComponent implements OnInit {
               v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
               v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
               v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
-              v.sourceType = typeof v.sourceType !== 'object' ? v.sourceType : ''
+              v.sourceType =
+                v.transactionType == 'CMS_WITHDRAWAL'
+                  ? 'Gaming Device'
+                  : v.transactionType == 'CMS_DEPOSIT'
+                  ? 'Koin Wallet'
+                  : ''
               v.adjustmentDateTime =
                 typeof v.adjustmentDateTime !== 'object' ? v.adjustmentDateTime : ''
               v.transactionDateTime =
