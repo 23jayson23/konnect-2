@@ -312,8 +312,8 @@
                     </nz-tab>
                     <nz-tab *ngIf="permission.hasAccessTo('patron_limits', 'R')" (nzClick)="clickPersonalTab('2')" nzTitle="Limits">
                       <div id="patron_info" >
-                        <div class="row item d-flex justify-content-between">
-                          <div class="col-md-12 col-lg-4">
+                        <div class="row item">
+                          <div class="col-md-12 col-lg-8">
                             <span class="text-gray-7 text-uppercase text-bold">User Limits</span>
                           </div>
                           <!-- <div class="col-md-12 col-lg-4">
@@ -691,122 +691,85 @@
                         [nzTotal]="pageTotal"
                         [nzPageSize]="pageSize"
                         [nzPageIndex]="pageIndex"
-                        [nzPageSizeOptions] = "[10, 20, 50, 100]"
-                        (nzQueryParams)="onQueryParamsChange($event)">
+                        [nzPageSizeOptions] = "[10, 20, 50, 100]">
                         <thead>
                           <tr>
-                            <th *ngFor="let column of PlayerLimitsTitle">
+                            <th *ngFor="let column of PlayerLimitsTitle" [class]="column.class">
                               {{column.title}}
                             </th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr *ngFor=" let data of sortTable.data" >
-                            <td >{{data.gameType}}</td>
+                            <td>{{data.gameType}}</td>
                             <td >
                               <input
                               *ngIf="isEdit && limitDateByDaily== 'daily'"
-                              [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
+                              [(ngModel)]="data.dailyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                limitDateByDaily == 'daily' ?
-                                    limits[data.gameType].dailyMaxAmount
-                                    : limits[data.gameType].dailyMaxAmount
-                                : ''
-                              }}{{data.dailyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td >
                               <input
                               *ngIf="isEdit && limitDateByWeekly == 'weekly'"
-                              [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
+                              [(ngModel)]="data.weeklyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                  limitDateByWeekly == 'weekly' ?
-                                    limits[data.gameType].weeklyMaxAmount
-                                    : limits[data.gameType].weeklyMaxAmount
-                                : ''
-                              }}{{data.weeklyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td >
                               <input
                               *ngIf="isEdit && limitDateByMonthly == 'monthly'"
-                              [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
+                              [(ngModel)]="data.monthlyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                limitDateByMonthly == 'monthly' ?
-                                    limits[data.gameType].monthlyMaxAmount
-                                    : limits[data.gameType].monthlyMaxAmount
-                                : ''
-                              }}{{data.monthlyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                           </tr>
-                          <tr *ngFor=" let data of Aggregation">
-                            <td >{{data.gameType}}</td>
-                            <td >
+                          <tr *ngFor=" let data of Aggregation" class="text-gray-7 text-uppercase text-bold">
+                            <td>{{data.gameType}}</td>
+                            <td>
                               <input
                               *ngIf="isEdit && limitDateByDaily== 'daily'"
-                              [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
+                              [(ngModel)]="data.dailyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                limitDateByDaily == 'daily' ?
-                                    limits[data.gameType].dailyMaxAmount
-                                    : limits[data.gameType].dailyMaxAmount
-                                : ''
-                              }}{{data.dailyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
-                            <td >
+                            <td>
                               <input
                               *ngIf="isEdit && limitDateByWeekly == 'weekly'"
-                              [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
+                              [(ngModel)]="data.weeklyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                  limitDateByWeekly == 'weekly' ?
-                                    limits[data.gameType].weeklyMaxAmount
-                                    : limits[data.gameType].weeklyMaxAmount
-                                : ''
-                              }}{{data.weeklyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
-                            <td >
+                            <td>
                               <input
                               *ngIf="isEdit && limitDateByMonthly == 'monthly'"
-                              [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
+                              [(ngModel)]="data.monthlyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event)"
                               nz-input
                               placeholder="0"
                               nzSize="large"
                               style="width: 114px!important; border-radius: 10px;"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{
-                                limits[data.gameType] ?
-                                limitDateByMonthly == 'monthly' ?
-                                    limits[data.gameType].monthlyMaxAmount
-                                    : limits[data.gameType].monthlyMaxAmount
-                                : ''
-                              }}{{data.monthlyMaxAmount}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{data.monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                           </tr>
                         </tbody>

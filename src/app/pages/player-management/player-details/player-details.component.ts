@@ -299,15 +299,19 @@ export class PlayerDetailsComponent implements OnInit {
   PlayerLimitsTitle = [
     {
       title: 'GameType',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
     {
       title: 'Daily',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
     {
       title: 'Weekly',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
     {
       title: 'Monthly',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
   ]
   Aggregation = [
@@ -628,21 +632,25 @@ export class PlayerDetailsComponent implements OnInit {
       gameTypeId: '1',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     TABLE: {
       gameTypeId: '2',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     ONLINE: {
       gameTypeId: '3',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     IGAMING: {
       gameTypeId: '4',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
   }
   limitsEditDisplay = {
@@ -736,18 +744,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.limitActivityAdd = this.permission.hasAccessTo('limit_activity', 'A')
     this.limitActivityEdit = this.permission.hasAccessTo('limit_activity', 'E')
     this.getReadAccess()
-
-    this.PlayerLimits.map(x => {
-      x.dailyMaxAmount = this.misc.transformCurrency(x.dailyMaxAmount)
-      x.weeklyMaxAmount = this.misc.transformCurrency(x.weeklyMaxAmount)
-      x.monthlyMaxAmount = this.misc.transformCurrency(x.monthlyMaxAmount)
-      return x
-    })
-    this.Aggregation.map(x => {
-      x.dailyMaxAmount = this.misc.transformCurrency(x.dailyMaxAmount)
-      x.weeklyMaxAmount = this.misc.transformCurrency(x.weeklyMaxAmount)
-      x.monthlyMaxAmount = this.misc.transformCurrency(x.monthlyMaxAmount)
-    })
   }
 
   getReadAccess() {
