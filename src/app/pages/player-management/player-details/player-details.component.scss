@@ -453,11 +453,10 @@ input {
   }
 }
 #patron_info {
-  nz-table tbody input {
+  input {
     width: 280px !important;
     height: 35px !important;
     margin-right: 1rem !important;
-    border-radius: 10px !important;
   }
 
   .ant-checkbox-wrapper {
