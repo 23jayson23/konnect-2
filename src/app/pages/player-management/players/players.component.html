@@ -119,7 +119,7 @@
     <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
       <input hidden type="file" (change)="getFiles($event)" onclick="this.value=null" accept=".csv,text/csv">
       <p class="ant-upload-drag-icon m-0">
-        {{!uploadError ? 'UPLOAD' : 'REUPLOAD'}}
+        {{ fileName ? fileName : !uploadError ? 'UPLOAD' : 'REUPLOAD' }}
         <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
       </p>
       <p class="ant-upload-text m-0">{{!uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.'}}</p>
