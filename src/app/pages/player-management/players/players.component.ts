@@ -116,6 +116,14 @@ export class PlayersComponent implements OnInit {
       upload: 3,
     },
     {
+      title: 'Last Updated By',
+      sortOrder: null,
+      dataIndex: 'lastUpdatedBy',
+      sortFn: (a, b) => a.lastUpdatedBy.localeCompare(b.lastUpdatedBy),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 2,
+    },
+    {
       title: 'Status',
       sortOrder: null,
       dataIndex: 'status',
