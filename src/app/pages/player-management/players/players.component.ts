@@ -280,6 +280,8 @@ export class PlayersComponent implements OnInit {
         ',' +
         element.accountCreationDate +
         ',' +
+        element.lastUpdatedBy +
+        ',' +
         element.status +
         '\n'
     })
