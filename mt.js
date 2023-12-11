@@ -59,6 +59,41 @@ const s3 = {
             SECRET: "wJRz98PKuKGGeXQA",
             API_KEY: "ACS5PUXBZ3802Y25"
         }
+    },
+    "ardent": {
+        url: {
+            dev: 'kontrol-ardent-dev.koinmobility.com',
+            qa: 'kontrol-ardent-qa.koinmobility.com',
+        },
+        dist_id: {
+            dev: 'EC9VLV4QSM9VV',
+            qa: 'E38YKSZQ6885G'
+        },
+        api: {
+            dev: 'https://konnectapi-ardent-dev.koinmobility.com/kontrol',
+            qa: 'https://konnectapi-ardent-qa.koinmobility.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    },
+    "ardent-bmm": {
+        url: {
+            qa: 'kontrol-ardent-bmm.koinmobility.com',
+        },
+        dist_id: {
+            qa: 'E3A5UEBH3XF2KP'
+        },
+        api: {
+            qa: 'https://konnectapi-ardent-bmm.koinmobility.com/kontrol'
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
     }
 
 }

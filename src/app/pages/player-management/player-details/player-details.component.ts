@@ -18,6 +18,7 @@ import { Permission } from 'src/app/services/permission'
 import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
+import { settingsService } from 'src/app/services/settings'
 
 interface PlayerActList {
   created: string
@@ -63,13 +64,21 @@ export class PlayerDetailsComponent implements OnInit {
   makePaymentInput: ElementRef
   notifType: any = ''
   agreement_data: any
-  newPlayerStatus: any
+  newPlayerStatus: any = 'active'
   changeStatusNotes: any = ''
   changeStatus = false
   limitActivityProcess = false
   limitActivityAdd = false
   limitActivityEdit = false
   clicked = false
+  hasPdf = false
+  isEdit = false
+  limitDateByDaily: string = 'daily'
+  limitDateByWeekly: string = 'weekly'
+  limitDateByMonthly: string = 'monthly'
+  seDayLimit: string = '30'
+  bannedPatron: boolean = false
+  sePatron: boolean = false
   public paymentModal = false
   public cashoutModal = false
   public cashoutPinModal = false
@@ -84,8 +93,6 @@ export class PlayerDetailsComponent implements OnInit {
   public notifSearchActive = false
   public markerAdjModal = false
   public eventHistoryModal = false
-  loadWalletModal = false
-  loadWalletSuccessModal = false
   noteTitle: any = ''
   noteDesc: any = ''
   notesFilter: any = ''
@@ -128,6 +135,8 @@ export class PlayerDetailsComponent implements OnInit {
     DLIssuingState: '',
     DLExpireDate: '',
   }
+
+  playerLimits = {}
 
   makePaymentForm: any = {
     amount: '0.00',
@@ -230,19 +239,13 @@ export class PlayerDetailsComponent implements OnInit {
     },
     {
       icon: 'icon-player-info',
-      name: 'Customer Profile',
+      name: 'Patron Info',
       code: 'patron_info',
       key: '2',
     },
-    // {
-    //   icon: 'icon-underwriting',
-    //   name: 'Underwriting',
-    //   code: 'underwriting',
-    //   key: '8',
-    // },
     {
       icon: 'icon-player-activity',
-      name: 'Customer Activity',
+      name: 'Player Activity',
       code: 'player_activity',
       key: '3',
     },
@@ -271,6 +274,12 @@ export class PlayerDetailsComponent implements OnInit {
       key: '7',
     },
     {
+      icon: 'icon-underwriting',
+      name: 'Underwriting',
+      code: 'underwriting',
+      key: '8',
+    },
+    {
       icon: 'icon-statements',
       name: 'Notes',
       code: 'patron_notes',
@@ -287,7 +296,68 @@ export class PlayerDetailsComponent implements OnInit {
   dataList1 = []
   dataList2 = []
   statementList = []
-
+  PlayerLimitsTitle = [
+    {
+      title: 'GameType',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Daily',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Weekly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Monthly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+  ]
+  Aggregation = [
+    {
+      playerId: '32417810',
+      gameTypeId: '2',
+      gameType: 'AGGREGATION',
+      dailyMaxAmount: '0.0000',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '66.6700',
+    },
+  ]
+  PlayerLimits = [
+    {
+      playerId: '32417810',
+      gameTypeId: '2',
+      gameType: 'TABLE',
+      dailyMaxAmount: '0.0000',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '66.6700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'SLOT',
+      dailyMaxAmount: '0.0300',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '77.7700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'IGAMING',
+      dailyMaxAmount: '0.0050',
+      monthlyMaxAmount: '77.7700',
+      weeklyMaxAmount: '77.7700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'ONLINE',
+      dailyMaxAmount: '0.00200',
+      weeklyMaxAmount: '0.00020',
+      monthlyMaxAmount: '77.7700',
+    },
+  ]
   statements = [
     {
       title: 'Statement Date',
@@ -555,6 +625,57 @@ export class PlayerDetailsComponent implements OnInit {
   playerLName: any
   playerEmail: any
   playerCard: any
+
+  limits = {}
+  limitsEdit = {
+    SLOT: {
+      gameTypeId: '1',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+    },
+    TABLE: {
+      gameTypeId: '2',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+    },
+    ONLINE: {
+      gameTypeId: '3',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+    },
+    IGAMING: {
+      gameTypeId: '4',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+    },
+  }
+  limitsEditDisplay = {
+    SLOT: {
+      gameTypeId: '1',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    TABLE: {
+      gameTypeId: '2',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    ONLINE: {
+      gameTypeId: '3',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+    IGAMING: {
+      gameTypeId: '4',
+      dailyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    },
+  }
+
   thresholdConfig = {}
   printed: Boolean = false
   currentid: any
@@ -563,15 +684,17 @@ export class PlayerDetailsComponent implements OnInit {
   currentYear: number = new Date().getFullYear()
   userInfo: any = {}
   markerId: any
+  mobileNumber: any
+  playerAddress: any
   notes: any = []
   markerline: any = []
   notesDel: boolean = false
   statColors: any = []
   statusOptions: any = [
-    { code: 'active', desc: 'Active' },
-    { code: 'inactive', desc: 'Inactive' },
-    { code: 'manual closed', desc: 'Manual Closed' },
-    { code: 'player bankruptcy', desc: 'Player Bankruptcy' },
+    { code: 'ACTIVE', desc: 'ACTIVE' },
+    { code: 'PENDING', desc: 'PENDING' },
+    { code: 'SUSPENDED', desc: 'SUSPENDED' },
+    { code: 'CLOSED', desc: 'CLOSED' },
   ]
   statusAdLine: any = [
     { code: 'APPROVE', desc: 'Approve' },
@@ -588,12 +711,17 @@ export class PlayerDetailsComponent implements OnInit {
     private notification: NzNotificationService,
     private config: ConfigService,
     private playerService: playerService,
+    private settings: settingsService,
     private localService: LocalService,
     private fb: FormBuilder,
     private modal: NzModalService,
     private report: reportService,
     public decimalPipe: DecimalPipe,
   ) {
+    this.form = fb.group({
+      mobile: [''],
+    })
+
     this.userInfo = JSON.parse(this.localService.getJsonValue('userInfo'))
     this.metadata = this.config.getMetadataConfig()
     this.thresholdConfigUnderwriting = this.metadata.players.thresholdConfigUnderwriting
@@ -608,7 +736,7 @@ export class PlayerDetailsComponent implements OnInit {
       this.id = params.id
       this.makePaymentForm.employee = params.id
       this.getPlayerDetails()
-      this.selectedTab = '3'
+      this.selectedTab = '2'
     })
     this.notesDel = this.permission.hasAccessTo('patron_notes', 'D')
     this.has_card_tier = this.metadata.client == 'gsr' || this.metadata.client == 'emerald'
@@ -629,7 +757,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.thresholdConfig = {}
     this.store.dispatch(new PlayerActions.PlayerDetails(this.id))
     this.store.pipe(select(Reducers.getPlayerDetails)).subscribe(state => {
-      this.playerData = state.PlayerList
+      this.playerData = state.PlayerDetails
       this.currentid = this.id
       setTimeout(() => {
         if (this.playerData) {
@@ -639,95 +767,95 @@ export class PlayerDetailsComponent implements OnInit {
     })
     setTimeout(() => {
       // this.getFeeInfo()
-      this.getMarkerInfo()
+      // this.getMarkerInfo()
     }, 1500)
   }
 
+  getPlayerLimits(): void {
+    this.store.dispatch(new PlayerActions.PlayerLimits(this.id))
+    this.store.pipe(select(Reducers.getPlayerLimits)).subscribe(state => {
+      this.playerLimits = state.PlayerLimits
+      setTimeout(() => {
+        if (this.playerLimits) {
+          this.patronLimits()
+        }
+      }, 1000)
+    })
+  }
+
+  firstName
+  lastName
+  email
+  mobile
+  address
+
   patronInfo() {
     let data = this.playerData['data'].find(k => {
-      return k.CUSTOMER_ID == this.currentid
+      return k.accountNumber == this.currentid
     })
 
-    this.playerStatus =
-      data.Status == 'P' ? 'Pending' : data.Status == 'Active' ? 'Active' : 'Deleted'
+    this.playerStatus = data.status
     this.playerStatusLower = this.playerStatus.toLowerCase()
-    this.newPlayerStatus = this.playerStatusLower
-    this.playerName = data.FirstName + ' ' + data.LastName
-    this.playerIName = data.FirstName[0] + data.LastName[0]
-    this.playerFName = data.FirstName
-    this.playerLName = data.LastName
-    this.playerEmail = data.Email
-    this.playerCard = data.CWA_PATRON_ID
+    this.newPlayerStatus = this.playerStatus
+    this.playerName = data.firstName + ' ' + data.lastName
+    this.playerIName = data.firstName[0] + data.lastName[0]
+    this.playerFName = data.firstName
+    this.playerLName = data.lastName
+    this.playerEmail = data.email
+    this.playerCard = data.accountNumber
     this.markerId = data.markerId
+    this.mobileNumber = data.mobileNumber
+    this.playerAddress = data.address1
 
-    if (
-      data.is_agreement_sign == 'NO' &&
-      data.status != 'Refused' &&
-      data.status != 'Declined' &&
-      !this.newSigned &&
-      this.selectedTab == 1
-    ) {
-      this.printModal = true
-    } else {
-      this.printModal = false
+    this.firstName = data.firstName
+    this.lastName = data.lastName
+    this.email = data.email
+    this.mobile = data.mobileNumber
+    this.address = data.address1
+  }
+
+  patronLimits() {
+    let data = this.playerLimits['data']
+    data.map(d => {
+      this.limits[d.gameType] = {
+        dailyMaxAmount: this.currencyPipe.transform(d.dailyMaxAmount, 'USD', 'symbol', '1.2-2'),
+        monthlyMaxAmount: this.currencyPipe.transform(d.monthlyMaxAmount, 'USD', 'symbol', '1.2-2'),
+      }
+      this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+      this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+
+      this.limitsEditDisplay[d.gameType].dailyMaxAmount = d.dailyMaxAmount
+      this.limitsEditDisplay[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+    })
+  }
+
+  resetDetailsDefault() {
+    this.firstName = this.playerFName
+    this.lastName = this.playerLName
+    this.email = this.playerEmail
+    this.mobile = this.mobileNumber
+    this.address = this.playerAddress
+
+    this.isEdit = false
+  }
+
+  limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
+
+  resetLimitsDefault() {
+    for (let i = 0; i < this.limitsGameType.length; i++) {
+      if (this.limits[this.limitsGameType[i]]) {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limitsEditDisplay[
+          this.limitsGameType[i]
+        ].dailyMaxAmount
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limitsEditDisplay[
+          this.limitsGameType[i]
+        ].monthlyMaxAmount
+      } else {
+        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
+        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
+      }
     }
-
-    this.dataList1 = [
-      {
-        title: 'First Name',
-        value: data.FirstName,
-      },
-      {
-        title: 'Last Name',
-        value: data.LastName,
-      },
-      {
-        title: 'Email',
-        value: data.Email,
-      },
-      {
-        title: 'Phone Number',
-        value: data.PhoneNumber,
-      },
-      {
-        title: 'Date of Birth',
-        value: data.BirthDate,
-      },
-      {
-        title: 'Auto-Pay Enabled',
-        value: data.autopay,
-      },
-    ]
-    this.dataList2 = [
-      {
-        title: "User's Unique ID",
-        value: data.UniqueId,
-      },
-      {
-        title: 'ID Number',
-        value: data.DriverLicenseNumber,
-      },
-      {
-        title: 'ID Expiration Date',
-        value: data.DLExpireDate ? moment(data.DLExpireDate).format('YYYY-MM-DD') : '',
-      },
-      {
-        title: 'ID Type',
-        value: data.DriverLicenseType,
-      },
-      {
-        title: 'ID Country',
-        value: data.DLIssuingCountry,
-      },
-      {
-        title: 'ID State',
-        value: data.DLIssuingState,
-      },
-      {
-        title: 'ID Verification Date',
-        value: data.DLExpireDate,
-      },
-    ]
+    this.isEdit = false
   }
 
   getFeeInfo(): void {
@@ -762,10 +890,8 @@ export class PlayerDetailsComponent implements OnInit {
   }
   updateStat: any = ''
   changeStat(stat) {
-    this.changeStatusNotes = ''
     if (this.newPlayerStatus != stat) {
-      this.updateStat = stat
-      this.changeStatus = true
+      this.newPlayerStatus = stat
     }
   }
   processChangeStatus() {
@@ -1073,7 +1199,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.getMarkerInfo()
         break
       case '2':
-        this.getPlayerDetails()
+        this.clickPersonalTab('1')
         break
       case '3':
         this.getPlayerActList({ pageIndex: 1, pageSize: 10 })
@@ -1104,6 +1230,23 @@ export class PlayerDetailsComponent implements OnInit {
         this.notifSearchActive = false
         this.setOptions()
         this.getPlayerNotes(1)
+        break
+    }
+  }
+
+  clickPersonalTab(key): void {
+    this.isEdit = false
+
+    switch (key) {
+      case '1':
+        this.getPlayerDetails()
+        break
+      case '2':
+        this.getPlayerLimits()
+        break
+      case '3':
+        break
+      case '4':
         break
     }
   }
@@ -1871,6 +2014,119 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
 
+  updatePlayerDetails() {
+    let data = {
+      playerId: this.id,
+      firstName: this.firstName,
+      lastName: this.lastName,
+      address1: this.address,
+      email: this.email,
+      mobileNo: this.form.controls['mobile'].value,
+      status: this.newPlayerStatus,
+    }
+    return this.playerService.updatePlayerDetails(data).subscribe(
+      async e => {
+        this.getPlayerDetails()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
+  limitGameType = 'TABLE'
+  updatePlayerLimits() {
+    if (this.limitGameType != '') {
+      return this.playerService
+        .updatePlayerLimits(this.id, this.limitGameType, this.limitsEdit[this.limitGameType])
+        .subscribe(async () => {
+          switch (this.limitGameType) {
+            case 'TABLE':
+              this.limitGameType = 'SLOT'
+              break
+            case 'SLOT':
+              this.limitGameType = 'ONLINE'
+              break
+            case 'ONLINE':
+              this.limitGameType = 'IGAMING'
+              break
+            case 'IGAMING':
+              this.limitGameType = ''
+              break
+          }
+          this.updatePlayerLimits()
+        })
+    } else {
+      this.limitGameType = 'TABLE'
+      this.notification.success('Success', `Successfully updated Patron Limits.`)
+      this.resetLimitsDefault()
+      this.getPlayerLimits()
+      this.isEdit = false
+    }
+  }
+
+  updatePatronStatus() {
+    let data = {
+      playerId: this.id,
+      status: this.bannedPatron ? 'BANNED' : '',
+    }
+    return this.playerService.updatePatronStatus(data).subscribe(
+      async e => {
+        this.getPlayerDetails()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
+  globalExclusion
+  exclusionSwitch(on) {
+    if (on) {
+      this.settings.getExclusion().subscribe(async e => {
+        let exclusion = e.data.filter(ex => {
+          return ex.settingCode == 'SELF_EXCLUSION'
+        })
+        this.globalExclusion = exclusion[0].settingValue
+        console.log(
+          'Is Global Exclusion Higher? ' +
+            (parseInt(this.globalExclusion) > parseInt(this.seDayLimit)),
+        )
+      })
+    }
+  }
+
+  selfExcludeDays(days) {
+    this.seDayLimit = days
+    if (days == '0') {
+      this.sePatron = false
+    } else {
+      this.sePatron = true
+      this.exclusionSwitch(true)
+    }
+  }
+
+  updatePatronExclusion() {
+    let data = {
+      playerId: this.id,
+      days: this.seDayLimit,
+    }
+    return this.playerService.updatePatronExclusion(data).subscribe(
+      async e => {
+        this.notification.success('Success', `${e.message}`)
+        this.getPlayerDetails()
+        this.isEdit = false
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
@@ -1878,6 +2134,6 @@ export class PlayerDetailsComponent implements OnInit {
     const sortOrder = (currentSort && currentSort.value) || null
     this.pageSize = pageSize
     this.pageIndex = pageIndex
-    this.getPlayerActList(params)
+    // this.getPlayerActList(params)
   }
 }

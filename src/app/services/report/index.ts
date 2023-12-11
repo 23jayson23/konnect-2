@@ -5,19 +5,25 @@ import { HttpClient } from '@angular/common/http'
 import store from 'store'
 import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
+import { ConfigService } from '../config.service'
 
 @Injectable()
 export class reportService {
-  constructor(private http: CustomHttpService, private router: Router) {}
+  constructor(
+    private http: CustomHttpService,
+    private router: Router,
+    private config: ConfigService,
+  ) {}
 
   CMSDetails(data?): Observable<any> {
+    let cms = this.config.getCMS()
     return this.http.getv2(`dashboard/RetrieveCMSDetails`, {
       params: {
-        filter: 'CMS_CODE|SYNKROSV2:CMS_VERSION|v2',
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}`,
         startdate: '',
         enddate: '',
-        page: '',
-        limit: '',
+        page: data.payload.page,
+        limit: data.payload.limit,
         sortColumn: '',
         sortType: '',
       },
@@ -279,7 +285,7 @@ export class reportService {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
         startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
+        enddate: '',
         page: data.payload.page,
         limit: data.payload.limit,
         sortColumn: data.payload.sortColumn,
@@ -359,7 +365,7 @@ export class reportService {
   getReportAuditTrail(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
     return this.http.getv2(`InternalReport/AuditTrailReport`, {
       params: {
         filter: options ? options.filter : '',

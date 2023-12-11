@@ -6,10 +6,12 @@ import { NzModalService } from 'ng-zorro-antd/modal'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import Fuse from 'fuse.js'
-import { NzTableQueryParams } from 'ng-zorro-antd'
+import { NzMessageService, NzNotificationService, NzTableQueryParams } from 'ng-zorro-antd'
 import { playerService } from 'src/app/services/player'
 import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
+import { MiscFunctions } from 'src/app/misc'
+import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
 
 interface DataItem {
   playercardnumber: string
@@ -27,6 +29,9 @@ interface DataItem {
 export class PlayersComponent implements OnInit {
   metadata
   optionsFilter: any
+  isVisible = false
+  isTableVisible = false
+  isConfirmationVisible = false
   constructor(
     private modal: NzModalService,
     private store: Store<any>,
@@ -35,6 +40,9 @@ export class PlayersComponent implements OnInit {
     public currencyPipe: CurrencyPipe,
     private config: ConfigService,
     public datePipe: DatePipe,
+    public misc: MiscFunctions,
+    private msg: NzMessageService,
+    private notification: NzNotificationService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -47,49 +55,73 @@ export class PlayersComponent implements OnInit {
   pageTotal = 0
   pageIndex = 1
   today = new Date()
+  dateRange: any = [Date, Date]
   statColors: any = []
-
+  version: any = ''
+  pdf_data: any = []
+  pdf_fields: any = []
+  period: any = ''
   ngOnInit(): void {
     this.metadata.dashboard.doughnut.labels.map((l, i) => {
       this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
     })
+    this.getVersion()
+  }
+
+  getVersion() {
+    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+    // return this.report.releaseVersion().subscribe(async (data: any) => {
+    //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
+    // })
   }
   listOfColumn = [
     {
-      title: 'Player Card Number',
+      title: 'Player ID',
       sortOrder: null,
-      dataIndex: 'cwapatronid',
-      sortFn: (a, b) => a.cwapatronid - b.cwapatronid,
+      dataIndex: 'accountNumber',
+      sortFn: (a, b) => a.accountNumber - b.accountNumber,
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
     {
       title: 'First Name',
       sortOrder: null,
-      dataIndex: 'firstname',
-      sortFn: (a, b) => a.firstname.localeCompare(b.firstname),
+      dataIndex: 'firstName',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
     {
       title: 'Last Name',
       sortOrder: null,
-      dataIndex: 'lastname',
-      sortFn: (a, b) => a.lastname.localeCompare(b.lastname),
+      dataIndex: 'lastName',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
-    // {
-    //   title: 'Line Accepted',
-    //   sortOrder: null,
-    //   dataIndex: 'LineAccepted',
-    //   sortFn: (a, b) => a.LineAccepted - b.LineAccepted,
-    //   sortDirections: ['ascend', 'descend', null],
-    //   class: 'text-right',
-    // },
     {
-      title: 'Date Created',
+      title: 'Enrollment Date',
       sortOrder: null,
-      dataIndex: 'created',
-      sortFn: (a, b) => a.created.localeCompare(b.created),
+      dataIndex: 'accountCreationDate',
+      sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
       sortDirections: ['ascend', 'descend', null],
+      upload: 2,
+    },
+    {
+      title: 'Date Of Birth',
+      sortOrder: null,
+      dataIndex: 'dob',
+      sortFn: (a, b) => a.dob.localeCompare(b.dob),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 3,
+    },
+    {
+      title: 'Last Updated By',
+      sortOrder: null,
+      dataIndex: 'lastUpdatedBy',
+      sortFn: (a, b) => a.lastUpdatedBy.localeCompare(b.lastUpdatedBy),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 2,
     },
     {
       title: 'Status',
@@ -97,35 +129,68 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'status',
       sortFn: (a, b) => a.status.localeCompare(b.status),
       sortDirections: ['ascend', 'descend', null],
+      upload: 1,
     },
   ]
   options: any = ''
+  sortField: any
+  sortOrder: any
 
-  getPlayerList(params) {
-    // this.store.dispatch(new PlayerActions.PlayerList())
-    // this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
-    //   this.playerList = []
-    //   this.playerList = state.PlayerList
+  setOptions() {
+    let start = '',
+      end = ''
+    let date = this.dateRange
+    let date_format = 'YYYY-MM-DD'
 
-    //   setTimeout(() => {
-    //     this.filterPlayer()
-    //   }, 1000)
-    // })
-    return this.playerService.getPlayerList(params).subscribe(res => {
-      this.pageTotal = res.total
-      res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
-      res.data = res.data.map(v => {
-        v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-        v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
-        v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
-        return v
-      })
-      res.data = res.data.sort((a, b) => {
-        return new Date(`${a.created}`).getTime() > new Date(`${b.created}`).getTime() ? -1 : 1
-      })
-      this.playerList = res.data
-      this.filteredPlayerList = res.data
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+    }
+    this.options = {
+      filter: '',
+      value: this.playerFilter,
+      startdate: '',
+      enddate: '',
+    }
+  }
+
+  getPlayerList() {
+    this.setOptions()
+    this.store.dispatch(
+      new PlayerActions.PlayerList({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
+      this.playerList = state.PlayerList
+      this.filteredPlayerList = state.PlayerList
+      // setTimeout(() => {
+      //   this.filterPlayer()
+      // }, 25)
     })
+
+    // return this.playerService.getPlayerList(params).subscribe(res => {
+    //   this.pageTotal = res.total
+    //   res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
+    //   res.data = res.data.map(v => {
+    //     v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
+    //     v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
+    //     v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
+    //     return v
+    //   })
+    //   res.data = res.data.sort((a, b) => {
+    //     return new Date(`${a.created}`).getTime() > new Date(`${b.created}`).getTime() ? -1 : 1
+    //   })
+    //   this.playerList = res.data
+    //   this.filteredPlayerList = res.data
+    // })
   }
   filterPlayer() {
     const options = {
@@ -152,16 +217,23 @@ export class PlayersComponent implements OnInit {
         })
       : lists
     this.optionsFilter = options.keys.join('|')
-    this.getPlayerList({
-      value: this.playerFilter,
-      filter: this.optionsFilter,
-    })
+    this.getPlayerList()
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
+    this.sortField = sortField == null ? 'accountCreationDate' : sortField
+    if (sortField != 'propertyId' && sortField != 'propertyName') {
+      if (sortOrder == 'descend') {
+        this.sortOrder = 'DESC'
+      } else if (sortOrder == 'ascend') {
+        this.sortOrder = 'ASC'
+      } else {
+        this.sortOrder = 'DESC'
+      }
+    }
     this.pageSize = pageSize
     this.pageIndex = pageIndex
     let parameters = {
@@ -169,41 +241,269 @@ export class PlayersComponent implements OnInit {
       value: this.playerFilter,
       filter: this.optionsFilter || [],
     }
-    this.getPlayerList(parameters)
+    this.getPlayerList()
   }
+  doc_gen = ''
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
+
   JsonFields: any = []
   JsonData: any = ''
   JsonTable: any
   loadingJson: boolean = false
-  JsonToCSV(title) {
-    this.JsonFields = this.listOfColumn.map(a => {
-      return a.title
+  pdf_title: any = ''
+  formattedDate: any
+  JsonToCSV(title, pdf?) {
+    this.JsonFields = this.listOfColumn.filter(a => {
+      return a.upload == 1 || a.upload == 2
     })
+    this.pdf_fields = this.JsonFields
+
+    this.JsonFields = this.JsonFields.map(a => a.title)
     this.JsonData = ''
+
+    this.JsonTable = this.filteredPlayerList.map(value => {
+      value.status = value.status.toUpperCase()
+      return value
+    })
+
     this.filteredPlayerList.forEach((element: any) => {
       this.JsonData +=
-        element.CWA_PATRON_ID +
+        element.accountNumber +
         ',' +
-        element.FirstName +
+        element.firstName +
         ',' +
-        element.LastName +
+        element.lastName +
         ',' +
-        element.created +
+        element.accountCreationDate +
         ',' +
-        element.Status +
+        element.lastUpdatedBy +
+        ',' +
+        element.status +
         '\n'
     })
-    var csvStr = `${this.metadata.title},,,,,${moment(this.today).format('YYYY-MM-DD')}\n\n`
+
+    this.pdf_title = title
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+    this.updateDateTime()
+
+    let date = this.dateRange
+    let date_format = 'MMMM-DD-YYYY'
+    const start = date[0] ? moment(date[0]).format(date_format) : ''
+    const end = date[1] ? moment(date[1]).format(date_format) : ''
+    const comma = ','
+
+    var csvStr = ''
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += '\n'
+    csvStr += title + '\n\n'
+
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
-    if (csvStr != '') {
-      csvStr = csvStr.substring(0, csvStr.length - 1)
+
+    if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
+    this.pdf_data = this.JsonTable
+    if (!pdf) {
+      var hiddenElement = document.createElement('a')
+      hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
+      hiddenElement.target = '_blank'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
+      hiddenElement.style.verticalAlign = 'sub'
+      hiddenElement.click()
+    } else {
+      setTimeout(() => {
+        if (this.pdf_data) {
+          const style = document.createElement('style')
+          style.innerHTML = `@media print { @page { size: landscape; margin: 0; } }`
+          document.head.appendChild(style)
+          document.getElementById('printPDF').click()
+        }
+      }, 500)
+    }
+  }
+
+  upload(): void {
+    this.csvData = []
+    this.isVisible = true
+  }
+
+  submitCSV(): void {
+    this.pageUploadTotal = this.csvData.length
+    this.isVisible = false
+    this.isTableVisible = true
+  }
+
+  uploadCSV(): void {
+    for (let i = 0; i < this.dataFromCSV.length; i++) {
+      if (!this.dataFromCSV[i].existing) {
+        this.isConfirmationVisible = true
+        return
+      } else {
+        this.yes()
+        return
+      }
+    }
+  }
+  yes() {
+    let data = this.dataFromCSV.filter(a => a.existing)
+    let list = data.map(l => {
+      return { playerId: l.playerId }
+    })
+    return this.playerService.bulkBanned({ list }).subscribe(
+      async upload => {
+        this.getPlayerList()
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.success('Success', `${upload.message}`)
+      },
+      error => {
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
+  handleCancel(): void {
+    this.isVisible = false
+    this.isTableVisible = false
+    this.isConfirmationVisible = false
+  }
+
+  handleChange({ file, fileList }: NzUploadChangeParam): void {
+    const status = file.status
+    if (status !== 'uploading') {
+      console.log(file, fileList)
+    }
+    if (status === 'done') {
+      this.msg.success(`${file.name} file uploaded successfully.`)
+    } else if (status === 'error') {
+      this.msg.error(`${file.name} file upload failed.`)
+    }
+  }
+
+  uploadError = false
+  filesCount = 0
+  requiredHeaders = ['Player ID', 'First Name', 'Last Name', 'DOB', 'Status']
+  headerFields = ['playerId', 'firstName', 'lastName', 'dob', 'status']
+  csvData = []
+  pageUploadIndex = 1
+  pageUploadSize = 10
+  pageUploadTotal = 0
+  isLoading = false
+  errorFromApi = false
+  dataFromCSV = []
+  hasNonExistent = false
+
+  getFiles(event) {
+    this.isLoading = true
+    let files = event.target.files
+    this.csvData = []
+    this.filesCount = files.length
+    for (let i = 0; i < files.length; i++) {
+      let file = files[i]
+      let isCSV = this.checkIfCSV(file)
+      if (isCSV) {
+        let fileReader = new FileReader()
+        fileReader.onload = e => {
+          let data = e.target.result.toString().split('\r\n')
+          let header = data[0].split(',')
+
+          let isHeaderSame = this.headerChecker(header)
+
+          if (isHeaderSame) {
+            for (let i = 1; i < data.length; i++) {
+              let player = data[i].split(',')
+              let csvData = {}
+              for (let j = 0; j < this.headerFields.length; j++) {
+                csvData[this.headerFields[j]] = player[j]
+              }
+              csvData['existing'] = false
+              if (!this.containsObject(csvData, this.csvData)) this.csvData.push(csvData)
+            }
+          } else {
+            this.uploadError = true
+          }
+          this.checkPatronExisting()
+        }
+        fileReader.readAsText(file)
+      } else {
+        this.isLoading = false
+        return
+      }
+    }
+  }
+
+  checkPatronExisting() {
+    let list = this.csvData
+    return this.playerService.getPatronExisting({ list }).subscribe(
+      async existing => {
+        this.dataFromCSV = existing.data.map((e, index) => {
+          e.firstName = list[index].firstName
+          e.lastName = list[index].lastName
+          e.dob = list[index].lastName
+          e.status = list[index].status
+          e.existing = e.existing == 'true' ? true : false
+          return e
+        })
+        console.log(this.dataFromCSV)
+        this.dataFromCSV.sort((a, b) => (a.existing ? 1 : -1))
+
+        this.isLoading = false
+      },
+      error => {
+        this.errorFromApi = true
+        this.isLoading = false
+      },
+    )
+  }
+
+  containsObject(obj, list) {
+    let exist = false
+    for (let x in list) {
+      if (
+        list[x].playerId == obj.playerId &&
+        list[x].firstName == obj.firstName &&
+        list[x].lastName == obj.lastName &&
+        list[x].dob == obj.dob
+      ) {
+        exist = true
+      }
     }
 
-    var hiddenElement = document.createElement('a')
-    hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
-    hiddenElement.target = '_blank'
-    hiddenElement.download = title + '.csv'
-    hiddenElement.click()
+    if (exist) {
+      return true
+    } else {
+      return false
+    }
+  }
+
+  checkIfCSV(file) {
+    if (file.type != 'text/csv') {
+      this.uploadError = true
+      return false
+    }
+
+    this.uploadError = false
+    return true
+  }
+
+  headerChecker(header) {
+    if (this.requiredHeaders.length != header.length) {
+      return false
+    }
+
+    for (let i = 0; i < header.length; i++) {
+      if (header[i] != this.requiredHeaders[i]) {
+        return false
+      }
+    }
+
+    return true
   }
 }

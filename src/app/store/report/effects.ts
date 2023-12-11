@@ -71,7 +71,15 @@ export class ReportEffects {
       return this.reportService.CMSDetails(payload).pipe(
         map(res => {
           res.data[0].cmsDetails.cmsTransactionsList.map(v => {
-            v.TRANSACTION_TYPE = v.TYPE.replace('_', ' ')
+            v.FIRST_NAME = typeof v.FIRST_NAME != 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
+            v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
+            v.PROPERTY_ID = typeof v.PROPERTY_ID != 'object' ? v.PROPERTY_ID : ''
+            v.AMOUNT = typeof v.AMOUNT != 'object' ? v.AMOUNT : ''
+            v.DATE_TRANSACTION = typeof v.DATE_TRANSACTION != 'object' ? v.DATE_TRANSACTION : ''
+            v.PLAYER_CARD_NUMBER =
+              typeof v.PLAYER_CARD_NUMBER != 'object' ? v.PLAYER_CARD_NUMBER : ''
+            v.PROPERTY_NAME = typeof v.PROPERTY_NAME != 'object' ? v.PROPERTY_NAME : ''
             v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
           })

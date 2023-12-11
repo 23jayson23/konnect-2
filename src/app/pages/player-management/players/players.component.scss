@@ -1,0 +1,48 @@
+nz-table {
+  tbody tr td {
+    text-align: center;
+  }
+}
+
+.upload-container {
+  border: 2px dashed #666666;
+  background-color: #f5f5f5;
+  border-radius: 14px;
+  padding: 35px 20px;
+  width: 100%;
+  margin: 2rem 0 1rem 0;
+  text-align: center;
+
+  .ant-upload-drag-icon {
+    color: #505050;
+    font-size: 18px;
+  }
+
+  span {
+    color: #505050;
+  }
+}
+
+.upload-error {
+  border: 2px dashed #e14d4d;
+
+  .ant-upload-drag-icon,
+  .ant-upload-text {
+    color: #e14d4d !important;
+  }
+
+  span {
+    color: #e14d4d !important;
+  }
+}
+
+tr th,
+tr td {
+  text-align: center;
+}
+
+.highlighted {
+  td {
+    background-color: #ffdcdc;
+  }
+}

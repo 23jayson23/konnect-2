@@ -74,3 +74,142 @@ agm-map {
   pointer-events: auto !important;
   cursor: not-allowed !important;
 }
+
+.text-bold {
+  font-weight: bold;
+}
+
+.segmented-controls {
+  display: flex;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  #daily,
+  #monthly {
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+.segmented-controls input {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px 1px 1px 1px); /* IE6, IE7 */
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap; /* added line */
+}
+
+.segmented-controls label {
+  grid-row: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  flex: 1 1 0px;
+  position: relative;
+  z-index: 2;
+  transition: inherit;
+  margin: 0.025rem;
+}
+
+.segmented-controls label:last-of-type {
+  z-index: 1;
+}
+
+.segmented-controls label:last-of-type::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -2;
+  background-color: black;
+  transition: inherit;
+  margin: 0;
+}
+
+@for $i from 1 through 9 {
+  .segmented-controls input:nth-last-of-type(#{$i + 1}):checked ~ label:last-of-type::after {
+    transform: translateX($i * -100%);
+  }
+}
+
+.segmented-controls {
+  border-radius: 1rem;
+  background: #e4e9f0;
+  height: 2rem;
+  padding: 0;
+}
+
+.segmented-controls label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.segmented-controls label:not(:first-of-type)::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  top: 0.5rem;
+  left: 0;
+  bottom: 0.5rem;
+  width: 1px;
+  background: #e4e9f0;
+  transition: inherit;
+}
+
+.segmented-controls input:checked + label {
+  font-weight: 600;
+  color: #fff;
+}
+
+.segmented-controls input:checked + label::before,
+.segmented-controls input:checked + label + input + label::before {
+  opacity: 0;
+}
+
+.segmented-controls label:last-of-type::after {
+  background: var(--kit-color-primary);
+  border-radius: 1rem;
+  border: 0.5px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0px 3px 1px rgba(0, 0, 0, 0.04), 0px 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.active-text {
+  color: var(--kit-color-primary) !important;
+}
+
+.grayed-out:hover {
+  color: var(--kit-text) !important;
+}
+
+#global_limits ::ng-deep .table {
+  .ant-table-thead > tr > th {
+    background: transparent !important;
+    border: none;
+    outline: none;
+  }
+  table tr td {
+    border-bottom: none;
+  }
+  table tr:last-child > td {
+    border-top: solid 1px #505050 !important;
+    border: none;
+  }
+  .padding-16 input,
+  .padding-0 input {
+    margin: 0 !important;
+  }
+  .padding-16 {
+    padding: 16px !important;
+  }
+  .padding-0 {
+    padding: 9.5px !important;
+  }
+}

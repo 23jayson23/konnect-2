@@ -18,6 +18,8 @@ import { MiscFunctions } from 'src/app/misc'
 export class PlayertEffects {
   playerList: [] = []
   playerDetails: [] = []
+  playerLimits: [] = []
+  playerUpdateDetails: any
   playerFeeInfo: [] = []
   playerMarkerInfo: [] = []
   playerActList: [] = []
@@ -51,14 +53,12 @@ export class PlayertEffects {
     switchMap(([payload, settings]) => {
       return this.playerService.getPlayerList(payload).pipe(
         map(res => {
-          res.data = res.data.filter(x => x.status !== 'New Patron' && x.status !== 'For Migration')
           res.data = res.data.map(v => {
-            v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-            v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
+            v.status = v.status.toLowerCase()
             return v
           })
           this.playerList = []
-          this.playerList['PlayerList'] = res
+          this.playerList['PlayerList'] = res.data
           return new act.PlayerListSuccess(this.playerList)
         }),
       )
@@ -73,17 +73,14 @@ export class PlayertEffects {
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([playerData, settings]) => {
-      return this.playerService.getPlayerList(playerData).pipe(
+      return this.playerService.getPlayerDetails(playerData).pipe(
         map(res => {
-          res.data = res.data.filter(x => x.status !== 'New Patron' && x.status !== 'For Migration')
           res.data = res.data.map(v => {
-            v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-            v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
             return v
           })
-          this.playerList = []
-          this.playerList['PlayerList'] = res
-          return new act.PlayerListSuccess(this.playerList)
+          this.playerDetails = []
+          this.playerDetails['PlayerDetails'] = res
+          return new act.PlayerListSuccess(this.playerDetails)
         }),
       )
 
@@ -98,6 +95,39 @@ export class PlayertEffects {
       //     return new act.PlayerDetailsSuccess(res)
       //   }),
       // )
+    }),
+  )
+
+  @Effect()
+  getPlayerLimits: Observable<any> = this.actions.pipe(
+    ofType(act.PLAYER_LIMITS),
+    map((action: act.PlayerLimits) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([playerData, settings]) => {
+      return this.playerService.getPlayerLimits(playerData).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            v.dailyMaxAmount = this.currencyPipe.transform(
+              v.dailyMaxAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.monthlyMaxAmount = this.currencyPipe.transform(
+              v.monthlyMaxAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            return v
+          })
+          this.playerLimits = []
+          this.playerLimits['PlayerLimits'] = res
+          return new act.PlayerListSuccess(this.playerLimits)
+        }),
+      )
     }),
   )
 

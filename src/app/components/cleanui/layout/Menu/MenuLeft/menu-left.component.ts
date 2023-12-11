@@ -32,6 +32,7 @@ export class MenuLeftComponent implements OnInit {
   menuDataActivated: any[]
   role: String
   logoutConfirmationModal = false
+  settingsSelected: boolean = false
 
   constructor(
     private menuService: MenuService,
@@ -73,6 +74,7 @@ export class MenuLeftComponent implements OnInit {
     } else {
       element.classList.remove('collapsed')
     }
+    this.settingsSelected = this.router.url == '/settings'
 
     // console.log(this.permission.getMenuAccess())
     this.activateMenu(this.router.url)

@@ -48,7 +48,7 @@ export class TopbarSearchComponent implements OnInit {
 
   ngOnInit(): void {
     // console.log('Im in here')
-    this.getPlayerList({ data: this.searchText })
+    // this.getPlayerList({ data: this.searchText })
   }
 
   setVisible() {

@@ -11,6 +11,10 @@ export const PLAYER_DETAILS = 'Get PlayerDetails'
 export const PLAYER_DETAILS_SUCCESSFUL = 'Get PlayerDetails Successful'
 export const PLAYER_DETAILS_UNSUCCESSFUL = 'Get PlayerDetails Unsuccessful'
 
+export const PLAYER_LIMITS = 'Get PlayerLimits'
+export const PLAYER_LIMITS_SUCCESSFUL = 'Get PlayerLimits Successful'
+export const PLAYER_LIMITS_UNSUCCESSFUL = 'Get PlayerLimits Unsuccessful'
+
 export const PLAYER_FEE_INFO = 'Get Player Fee Info'
 export const PLAYER_FEE_INFO_SUCCESSFUL = 'Get Player Fee Info Successful'
 export const PLAYER_FEE_INFO_UNSUCCESSFUL = 'Get Player Fee Info Unsuccessful'
@@ -82,7 +86,7 @@ export const PATRON_NOTIF_LIST_UNSUCCESSFUL = 'Patron History Unsuccessful'
 /* player list */
 export class PlayerList implements Action {
   readonly type = PLAYER_LIST
-  constructor() {}
+  constructor(public data: any) {}
 }
 export class PlayerListSuccess implements Action {
   readonly type = PLAYER_LIST_SUCCESSFUL
@@ -104,6 +108,20 @@ export class PlayerDetailsSuccess implements Action {
 }
 export class PlayerDetailsUnSuccess implements Action {
   readonly type = PLAYER_DETAILS_UNSUCCESSFUL
+  constructor() {}
+}
+
+/* player limits */
+export class PlayerLimits implements Action {
+  readonly type = PLAYER_LIMITS
+  constructor(public data: any) {}
+}
+export class PlayerLimitsSuccess implements Action {
+  readonly type = PLAYER_LIMITS_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class PlayerLimitsUnSuccess implements Action {
+  readonly type = PLAYER_LIMITS_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -356,6 +374,9 @@ export type Actions =
   | PlayerDetails
   | PlayerDetailsSuccess
   | PlayerDetailsUnSuccess
+  | PlayerLimits
+  | PlayerLimitsSuccess
+  | PlayerLimitsUnSuccess
   | PlayerFeeInfo
   | PlayerFeeInfoSuccess
   | PlayerFeeInfoUnSuccess

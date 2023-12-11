@@ -2,6 +2,7 @@
 <div class="card">
   <div class="card-body">
     <nz-tabset>
+      
       <nz-tab nzTitle="General" *ngIf="permission.hasAccessTo('general','R')" (nzClick)="clickTab(1)" >
         <div class="inner-tab">
           <nz-tabset>
@@ -171,6 +172,265 @@
                   </tr>
                 </tbody>
               </nz-table>
+            </nz-tab>
+
+            <nz-tab nzTitle="Property Limits" *ngIf="permission.hasAccessTo('global_limits','R')" (nzClick)="clickTab(11)">
+              <div id="global_limits">
+                <div class="row item py-0">
+                  <div class="col-md-12 col-lg-8">
+                    <span class="text-gray-7 text-uppercase text-bold">Global Limits</span>
+                  </div>
+                  <div class="row item">
+                    <div class="col-md-12 col-lg-4">
+                      <nz-space *ngIf="isEdit">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
+                          <span style="font-weight: 400">Save Changes</span>
+                        </a>
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
+                          <span style="font-weight: 400">Cancel</span>
+                        </a>
+                      </nz-space>
+                      <nz-space *ngIf="!isEdit">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                          <span style="font-weight: 400">Edit</span>
+                          <i nz-icon nzType="edit" nzTheme="outline"></i>
+                        </a>
+                      </nz-space>
+                    </div>
+                  </div>
+                </div>
+               <nz-table
+                #sortTable
+                class="table overflow-auto"
+                nzShowSizeChanger
+                [nzData]="limits"
+                [nzFrontPagination]="false"
+                [nzLoading]="loading"
+                [nzTotal]="pageTotal"
+                [nzPageSize]="pageSize"
+                [nzPageIndex]="pageIndex"
+                [nzPageSizeOptions] = "[10, 20, 50, 100]">
+                <thead>
+                  <tr>
+                    <th style="padding: 8px !important" *ngFor="let column of GlobalLimitsTitle" [class]="column.class">
+                      {{column.title}}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
+                    <td>{{data.gameType}}</td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td *ngIf="isEdit">
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-danger"
+                      >
+                        <i class="icon fe fe-trash-2"></i>
+                      </a>
+                      <a
+                        *ngIf="last"
+                        nz-button
+                        nzType="link"
+                        class="text-success"
+                        (click)="isAdd = true"
+                      >
+                        <i class="icon fe fe-plus-circle"></i>
+                      </a>
+                    </td>
+                  </tr>
+                  <tr *ngIf="isAdd">
+                    <td>Dropdown</td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.dailyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.weeklyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.monthlyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td>
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-success"
+                      >
+                        Confirm
+                      </a>
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-gray-7"
+                        (click)="isAdd = false"
+                      >
+                        Cancel
+                      </a>
+                    </td>
+                  </tr>
+                  <tr class="text-gray-7 text-uppercase text-bold">
+                    <td>{{Aggregation[0].gameType}}</td>
+                    <td
+                      style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="aggregateEdit.dailyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td
+                      style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="aggregateEdit.weeklyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td
+                      style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="aggregateEdit.monthlyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                  </tr>
+                </tbody>
+               </nz-table>
+              </div>
+            </nz-tab>
+
+            <nz-tab nzTitle="Self-Exclusion" *ngIf="permission.hasAccessTo('global_exclusion','R')" (nzClick)="clickTab(12)">
+              <div id="authentication">
+                <div class="row item">
+                  <div class="col-md-12 col-lg-4">
+                    <span class="text-gray-7 text-uppercase text-bold">Global Self-Exclusion</span>
+                  </div>
+                  <div class="col-md-12 col-lg-4">
+                    <nz-space *ngIf="isEdit">
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="updateExclusion()">
+                        <span style="font-weight: 400">Save Changes</span>
+                      </a>
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; excludeDefault()">
+                        <span style="font-weight: 400">Cancel</span>
+                      </a>
+                    </nz-space>
+                    <nz-space *ngIf="!isEdit">
+                      <a *ngIf="permission.hasAccessTo('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                        <span style="font-weight: 400">Edit</span>
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                      </a>
+                    </nz-space>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <span class="text-dark">Enabled</span>
+                  </div>
+                </div>
+                <nz-divider></nz-divider>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion Day Limit</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <div *ngIf="isEdit">
+                      <button nz-button nz-dropdown [nzDropdownMenu]="menu" [(ngModel)]="newDay">
+                        {{ newDay }}
+                        <span nz-icon nzType="down"></span>
+                      </button>
+                      <nz-dropdown-menu #menu="nzDropdownMenu">
+                        <ul nz-menu nzSelectable>
+                          <li [nzValue]="0" (click)="selfExcludeDays('0')" [nzLabel]="0" nz-menu-item>0</li>
+                          <li [nzValue]="30" (click)="selfExcludeDays('30')" [nzLabel]="30" nz-menu-item>30</li>
+                          <li [nzValue]="90" (click)="selfExcludeDays('90')" [nzLabel]="90" nz-menu-item>90</li>
+                          <li [nzValue]="180" (click)="selfExcludeDays('180')" [nzLabel]="180" nz-menu-item>180</li>
+                          <li [nzValue]="365" (click)="selfExcludeDays('365')" [nzLabel]="365" nz-menu-item>365</li>
+                        </ul>
+                      </nz-dropdown-menu>
+                    </div>
+                    <button *ngIf="!isEdit" nz-button>
+                      {{ seDayLimit }}
+                    </button>
+                    <span class="ml-2 text-dark">days</span>
+                  </div>
+                </div>
+              </div>
             </nz-tab>
              <!--  -->
           </nz-tabset>
@@ -492,11 +752,11 @@
         <div nz-row>
           <div nz-col [nzSpan]="ipEdit?15:23" class="mr-4">
             <span class="text-gray-7">IP Address</span>
-            <input type="text" nz-input nzSize="large" placeholder="IP Address" [(ngModel)]="newIPAddress" [ngModelOptions]="{standalone: true}" />
+            <input type="text" nz-input nzSize="large" placeholder="IP Address" (keydown)="misc.ipAddressChecker($event)" (keyup)="onIpChange(); isIpModified = true" [(ngModel)]="newIPAddress" [ngModelOptions]="{standalone: true}" />
           </div>
           <div  *ngIf="ipEdit" nz-col nzSpan="4" class="mr-4">
             <span class="text-gray-7">Status</span>
-            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="newIPStat=$event"  [ngModelOptions]="{standalone: true}" ></nz-switch>
+            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="newIPStat=$event; isIpModified = true"  [ngModelOptions]="{standalone: true}" ></nz-switch>
           </div>
         </div>
       </nz-form-item>
@@ -504,7 +764,7 @@
         <div nz-row>
           <div nz-col nzSpan="23" class="mr-4">
             <span class="text-gray-7">Description</span>
-            <input type="text" nz-input nzSize="large" placeholder="Description" [(ngModel)]="newIPDesc"
+            <input type="text" nz-input nzSize="large" (keyup)="isIpModified = true" placeholder="Description" [(ngModel)]="newIPDesc"
               [ngModelOptions]="{standalone: true}" />
           </div>
         </div>
@@ -513,7 +773,7 @@
   </div>
   <div *nzModalFooter>
     <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false">Cancel</button>
-    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!newIPAddress">Save</button>
+    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpValid || !isIpModified || !newIPAddress || !newIPDesc">Save</button>
   </div>
 </nz-modal>
 <nz-modal nzWidth="auto" nzVisible="{{viewUnderwriting}}" 

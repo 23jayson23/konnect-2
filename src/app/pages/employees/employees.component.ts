@@ -32,6 +32,9 @@ interface UserDataItem {
   roleName: string
   groupName: string
   createdDate: string
+  lastLogin: string
+  passwordChangeDate: string
+  updateDate: string
   status: string
 }
 
@@ -74,7 +77,9 @@ export class EmployeesComponent implements OnInit {
   }
   modules = {}
   downloading: boolean = false
+  invalidFormatError = false
   dateRange: any = []
+  selected_day: any = ''
   pageIndex = 1
   keyword: any = ''
   defFilterBy: any = []
@@ -155,8 +160,33 @@ export class EmployeesComponent implements OnInit {
       title: 'Date Created',
       sortOrder: null,
       dataIndex: 'createdDate',
-      width: '150px',
+      width: '180px',
       sortFn: (a: UserDataItem, b: UserDataItem) => a.createdDate.localeCompare(b.createdDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Login',
+      sortOrder: null,
+      dataIndex: 'lastLogin',
+      width: '180px',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.lastLogin.localeCompare(b.lastLogin),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Last Password Change',
+      sortOrder: null,
+      dataIndex: 'passwordChangeDate',
+      width: '200px',
+      sortFn: (a: UserDataItem, b: UserDataItem) =>
+        a.passwordChangeDate.localeCompare(b.passwordChangeDate),
+      sortDirections: ['ascend', 'descend', null],
+    },
+    {
+      title: 'Date Deactivated',
+      sortOrder: null,
+      dataIndex: 'updateDate',
+      width: '180px',
+      sortFn: (a: UserDataItem, b: UserDataItem) => a.updateDate.localeCompare(b.updateDate),
       sortDirections: ['ascend', 'descend', null],
     },
     {
@@ -365,7 +395,15 @@ export class EmployeesComponent implements OnInit {
 
   ngOnInit(): void {
     this.getReadAccess()
-    this.clickTab('1')
+    let tabToSelect = '1'
+    if (this.permission.hasAccessTo('users', 'R')) {
+      tabToSelect = '1'
+    } else if (this.permission.hasAccessTo('groups', 'R')) {
+      tabToSelect = '2'
+    } else if (this.permission.hasAccessTo('roles', 'R')) {
+      tabToSelect = '3'
+    }
+    this.clickTab(tabToSelect)
     this.settings = this.permission.loginSettings()
     this.userAdd = this.permission.hasAccessTo('users', 'A')
     this.userDel = this.permission.hasAccessTo('users', 'D')
@@ -589,6 +627,10 @@ export class EmployeesComponent implements OnInit {
   }
 
   clickTab(key): void {
+    this.filterBy = []
+    this.userFilter = ''
+    this.groupFilter = ''
+    this.roleFilter = ''
     switch (key) {
       case '1':
         this.getUserList()
@@ -694,6 +736,13 @@ export class EmployeesComponent implements OnInit {
   }
 
   addGroupOk(): void {
+    const alphanumericRegex = /^[a-zA-Z0-9]\\S+$/
+
+    if (!alphanumericRegex.test(this.editGroupForm.GroupCode)) {
+      this.invalidFormatError = true
+      return
+    }
+    this.invalidFormatError = false
     this.editGroupForm.GroupProgramId = this.editGroupForm.GroupProgramId
       ? this.editGroupForm.GroupProgramId
       : '-1'
@@ -796,8 +845,8 @@ export class EmployeesComponent implements OnInit {
 
   getPerm(module) {
     let perms = ['|R', '|E', '|A', '|D', '|P']
-    if ((module >= 1 && module <= 4) || module == 6 || module == 10 || module == 16)
-      perms = ['|R', '|E', '|A', '|D']
+    if (module >= 1 && module <= 4) perms = ['|R', '|E', '|A', '|P']
+    else if (module == 6 || module == 10 || module == 16) perms = ['|R', '|E', '|A', '|D']
     else if (
       (module >= 5 && module <= 9) ||
       module == 14 ||
@@ -805,7 +854,8 @@ export class EmployeesComponent implements OnInit {
       (module >= 18 && module <= 20)
     )
       perms = ['|R']
-    else if ((module >= 11 && module <= 13) || module == 15) perms = ['|R', '|E']
+    else if ((module >= 11 && module <= 13) || module == 15 || module == 45 || module == 43)
+      perms = ['|R', '|E']
     this.allowedPermissions.map(a => {
       if (a.module == module) perms.push(a.perms)
     })
@@ -1050,10 +1100,21 @@ export class EmployeesComponent implements OnInit {
   }
   options: any
   setOptions() {
+    let start = '',
+      end = ''
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
-    const start = date[0] ? moment(date[0]).format(date_format) : ''
-    const end = date[1] ? moment(date[1]).format(date_format) : ''
+
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+      this.selected_day = start + ';' + end
+    }
+    // const start = date[0] ? moment(date[0]).format(date_format) : ''
+    // const end = date[1] ? moment(date[1]).format(date_format) : ''
 
     if (this.search == true) this.pageIndex = 1
     this.search = false
@@ -1094,72 +1155,142 @@ export class EmployeesComponent implements OnInit {
   report_data: any = []
   report_total: any = []
   setJson(title, pdf?) {
-    this.report_fields = this.listOfColumnGroup
-    if (this.sortField && this.sortOrder) {
-      this.sortField = this.sortField.indexOf('Currency')
-        ? this.sortField.replace('Currency', '')
-        : this.sortField
-      let isNumber = false
-      if (isNumber) {
-        this.filteredTable = this.filteredTable
-          .slice()
-          .sort((a, b) =>
-            this.sortOrder == 'ascend'
-              ? a[this.sortField] - b[this.sortField]
-              : b[this.sortField] - a[this.sortField],
-          )
-      } else {
-        this.filteredTable = this.filteredTable
-          .slice()
-          .sort((a, b) =>
-            this.sortOrder == 'ascend'
-              ? a[this.sortField].localeCompare(b[this.sortField])
-              : b[this.sortField].localeCompare(a[this.sortField]),
-          )
+    if (title == 'Users') {
+      this.report_fields = this.listOfColumnUser
+      if (this.sortField && this.sortOrder) {
+        this.sortField = this.sortField.indexOf('Currency')
+          ? this.sortField.replace('Currency', '')
+          : this.sortField
+        let isNumber = false
+        if (isNumber) {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField] - b[this.sortField]
+                : b[this.sortField] - a[this.sortField],
+            )
+        } else {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField].localeCompare(b[this.sortField])
+                : b[this.sortField].localeCompare(a[this.sortField]),
+            )
+        }
       }
-    }
-    this.loadingJson = true
-    this.JsonData = ''
-    this.JsonTable = this.filteredGroupList
-    this.loadingJson = false
-    this.downloading = false
+      this.loadingJson = true
+      this.JsonData = ''
+      this.JsonTable = this.filteredUserList
+      this.loadingJson = false
+      this.downloading = false
 
-    this.JsonFields = this.listOfColumnGroup.map(a => {
-      return a.title
-    })
-    this.JsonTable.forEach(element => {
-      this.JsonData += this.listOfColumnGroup.map(a => {
-        return element[a.dataIndex]
+      this.JsonFields = this.listOfColumnUser.map(a => {
+        return a.title
       })
-      this.JsonData += '\n'
-    })
+      this.JsonTable.forEach(element => {
+        this.JsonData += this.listOfColumnUser.map(a => {
+          return element[a.dataIndex]
+        })
+        this.JsonData += '\n'
+      })
+    } else if (title == 'Groups') {
+      this.report_fields = this.listOfColumnGroup
+      if (this.sortField && this.sortOrder) {
+        this.sortField = this.sortField.indexOf('Currency')
+          ? this.sortField.replace('Currency', '')
+          : this.sortField
+        let isNumber = false
+        if (isNumber) {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField] - b[this.sortField]
+                : b[this.sortField] - a[this.sortField],
+            )
+        } else {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField].localeCompare(b[this.sortField])
+                : b[this.sortField].localeCompare(a[this.sortField]),
+            )
+        }
+      }
+      this.loadingJson = true
+      this.JsonData = ''
+      this.JsonTable = this.filteredGroupList
+      this.loadingJson = false
+      this.downloading = false
+
+      this.JsonFields = this.listOfColumnGroup.map(a => {
+        return a.title
+      })
+      this.JsonTable.forEach(element => {
+        this.JsonData += this.listOfColumnGroup.map(a => {
+          return element[a.dataIndex]
+        })
+        this.JsonData += '\n'
+      })
+    }
+
     this.printCSV(title, pdf)
     this.report_title = title
   }
   today = new Date()
-  version: any = ''
+  version: any = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
   dateHeader: any = ''
+
+  doc_gen = ''
+
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
+
+  period = ''
+  formattedDate: any
   printCSV(title, pdf?) {
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+    this.updateDateTime()
+
     let date = this.dateRange
-    let date_format = 'YYYY-MM-DD'
+    let date_format = 'MMMM-DD-YYYY'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
     const end = date[1] ? moment(date[1]).format(date_format) : ''
     const cols = this.JsonFields.length - 2
     const comma = ','
 
+    let splitDays = this.selected_day.split(';')
+    this.period =
+      splitDays.length == 1 && splitDays[0]
+        ? moment(splitDays)
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : start && end
+        ? moment(splitDays[0])
+            .format(date_format)
+            .replace(/(-)/g, ' ') +
+          ' - ' +
+          moment(splitDays[1])
+            .format(date_format)
+            .replace(/(-)/g, ' ')
+        : ''
     var csvStr = ''
-    csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
-      comma.repeat(cols) +
-      this.metadata.title +
-      this.version
-    csvStr += '\n\n'
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += title + '\n\n'
-    if (start && end) {
-      this.dateHeader = 'From ' + start + ' To ' + end + '\n'
-      csvStr += this.dateHeader
-    }
 
+    // if (start && end) {
+    //   this.dateHeader = 'Date/Time Period ' + start + ' - ' + end + '\n'
+    //   csvStr += this.dateHeader
+    // }
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
@@ -1169,7 +1300,8 @@ export class EmployeesComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
+      hiddenElement.style.verticalAlign = 'sub'
       hiddenElement.click()
     } else {
       setTimeout(() => {
@@ -1187,4 +1319,8 @@ export class EmployeesComponent implements OnInit {
       this.filterGroup(result)
     }
   }
+
+  // removeSymbols(e) {
+  //   this.editGroupForm.GroupCode = this.misc.noSymbols(e)
+  // }
 }

@@ -534,7 +534,7 @@
     </div>
 
     <!-- LIABILITY REPORT OLD -->
-    <div *ngIf="tabSelected=='6' && permission.hasAccessTo('liability','R')">
+    <div *ngIf="tabSelected=='6' && permission.hasAccessTo('liability_old','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
@@ -1373,49 +1373,53 @@
 
     <!-- PLAYER ACTIVITY -->
     <div *ngIf="tabSelected=='14' && permission.hasAccessTo('player_activity','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Player Activity Report</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">
-            <div class="button-inner">
-              Export
-              <!-- <i nz-icon nzType="export"></i> -->
-              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-              </button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Player Activity Report')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Player Activity Report',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Player Activity Report</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                  </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Player Activity Report')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Player Activity Report',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
           <nz-tabset>
             <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('14', 1)">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
+                      <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
+                    </div> 
+                    <!-- <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                         (ngModelChange)="dateRange == '' ? clickTab('14', 1) : ''"></nz-range-picker>
-                    </div> 
+                    </div>  -->
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                         [(ngModel)]="filterBy" nzSize="large">
@@ -1426,7 +1430,7 @@
                 </div>
                 <div class="col-xl-5">
                   <div class="row">
-                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
+                    <div [ngClass]="keyword || dateSet ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
                       <!-- <nz-form-item class="table-search">
                         <nz-input-group nzPrefixIcon="search">
                           <input nz-input [(ngModel)]="keyword" 
@@ -1434,11 +1438,11 @@
                         </nz-input-group>
                       </nz-form-item> -->
                     </div>
-                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                    <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
                       <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; clickTab('14', 1);"  >Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';clickTab('14', 1);">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';clickTab('14', 1);">Reset</button>
                     </div>  
                   </div>
                 </div>
@@ -1469,7 +1473,6 @@
                     <td>{{ data.firstName }}</td>
                     <td>{{ data.lastName }}</td>
                     <td>{{ data.gamingDeviceId }}</td>
-                    <td>{{ data.sourceType }}</td>
                     <td>{{ data.beginningBalance }}</td>
                     <td>{{ data.deposits }}</td>
                     <td>{{ data.cashIn }}</td>
@@ -1479,7 +1482,7 @@
                     <td>{{ data.endingBalance }}</td>
                   </tr>
                   <tr *ngIf="sortTable.data.length > 0">
-                    <td colspan="7"><b>Grand Total</b></td>
+                    <td colspan="6"><b>Grand Total</b></td>
                     <td >{{grand_total_display.gt_beg_bal}}</td>
                     <td >{{grand_total_display.gt_deposits}}</td>
                     <td >{{grand_total_display.gt_cin}}</td>
@@ -1497,7 +1500,7 @@
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}" (ngModelChange)="!dateSet == '' ? clickTab('14', 2) : ''"></nz-date-picker>
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
                         
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1563,39 +1566,39 @@
 
     <!-- LIABILITY REPORT NEW -->
     <div *ngIf="tabSelected=='15' && permission.hasAccessTo('liability','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Liability Report</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">
-            <div class="button-inner">
-              Export
-              <!-- <i nz-icon nzType="export"></i> -->
-              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-              </button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Liability Report')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Liability Report',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Liability Report</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                  </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Liability Report')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Liability Report',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
           <nz-tabset>
             <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('15', 1)">
               <div class="row justify-content-between mb-3">
@@ -1603,8 +1606,7 @@
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (ngModelChange)="dateRange == '' ? clickTab('15', 1) : ''"></nz-range-picker>
+                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"></nz-range-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -1679,8 +1681,7 @@
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet == '' ? clickTab('15', 2) : ''"></nz-date-picker>
+                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"></nz-date-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2303,7 +2304,7 @@
                 <td>{{ data.adjustmentDateTime }}</td>
                 <td>{{ data.transactionDateTime }}</td>
                 <td>{{ data.cashierId }}</td>
-                <td>{{ data.sourceType}}</td>
+                <td>{{ data.sourceType }}</td>
                 <td>{{ data.deviceId }}</td>
                 <td>{{ data.adjustmentNote}}</td>
                 <td>{{ data.prevTransactionValue }}</td>
@@ -2548,39 +2549,39 @@
 
     <!-- Cashier Summary Report -->
     <div *ngIf="tabSelected=='23' && permission.hasAccessTo('CSR','R')">
-      <div class="row align-items-center mb-3">
-        <div class="d-flex col-md-9 col-xl-10">
-          <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
-            nzType="arrow-left" nzTheme="outline"></i></button>
-          <div class="page-title fw-500 text-dark">Cashier Summary Report</div>
-        </div>
-        <div class="col-md-3 col-xl-2 text-right">
-          <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-            [nzDropdownMenu]="menu">
-            <div class="button-inner">
-              Export
-              <!-- <i nz-icon nzType="export"></i> -->
-              <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-              </button>
-          <nz-dropdown-menu #menu="nzDropdownMenu">
-            <ul nz-menu>
-              <li nz-menu-item (click)="JsonToCSV('Cashier Summary Report')">
-                <a><i nz-icon nzType="file"></i> CSV</a>
-              </li>
-              <li nz-menu-item (click)="JsonToCSV('Cashier Summmary Report',true)" *ngIf="hasPdf">
-                <a><i nz-icon nzType="file"></i> PDF</a>
-              </li>
-            </ul>
-          </nz-dropdown-menu>
-        </div>
-      </div>
       <div class="card" >
         <div class="card-body">
+          <div class="row align-items-center mb-3">
+            <div class="d-flex col-md-9 col-xl-10">
+              <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
+                nzType="arrow-left" nzTheme="outline"></i></button>
+              <div class="page-title fw-500 text-dark">Cashier Summary Report</div>
+            </div>
+            <div class="col-md-3 col-xl-2 text-right">
+              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                  </button>
+              <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Summary Report')">
+                    <a><i nz-icon nzType="file"></i> CSV</a>
+                  </li>
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Summmary Report',true)" *ngIf="hasPdf">
+                    <a><i nz-icon nzType="file"></i> PDF</a>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+          </div>
           <nz-tabset>
             <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('23', 1)">
               <div class="row justify-content-between mb-3">

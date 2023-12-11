@@ -49,7 +49,7 @@ export class DashboardTableComponent implements OnInit {
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
-  hasPdf = false
+  hasPdf = true
   pageSize = 10
   pageTotal = 0
   pageIndex = 1
@@ -113,19 +113,19 @@ export class DashboardTableComponent implements OnInit {
       class: 'text-center',
     },
     {
-      title: 'First Name',
+      title: 'Player First Name',
       dataIndex: 'FIRST_NAME',
       sortFn: (a, b) => a.FIRST_NAME - b.FIRST_NAME,
       class: 'text-center',
     },
     {
-      title: 'Last Name',
+      title: 'Player Last Name',
       dataIndex: 'LAST_NAME',
       sortFn: (a, b) => a.LAST_NAME - b.LAST_NAME,
       class: 'text-center',
     },
     {
-      title: 'Type',
+      title: 'Transaction Type',
       dataIndex: 'TRANSACTION_TYPE',
       sortFn: (a, b) => a.TRANSACTION_TYPE - b.TRANSACTION_TYPE,
       class: 'text-center',
@@ -185,15 +185,30 @@ export class DashboardTableComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.changeTab(params.id)
     })
+
+    this.getVersion()
+  }
+
+  getVersion() {
+    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+    // return this.report.releaseVersion().subscribe(async (data: any) => {
+    //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
+    // })
   }
 
   ngAfterViewInit() {
-    this.CMSDetails()
     this.graphDisplay()
   }
 
   currentSize: any
   currentIndex: any
+
+  doc_gen = ''
+  updateDateTime() {
+    this.doc_gen = moment()
+      .format('MMMM-DD-YYYY HH:mm:ss')
+      .replace(/(-)/g, ' ')
+  }
 
   changeTab(tab) {
     this.filteredTable = []
@@ -201,7 +216,8 @@ export class DashboardTableComponent implements OnInit {
     this.keyword = ''
     this.dateRange = []
     this.filterBy = []
-    this.pageIndex = 1
+    this.report_fields = this.CMSDetailsColumn
+    this.CMSDetails()
   }
   selectedStat: any = 'All'
   changePaymentTab(api) {
@@ -267,15 +283,17 @@ export class DashboardTableComponent implements OnInit {
       const dataList = state.CMSDetails
       setTimeout(() => {
         if (dataList) {
-          this.report_total = dataList.cmsTransactionsList.length
-          this.pageTotal = dataList.cmsTransactionsList.length
-          this.CMSDetailsData = dataList.cmsTransactionsList
-          this.filtered_CMSDetails = this.CMSDetailsData
           this.transactionList = [
             parseInt(dataList.activeTrans),
             parseInt(dataList.cancelledTrans),
             parseInt(dataList.pendingTrans),
           ]
+          this.report_total =
+            this.transactionList[0] + this.transactionList[1] + this.transactionList[2]
+          this.pageTotal =
+            this.transactionList[0] + this.transactionList[1] + this.transactionList[2]
+          this.CMSDetailsData = dataList.cmsTransactionsList
+          this.filtered_CMSDetails = this.CMSDetailsData
           this.transactionTotal = this.transactionList.reduce((total, count) => (total += count), 0)
 
           this.graphDisplay()
@@ -392,9 +410,17 @@ export class DashboardTableComponent implements OnInit {
           let list = data.data[0].cmsDetails.cmsTransactionsList
           this.report_total = list.length
           this.JsonTable = list.map(v => {
-            v.TRANSACTION_TYPE = v.TYPE.replace('_', ' ')
+            v.FIRST_NAME = typeof v.FIRST_NAME != 'object' ? v.FIRST_NAME : ''
+            v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
+            v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
+            v.PROPERTY_ID = typeof v.PROPERTY_ID != 'object' ? v.PROPERTY_ID : ''
+            v.AMOUNT = typeof v.AMOUNT != 'object' ? v.AMOUNT : ''
+            v.DATE_TRANSACTION = typeof v.DATE_TRANSACTION != 'object' ? v.DATE_TRANSACTION : ''
+            v.PLAYER_CARD_NUMBER =
+              typeof v.PLAYER_CARD_NUMBER != 'object' ? v.PLAYER_CARD_NUMBER : ''
+            v.PROPERTY_NAME = typeof v.PROPERTY_NAME != 'object' ? v.PROPERTY_NAME : ''
             v.STATUS = v.STATUS == 'A' ? 'Active' : v.STATUS == 'P' ? 'Pending' : 'Cancelled'
-            v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION).format('YYYY-MM-DD hh:mm:ss A')
+            // v.DATE_TRANSACTION = moment(v.DATE_TRANSACTION)
             v.AMOUNT = this.currencyPipe.transform(v.AMOUNT, 'USD', 'symbol', '1.2-2')
 
             return v
@@ -421,12 +447,19 @@ export class DashboardTableComponent implements OnInit {
     this.report_title = title
   }
   overallPMF: any
+  formattedDate: any
   JsonToCSV(title, pdf?) {
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+
     this.downloading = true
     this.setOptions()
     this.setJson(title, pdf)
   }
+
   printCSV(title, pdf?) {
+    this.updateDateTime()
+
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
     const start = date[0] ? moment(date[0]).format(date_format) : ''
@@ -435,13 +468,11 @@ export class DashboardTableComponent implements OnInit {
     const comma = ','
 
     var csvStr = ''
-    csvStr +=
-      moment(this.today).format('YYYY-MM-DD hh:mm A') +
-      comma.repeat(cols) +
-      this.metadata.title +
-      this.version
-    csvStr += '\n\n'
+    csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += 'Document Generated: ' + this.doc_gen + '\n'
+    csvStr += '\n'
     csvStr += title + '\n\n'
+
     if (start && end) {
       this.dateHeader = 'From ' + start + ' To ' + end + '\n'
       csvStr += this.dateHeader
@@ -455,7 +486,7 @@ export class DashboardTableComponent implements OnInit {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
       hiddenElement.target = '_blank'
-      hiddenElement.download = title + '.csv'
+      hiddenElement.download = title + ' ' + this.version + ' ' + this.formattedDate + '.csv'
       hiddenElement.click()
     } else {
       setTimeout(() => {

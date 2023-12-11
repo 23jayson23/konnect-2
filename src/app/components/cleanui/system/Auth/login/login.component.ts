@@ -16,6 +16,7 @@ import store from 'store'
 import { LocalService } from 'src/app/services/local.service'
 import { ConfigService } from 'src/app/services/config.service'
 import { jwtAuthService } from 'src/app/services/jwt'
+import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 
 @Component({
   selector: 'cui-system-login',
@@ -29,7 +30,7 @@ export class LoginComponent implements OnInit {
   form_loading: boolean = true
   isShown = false
   metadata
-  version = 'KK v1.01.01(D)'
+  version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
   interval: any
   timeLeft: any
   isRemember: boolean = false
@@ -70,6 +71,7 @@ export class LoginComponent implements OnInit {
     private config: ConfigService,
     private jwtAuthService: jwtAuthService,
     private route: ActivatedRoute,
+    private idle: IdleTimeoutService,
   ) {
     this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
       this.logo = state.logo
@@ -93,6 +95,13 @@ export class LoginComponent implements OnInit {
         password: ['', [Validators.required]],
       })
     }
+
+    if (localStorage.getItem('timeout') == 'true') {
+      this.notification.warning('Timeout', `You have been successfully logged out`, {
+        nzDuration: 0,
+      })
+      localStorage.setItem('timeout', '')
+    }
   }
 
   get email() {
@@ -108,6 +117,7 @@ export class LoginComponent implements OnInit {
     this.getIPAddress()
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || this.misc.landingPage
     this.checkIfAlreadyLoggedIn()
+    this.idle.setIdle(0)
   }
 
   checkIfAlreadyLoggedIn() {
@@ -145,6 +155,7 @@ export class LoginComponent implements OnInit {
       this.router.navigate(['/auth/forgot-password/setup-password']) // redirect to change pw
     } else {
       this.notification.success('Logged In', ``)
+      this.idle.setIdle(this.settings['SESSION_TIMEOUT'])
       this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
     }
     this.error = {
@@ -162,7 +173,23 @@ export class LoginComponent implements OnInit {
     let timeout = this.settings['USER_LOCK_TIMEOUT']
     let dailyReset = this.settings['DAILY_LIMIT_PASSWORD']
 
-    if (this.email.invalid || this.password.invalid) {
+    if (this.email.invalid && this.password.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['USERNAME_LABEL']} and ${this.settings['PASSWORD_LABEL']}. is required. Please try again.`,
+      }
+      return
+    } else if (this.password.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['PASSWORD_LABEL']} is required. Please try again`,
+      }
+      return
+    } else if (this.email.invalid) {
+      this.error = {
+        show: 'error',
+        message: `${this.settings['USERNAME_LABEL']} is required. Please try again`,
+      }
       return
     }
     const payload = {
@@ -193,8 +220,7 @@ export class LoginComponent implements OnInit {
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
           this.error = {
             show: 'error',
-            message: `You have had too many failed login attempts within a short period of time. Please try again in
-            ${remaining} ${mes}`,
+            message: `Something went wrong with the provided credentials, please try again.`,
           }
           // this.notification.warning(
           //   'Too Many Failed Login Attempts',

@@ -9,10 +9,11 @@ import Fuse from 'fuse.js'
 import { Permission } from 'src/app/services/permission/index'
 import { MiscFunctions } from 'src/app/misc/index'
 import { MapsAPILoader } from '@agm/core'
-import store from 'store'
 import { ConfigService } from 'src/app/services/config.service'
 import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
+import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
+import { CurrencyPipe } from '@angular/common'
 
 declare const google
 @Component({
@@ -21,6 +22,8 @@ declare const google
   styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent implements OnInit {
+  seDayLimit: string = '30'
+  isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
   viewUnderwriting: boolean = false
@@ -109,12 +112,12 @@ export class SettingsComponent implements OnInit {
     {
       title: 'IP Address',
       dataIndex: 'IPAddress',
-      sortFn: (a, b) => a.IPAddress.localeCompare(b.IPAddress),
+      sortFn: (a, b) => a.iP_ADDRESS.localeCompare(b.iP_ADDRESS),
     },
     {
       title: 'Description',
       dataIndex: 'Description',
-      sortFn: (a, b) => a.Description.localeCompare(b.Description),
+      sortFn: (a, b) => a.description.localeCompare(b.description),
     },
     {
       title: 'Date Transaction',
@@ -124,7 +127,7 @@ export class SettingsComponent implements OnInit {
     {
       title: 'Processed By',
       dataIndex: 'CreateBy',
-      sortFn: (a, b) => a.CreateBy.localeCompare(b.CreateBy),
+      sortFn: (a, b) => a.processeD_BY.localeCompare(b.processeD_BY),
     },
   ]
   ReportingTimeColumn = [
@@ -137,6 +140,24 @@ export class SettingsComponent implements OnInit {
       title: 'Report Time',
       dataIndex: 'reportTime',
       class: 'text-center',
+    },
+  ]
+  GlobalLimitsTitle = [
+    {
+      title: 'GameType',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Daily',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Weekly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Monthly',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
   ]
 
@@ -231,12 +252,32 @@ export class SettingsComponent implements OnInit {
     private loader: MapsAPILoader,
     private config: ConfigService,
     private localService: LocalService,
+    private idleService: IdleTimeoutService,
+    public currencyPipe: CurrencyPipe,
   ) {}
 
   ngOnInit(): void {
     this.linelimit_read = this.permission.hasAccessTo('sett_line_activity', 'R')
     this.linelimit_edit = this.permission.hasAccessTo('sett_line_activity', 'E')
-    this.clickTab(1)
+    let tabToSelect = 1
+    if (this.permission.hasAccessTo('general', 'R')) {
+      tabToSelect = 1
+    } else if (this.permission.hasAccessTo('ip_whitelisting', 'R')) {
+      tabToSelect = 2
+    } else if (this.permission.hasAccessTo('authentication', 'R')) {
+      tabToSelect = 3
+    } else if (this.permission.hasAccessTo('notification', 'R')) {
+      tabToSelect = 4
+    } else if (this.permission.hasAccessTo('cut_off', 'R')) {
+      tabToSelect = 6
+    } else if (this.permission.hasAccessTo('reporting_time', 'R')) {
+      tabToSelect = 10
+    } else if (true) {
+      tabToSelect = 11
+    } else if (true) {
+      tabToSelect = 12
+    }
+    this.clickTab(tabToSelect)
     // this.setCurrentPosition()
     this.metadata = this.config.getMetadataConfig()
     this.card_tier_opt =
@@ -257,6 +298,7 @@ export class SettingsComponent implements OnInit {
         this.enableSelfIP = this.loginSettings['ALLOW_SELF_WHITELIST'] == 'true' ? true : false
         this.getCurrentIP()
         this.getIPAddress()
+        this.keyword = ''
         break
       case 3:
         this.getAuthSettings()
@@ -281,6 +323,12 @@ export class SettingsComponent implements OnInit {
         break
       case 10:
         this.getReportingTime()
+        break
+      case 11:
+        this.getLimits()
+        break
+      case 12:
+        this.getExclusion()
         break
     }
   }
@@ -483,12 +531,21 @@ export class SettingsComponent implements OnInit {
       data.push(this.cutoff[8])
     }
 
-    return this.settings
-      .updatetCutOff(data.length ? data : this.cutoff)
-      .subscribe(async (data: any) => {
-        this.notification.success('Success', `${data.message}`)
-        this.getCurrentCutoff()
-      })
+    if (
+      this.cutoff[3].pas_value == this.cutoff[4].pas_value ||
+      this.cutoff[5].pas_value == this.cutoff[6].pas_value ||
+      this.cutoff[7].pas_value == this.cutoff[8].pas_value
+    ) {
+      this.notification.error('Error', 'Start time and End time should not be the same')
+      this.getCurrentCutoff()
+    } else {
+      return this.settings
+        .updatetCutOff(data.length ? data : this.cutoff)
+        .subscribe(async (data: any) => {
+          this.notification.success('Success', `${data.message}`)
+          this.getCurrentCutoff()
+        })
+    }
   }
 
   filterIpAddress() {
@@ -748,10 +805,11 @@ export class SettingsComponent implements OnInit {
     return this.settings.updateLoginType(data).subscribe(
       async (x: any) => {
         this.settings.updateAuthSettings(this.authSettings).subscribe(async (data: any) => {
-          this.notification.success('Success', `${data.message}`)
           this.edit = false
+          this.notification.success('Success', `${data.message}`)
           if (this.authSettings.SESSION_TIMEOUT) {
-            this.permission.idleTimeOut(this.authSettings.SESSION_TIMEOUT)
+            this.idleService.watcherEnd.subscribe()
+            this.idleService.setIdle(this.authSettings.SESSION_TIMEOUT)
           }
           this.getAuthSettings()
         })
@@ -1112,5 +1170,190 @@ export class SettingsComponent implements OnInit {
           this.notification.success('Error', err.message)
         },
       )
+  }
+
+  isIpValid = false
+  isIpModified = false
+  onIpChange() {
+    let ipCheck = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
+    this.isIpValid = this.newIPAddress.match(ipCheck)
+  }
+
+  limitGameType = 'TABLE'
+  limits = []
+  limitsClean = {}
+  limitsEdit = {}
+  limitsType = []
+
+  newLimit = {
+    dailyMaxAmount: '0.00',
+    weeklyMaxAmount: '0.00',
+    monthlyMaxAmount: '0.00',
+  }
+
+  Aggregation = [
+    {
+      gameType: '',
+      dailyMaxAmount: '',
+      weeklyMaxAmount: '',
+      monthlyMaxAmount: '',
+    },
+  ]
+  aggregateClean = {
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
+  }
+  aggregateEdit = {
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
+  }
+
+  isAdd = false
+
+  getLimits() {
+    return this.settings.getLimits().subscribe(async (data: any) => {
+      this.limits = data.data.filter(limit => limit.gameTypeId != '3')
+      this.limitsType = []
+      this.limits.map(limit => {
+        limit.dailyMaxAmount = this.currencyPipe
+          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.weeklyMaxAmount = this.currencyPipe
+          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.monthlyMaxAmount = this.currencyPipe
+          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+
+        this.limitsEdit[limit.gameType] = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.limitsClean[limit.gameType] = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.limitsType.push(limit.gameType)
+
+        return limit
+      })
+
+      this.Aggregation = []
+      this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
+      this.Aggregation.map(limit => {
+        limit.dailyMaxAmount = this.currencyPipe
+          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.weeklyMaxAmount = this.currencyPipe
+          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.monthlyMaxAmount = this.currencyPipe
+          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+
+        this.aggregateEdit = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.aggregateClean = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+
+        return limit
+      })
+    })
+  }
+
+  resetLimitsDefault() {
+    for (let i = 0; i < this.limitsType.length; i++) {
+      this.limitsEdit[this.limitsType[i]].dailyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].dailyMaxAmount
+      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].weeklyMaxAmount
+      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].monthlyMaxAmount
+    }
+
+    this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
+    this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
+    this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
+    this.isEdit = false
+  }
+
+  updateLimits() {
+    if (this.limitGameType != '') {
+      return this.settings
+        .updateLimits(this.limitGameType, this.limitsEdit[this.limitGameType])
+        .subscribe(async () => {
+          switch (this.limitGameType) {
+            case 'TABLE':
+              this.limitGameType = 'SLOT'
+              break
+            case 'SLOT':
+              this.limitGameType = 'ONLINE'
+              break
+            case 'ONLINE':
+              this.limitGameType = 'IGAMING'
+              break
+            case 'IGAMING':
+              this.limitGameType = ''
+              break
+          }
+          this.updateLimits()
+        })
+    } else {
+      this.limitGameType = 'TABLE'
+      this.notification.success('Success', `Successfully updated Global Property Limits.`)
+      this.resetLimitsDefault()
+      this.getLimits()
+      this.isEdit = false
+    }
+  }
+
+  getExclusion() {
+    return this.settings.getExclusion().subscribe(async data => {
+      let exclusion = data.data.filter(e => {
+        if (e.settingCode == 'SELF_EXCLUSION') {
+          return e
+        }
+      })
+      this.seDayLimit = exclusion[0].settingValue
+      this.newDay = exclusion[0].settingValue
+    })
+  }
+
+  updateExclusion() {
+    let data = {
+      days: this.newDay,
+      code: 'SELF_EXCLUSION',
+    }
+    return this.settings.updateExclusion(data).subscribe(
+      async e => {
+        this.getExclusion()
+        this.isEdit = false
+        this.notification.success('Success', `${e.message}`)
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
+  newDay
+  excludeDefault() {
+    this.newDay = this.seDayLimit
+  }
+  selfExcludeDays(days) {
+    this.newDay = days
   }
 }

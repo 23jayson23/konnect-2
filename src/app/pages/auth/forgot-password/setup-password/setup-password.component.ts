@@ -134,6 +134,7 @@ export class SetupPasswordComponent implements OnInit {
             if (message == 'Successfully Update Password.')
               message = 'Successfully Update ' + this.settings['PASSWORD_LABEL']
             this.notification.success('Success', message)
+            this.localService.setJsonValue('sessionId', '')
             this.router.navigate(['/auth/forgot-password/success'])
             this.error = {
               show: '',
@@ -151,5 +152,10 @@ export class SetupPasswordComponent implements OnInit {
           },
         )
     }
+  }
+  cancel() {
+    this.localService.setJsonValue('sessionId', '')
+    this.localService.setJsonValue('userInfo', '')
+    this.router.navigate(['auth/login'])
   }
 }

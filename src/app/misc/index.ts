@@ -94,6 +94,20 @@ export class MiscFunctions {
     else return newstr
   }
 
+  ipAddressChecker(e) {
+    let allowed = ['Backspace', 'Enter', 'Delete', 'Tab', '0']
+    let hasDecimal = false
+    hasDecimal = e.key === '.' ? (e.target.value.split('.').length === 4 ? false : true) : false
+    return allowed.indexOf(e.key) >= 0 || !!Number(e.key) || hasDecimal
+  }
+
+  numbersWithDecimal(e) {
+    let allowed = ['Backspace', 'Enter', 'Delete', 'Tab', '0']
+    let hasDecimal = false
+    hasDecimal = e.key === '.' ? (e.target.value.split('.').length === 2 ? false : true) : false
+    return allowed.indexOf(e.key) >= 0 || !!Number(e.key) || hasDecimal
+  }
+
   numbersOnly(e) {
     let allowed = ['Backspace', 'Enter', 'Delete', 'Tab', '0']
     return allowed.indexOf(e.key) >= 0 || !!Number(e.key)
@@ -108,6 +122,11 @@ export class MiscFunctions {
     ) {
       e.preventDefault()
     }
+  }
+
+  noSymbols(e) {
+    console.log(e.target.value.replace(/[^a-zA-Z0-9 ]/g, ''))
+    return e.target.value.replace(/[^a-zA-Z0-9 ]/g, '')
   }
 
   convertTens(num) {

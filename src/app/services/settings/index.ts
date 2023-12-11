@@ -133,4 +133,24 @@ export class settingsService {
   updateReportTime(data): Observable<any> {
     return this.http.put(`settings/SetReportTime`, data)
   }
+  getLimits(): Observable<any> {
+    return this.http.get(`General/GlobalPropertyLimits`)
+  }
+  updateLimits(gameType, params): Observable<any> {
+    return this.http.put(`General/GlobalPropertyLimits`, {
+      dailyMaxAmount: params.dailyMaxAmount,
+      monthlyMaxAmount: params.monthlyMaxAmount,
+      gameTypeId: params.gameTypeId,
+      gameType,
+    })
+  }
+  getExclusion(): Observable<any> {
+    return this.http.get('General/GlobalSelfExclusion')
+  }
+  updateExclusion(params): Observable<any> {
+    return this.http.put('General/GlobalSelfExclusion', {
+      settingValue: params.days,
+      settingCode: params.code,
+    })
+  }
 }

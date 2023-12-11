@@ -12,6 +12,10 @@ export class ActivityLogComponent implements OnInit {
   @Input('report_total') report_total: any[]
   @Input('tot_arr') tot_arr: any[]
   @Input('dateHeader') dateHeader: any = ''
+  @Input('version_number') version_number: any = ''
+  @Input('doc_gen') doc_gen: any = ''
+  @Input('selected_day') selected_day: any = ''
+  @Input('period') period: any = ''
 
   constructor() {}
 

@@ -21,6 +21,9 @@
 }
 
 .ant-modal {
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 0 !important;
   .row {
     margin-right: -5px;
     margin-left: -5px;
@@ -56,7 +59,7 @@
 .ant-modal-confirm-btns {
   button {
     height: 45px !important;
-    min-width: 100px;
+    min-width: 120px;
   }
 }
 
@@ -71,4 +74,24 @@
     display: flex !important;
     justify-content: center !important;
   }
+}
+
+.ant-modal-footer {
+  border-top: none !important;
+  padding: 20px 16px !important;
+}
+
+.ant-upload {
+  width: 100% !important;
+}
+
+.table-modal {
+  // .ant-modal {
+  width: 1000px !important;
+  max-width: 80%;
+  border-radius: 6px !important;
+  max-height: 90vh;
+  overflow-y: auto;
+  top: 50px !important;
+  // }
 }

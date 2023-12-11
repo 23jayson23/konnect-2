@@ -138,7 +138,7 @@
             <div class="col">
               <div>
                 <div class="fw-700 text-dark fs-34">
-                  ${{CMSCashInData.total}}
+                  {{CMSCashInData.total | currency}}
                 </div>
                 <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
               </div>
@@ -149,7 +149,7 @@
             <div class="col">
               <div>
                 <div class="fw-700 text-dark fs-34">
-                  ${{CMSCashOutData.total}}
+                  {{CMSCashOutData.total | currency}}
                 </div>
                 <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
               </div>
@@ -168,7 +168,7 @@
             <div class="col">
               <div>
                 <div class="fw-700 text-dark fs-34">
-                  ${{WalletCashInData.total}}
+                  {{WalletCashInData.total | currency}}
                 </div>
                 <div class="fs-14 text-gray fw-500">Total cash-in amount</div>
               </div>
@@ -179,7 +179,7 @@
             <div class="col">
               <div>
                 <div class="fw-700 text-dark fs-34">
-                  ${{WalletCashOutData.total}}
+                  {{WalletCashOutData.total | currency}}
                 </div>
                 <div class="fs-14 text-gray fw-500">Total cash-out amount</div>
               </div>

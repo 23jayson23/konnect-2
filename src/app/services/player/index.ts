@@ -5,32 +5,81 @@ import { HttpClient } from '@angular/common/http'
 import store from 'store'
 import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
+import { ConfigService } from '../config.service'
 
 @Injectable()
 export class playerService {
-  constructor(private http: CustomHttpService, private router: Router) {}
+  constructor(
+    private http: CustomHttpService,
+    private router: Router,
+    private config: ConfigService,
+  ) {}
 
   getPlayerList(params): Observable<any> {
-    return this.http.post(`dashboard/Patron`, {
-      filter: params.filter ? (params.filter.length ? params.filter : '') : 'customerid',
-      value: params.value || params.data || '',
-      startdate: params.filter == 'created' ? params.value : '',
-      enddate: params.filter == 'created' ? params.value : '',
-      page: params.pageIndex || 1,
-      limit: params.pageSize || 10,
-    })
+    let filter = params.data.options
+      ? params.data.options.filter.length
+        ? params.data.options.filter
+        : ''
+      : 'customerid'
+    let value = params.value || params.data.options.value || ''
+    let startdate = params.data.options.startdate
+    let enddate = params.data.options.enddate
+    let page = params.data.pageIndex || 1
+    let limit = params.data.pageSize || 10
+    let sortColumn = params.data.sortColumn
+    let sortType = params.data.sortType
+    let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}&sortColumn=${sortColumn}&sortType=${sortType}`
+
+    return this.http.get(`Patron/PlayerList${parameters}`)
   }
 
   getPlayerDetails(params): Observable<any> {
     // return this.http.get(`dashboard/Patron/${params.data}`)
-    return this.http.post('dashboard/Patron', {
-      filter: '',
-      value: '',
-      startdate: '',
-      enddate: '',
-      page: params.pageIndex || 1,
-      limit: params.pageSize || 10,
+    return this.http.get(`Patron/GetPatronByPlayerId/${params.data}`)
+  }
+
+  updatePlayerDetails(params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronInfo`, {
+      playerId: params.playerId,
+      firstName: params.firstName,
+      lastName: params.lastName,
+      address1: params.address1,
+      email: params.email,
+      mobileNo: params.mobileNo,
+      status: params.status,
     })
+  }
+
+  updatePlayerLimits(id, gameType, params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronLimits`, {
+      playerId: id,
+      dailyMaxAmount: params.dailyMaxAmount,
+      monthlyMaxAmount: params.monthlyMaxAmount,
+      gameTypeId: params.gameTypeId,
+      gameType,
+    })
+  }
+
+  updatePatronStatus(params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronStatus`, {
+      playerId: params.playerId,
+      status: params.status,
+    })
+  }
+
+  updatePatronExclusion(params): Observable<any> {
+    return this.http.post('Patron/PatronSelfExclusion', {
+      playerId: params.playerId,
+      noOfDays: params.days,
+    })
+  }
+
+  getPatronExisting(params): Observable<any> {
+    return this.http.post('Patron/PatronExisting', params.list)
+  }
+
+  bulkBanned(params): Observable<any> {
+    return this.http.put('Patron/BulkBanned', params.list)
   }
 
   getPlayerFeeInfo(params): Observable<any> {
@@ -42,6 +91,10 @@ export class playerService {
       page: '1',
       limit: '10',
     })
+  }
+
+  getPlayerLimits(params): Observable<any> {
+    return this.http.get(`Patron/GetPatronLimitsById/${params.data}`)
   }
 
   // getPlayerMarkerInfo(params): Observable<any> {
@@ -190,7 +243,10 @@ export class playerService {
     return this.http.get(`Dashboard/GetNotificationHistoryByLogId/${params.data}`)
   }
   getCMSStatus(params): Observable<any> {
-    let param = params.filter ? '?filter=CMS_CODE|' + params.filter + ':CMS_VERSION|v2' : ''
+    let cms = this.config.getCMS()
+    let param = params.filter
+      ? `?filter=CMS_CODE|${params.filter}:CMS_VERSION|${cms['version']}`
+      : ''
     return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
   }
   getWalletStatus(params): Observable<any> {

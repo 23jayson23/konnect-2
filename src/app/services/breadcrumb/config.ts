@@ -1,5 +1,18 @@
 export const getBreadCrumbData: any[] = [
   {
+    title: 'Dashboard',
+    key: 'dashboard',
+    url: '/dashboard',
+    children: [
+      {
+        title: 'CMS Details',
+        key: 'cms-details',
+        url: '/dashboard/dashboard-table',
+        hasWildCard: true,
+      },
+    ],
+  },
+  {
     title: 'Players',
     key: 'players',
     url: '/customer-management/customers',
@@ -52,6 +65,14 @@ export const getBreadCrumbData: any[] = [
     title: 'Settings',
     key: 'settings',
     url: '/settings',
+  },
+  {
+    title: 'Change Password',
+    url: '/change-password',
+  },
+  {
+    title: 'Profile',
+    url: '/profile',
   },
   {
     title: 'Settlement',
