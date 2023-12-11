@@ -22,7 +22,6 @@ declare const google
   styleUrls: ['./settings.component.scss'],
 })
 export class SettingsComponent implements OnInit {
-  limitDateBy: string = 'daily'
   seDayLimit: string = '30'
   isEdit: boolean = false
   approval: boolean = false
@@ -141,6 +140,24 @@ export class SettingsComponent implements OnInit {
       title: 'Report Time',
       dataIndex: 'reportTime',
       class: 'text-center',
+    },
+  ]
+  GlobalLimitsTitle = [
+    {
+      title: 'GameType',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Daily',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Weekly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Monthly',
+      class: 'text-gray-7 text-uppercase text-bold',
     },
   ]
 
@@ -1162,88 +1179,113 @@ export class SettingsComponent implements OnInit {
   }
 
   limitGameType = 'TABLE'
-  limits = {}
-  limitsEdit = {
-    SLOT: {
-      gameTypeId: '1',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
-    TABLE: {
-      gameTypeId: '2',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
-    ONLINE: {
-      gameTypeId: '3',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
-    IGAMING: {
-      gameTypeId: '4',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
+  limits = []
+  limitsClean = {}
+  limitsEdit = {}
+  limitsType = []
+
+  newLimit = {
+    dailyMaxAmount: '0.00',
+    weeklyMaxAmount: '0.00',
+    monthlyMaxAmount: '0.00',
   }
-  limitsEditDisplay = {
-    SLOT: {
-      gameTypeId: '1',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
+
+  Aggregation = [
+    {
+      gameType: '',
+      dailyMaxAmount: '',
+      weeklyMaxAmount: '',
+      monthlyMaxAmount: '',
     },
-    TABLE: {
-      gameTypeId: '2',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
-    ONLINE: {
-      gameTypeId: '3',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
-    IGAMING: {
-      gameTypeId: '4',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-    },
+  ]
+  aggregateClean = {
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
   }
-  limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
+  aggregateEdit = {
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
+  }
+
+  isAdd = false
 
   getLimits() {
     return this.settings.getLimits().subscribe(async (data: any) => {
-      data.data.map(d => {
-        this.limits[d.gameType] = {
-          dailyMaxAmount: this.currencyPipe.transform(d.dailyMaxAmount, 'USD', 'symbol', '1.2-2'),
-          monthlyMaxAmount: this.currencyPipe.transform(
-            d.monthlyMaxAmount,
-            'USD',
-            'symbol',
-            '1.2-2',
-          ),
-        }
-        this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount
-        this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+      this.limits = data.data.filter(limit => limit.gameTypeId != '3')
+      this.limitsType = []
+      this.limits.map(limit => {
+        limit.dailyMaxAmount = this.currencyPipe
+          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.weeklyMaxAmount = this.currencyPipe
+          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.monthlyMaxAmount = this.currencyPipe
+          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
 
-        this.limitsEditDisplay[d.gameType].dailyMaxAmount = d.dailyMaxAmount
-        this.limitsEditDisplay[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+        this.limitsEdit[limit.gameType] = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.limitsClean[limit.gameType] = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.limitsType.push(limit.gameType)
+
+        return limit
+      })
+
+      this.Aggregation = []
+      this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
+      this.Aggregation.map(limit => {
+        limit.dailyMaxAmount = this.currencyPipe
+          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.weeklyMaxAmount = this.currencyPipe
+          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.monthlyMaxAmount = this.currencyPipe
+          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+          .replace(',', '')
+
+        this.aggregateEdit = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.aggregateClean = {
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+
+        return limit
       })
     })
   }
 
   resetLimitsDefault() {
-    for (let i = 0; i < this.limitsGameType.length; i++) {
-      if (this.limits[this.limitsGameType[i]]) {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limitsEditDisplay[
-          this.limitsGameType[i]
-        ].dailyMaxAmount
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limitsEditDisplay[
-          this.limitsGameType[i]
-        ].monthlyMaxAmount
-      } else {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
-      }
+    for (let i = 0; i < this.limitsType.length; i++) {
+      this.limitsEdit[this.limitsType[i]].dailyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].dailyMaxAmount
+      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].weeklyMaxAmount
+      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].monthlyMaxAmount
     }
+
+    this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
+    this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
+    this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.isEdit = false
   }
 

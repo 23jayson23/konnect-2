@@ -188,3 +188,28 @@ agm-map {
 .grayed-out:hover {
   color: var(--kit-text) !important;
 }
+
+#global_limits ::ng-deep .table {
+  .ant-table-thead > tr > th {
+    background: transparent !important;
+    border: none;
+    outline: none;
+  }
+  table tr td {
+    border-bottom: none;
+  }
+  table tr:last-child > td {
+    border-top: solid 1px #505050 !important;
+    border: none;
+  }
+  .padding-16 input,
+  .padding-0 input {
+    margin: 0 !important;
+  }
+  .padding-16 {
+    padding: 16px !important;
+  }
+  .padding-0 {
+    padding: 9.5px !important;
+  }
+}
