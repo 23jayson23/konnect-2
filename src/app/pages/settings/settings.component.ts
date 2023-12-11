@@ -1088,6 +1088,7 @@ export class SettingsComponent implements OnInit {
       data.data.map(report => {
         report.reportLabel = report.reportName
           .split('_REPORT_TIME')[0]
+          .replace(/_/g, ' ')
           .replace(/([A-Z])/g, ' $1')
           .trim()
       })
