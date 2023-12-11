@@ -73,7 +73,9 @@ export class PlayerDetailsComponent implements OnInit {
   clicked = false
   hasPdf = false
   isEdit = false
-  limitDateBy: string = 'daily'
+  limitDateByDaily: string = 'daily'
+  limitDateByWeekly: string = 'weekly'
+  limitDateByMonthly: string = 'monthly'
   seDayLimit: string = '30'
   bannedPatron: boolean = false
   sePatron: boolean = false
@@ -294,7 +296,68 @@ export class PlayerDetailsComponent implements OnInit {
   dataList1 = []
   dataList2 = []
   statementList = []
-
+  PlayerLimitsTitle = [
+    {
+      title: 'GameType',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Daily',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Weekly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+    {
+      title: 'Monthly',
+      class: 'text-gray-7 text-uppercase text-bold',
+    },
+  ]
+  Aggregation = [
+    {
+      playerId: '32417810',
+      gameTypeId: '2',
+      gameType: 'AGGREGATION',
+      dailyMaxAmount: '0.0000',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '66.6700',
+    },
+  ]
+  PlayerLimits = [
+    {
+      playerId: '32417810',
+      gameTypeId: '2',
+      gameType: 'TABLE',
+      dailyMaxAmount: '0.0000',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '66.6700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'SLOT',
+      dailyMaxAmount: '0.0300',
+      weeklyMaxAmount: '0.0000',
+      monthlyMaxAmount: '77.7700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'IGAMING',
+      dailyMaxAmount: '0.0050',
+      monthlyMaxAmount: '77.7700',
+      weeklyMaxAmount: '77.7700',
+    },
+    {
+      playerId: '32417810',
+      gameTypeId: '1',
+      gameType: 'ONLINE',
+      dailyMaxAmount: '0.00200',
+      weeklyMaxAmount: '0.00020',
+      monthlyMaxAmount: '77.7700',
+    },
+  ]
   statements = [
     {
       title: 'Statement Date',
@@ -569,21 +632,25 @@ export class PlayerDetailsComponent implements OnInit {
       gameTypeId: '1',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     TABLE: {
       gameTypeId: '2',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     ONLINE: {
       gameTypeId: '3',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
     IGAMING: {
       gameTypeId: '4',
       dailyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
     },
   }
   limitsEditDisplay = {
