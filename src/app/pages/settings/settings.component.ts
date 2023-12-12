@@ -288,6 +288,7 @@ export class SettingsComponent implements OnInit {
 
   clickTab(id) {
     this.edit = false
+    this.isEdit = false
     switch (id) {
       case 1:
         this.getCurrentTimezone()
