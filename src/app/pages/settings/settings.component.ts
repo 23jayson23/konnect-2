@@ -1186,6 +1186,7 @@ export class SettingsComponent implements OnInit {
   limitsType = []
 
   newLimit = {
+    gameType: '',
     dailyMaxAmount: '0.00',
     weeklyMaxAmount: '0.00',
     monthlyMaxAmount: '0.00',
@@ -1211,6 +1212,10 @@ export class SettingsComponent implements OnInit {
   }
 
   isAdd = false
+  isDelete = false
+  limitDelete = {
+    gameType: '',
+  }
 
   getLimits() {
     return this.settings.getLimits().subscribe(async (data: any) => {
@@ -1228,6 +1233,8 @@ export class SettingsComponent implements OnInit {
           .replace(',', '')
 
         this.limitsEdit[limit.gameType] = {
+          gameType: limit.gameType,
+          gameTypeId: limit.gameTypeId,
           dailyMaxAmount: limit.dailyMaxAmount,
           weeklyMaxAmount: limit.weeklyMaxAmount,
           monthlyMaxAmount: limit.monthlyMaxAmount,
@@ -1290,34 +1297,64 @@ export class SettingsComponent implements OnInit {
     this.isEdit = false
   }
 
+  limitGameTypeCounter = 0
   updateLimits() {
-    if (this.limitGameType != '') {
+    if (this.limitGameTypeCounter < this.limitsType.length) {
       return this.settings
-        .updateLimits(this.limitGameType, this.limitsEdit[this.limitGameType])
-        .subscribe(async () => {
-          switch (this.limitGameType) {
-            case 'TABLE':
-              this.limitGameType = 'SLOT'
-              break
-            case 'SLOT':
-              this.limitGameType = 'ONLINE'
-              break
-            case 'ONLINE':
-              this.limitGameType = 'IGAMING'
-              break
-            case 'IGAMING':
-              this.limitGameType = ''
-              break
-          }
-          this.updateLimits()
-        })
+        .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
+        .subscribe(
+          async data => {
+            this.notification.success('Success', data.message)
+            this.limitGameTypeCounter++
+            this.updateLimits()
+          },
+          error => {
+            return this.notification.error('Error', error.error.message)
+          },
+        )
     } else {
-      this.limitGameType = 'TABLE'
-      this.notification.success('Success', `Successfully updated Global Property Limits.`)
       this.resetLimitsDefault()
       this.getLimits()
       this.isEdit = false
+      this.limitGameTypeCounter = 0
     }
+  }
+
+  updateAggregate() {
+    this.settings.updateLimits(this.Aggregation[0]).subscribe(
+      async data => {
+        this.notification.success('Success', data.message)
+        return this.updateLimits()
+      },
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+
+  addNewLimit() {
+    return this.settings.addNewLimit(this.newLimit).subscribe(async data => {
+      this.notification.success('Success', data.message)
+      this.getLimits()
+      this.isAdd = false
+    })
+  }
+
+  cancelNewLimit() {
+    this.newLimit = {
+      gameType: '',
+      dailyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    }
+  }
+
+  deleteLimit() {
+    return this.settings.deleteLimit(this.limitDelete).subscribe(async data => {
+      this.notification.success('Success', data.message)
+      this.getLimits()
+      this.isDelete = false
+    })
   }
 
   getExclusion() {

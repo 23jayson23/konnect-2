@@ -183,7 +183,7 @@
                   <div class="row item">
                     <div class="col-md-12 col-lg-4">
                       <nz-space *ngIf="isEdit">
-                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAggregate()">
                           <span style="font-weight: 400">Save Changes</span>
                         </a>
                         <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
@@ -258,6 +258,7 @@
                         nz-button
                         nzType="link"
                         class="text-danger"
+                        (click)="isDelete = true; limitDelete = data"
                       >
                         <i class="icon fe fe-trash-2"></i>
                       </a>
@@ -273,7 +274,15 @@
                     </td>
                   </tr>
                   <tr *ngIf="isAdd">
-                    <td>Dropdown</td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.gameType"
+                      nz-input
+                      placeholder="Game Type"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
                     <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
@@ -309,6 +318,7 @@
                         nz-button
                         nzType="link"
                         class="text-success"
+                        (click)="addNewLimit()"
                       >
                         Confirm
                       </a>
@@ -316,7 +326,7 @@
                         nz-button
                         nzType="link"
                         class="text-gray-7"
-                        (click)="isAdd = false"
+                        (click)="cancelNewLimit(); isAdd = false"
                       >
                         Cancel
                       </a>
@@ -910,5 +920,15 @@
   </div>
   <div *nzModalFooter>
     <button nz-button nzType="default" class="text-gray-7" (click)="underwritingSimulatorResult=false">Close</button>
+  </div>
+</nz-modal>
+
+<nz-modal nzWidth="500" nzVisible="{{isDelete}}" class="fw-500" nzClosable="false">
+  <div nzModalContent class="text-center">
+    <span class="text-dark">Are you sure you want to delete<br><span class="text-primary text-bold">{{limitDelete.gameType}}</span> Game?</span>
+  </div>
+  <div *nzModalFooter class="d-flex align-items-center justify-content-center">
+    <button nz-button nzType="default" (click)="deleteLimit()">Yes</button>
+    <button nz-button nzType="primary" (click)="isDelete=false">No</button>
   </div>
 </nz-modal>

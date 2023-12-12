@@ -136,13 +136,14 @@ export class settingsService {
   getLimits(): Observable<any> {
     return this.http.get(`General/GlobalPropertyLimits`)
   }
-  updateLimits(gameType, params): Observable<any> {
-    return this.http.put(`General/GlobalPropertyLimits`, {
-      dailyMaxAmount: params.dailyMaxAmount,
-      monthlyMaxAmount: params.monthlyMaxAmount,
-      gameTypeId: params.gameTypeId,
-      gameType,
-    })
+  updateLimits(params): Observable<any> {
+    return this.http.put(`General/GlobalPropertyLimits`, params)
+  }
+  addNewLimit(data): Observable<any> {
+    return this.http.post('General/AddGlobalPropertyLimits', data)
+  }
+  deleteLimit(data): Observable<any> {
+    return this.http.post('General/DeleteGlobalPropertyLimits', data)
   }
   getExclusion(): Observable<any> {
     return this.http.get('General/GlobalSelfExclusion')
