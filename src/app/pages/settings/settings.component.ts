@@ -1328,7 +1328,11 @@ export class SettingsComponent implements OnInit {
   }
 
   updateAggregate() {
-    this.settings.updateLimits(this.Aggregation[0]).subscribe(
+    this.aggregateEdit = {
+      ...this.Aggregation[0],
+      ...this.aggregateEdit,
+    }
+    this.settings.updateLimits(this.aggregateEdit).subscribe(
       async data => {
         this.notification.success('Aggregate', data.message)
         return this.updateLimits()
