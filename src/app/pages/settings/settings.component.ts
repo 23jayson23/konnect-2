@@ -1218,64 +1218,69 @@ export class SettingsComponent implements OnInit {
   }
 
   getLimits() {
-    return this.settings.getLimits().subscribe(async (data: any) => {
-      this.limits = data.data.filter(limit => limit.gameTypeId != '3')
-      this.limitsType = []
-      this.limits.map(limit => {
-        limit.dailyMaxAmount = this.currencyPipe
-          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.weeklyMaxAmount = this.currencyPipe
-          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.monthlyMaxAmount = this.currencyPipe
-          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
+    return this.settings.getLimits().subscribe(
+      async (data: any) => {
+        this.limits = data.data.filter(limit => limit.gameTypeId != '3')
+        this.limitsType = []
+        this.limits.map(limit => {
+          limit.dailyMaxAmount = this.currencyPipe
+            .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
+          limit.weeklyMaxAmount = this.currencyPipe
+            .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
+          limit.monthlyMaxAmount = this.currencyPipe
+            .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
 
-        this.limitsEdit[limit.gameType] = {
-          gameType: limit.gameType,
-          gameTypeId: limit.gameTypeId,
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
-        this.limitsClean[limit.gameType] = {
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
-        this.limitsType.push(limit.gameType)
+          this.limitsEdit[limit.gameType] = {
+            gameType: limit.gameType,
+            gameTypeId: limit.gameTypeId,
+            dailyMaxAmount: limit.dailyMaxAmount,
+            weeklyMaxAmount: limit.weeklyMaxAmount,
+            monthlyMaxAmount: limit.monthlyMaxAmount,
+          }
+          this.limitsClean[limit.gameType] = {
+            dailyMaxAmount: limit.dailyMaxAmount,
+            weeklyMaxAmount: limit.weeklyMaxAmount,
+            monthlyMaxAmount: limit.monthlyMaxAmount,
+          }
+          this.limitsType.push(limit.gameType)
 
-        return limit
-      })
+          return limit
+        })
 
-      this.Aggregation = []
-      this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
-      this.Aggregation.map(limit => {
-        limit.dailyMaxAmount = this.currencyPipe
-          .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.weeklyMaxAmount = this.currencyPipe
-          .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.monthlyMaxAmount = this.currencyPipe
-          .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
-          .replace(',', '')
+        this.Aggregation = []
+        this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
+        this.Aggregation.map(limit => {
+          limit.dailyMaxAmount = this.currencyPipe
+            .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
+          limit.weeklyMaxAmount = this.currencyPipe
+            .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
+          limit.monthlyMaxAmount = this.currencyPipe
+            .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+            .replace(',', '')
 
-        this.aggregateEdit = {
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
-        this.aggregateClean = {
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
+          this.aggregateEdit = {
+            dailyMaxAmount: limit.dailyMaxAmount,
+            weeklyMaxAmount: limit.weeklyMaxAmount,
+            monthlyMaxAmount: limit.monthlyMaxAmount,
+          }
+          this.aggregateClean = {
+            dailyMaxAmount: limit.dailyMaxAmount,
+            weeklyMaxAmount: limit.weeklyMaxAmount,
+            monthlyMaxAmount: limit.monthlyMaxAmount,
+          }
 
-        return limit
-      })
-    })
+          return limit
+        })
+      },
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
+    )
   }
 
   resetLimitsDefault() {
@@ -1304,7 +1309,7 @@ export class SettingsComponent implements OnInit {
         .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
         .subscribe(
           async data => {
-            this.notification.success('Success', data.message)
+            this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
             this.limitGameTypeCounter++
             this.updateLimits()
           },
@@ -1323,7 +1328,7 @@ export class SettingsComponent implements OnInit {
   updateAggregate() {
     this.settings.updateLimits(this.Aggregation[0]).subscribe(
       async data => {
-        this.notification.success('Success', data.message)
+        this.notification.success('Aggregate', data.message)
         return this.updateLimits()
       },
       error => {
@@ -1333,11 +1338,16 @@ export class SettingsComponent implements OnInit {
   }
 
   addNewLimit() {
-    return this.settings.addNewLimit(this.newLimit).subscribe(async data => {
-      this.notification.success('Success', data.message)
-      this.getLimits()
-      this.isAdd = false
-    })
+    return this.settings.addNewLimit(this.newLimit).subscribe(
+      async data => {
+        this.notification.success('Success', data.message)
+        this.getLimits()
+        this.isAdd = false
+      },
+      error => {
+        this.notification.error('Error', error.error.message)
+      },
+    )
   }
 
   cancelNewLimit() {
