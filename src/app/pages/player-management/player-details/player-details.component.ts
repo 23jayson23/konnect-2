@@ -791,6 +791,7 @@ export class PlayerDetailsComponent implements OnInit {
 
   patronInfo() {
     let data = this.playerData['data'].find(k => {
+      this.bannedPatron = k.status == 'BANNED'
       return k.accountNumber == this.currentid
     })
 
@@ -2070,7 +2071,7 @@ export class PlayerDetailsComponent implements OnInit {
   updatePatronStatus() {
     let data = {
       playerId: this.id,
-      status: this.bannedPatron ? 'BANNED' : '',
+      status: this.bannedPatron ? 'BANNED' : 'ACTIVE',
     }
     return this.playerService.updatePatronStatus(data).subscribe(
       async e => {
