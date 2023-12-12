@@ -169,8 +169,11 @@ export class PlayersComponent implements OnInit {
       }),
     )
     this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
-      this.playerList = state.PlayerList
-      this.filteredPlayerList = state.PlayerList
+      setTimeout(() => {
+        this.playerList = state.PlayerList.data
+        this.filteredPlayerList = state.PlayerList.data
+        this.pageTotal = state.PlayerList.total
+      }, 25)
       // setTimeout(() => {
       //   this.filterPlayer()
       // }, 25)

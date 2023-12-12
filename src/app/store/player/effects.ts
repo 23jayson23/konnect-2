@@ -58,7 +58,7 @@ export class PlayertEffects {
             return v
           })
           this.playerList = []
-          this.playerList['PlayerList'] = res.data
+          this.playerList['PlayerList'] = res
           return new act.PlayerListSuccess(this.playerList)
         }),
       )
