@@ -1301,6 +1301,7 @@ export class SettingsComponent implements OnInit {
     this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.isEdit = false
+    this.isAdd = false
   }
 
   limitGameTypeCounter = 0
