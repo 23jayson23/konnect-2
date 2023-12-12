@@ -243,12 +243,12 @@ export class PlayerDetailsComponent implements OnInit {
       code: 'patron_info',
       key: '2',
     },
-    {
-      icon: 'icon-player-activity',
-      name: 'Player Activity',
-      code: 'player_activity',
-      key: '3',
-    },
+    // {
+    //   icon: 'icon-player-activity',
+    //   name: 'Player Activity',
+    //   code: 'player_activity',
+    //   key: '3',
+    // },
     {
       icon: 'icon-limit-activity',
       name: 'Line Activity',
