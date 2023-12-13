@@ -117,6 +117,10 @@ export const getCashierTransactionReport = createSelector(
   getReportState,
   fromReport.getCashierTransactionReport,
 )
+export const getLimitActivityReport = createSelector(
+  getReportState,
+  fromReport.getLimitActivityReport,
+)
 export const getReportAuditTrail = createSelector(getReportState, fromReport.getReportAuditTrail)
 export const getReportLiabilityNew = createSelector(
   getReportState,

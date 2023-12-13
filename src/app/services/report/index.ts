@@ -379,6 +379,23 @@ export class reportService {
       },
     })
   }
+  getLimitActivityReport(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    return this.http.getv2(`InternalReport/LimitActivityReport`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
   getReportCME(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
