@@ -107,6 +107,20 @@ export class PlayerDetailsComponent implements OnInit {
   ApprovedAmount: any = ''
   adLineUpd: boolean = false
   adLineAdd: boolean = false
+  isDelete = false
+  isAdd = false
+  limitDelete = {
+    gameType: '',
+  }
+  newLimit = {
+    gameType: '',
+    gameTypeId: '',
+    dailyMaxAmount: '0.00',
+    weeklyMaxAmount: '0.00',
+    monthlyMaxAmount: '0.00',
+  }
+  availableGames = []
+  globalExclusionDay = '0'
 
   public adjustmentSuccessModal = false
   selectedTab: any
@@ -324,40 +338,18 @@ export class PlayerDetailsComponent implements OnInit {
       monthlyMaxAmount: '66.6700',
     },
   ]
-  PlayerLimits = [
-    {
-      playerId: '32417810',
-      gameTypeId: '2',
-      gameType: 'TABLE',
-      dailyMaxAmount: '0.0000',
-      weeklyMaxAmount: '0.0000',
-      monthlyMaxAmount: '66.6700',
-    },
-    {
-      playerId: '32417810',
-      gameTypeId: '1',
-      gameType: 'SLOT',
-      dailyMaxAmount: '0.0300',
-      weeklyMaxAmount: '0.0000',
-      monthlyMaxAmount: '77.7700',
-    },
-    {
-      playerId: '32417810',
-      gameTypeId: '1',
-      gameType: 'IGAMING',
-      dailyMaxAmount: '0.0050',
-      monthlyMaxAmount: '77.7700',
-      weeklyMaxAmount: '77.7700',
-    },
-    {
-      playerId: '32417810',
-      gameTypeId: '1',
-      gameType: 'ONLINE',
-      dailyMaxAmount: '0.00200',
-      weeklyMaxAmount: '0.00020',
-      monthlyMaxAmount: '77.7700',
-    },
-  ]
+  aggregateEdit = {
+    playerId: '',
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
+  }
+  aggregateClean = {
+    playerId: '',
+    dailyMaxAmount: '',
+    weeklyMaxAmount: '',
+    monthlyMaxAmount: '',
+  }
   statements = [
     {
       title: 'Statement Date',
@@ -626,33 +618,10 @@ export class PlayerDetailsComponent implements OnInit {
   playerEmail: any
   playerCard: any
 
-  limits = {}
-  limitsEdit = {
-    SLOT: {
-      gameTypeId: '1',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-      weeklyMaxAmount: '0.00',
-    },
-    TABLE: {
-      gameTypeId: '2',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-      weeklyMaxAmount: '0.00',
-    },
-    ONLINE: {
-      gameTypeId: '3',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-      weeklyMaxAmount: '0.00',
-    },
-    IGAMING: {
-      gameTypeId: '4',
-      dailyMaxAmount: '0.00',
-      monthlyMaxAmount: '0.00',
-      weeklyMaxAmount: '0.00',
-    },
-  }
+  limits = []
+  limitsType = []
+  limitsEdit = {}
+  limitsClean = {}
   limitsEditDisplay = {
     SLOT: {
       gameTypeId: '1',
@@ -779,7 +748,7 @@ export class PlayerDetailsComponent implements OnInit {
         if (this.playerLimits) {
           this.patronLimits()
         }
-      }, 1000)
+      }, 25)
     })
   }
 
@@ -815,19 +784,107 @@ export class PlayerDetailsComponent implements OnInit {
     this.address = data.address1
   }
 
+  getAvailableLimits() {
+    this.settings.getLimits().subscribe(
+      async globalData => {
+        this.availableGames = globalData.data.filter(limit => {
+          return !this.limitsType.includes(limit.gameType) && limit.gameTypeId != '3'
+        })
+      },
+      err => {
+        this.notification.error('Error', 'Cannot get global limits')
+        this.availableGames = []
+      },
+    )
+  }
+
+  dayLimits = []
+  getGlobalDayLimit() {
+    this.dayLimits = ['0', '30', '90', '180', '365']
+    this.settings.getExclusion().subscribe(
+      async globalData => {
+        let days = globalData.data.filter(gd => {
+          return gd.settingCode == 'SELF_EXCLUSION'
+        })
+        this.globalExclusionDay = days[0].settingValue
+        this.dayLimits.splice(0, this.dayLimits.indexOf(this.globalExclusionDay))
+      },
+      err => {
+        this.notification.error('Error', 'Cannot get global self-exclusion day limit')
+        this.globalExclusionDay = '0'
+      },
+    )
+  }
+
+  globalLimits = []
+
   patronLimits() {
     let data = this.playerLimits['data']
-    data.map(d => {
-      this.limits[d.gameType] = {
-        dailyMaxAmount: this.currencyPipe.transform(d.dailyMaxAmount, 'USD', 'symbol', '1.2-2'),
-        monthlyMaxAmount: this.currencyPipe.transform(d.monthlyMaxAmount, 'USD', 'symbol', '1.2-2'),
-      }
-      this.limitsEdit[d.gameType].dailyMaxAmount = d.dailyMaxAmount
-      this.limitsEdit[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
 
-      this.limitsEditDisplay[d.gameType].dailyMaxAmount = d.dailyMaxAmount
-      this.limitsEditDisplay[d.gameType].monthlyMaxAmount = d.monthlyMaxAmount
+    this.limits = data.filter(limit => limit.gameTypeId != '3')
+    this.limitsType = []
+    this.limits.map(limit => {
+      limit.dailyMaxAmount = this.currencyPipe
+        .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
+      limit.weeklyMaxAmount = this.currencyPipe
+        .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
+      limit.monthlyMaxAmount = this.currencyPipe
+        .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
+
+      this.limitsEdit[limit.gameType] = {
+        playerId: this.id,
+        gameType: limit.gameType,
+        gameTypeId: limit.gameTypeId,
+        dailyMaxAmount: limit.dailyMaxAmount,
+        weeklyMaxAmount: limit.weeklyMaxAmount,
+        monthlyMaxAmount: limit.monthlyMaxAmount,
+      }
+      this.limitsClean[limit.gameType] = {
+        dailyMaxAmount: limit.dailyMaxAmount,
+        weeklyMaxAmount: limit.weeklyMaxAmount,
+        monthlyMaxAmount: limit.monthlyMaxAmount,
+      }
+      this.limitsType.push(limit.gameType)
+
+      return limit
     })
+
+    this.Aggregation = []
+    this.Aggregation = data.filter(limit => limit.gameTypeId == '3')
+    this.Aggregation.map(
+      limit => {
+        limit.dailyMaxAmount = this.currencyPipe
+          .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.weeklyMaxAmount = this.currencyPipe
+          .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+          .replace(',', '')
+        limit.monthlyMaxAmount = this.currencyPipe
+          .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+          .replace(',', '')
+
+        this.aggregateEdit = {
+          playerId: this.id,
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+        this.aggregateClean = {
+          playerId: this.id,
+          dailyMaxAmount: limit.dailyMaxAmount,
+          weeklyMaxAmount: limit.weeklyMaxAmount,
+          monthlyMaxAmount: limit.monthlyMaxAmount,
+        }
+
+        return limit
+      },
+      error => {
+        return this.notification.error('Error', 'Error getting patron limits')
+      },
+    )
   }
 
   resetDetailsDefault() {
@@ -843,20 +900,24 @@ export class PlayerDetailsComponent implements OnInit {
   limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
 
   resetLimitsDefault() {
-    for (let i = 0; i < this.limitsGameType.length; i++) {
-      if (this.limits[this.limitsGameType[i]]) {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = this.limitsEditDisplay[
-          this.limitsGameType[i]
-        ].dailyMaxAmount
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = this.limitsEditDisplay[
-          this.limitsGameType[i]
-        ].monthlyMaxAmount
-      } else {
-        this.limitsEdit[this.limitsGameType[i]].dailyMaxAmount = '0.00'
-        this.limitsEdit[this.limitsGameType[i]].monthlyMaxAmount = '0.00'
-      }
+    for (let i = 0; i < this.limitsType.length; i++) {
+      this.limitsEdit[this.limitsType[i]].dailyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].dailyMaxAmount
+      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].weeklyMaxAmount
+      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount = this.limitsClean[
+        this.limitsType[i]
+      ].monthlyMaxAmount
     }
+
+    this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
+    this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
+    this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
+    this.globalLimits = []
     this.isEdit = false
+    this.isAdd = false
   }
 
   getFeeInfo(): void {
@@ -2036,42 +2097,133 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
-
+  limitGameTypeCounter = 0
   limitGameType = 'TABLE'
   updatePlayerLimits() {
-    if (this.limitGameType != '') {
-      return this.playerService
-        .updatePlayerLimits(this.id, this.limitGameType, this.limitsEdit[this.limitGameType])
-        .subscribe(async () => {
-          switch (this.limitGameType) {
-            case 'TABLE':
-              this.limitGameType = 'SLOT'
-              break
-            case 'SLOT':
-              this.limitGameType = 'ONLINE'
-              break
-            case 'ONLINE':
-              this.limitGameType = 'IGAMING'
-              break
-            case 'IGAMING':
-              this.limitGameType = ''
-              break
-          }
-          this.updatePlayerLimits()
-        })
+    if (this.limitGameTypeCounter < this.limitsType.length) {
+      let aggregate = this.globalLimits.filter(limit => {
+        return (
+          limit.gameTypeId == this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].gameTypeId
+        )
+      })
+
+      if (
+        parseFloat(aggregate[0].dailyMaxAmount) <
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
+        parseFloat(aggregate[0].weeklyMaxAmount) <
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+        parseFloat(aggregate[0].monthlyMaxAmount) <
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      ) {
+        this.notification.error(
+          this.limitsType[this.limitGameTypeCounter],
+          'Individual limit must be equal or lower than the global limit.',
+        )
+      } else {
+        return this.playerService
+          .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
+          .subscribe(
+            async data => {
+              this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
+              this.limitGameTypeCounter++
+              this.updatePlayerLimits()
+            },
+            error => {
+              return this.notification.error('Error', error.error.message)
+            },
+          )
+      }
     } else {
-      this.limitGameType = 'TABLE'
-      this.notification.success('Success', `Successfully updated Patron Limits.`)
       this.resetLimitsDefault()
       this.getPlayerLimits()
       this.isEdit = false
+      this.limitGameTypeCounter = 0
     }
+  }
+
+  getGlobalLimits() {
+    return this.settings.getLimits().subscribe(
+      async limits => {
+        this.globalLimits = limits.data
+      },
+      error => {
+        this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+
+  updateAggregate() {
+    this.aggregateEdit = {
+      ...this.Aggregation[0],
+      ...this.aggregateEdit,
+    }
+    if (this.globalLimits) {
+      let aggregate = this.globalLimits.filter(limit => {
+        return limit.gameTypeId == '3'
+      })
+
+      if (
+        parseFloat(aggregate[0].dailyMaxAmount) < parseFloat(this.aggregateEdit.dailyMaxAmount) ||
+        parseFloat(aggregate[0].weeklyMaxAmount) < parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
+        parseFloat(aggregate[0].monthlyMaxAmount) < parseFloat(this.aggregateEdit.monthlyMaxAmount)
+      ) {
+        this.notification.error(
+          'Aggregate',
+          'Individual limit must be equal or lower than the global limit.',
+        )
+      } else {
+        this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
+          async data => {
+            this.notification.success('Aggregate', data.message)
+            return this.updatePlayerLimits()
+          },
+          error => {
+            return this.notification.error('Aggregate', error.error.message)
+          },
+        )
+      }
+    }
+  }
+
+  addNewLimit() {
+    let hasGameType = this.availableGames.filter(ag => ag.gameType == this.newLimit.gameType)
+    this.newLimit.gameTypeId = hasGameType.length > 0 ? hasGameType[0].gameTypeId : null
+    if (this.newLimit.gameTypeId) {
+      return this.playerService.addNewLimit(this.id, this.newLimit).subscribe(
+        async data => {
+          this.notification.success('Success', data.message)
+          this.getPlayerLimits()
+          this.isAdd = false
+        },
+        error => {
+          this.notification.error('Error', error.error.message)
+        },
+      )
+    }
+  }
+
+  cancelNewLimit() {
+    this.newLimit = {
+      gameType: '',
+      gameTypeId: '',
+      dailyMaxAmount: '0.00',
+      weeklyMaxAmount: '0.00',
+      monthlyMaxAmount: '0.00',
+    }
+  }
+
+  deleteLimit() {
+    return this.playerService.deleteLimit(this.id, this.limitDelete).subscribe(async data => {
+      this.notification.success('Success', data.message)
+      this.getPlayerLimits()
+      this.isDelete = false
+    })
   }
 
   updatePatronStatus() {
     let data = {
       playerId: this.id,
-      status: this.bannedPatron ? 'BANNED' : 'ACTIVE',
+      status: this.bannedPatron ? 'BANNED' : this.playerStatus,
     }
     return this.playerService.updatePatronStatus(data).subscribe(
       async e => {
@@ -2093,10 +2245,6 @@ export class PlayerDetailsComponent implements OnInit {
           return ex.settingCode == 'SELF_EXCLUSION'
         })
         this.globalExclusion = exclusion[0].settingValue
-        console.log(
-          'Is Global Exclusion Higher? ' +
-            (parseInt(this.globalExclusion) > parseInt(this.seDayLimit)),
-        )
       })
     }
   }

@@ -50,14 +50,15 @@ export class playerService {
     })
   }
 
-  updatePlayerLimits(id, gameType, params): Observable<any> {
-    return this.http.put(`Patron/UpdatePatronLimits`, {
-      playerId: id,
-      dailyMaxAmount: params.dailyMaxAmount,
-      monthlyMaxAmount: params.monthlyMaxAmount,
-      gameTypeId: params.gameTypeId,
-      gameType,
-    })
+  updatePlayerLimits(params): Observable<any> {
+    return this.http.put(`Patron/UpdatePatronLimits`, params)
+  }
+
+  addNewLimit(id, data): Observable<any> {
+    return this.http.post(`Patron/AddPropertyLimitsById/${id}`, data)
+  }
+  deleteLimit(id, data): Observable<any> {
+    return this.http.delete(`Patron/DeletePropertyLimitsById/${id}`, { body: data })
   }
 
   updatePatronStatus(params): Observable<any> {
