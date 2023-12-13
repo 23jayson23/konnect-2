@@ -1554,7 +1554,9 @@ export class ReportTableComponent implements OnInit {
   }
 
   getVersion() {
-    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+    this.version = `${this.config.getProgramVersion()}${
+      this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+    }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
     // })

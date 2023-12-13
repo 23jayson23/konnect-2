@@ -1241,7 +1241,9 @@ export class EmployeesComponent implements OnInit {
     this.report_title = title
   }
   today = new Date()
-  version: any = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+  version: any = `${this.config.getProgramVersion()}${
+    this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+  }`
   dateHeader: any = ''
 
   doc_gen = ''

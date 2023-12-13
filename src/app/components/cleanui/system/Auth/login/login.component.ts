@@ -30,7 +30,9 @@ export class LoginComponent implements OnInit {
   form_loading: boolean = true
   isShown = false
   metadata
-  version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+  version = `${this.config.getProgramVersion()}${
+    this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+  }`
   interval: any
   timeLeft: any
   isRemember: boolean = false

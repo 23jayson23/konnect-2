@@ -44,7 +44,9 @@ export class ActivityHistoryComponent implements OnInit {
   dateRange: any = [Date, Date]
   today = new Date()
   filteredTable: any = []
-  version: any = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+  version: any = `${this.config.getProgramVersion()}${
+    this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+  }`
   report_title: any = ''
   report_fields: any = []
   report_data: any = []
@@ -130,7 +132,9 @@ export class ActivityHistoryComponent implements OnInit {
     this.getVersion()
   }
   getVersion() {
-    this.version = `KK ${this.config.getProgramVersion()}${this.config.getVersion()}`
+    this.version = `${this.config.getProgramVersion()}${
+      this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+    }`
     return
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   this.version = data.data[0].BUILD
