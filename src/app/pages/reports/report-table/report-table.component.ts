@@ -82,6 +82,7 @@ export class ReportTableComponent implements OnInit {
   filtered_Audit_Trail_Report: any = []
   filtered_CME: any = []
   filtered_CashierTransaction: any = []
+  filtered_LimitActivityReport: any = []
   filtered_CashierSummary_Overall: any = []
   filtered_newCSRNewData: any = []
   filtered_latest_data: any = []
@@ -1261,6 +1262,62 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
     },
   ]
+  LimitActivityReport = [
+    {
+      title: 'Player ID',
+      dataIndex: 'playerId',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerId.localeCompare(b.playerId),
+    },
+    {
+      title: 'Previous Player Daily Limit',
+      dataIndex: 'prevDaily',
+      class: 'text-center',
+      sortFn: (a, b) => a.prevDaily - b.prevDaily,
+    },
+    {
+      title: 'New Player Daily Limit',
+      dataIndex: 'newDaily',
+      class: 'text-center',
+      sortFn: (a, b) => a.newDaily - b.newDaily,
+    },
+    {
+      title: 'Previous Player Monthly Limit',
+      dataIndex: 'prevMonthly',
+      class: 'text-center',
+      sortFn: (a, b) => a.prevMonthly - b.prevMonthly,
+    },
+    {
+      title: 'New Player Monthly Limit',
+      dataIndex: 'newMonthly',
+      class: 'text-center',
+      sortFn: (a, b) => a.newMonthly - b.newMonthly,
+    },
+    {
+      title: 'Game Type',
+      dataIndex: 'gameType',
+      class: 'text-center',
+      sortFn: (a, b) => a.gameType.localeCompare(b.gameType),
+    },
+    {
+      title: 'Type of Change',
+      dataIndex: 'changeType',
+      class: 'text-center',
+      sortFn: (a, b) => a.changeType.localeCompare(b.changeType),
+    },
+    {
+      title: 'Timestamp',
+      dataIndex: 'timeStamp',
+      class: 'text-center',
+      sortFn: (a, b) => new Date(a.timeStamp).getTime() - new Date(b.timeStamp).getTime(),
+    },
+    {
+      title: 'Updated by',
+      dataIndex: 'updateBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.updateBy.localeCompare(b.updateBy),
+    },
+  ]
   EL = [
     {
       title: 'Alteration Timestamp',
@@ -1462,6 +1519,7 @@ export class ReportTableComponent implements OnInit {
   liabilitySummaryData = []
   CSDData = []
   SAData = []
+  LAData = []
   WATDetailData = []
   WATSummaryGamingData = []
   WATSummaryOverallData = []
@@ -1593,6 +1651,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab === '22') {
       this.getCashierTransactionReport()
       this.report_fields = this.CashierTransactionReport
+    } else if (tab == '24') {
+      this.getLimitActivityReport()
+      this.report_fields = this.LimitActivityReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -2075,6 +2136,31 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.CTRData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_CashierTransaction = this.CTRData
+        }
+      }, 250)
+    })
+  }
+  getLimitActivityReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.LimitActivityReport({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getLimitActivityReport)).subscribe(state => {
+      const dataList = state.ReportLimitActivity
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.LAData = dataList.data
+          this.filtered_LimitActivityReport = this.LAData
         }
       }, 250)
     })
@@ -4105,6 +4191,54 @@ export class ReportTableComponent implements OnInit {
                 this.JsonData += '\n'
               })
             }
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '24') {
+      this.report
+        .getLimitActivityReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
+              v.prevDaily = this.misc.transformCurrency(v.prevDaily)
+              v.newDaily = this.misc.transformCurrency(v.newDaily)
+              v.prevMonthly = this.misc.transformCurrency(v.prevMonthly)
+              v.newMonthly = this.misc.transformCurrency(v.newMonthly)
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.LimitActivityReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.LimitActivityReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
             this.printCSV(title, pdf)
           },
           err => {

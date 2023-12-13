@@ -54,6 +54,10 @@ export const REPORT_SA = 'Get ReportSA'
 export const REPORT_SA_SUCCESSFUL = 'Get ReportSA Successful'
 export const REPORT_SA_UNSUCCESSFUL = 'Get ReportSA Unsuccessful'
 
+export const REPORT_LIMIT_ACTIVITY = 'Get ReportLimitActivity'
+export const REPORT_LIMIT_ACTIVITY_SUCCESSFUL = 'Get ReportLimitActivity Successful'
+export const REPORT_LIMIT_ACTIVITY_UNSUCCESSFUL = 'Get ReportLimitActivity Unsuccessful'
+
 export const REPORT_WAT_DETAIL = 'Get ReportWATDetail'
 export const REPORT_WAT_DETAIL_SUCCESSFUL = 'Get ReportWATDetail Successful'
 export const REPORT_WAT_DETAIL_UNSUCCESSFUL = 'Get ReportWATDetail Unsuccessful'
@@ -121,6 +125,19 @@ export class CMSDetailsSuccess implements Action {
 }
 export class CMSDetailsUnSuccess implements Action {
   readonly type = CMS_DETAILS_UNSUCCESSFUL
+  constructor() {}
+}
+// Player Limit Report
+export class LimitActivityReport implements Action {
+  readonly type = REPORT_LIMIT_ACTIVITY
+  constructor(public payload: any) {}
+}
+export class LimitActivityReportSuccess implements Action {
+  readonly type = REPORT_LIMIT_ACTIVITY_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class LimitActivityReportUnSuccess implements Action {
+  readonly type = REPORT_LIMIT_ACTIVITY_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -497,6 +514,9 @@ export type Actions =
   | ReportCashierSummaryUnSuccess
   | ReportCSDSuccess
   | ReportCSDUnSuccess
+  | LimitActivityReport
+  | LimitActivityReportSuccess
+  | LimitActivityReportUnSuccess
   | ReportSA
   | ReportSASuccess
   | ReportSAUnSuccess
