@@ -330,12 +330,10 @@ export class PlayerDetailsComponent implements OnInit {
   ]
   Aggregation = [
     {
-      playerId: '32417810',
-      gameTypeId: '2',
-      gameType: 'AGGREGATION',
-      dailyMaxAmount: '0.0000',
-      weeklyMaxAmount: '0.0000',
-      monthlyMaxAmount: '66.6700',
+      gameType: '',
+      dailyMaxAmount: '',
+      weeklyMaxAmount: '',
+      monthlyMaxAmount: '',
     },
   ]
   aggregateEdit = {
@@ -854,37 +852,32 @@ export class PlayerDetailsComponent implements OnInit {
 
     this.Aggregation = []
     this.Aggregation = data.filter(limit => limit.gameTypeId == '3')
-    this.Aggregation.map(
-      limit => {
-        limit.dailyMaxAmount = this.currencyPipe
-          .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.weeklyMaxAmount = this.currencyPipe
-          .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-          .replace(',', '')
-        limit.monthlyMaxAmount = this.currencyPipe
-          .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-          .replace(',', '')
+    this.Aggregation.map(limit => {
+      limit.dailyMaxAmount = this.currencyPipe
+        .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
+      limit.weeklyMaxAmount = this.currencyPipe
+        .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
+      limit.monthlyMaxAmount = this.currencyPipe
+        .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+        .replace(',', '')
 
-        this.aggregateEdit = {
-          playerId: this.id,
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
-        this.aggregateClean = {
-          playerId: this.id,
-          dailyMaxAmount: limit.dailyMaxAmount,
-          weeklyMaxAmount: limit.weeklyMaxAmount,
-          monthlyMaxAmount: limit.monthlyMaxAmount,
-        }
+      this.aggregateEdit = {
+        playerId: this.id,
+        dailyMaxAmount: limit.dailyMaxAmount,
+        weeklyMaxAmount: limit.weeklyMaxAmount,
+        monthlyMaxAmount: limit.monthlyMaxAmount,
+      }
+      this.aggregateClean = {
+        playerId: this.id,
+        dailyMaxAmount: limit.dailyMaxAmount,
+        weeklyMaxAmount: limit.weeklyMaxAmount,
+        monthlyMaxAmount: limit.monthlyMaxAmount,
+      }
 
-        return limit
-      },
-      error => {
-        return this.notification.error('Error', 'Error getting patron limits')
-      },
-    )
+      return limit
+    })
   }
 
   resetDetailsDefault() {

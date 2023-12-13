@@ -475,7 +475,7 @@
                               </a>
                             </td>
                           </tr>
-                          <tr class="text-gray-7 text-uppercase text-bold">
+                          <tr *ngIf="Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
                             <td>{{Aggregation[0].gameType}}</td>
                             <td
                               style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
