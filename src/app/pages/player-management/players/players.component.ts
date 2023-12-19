@@ -378,6 +378,8 @@ export class PlayersComponent implements OnInit {
     this.isVisible = false
     this.isTableVisible = false
     this.isConfirmationVisible = false
+    this.uploadError = false
+    this.fileName = ''
   }
 
   handleChange({ file, fileList }: NzUploadChangeParam): void {
@@ -404,6 +406,7 @@ export class PlayersComponent implements OnInit {
   errorFromApi = false
   dataFromCSV = []
   hasNonExistent = false
+  fileName = ''
 
   getFiles(event) {
     this.isLoading = true
@@ -411,6 +414,7 @@ export class PlayersComponent implements OnInit {
     this.csvData = []
     this.filesCount = files.length
     for (let i = 0; i < files.length; i++) {
+      this.fileName = files[i].name
       let file = files[i]
       let isCSV = this.checkIfCSV(file)
       if (isCSV) {
@@ -456,7 +460,6 @@ export class PlayersComponent implements OnInit {
           e.existing = e.existing == 'true' ? true : false
           return e
         })
-        console.log(this.dataFromCSV)
         this.dataFromCSV.sort((a, b) => (a.existing ? 1 : -1))
 
         this.isLoading = false
