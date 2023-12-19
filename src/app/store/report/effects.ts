@@ -39,6 +39,7 @@ export class ReportEffects {
   reportCME: [] = []
   reportCTR: [] = []
   reportLimitActivity: [] = []
+  playerStatusChangeReport: [] = []
   reportCashierSummaryReport: [] = []
   CSROverallData = []
   newCSROverallData = []
@@ -1685,6 +1686,33 @@ export class ReportEffects {
           this.reportLimitActivity = []
           this.reportLimitActivity['ReportLimitActivity'] = res
           return new act.LimitActivityReportSuccess(this.reportLimitActivity)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getPlayerStatusChangeReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_PLAYER_STATUS_CHANGE),
+    map((action: act.PlayerStatusChangeReport) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getPlayerStatusReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
+            v.prevStatus = typeof v.prevStatus !== 'object' ? v.prevStatus : ''
+            v.newStatus = typeof v.newStatus !== 'object' ? v.newStatus : ''
+            v.changeType = typeof v.changeType !== 'object' ? v.changeType : ''
+            v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+            v.updateBy = typeof v.updateBy !== 'object' ? v.updateBy : ''
+            return v
+          })
+          this.playerStatusChangeReport = []
+          this.playerStatusChangeReport['ReportPlayerStatusChangeReport'] = res
+          return new act.PlayerStatusChangeReportSuccess(this.playerStatusChangeReport)
         }),
       )
     }),

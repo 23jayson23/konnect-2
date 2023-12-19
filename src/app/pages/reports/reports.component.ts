@@ -142,6 +142,11 @@ export class ReportsComponent implements OnInit {
       key: '24',
       code: 'limit_activity',
     },
+    {
+      name: 'Player Status Change Report',
+      key: '25',
+      code: 'PCSR',
+    },
   ]
   keyword: any
   constructor(
