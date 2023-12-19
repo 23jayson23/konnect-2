@@ -1703,10 +1703,11 @@ export class ReportEffects {
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
-            v.prevDaily = this.currencyPipe.transform(v.prevDaily, 'USD', 'symbol', '1.2-2')
-            v.newDaily = this.currencyPipe.transform(v.newDaily, 'USD', 'symbol', '1.2-2')
-            v.prevMonthly = this.currencyPipe.transform(v.prevMonthly, 'USD', 'symbol', '1.2-2')
-            v.newMonthly = this.currencyPipe.transform(v.newMonthly, 'USD', 'symbol', '1.2-2')
+            v.prevStatus = typeof v.prevStatus !== 'object' ? v.prevStatus : ''
+            v.newStatus = typeof v.newStatus !== 'object' ? v.newStatus : ''
+            v.changeType = typeof v.changeType !== 'object' ? v.changeType : ''
+            v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+            v.updateBy = typeof v.updateBy !== 'object' ? v.updateBy : ''
             return v
           })
           this.playerStatusChangeReport = []
