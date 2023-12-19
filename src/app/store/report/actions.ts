@@ -70,6 +70,10 @@ export const REPORT_WAT_SUMMARY_OVERALL = 'Get ReportWATSummaryOverall'
 export const REPORT_WAT_SUMMARY_OVERALL_SUCCESSFUL = 'Get ReportWATSummaryOverall Successful'
 export const REPORT_WAT_SUMMARY_OVERALL_UNSUCCESSFUL = 'Get ReportWATSummaryOverall Unsuccessful'
 
+export const REPORT_PLAYER_STATUS_CHANGE = 'Get ReportPlayerStatusChange'
+export const REPORT_PLAYER_STATUS_CHANGE_SUCCESSFUL = 'Get ReportPlayerStatusChange Successful'
+export const REPORT_PLAYER_STATUS_CHANGE_UNSUCCESSFUL = 'Get ReportPlayerStatusChange Unsuccessful'
+
 export const REPORT_USER_ACCESS_LOGS = 'Get ReportUserAccessLogs'
 export const REPORT_USER_ACCESS_LOGS_SUCCESSFUL = 'Get ReportUserAccessLogs Successful'
 export const REPORT_USER_ACCESS_LOGS_UNSUCCESSFUL = 'Get ReportUserAccessLogs Unsuccessful'
@@ -138,6 +142,19 @@ export class LimitActivityReportSuccess implements Action {
 }
 export class LimitActivityReportUnSuccess implements Action {
   readonly type = REPORT_LIMIT_ACTIVITY_UNSUCCESSFUL
+  constructor() {}
+}
+// player status change Report
+export class PlayerStatusChangeReport implements Action {
+  readonly type = REPORT_PLAYER_STATUS_CHANGE
+  constructor(public payload: any) {}
+}
+export class PlayerStatusChangeReportSuccess implements Action {
+  readonly type = REPORT_PLAYER_STATUS_CHANGE_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class PlayerStatusChangeReportUnSuccess implements Action {
+  readonly type = REPORT_PLAYER_STATUS_CHANGE_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -508,6 +525,9 @@ export type Actions =
   | ReportLiabilityNew
   | ReportLiabilityNewSuccess
   | ReportLiabilityNewUnSuccess
+  | PlayerStatusChangeReport
+  | PlayerStatusChangeReportSuccess
+  | PlayerStatusChangeReportUnSuccess
   | ReportCSD
   | ReportCashierSummary
   | ReportCashierSummarySuccess

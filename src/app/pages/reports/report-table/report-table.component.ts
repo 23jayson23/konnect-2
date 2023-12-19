@@ -86,6 +86,7 @@ export class ReportTableComponent implements OnInit {
   filtered_CashierSummary_Overall: any = []
   filtered_newCSRNewData: any = []
   filtered_latest_data: any = []
+  filtered_PSCR: any = []
   overallusedata: any = []
 
   filterBy: [] = []
@@ -331,6 +332,44 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) =>
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
+    },
+  ]
+  playerStatusChange = [
+    {
+      title: 'Player ID',
+      dataIndex: 'playerId',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerId.localeCompare(b.playerId),
+    },
+    {
+      title: 'Previous Player Status',
+      dataIndex: 'prevStatus',
+      class: 'text-center',
+      sortFn: (a, b) => a.prevStatus.localeCompare(b.prevStatus),
+    },
+    {
+      title: 'New Player Status',
+      dataIndex: 'newStatus',
+      class: 'text-center',
+      sortFn: (a, b) => a.newStatus.localeCompare(b.newStatus),
+    },
+    {
+      title: 'Type of Change',
+      dataIndex: 'changeType',
+      class: 'text-center',
+      sortFn: (a, b) => a.changeType.localeCompare(b.changeType),
+    },
+    {
+      title: 'Timestamp',
+      dataIndex: 'timeStamp',
+      class: 'text-center',
+      sortFn: (a, b) => a.timeStamp.localeCompare(b.timeStamp),
+    },
+    {
+      title: 'Updated by',
+      dataIndex: 'updateBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.updateBy.localeCompare(b.updateBy),
     },
   ]
 
@@ -1509,6 +1548,7 @@ export class ReportTableComponent implements OnInit {
   ]
 
   wageringBalanceSummaryOverallData = []
+  playerStatusChangeReportData = []
   wageringDetailedReportData = []
   playerActivityData = []
   wageringBalanceSummaryAccountData = []
@@ -1656,6 +1696,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '24') {
       this.getLimitActivityReport()
       this.report_fields = this.LimitActivityReport
+    } else if (tab == '25') {
+      this.getPlayerStatusChangeReport()
+      this.report_fields = this.playerStatusChange
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1772,6 +1815,31 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.wageringBalanceSummaryOverallData = dataList.data
           this.filtered_wageringBalanceSummaryOverall = this.wageringBalanceSummaryOverallData
+        }
+      }, 250)
+    })
+  }
+  getPlayerStatusChangeReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.PlayerStatusChangeReport({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getPlayerStatusChangeReport)).subscribe(state => {
+      const dataList = state.ReportPlayerStatusChangeReport
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
+      setTimeout(() => {
+        if (dataList) {
+          this.report_total = dataList.Totaldata
+          this.pageTotal = dataList.total
+          this.playerStatusChangeReportData = dataList.data
+          this.filtered_PSCR = this.playerStatusChangeReportData
         }
       }, 250)
     })
@@ -4237,6 +4305,55 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.LimitActivityReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '25') {
+      this.report
+        .getPlayerStatusReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
+              v.prevStatus = typeof v.prevStatus !== 'object' ? v.prevStatus : ''
+              v.newStatus = typeof v.newStatus !== 'object' ? v.newStatus : ''
+              v.changeType = typeof v.changeType !== 'object' ? v.changeType : ''
+              v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+              v.updateBy = typeof v.updateBy !== 'object' ? v.updateBy : ''
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.playerStatusChange.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.playerStatusChange.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

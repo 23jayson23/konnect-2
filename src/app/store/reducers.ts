@@ -127,6 +127,10 @@ export const getReportLiabilityNew = createSelector(
   fromReport.getReportLiabilityNew,
 )
 export const getReportCSD = createSelector(getReportState, fromReport.getReportCSD)
+export const getPlayerStatusChangeReport = createSelector(
+  getReportState,
+  fromReport.getPlayerStatusReport,
+)
 export const getCashierSummaryReport = createSelector(getReportState, fromReport.getReportCSD)
 export const getReportSA = createSelector(getReportState, fromReport.getReportSA)
 export const getReportWATDetail = createSelector(getReportState, fromReport.getReportWATDetail)
