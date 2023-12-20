@@ -662,6 +662,7 @@ export class PlayerDetailsComponent implements OnInit {
     { code: 'PENDING', desc: 'PENDING' },
     { code: 'SUSPENDED', desc: 'SUSPENDED' },
     { code: 'CLOSED', desc: 'CLOSED' },
+    { code: 'BANNED', desc: 'BANNED' },
   ]
   statusAdLine: any = [
     { code: 'APPROVE', desc: 'Approve' },
