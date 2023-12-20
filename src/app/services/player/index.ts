@@ -72,6 +72,7 @@ export class playerService {
     return this.http.post('Patron/PatronSelfExclusion', {
       playerId: params.playerId,
       noOfDays: params.days,
+      selfExclusionStatus: params.selfExclusionStatus,
     })
   }
 
@@ -259,5 +260,10 @@ export class playerService {
   }
   getWalletAmount(): Observable<any> {
     return this.http.get('Dashboard/RetrieveWalletTransactionAmount')
+  }
+  getPatronSelfExclusion(params): Observable<any> {
+    return this.http.post('Patron/GetPatronSelfExclusion', {
+      playerId: params.playerId,
+    })
   }
 }

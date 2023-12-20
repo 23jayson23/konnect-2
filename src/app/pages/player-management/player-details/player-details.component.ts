@@ -1301,6 +1301,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerLimits()
         break
       case '3':
+        this.getPatronSelfExclusion()
         break
       case '4':
         break
@@ -2217,7 +2218,7 @@ export class PlayerDetailsComponent implements OnInit {
   updatePatronStatus() {
     let data = {
       playerId: this.id,
-      status: this.bannedPatron ? 'BANNED' : this.playerStatus,
+      status: this.bannedPatron ? 'BANNED' : 'ACTIVE',
     }
     return this.playerService.updatePatronStatus(data).subscribe(
       async e => {
@@ -2257,12 +2258,29 @@ export class PlayerDetailsComponent implements OnInit {
     let data = {
       playerId: this.id,
       days: this.seDayLimit,
+      selfExclusionStatus: this.sePatron.toString(),
     }
     return this.playerService.updatePatronExclusion(data).subscribe(
       async e => {
         this.notification.success('Success', `${e.message}`)
         this.getPlayerDetails()
+        this.getPatronSelfExclusion()
         this.isEdit = false
+      },
+      error => {
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
+
+  getPatronSelfExclusion() {
+    let data = {
+      playerId: this.id,
+    }
+    return this.playerService.getPatronSelfExclusion(data).subscribe(
+      async e => {
+        this.sePatron = e.data[0].patronExclusion
+        this.seDayLimit = e.data[0].numberOfDays
       },
       error => {
         this.notification.error('Error', `${error.error.message}`)
