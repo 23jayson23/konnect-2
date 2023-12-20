@@ -224,34 +224,34 @@
                       <input
                       *ngIf="isEdit"
                       [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
-                      (keydown)="misc.numbersWithDecimal($event)"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                       nz-input
                       placeholder="0"
                       nzSize="medium"
                       style="max-width: 10rem"/>
-                      <span class="text-dark" *ngIf="!isEdit">{{data.dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                     </td>
                     <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
-                      (keydown)="misc.numbersWithDecimal($event)"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                       nz-input
                       placeholder="0"
                       nzSize="medium"
                       style="max-width: 10rem"/>
-                      <span class="text-dark" *ngIf="!isEdit">{{data.weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.weeklyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.weeklyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                     </td>
                     <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
-                      (keydown)="misc.numbersWithDecimal($event)"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                       nz-input
                       placeholder="0"
                       nzSize="medium"
                       style="max-width: 10rem"/>
-                      <span class="text-dark" *ngIf="!isEdit">{{data.monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                      <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                     </td>
                     <td *ngIf="isEdit">
                       <a

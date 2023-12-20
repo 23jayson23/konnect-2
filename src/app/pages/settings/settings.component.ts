@@ -1251,6 +1251,53 @@ export class SettingsComponent implements OnInit {
           return limit
         })
 
+        this.limitsEdit['TABLE'] = this.limitsEdit['TABLE']
+          ? {
+              ...this.limitsEdit['TABLE'],
+              dailyMaxAmount: this.currencyPipe.transform(
+                this.limitsEdit['TABLE'].dailyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+              weeklyMaxAmount: this.currencyPipe.transform(
+                this.limitsEdit['TABLE'].weeklyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+              monthlyMaxAmount: this.currencyPipe.transform(
+                this.limitsEdit['TABLE'].monthlyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+            }
+          : {}
+        this.limitsClean['TABLE'] = this.limitsClean['TABLE']
+          ? {
+              ...this.limitsClean['TABLE'],
+              dailyMaxAmount: this.currencyPipe.transform(
+                this.limitsClean['TABLE'].dailyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+              weeklyMaxAmount: this.currencyPipe.transform(
+                this.limitsClean['TABLE'].weeklyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+              monthlyMaxAmount: this.currencyPipe.transform(
+                this.limitsClean['TABLE'].monthlyMaxAmount,
+                'USD',
+                '',
+                '0.0-0',
+              ),
+            }
+          : {}
+
         this.Aggregation = []
         this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
         this.Aggregation.map(limit => {
