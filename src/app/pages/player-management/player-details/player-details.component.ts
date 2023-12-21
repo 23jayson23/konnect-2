@@ -266,7 +266,7 @@ export class PlayerDetailsComponent implements OnInit {
     {
       icon: 'icon-limit-activity',
       name: 'Line Activity',
-      code: 'limit_activity',
+      code: 'limit_activity_player',
       key: '4',
     },
     {
