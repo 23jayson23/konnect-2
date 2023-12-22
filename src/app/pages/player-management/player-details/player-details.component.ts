@@ -2150,7 +2150,6 @@ export class PlayerDetailsComponent implements OnInit {
           limit.gameTypeId == this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].gameTypeId
         )
       })
-
       if (
         parseFloat(aggregate[0].dailyMaxAmount) <
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
@@ -2201,6 +2200,15 @@ export class PlayerDetailsComponent implements OnInit {
       ...this.Aggregation[0],
       ...this.aggregateEdit,
     }
+    if (
+      parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
+      parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
+      parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
+    ) {
+      this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
+      return
+    }
+
     if (this.globalLimits) {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
