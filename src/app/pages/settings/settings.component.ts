@@ -1379,6 +1379,15 @@ export class SettingsComponent implements OnInit {
       ...this.Aggregation[0],
       ...this.aggregateEdit,
     }
+    if (
+      parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
+      parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
+      parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
+    ) {
+      this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
+      return
+    }
+
     this.settings.updateLimits(this.aggregateEdit).subscribe(
       async data => {
         this.notification.success('Aggregate', data.message)
