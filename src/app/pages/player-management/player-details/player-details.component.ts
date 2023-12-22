@@ -2156,7 +2156,7 @@ export class PlayerDetailsComponent implements OnInit {
         parseFloat(aggregate[0].weeklyMaxAmount) <
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
         parseFloat(aggregate[0].monthlyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount)
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
         this.notification.error(
           this.limitsType[this.limitGameTypeCounter],
