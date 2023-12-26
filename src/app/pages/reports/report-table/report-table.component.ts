@@ -1762,7 +1762,6 @@ export class ReportTableComponent implements OnInit {
       this.selected_day = start
     }
     if (this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) {
-      console.log(this.dateSet)
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
       this.selected_day = start
     }
@@ -2047,18 +2046,19 @@ export class ReportTableComponent implements OnInit {
     this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe(state => {
       const dataList = state.ReportLiability
       this.startDateExport = this.options.startdate
-      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList[this.tabType].total
           let dataHolder = dataList[this.tabType].data
           let tmpData = dataHolder
           if (this.tabType == 'DETAILED') {
+            this.endDateExport = this.options.enddate
             if (tmpData.length > 0) {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               this.grand_total_display = this.grand_total
               this.liabilityNewData = dataHolder.slice(0, dataHolder.length - 1)
             } else {
+              this.endDateExport = ''
               this.liabilityNewData = []
             }
           } else {
@@ -4444,23 +4444,21 @@ export class ReportTableComponent implements OnInit {
     let endBase = date[1] ? moment(date[1]).format(date_format) : ''
     const { start, end } = this.reportDate.cutOffDate(startBase, endBase)
     const comma = ','
-    let splitDays = this.selected_day.split(';')
+    let splitDays = this.reportDate.cutOffDate(moment(this.selected_day).format(date_format))
     this.period =
       date.length == 0
         ? ''
-        : splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
         : start && end
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ') +
-          ' - ' +
-          moment(splitDays[1])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
+        ? start.replace(/(-)/g, ' ') + ' - ' + end.replace(/(-)/g, ' ')
         : ''
+
+    if (
+      (this.tabSelected == '23' && this.currentTab == 2) ||
+      this.tabSelected == '21' ||
+      (this.tabSelected == '14' && this.currentTab == 2)
+    ) {
+      this.period = this.period ? 'as of ' + this.period : ''
+    }
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''

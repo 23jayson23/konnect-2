@@ -1,4 +1,5 @@
 import { BehaviorSubject, Observable, Subject } from 'rxjs'
+import * as moment from 'moment'
 
 export class ReportDate {
   _cutOffStartTime: Subject<any> = new BehaviorSubject<any>('')
@@ -24,11 +25,18 @@ export class ReportDate {
 
   cutOffDate(startDate: any = '', endDate: any = '') {
     let { start, end } = this.getTime()
-    console.log({ start: `${startDate} ${start}`, end: `${endDate} ${end}` })
+    if (!startDate) {
+      return { start: '', end: '' }
+    }
+    if (!endDate) {
+      endDate = moment(startDate).format('MMMM-DD-YYYY')
+    }
+
+    if (end < start) {
+      endDate = moment(endDate)
+        .add(1, 'd')
+        .format('MMMM-DD-YYYY')
+    }
     return { start: `${startDate} ${start}`, end: `${endDate} ${end}` }
   }
-
-  // cutOffDateSummary(startDate, endDate) {
-
-  // }
 }

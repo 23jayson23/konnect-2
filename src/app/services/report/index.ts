@@ -145,7 +145,7 @@ export class reportService {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
         startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
+        enddate: options && data.payload.type == 'DETAILED' ? options.enddate : '',
         page: data.payload.page,
         limit: data.payload.limit,
         sortColumn: data.payload.sortColumn,
