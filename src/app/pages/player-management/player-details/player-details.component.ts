@@ -2162,6 +2162,16 @@ export class PlayerDetailsComponent implements OnInit {
           this.limitsType[this.limitGameTypeCounter],
           'Individual limit must be equal or lower than the global limit.',
         )
+      } else if (
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      ) {
+        return this.notification.error(
+          'Error',
+          'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
+        )
       } else {
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
