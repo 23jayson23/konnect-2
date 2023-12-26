@@ -4449,7 +4449,7 @@ export class ReportTableComponent implements OnInit {
       date.length == 0
         ? ''
         : start && end
-        ? start.replace(/(-)/g, ' ') + ' - ' + end.replace(/(-)/g, ' ')
+        ? start.replace(/(-)/g, ' ') + ' to ' + end.replace(/(-)/g, ' ')
         : ''
 
     if (
