@@ -17,6 +17,8 @@ import { differenceInCalendarDays, parseJSON } from 'date-fns'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
+import { ReportDate } from 'src/app/services/date.service'
+import { settingsService } from 'src/app/services/settings'
 
 @Component({
   selector: 'app-report-table',
@@ -37,6 +39,8 @@ export class ReportTableComponent implements OnInit {
     private notification: NzNotificationService,
     public misc: MiscFunctions,
     public config: ConfigService,
+    public reportDate: ReportDate,
+    public settingService: settingsService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -1750,12 +1754,7 @@ export class ReportTableComponent implements OnInit {
 
     if (date[0] && date[1]) {
       start = moment(date[0]).format(date_format)
-      end =
-        this.tabSelected == 20
-          ? moment(date[1])
-              .add(1, 'days')
-              .format(date_format)
-          : moment(date[1]).format(date_format)
+      end = moment(date[1]).format(date_format)
       this.selected_day = start + ';' + end
     }
     if (this.multipleTabs.indexOf(this.tabSelected) == 0 && this.currentTab === 1) {
@@ -2610,6 +2609,7 @@ export class ReportTableComponent implements OnInit {
   padding: number = 0
 
   setJson(title, pdf?) {
+    this.getCutOff()
     this.has_gt = false
     this.padding = 0
     if (this.sortField && this.sortOrder) {
@@ -4396,14 +4396,53 @@ export class ReportTableComponent implements OnInit {
       .format('MMMM-DD-YYYY HH:mm:ss')
       .replace(/(-)/g, ' ')
   }
+
+  getCutOff() {
+    this.settingService.getLoginType().subscribe(async state => {
+      let data = state.data
+      if (data) {
+        let cutoff = data
+        cutoff.TimeStart =
+          cutoff.TimeStart != '00:00:00' &&
+          cutoff.TimeStart != '' &&
+          cutoff.TimeStart != 'Invalid date'
+            ? cutoff[3].pas_value
+            : '00:00:00'
+        cutoff.TimeEnd =
+          cutoff.TimeEnd != '00:00:00' && cutoff.TimeEnd != '' && cutoff.TimeEnd != 'Invalid date'
+            ? cutoff[4].pas_value
+            : '00:00:00'
+        cutoff.WeekTimeStart =
+          cutoff.WeekTimeStart != '00:00:00' &&
+          cutoff.WeekTimeStart != '' &&
+          cutoff.WeekTimeStart != 'Invalid date'
+            ? cutoff[7].pas_value
+            : '00:00:00'
+        cutoff.WeekTimeEnd =
+          cutoff.WeekTimeEnd != '00:00:00' &&
+          cutoff.WeekTimeEnd != '' &&
+          cutoff.WeekTimeEnd != 'Invalid date'
+            ? cutoff[8].pas_value
+            : '00:00:00'
+        cutoff.WeekDayStart = cutoff.WeekDayStart != '' ? cutoff[5].pas_value : ''
+        cutoff.WeekDayEnd = cutoff.WeekDayEnd != '' ? cutoff[6].pas_value : ''
+
+        this.reportDate.setTime({
+          cutOffStartTime: cutoff.TimeStart,
+          cutOffEndTime: cutoff.TimeEnd,
+        })
+      }
+    })
+  }
   period = ''
   printCSV(title, pdf?) {
     this.updateDateTime()
 
     let date = this.startDateExport == '1970-1-1' ? [] : [this.startDateExport, this.endDateExport]
     let date_format = 'MMMM-DD-YYYY'
-    const start = date[0] ? moment(date[0]).format(date_format) : ''
-    const end = date[1] ? moment(date[1]).format(date_format) : ''
+    let startBase = date[0] ? moment(date[0]).format(date_format) : ''
+    let endBase = date[1] ? moment(date[1]).format(date_format) : ''
+    const { start, end } = this.reportDate.cutOffDate(startBase, endBase)
     const comma = ','
     let splitDays = this.selected_day.split(';')
     this.period =

@@ -10,6 +10,8 @@ import IdleTimer from 'src/app/services/IdleTimer'
 import { LocalService } from '../local.service'
 import { settingsService } from '../settings'
 import { ConfigService } from '../config.service'
+import * as moment from 'moment'
+import { ReportDate } from '../date.service'
 @Injectable()
 export class Permission implements OnInit {
   public userProfilePicture: any
@@ -44,6 +46,7 @@ export class Permission implements OnInit {
     private jwtAuthService: jwtAuthService,
     private localService: LocalService,
     private settingService: settingsService,
+    public reportDate: ReportDate,
   ) {
     this.getMenuAccess()
     this.loginSettings()
@@ -134,6 +137,37 @@ export class Permission implements OnInit {
         if (data) {
           let fil = data.filter(d => d['pas_code'] == 'LOGIN')
           this.localService.setJsonValue('login_type', fil[0].pas_value)
+
+          let cutoff = data
+          cutoff.TimeStart =
+            cutoff.TimeStart != '00:00:00' &&
+            cutoff.TimeStart != '' &&
+            cutoff.TimeStart != 'Invalid date'
+              ? cutoff[3].pas_value
+              : '00:00:00'
+          cutoff.TimeEnd =
+            cutoff.TimeEnd != '00:00:00' && cutoff.TimeEnd != '' && cutoff.TimeEnd != 'Invalid date'
+              ? cutoff[4].pas_value
+              : '00:00:00'
+          cutoff.WeekTimeStart =
+            cutoff.WeekTimeStart != '00:00:00' &&
+            cutoff.WeekTimeStart != '' &&
+            cutoff.WeekTimeStart != 'Invalid date'
+              ? cutoff[7].pas_value
+              : '00:00:00'
+          cutoff.WeekTimeEnd =
+            cutoff.WeekTimeEnd != '00:00:00' &&
+            cutoff.WeekTimeEnd != '' &&
+            cutoff.WeekTimeEnd != 'Invalid date'
+              ? cutoff[8].pas_value
+              : '00:00:00'
+          cutoff.WeekDayStart = cutoff.WeekDayStart != '' ? cutoff[5].pas_value : ''
+          cutoff.WeekDayEnd = cutoff.WeekDayEnd != '' ? cutoff[6].pas_value : ''
+
+          this.reportDate.setTime({
+            cutOffStartTime: cutoff.TimeStart,
+            cutOffEndTime: cutoff.TimeEnd,
+          })
         }
       })
       this.settingService.getAuthSettings().subscribe(async (d: any) => {

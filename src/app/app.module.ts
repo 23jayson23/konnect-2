@@ -54,6 +54,7 @@ import { NgIdleKeepaliveModule } from '@ng-idle/keepalive'
 
 import { HammerModule } from '@angular/platform-browser'
 import { IdleTimeoutService } from './services/idle-timeout.service'
+import { ReportDate } from './services/date.service'
 
 const LOCALE_PROVIDERS = [
   { provide: LOCALE_ID, useValue: 'en' },
@@ -125,6 +126,7 @@ const googleAPI = (appConfig: ConfigService) => {
     PercentPipe,
     DecimalPipe,
     Permission,
+    ReportDate,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,

@@ -9,6 +9,7 @@ import { ReportsRoutingModule } from './reports-routing-module'
 import { ReportTableComponent } from './report-table/report-table.component'
 import { NgxPrintModule } from 'ngx-print'
 import { ReportComponent } from 'src/app/documents/report/report.component'
+import { ReportDate } from 'src/app/services/date.service'
 
 @NgModule({
   declarations: [ReportsComponent, ReportTableComponent, ReportComponent],
@@ -20,5 +21,6 @@ import { ReportComponent } from 'src/app/documents/report/report.component'
     ReactiveFormsModule,
     NgxPrintModule,
   ],
+  providers: [ReportDate],
 })
 export class ReportsModule {}

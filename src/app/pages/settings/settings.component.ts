@@ -14,6 +14,7 @@ import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
 import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 import { CurrencyPipe } from '@angular/common'
+import { ReportDate } from 'src/app/services/date.service'
 
 declare const google
 @Component({
@@ -254,6 +255,7 @@ export class SettingsComponent implements OnInit {
     private localService: LocalService,
     private idleService: IdleTimeoutService,
     public currencyPipe: CurrencyPipe,
+    public reportDate: ReportDate,
   ) {}
 
   ngOnInit(): void {
@@ -477,6 +479,11 @@ export class SettingsComponent implements OnInit {
           : def + 'T00:00:00'
       this.cutoff.WeekDayStart = this.cutoff.WeekDayStart != '' ? this.cutoff[5].pas_value : ''
       this.cutoff.WeekDayEnd = this.cutoff.WeekDayEnd != '' ? this.cutoff[6].pas_value : ''
+
+      this.reportDate.setTime({
+        cutOffStartTime: this.cutoff.TimeStart,
+        cutOffEndTime: this.cutoff.TimeEnd,
+      })
     })
   }
 

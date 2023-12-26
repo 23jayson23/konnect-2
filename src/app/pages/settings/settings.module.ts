@@ -7,6 +7,7 @@ import { SettingsRoutingModule } from './settings-routing.module'
 import { SettingsComponent } from './settings.component'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { AgmDrawingModule } from '@agm/drawing'
+import { ReportDate } from 'src/app/services/date.service'
 
 @NgModule({
   declarations: [SettingsComponent],
@@ -23,5 +24,6 @@ import { AgmDrawingModule } from '@agm/drawing'
     }),
     AgmDrawingModule,
   ],
+  providers: [ReportDate],
 })
 export class SettingsModule {}
