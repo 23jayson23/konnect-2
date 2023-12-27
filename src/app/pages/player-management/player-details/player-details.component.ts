@@ -818,7 +818,7 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   globalLimits = []
-
+  
   patronLimits() {
     let data = this.playerLimits['data']
 
@@ -925,7 +925,6 @@ export class PlayerDetailsComponent implements OnInit {
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
       }
-
       return limit
     })
   }
@@ -2150,6 +2149,12 @@ export class PlayerDetailsComponent implements OnInit {
           limit.gameTypeId == this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].gameTypeId
         )
       })
+      if(parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount)&&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)){
+        this.limitGameTypeCounter++
+        return this.updatePlayerLimits()
+      }
       if (
         parseFloat(aggregate[0].dailyMaxAmount) <
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
@@ -2172,7 +2177,7 @@ export class PlayerDetailsComponent implements OnInit {
           'Error',
           'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
         )
-      } else {
+      }else {
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
@@ -2223,7 +2228,13 @@ export class PlayerDetailsComponent implements OnInit {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
       })
-
+      if(
+        parseFloat(this.aggregateEdit.dailyMaxAmount) == parseFloat(this.aggregateClean.dailyMaxAmount) &&
+        parseFloat(this.aggregateEdit.weeklyMaxAmount) == parseFloat(this.aggregateClean.weeklyMaxAmount) &&
+        parseFloat(this.aggregateEdit.monthlyMaxAmount) == parseFloat(this.aggregateClean.monthlyMaxAmount)
+        ){
+        return this.updatePlayerLimits()
+      }
       if (
         parseFloat(aggregate[0].dailyMaxAmount) < parseFloat(this.aggregateEdit.dailyMaxAmount) ||
         parseFloat(aggregate[0].weeklyMaxAmount) < parseFloat(this.aggregateEdit.weeklyMaxAmount) ||

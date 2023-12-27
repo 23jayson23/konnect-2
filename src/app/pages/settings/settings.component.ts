@@ -1361,7 +1361,13 @@ export class SettingsComponent implements OnInit {
   limitGameTypeCounter = 0
   updateLimits() {
     if (this.limitGameTypeCounter < this.limitsType.length) {
-      return this.settings
+      if(parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount)&&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)){
+        this.limitGameTypeCounter++
+        return this.updateLimits()
+      } else {
+        return this.settings
         .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
         .subscribe(
           async data => {
@@ -1373,6 +1379,7 @@ export class SettingsComponent implements OnInit {
             return this.notification.error('Error', error.error.message)
           },
         )
+      }
     } else {
       this.resetLimitsDefault()
       this.getLimits()
@@ -1393,6 +1400,13 @@ export class SettingsComponent implements OnInit {
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
       return
+    }
+    if(
+      parseFloat(this.aggregateEdit.dailyMaxAmount) == parseFloat(this.aggregateClean.dailyMaxAmount) &&
+      parseFloat(this.aggregateEdit.weeklyMaxAmount) == parseFloat(this.aggregateClean.weeklyMaxAmount) &&
+      parseFloat(this.aggregateEdit.monthlyMaxAmount) == parseFloat(this.aggregateClean.monthlyMaxAmount)
+      ){
+      return this.updateLimits()
     }
 
     this.settings.updateLimits(this.aggregateEdit).subscribe(
