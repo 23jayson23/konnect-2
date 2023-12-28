@@ -630,7 +630,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.CATEGORY.localeCompare(b.CATEGORY),
     },
     {
-      title: 'Current Day Total Total',
+      title: 'Current Day Total',
       dataIndex: 'CURRENT_DAY_TOTAL',
       class: 'text-center',
       sortFn: (a, b) => a.CURRENT_DAY_TOTAL.localeCompare(b.CURRENT_DAY_TOTAL),
