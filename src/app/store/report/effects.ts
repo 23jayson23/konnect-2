@@ -1026,6 +1026,107 @@ export class ReportEffects {
                     ),
               },
             ]
+          } else if (this.tabType == 'DETAILED') {
+            res.data = res.data.map(v => {
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.gamingDeviceId = typeof v.gamingDeviceId !== 'object' ? v.gamingDeviceId : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.openingBalance = typeof v.openingBalance !== 'object' ? v.openingBalance : 0
+              v.depositFromFundingSource =
+                typeof v.depositFromFundingSource !== 'object' ? v.depositFromFundingSource : 0
+              v.withdrawalsToGamingActivity =
+                typeof v.withdrawalsToGamingActivity !== 'object'
+                  ? v.withdrawalsToGamingActivity
+                  : 0
+              v.depositFromGamingActivity =
+                typeof v.depositFromGamingActivity !== 'object' ? v.depositFromGamingActivity : 0
+              v.withdrawalsToFundingSource =
+                typeof v.withdrawalsToFundingSource !== 'object' ? v.withdrawalsToFundingSource : 0
+              v.adjustments = typeof v.adjustments !== 'object' ? v.adjustments : 0
+              v.closingBalance = typeof v.closingBalance !== 'object' ? v.closingBalance : 0
+
+              v.openingBalance = this.currencyPipe.transform(
+                v.openingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.depositFromFundingSource = this.currencyPipe.transform(
+                v.depositFromFundingSource,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.withdrawalsToGamingActivity = this.currencyPipe.transform(
+                v.withdrawalsToGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.depositFromGamingActivity = this.currencyPipe.transform(
+                v.depositFromGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.withdrawalsToFundingSource = this.currencyPipe.transform(
+                v.withdrawalsToFundingSource,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.adjustments = this.currencyPipe.transform(v.adjustments, 'USD', 'symbol', '1.2-2')
+              v.closingBalance = this.currencyPipe.transform(
+                v.closingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+
+              v.gt_adjustment = this.currencyPipe.transform(
+                v.grandTotal_adjustments,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_beg_bal = this.currencyPipe.transform(
+                v.grandTotal_beginningBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_cin = this.currencyPipe.transform(v.grandTotal_cashIn, 'USD', 'symbol', '1.2-2')
+              v.gt_cout = this.currencyPipe.transform(
+                v.grandTotal_cashOut,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_deposits = this.currencyPipe.transform(
+                v.grandTotal_deposits,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_end_bal = this.currencyPipe.transform(
+                v.grandTotal_endingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_withdrawals = this.currencyPipe.transform(
+                v.grandTotal_withdrawals,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              return v
+            })
           } else {
             res.data = res.data.map(v => {
               // if data retrieved is object, return to 0

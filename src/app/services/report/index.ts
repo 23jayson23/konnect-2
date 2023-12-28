@@ -277,15 +277,17 @@ export class reportService {
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     let url =
-      data.payload.type == 'DETAILED'
+      data.payload.type == 'DAILY_REPORT'
         ? 'InternalReport/ActivityReports'
-        : 'InternalReport/ActivitySummaryReports'
+        : data.payload.type == 'SUMMARY'
+        ? 'InternalReport/ActivitySummaryReports'
+        : 'InternalReport/DetailedPlayerActivityReports'
     return this.http.getv2(url, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
         startdate: options ? options.startdate : '1970-1-1',
-        enddate: '',
+        enddate: data.payload.type == 'DETAILED' ? options.enddate : '',
         page: data.payload.page,
         limit: data.payload.limit,
         sortColumn: data.payload.sortColumn,

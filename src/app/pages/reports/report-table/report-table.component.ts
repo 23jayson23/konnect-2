@@ -978,6 +978,94 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.endingBalance - b.endingBalance,
     },
   ]
+  playerActivityDetailed = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'Player First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Player Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'gamingDeviceId',
+      class: 'text-center',
+      sortFn: (a, b) => a.gamingDeviceId.localeCompare(b.gamingDeviceId),
+    },
+    {
+      title: 'Transaction Date/Time',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Opening Balance',
+      dataIndex: 'openingBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.openingBalance - b.openingBalance,
+    },
+    {
+      title: 'Deposit from Funding Source',
+      dataIndex: 'depositFromFundingSource',
+      class: 'text-center',
+      sortFn: (a, b) => a.depositFromFundingSource.localeCompare(b.depositFromFundingSource),
+    },
+    {
+      title: 'Withdrawals to Gaming Activity',
+      dataIndex: 'withdrawalsToGamingActivity',
+      class: 'text-center',
+      sortFn: (a, b) => a.withdrawalsToGamingActivity.localeCompare(b.withdrawalsToGamingActivity),
+    },
+    {
+      title: 'Deposit from Gaming Activity',
+      dataIndex: 'depositFromGamingActivity',
+      class: 'text-center',
+      sortFn: (a, b) => a.depositFromGamingActivity.localeCompare(b.depositFromGamingActivity),
+    },
+    {
+      title: 'Withdrawals to Funding Source',
+      dataIndex: 'withdrawalsToFundingSource',
+      class: 'text-center',
+      sortFn: (a, b) => a.withdrawalsToFundingSource.localeCompare(b.withdrawalsToFundingSource),
+    },
+    {
+      title: 'Adjustment',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
+      title: 'Closing Balance',
+      dataIndex: 'closingBalance',
+      className: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.closingBalance - b.closingBalance,
+    },
+  ]
   WATDetail = [
     {
       title: 'Gaming Area',
@@ -1887,8 +1975,18 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList[this.tabType].total
           let dataHolder = dataList[this.tabType].data
           let tmpData = dataHolder
-          if (this.tabType == 'DETAILED') {
+          if (this.tabType == 'DAILY_REPORT') {
             this.endDateExport = this.selected_day
+            if (tmpData.length > 0) {
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+              this.grand_total_display = this.grand_total
+              this.playerActivityData = dataHolder.slice(0, dataHolder.length - 1)
+            } else {
+              this.playerActivityData = []
+            }
+          } else if (this.tabType == 'DETAILED') {
+            this.startDateExport = this.options.startcdate
+            this.endDateExport = this.options.enddate
             if (tmpData.length > 0) {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               this.grand_total_display = this.grand_total
@@ -3270,7 +3368,12 @@ export class ReportTableComponent implements OnInit {
             options: this.options,
             sortColumn: this.sortField,
             sortType: this.sortOrder,
-            type: this.currentTab === 1 ? 'DETAILED' : 'SUMMARY',
+            type:
+              this.currentTab === 1
+                ? 'DAILY_REPORT'
+                : this.currentTab === 2
+                ? 'SUMMARY'
+                : 'DETAILED',
           },
         })
         .subscribe(
@@ -3470,6 +3573,76 @@ export class ReportTableComponent implements OnInit {
               })
               this.JsonTable.forEach(element => {
                 this.JsonData += this.reportSummary.map(a => {
+                  return element[a.dataIndex]
+                })
+                this.JsonData += '\n'
+              })
+            } else if (this.currentTab === 3) {
+              this.report_id = '14.3'
+              let tmpData = data.data
+              this.JsonTable = data.data.map(v => {
+                v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+                v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+                v.playerCardNumber =
+                  typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+                v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+                v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+                v.gamingDeviceId = typeof v.gamingDeviceId !== 'object' ? v.gamingDeviceId : ''
+                v.transactionDateTime =
+                  typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+                v.openingBalance = typeof v.openingBalance !== 'object' ? v.openingBalance : 0
+                v.depositFromFundingSource =
+                  typeof v.depositFromFundingSource !== 'object' ? v.depositFromFundingSource : 0
+                v.withdrawalsToGamingActivity =
+                  typeof v.withdrawalsToGamingActivity !== 'object'
+                    ? v.withdrawalsToGamingActivity
+                    : 0
+                v.depositFromGamingActivity =
+                  typeof v.depositFromGamingActivity !== 'object' ? v.depositFromGamingActivity : 0
+                v.withdrawalsToFundingSource =
+                  typeof v.withdrawalsToFundingSource !== 'object'
+                    ? v.withdrawalsToFundingSource
+                    : 0
+                v.adjustments = typeof v.adjustments !== 'object' ? v.adjustments : 0
+                v.closingBalance = typeof v.closingBalance !== 'object' ? v.closingBalance : 0
+
+                v.openingBalance = this.misc.transformCurrency(v.openingBalance)
+                v.depositFromFundingSource = this.misc.transformCurrency(v.depositFromFundingSource)
+                v.withdrawalsToGamingActivity = this.misc.transformCurrency(
+                  v.withdrawalsToGamingActivity,
+                )
+                v.depositFromGamingActivity = this.misc.transformCurrency(
+                  v.depositFromGamingActivity,
+                )
+                v.withdrawalsToFundingSource = this.misc.transformCurrency(
+                  v.withdrawalsToFundingSource,
+                )
+                v.adjustments = this.misc.transformCurrency(v.adjustments)
+                v.closingBalance = this.misc.transformCurrency(v.closingBalance)
+
+                v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
+                v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)
+                v.gt_cin = this.misc.transformCurrency(v.grandTotal_cashIn)
+                v.gt_cout = this.misc.transformCurrency(v.grandTotal_cashOut)
+                v.gt_deposits = this.misc.transformCurrency(v.grandTotal_deposits)
+                v.gt_end_bal = this.misc.transformCurrency(v.grandTotal_endingBalance)
+                v.gt_withdrawals = this.misc.transformCurrency(v.grandTotal_withdrawals)
+
+                return v
+              })
+              this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+              // if has grand total return true
+              this.has_gt = true
+              this.padding = 7
+
+              this.loadingJson = false
+              this.downloading = false
+
+              this.JsonFields = this.playerActivityDetailed.map(a => {
+                return a.title
+              })
+              this.JsonTable.forEach(element => {
+                this.JsonData += this.playerActivityDetailed.map(a => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4717,10 +4890,13 @@ export class ReportTableComponent implements OnInit {
     if (page === '14') {
       if (this.currentTab === 1) {
         this.report_fields = this.Player_Activity
-        this.tabType = 'DETAILED'
+        this.tabType = 'DAILY_REPORT'
       } else if (this.currentTab === 2) {
         this.report_fields = this.reportSummary
         this.tabType = 'SUMMARY'
+      } else if (this.currentTab === 3) {
+        this.report_fields = this.playerActivityDetailed
+        this.tabType = 'DETAILED'
       }
       this.getPlayerActivityReport(this.tabType)
     } else if (page === '15') {
