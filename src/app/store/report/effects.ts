@@ -1100,15 +1100,20 @@ export class ReportEffects {
                 'symbol',
                 '1.2-2',
               )
-              v.gt_cin = this.currencyPipe.transform(v.grandTotal_cashIn, 'USD', 'symbol', '1.2-2')
+              v.gt_cin = this.currencyPipe.transform(
+                v.grandTotal_withdrawalsToGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
               v.gt_cout = this.currencyPipe.transform(
-                v.grandTotal_cashOut,
+                v.grandTotal_depositFromGamingActivity,
                 'USD',
                 'symbol',
                 '1.2-2',
               )
               v.gt_deposits = this.currencyPipe.transform(
-                v.grandTotal_deposits,
+                v.grandTotal_depositFromFundingSource,
                 'USD',
                 'symbol',
                 '1.2-2',
@@ -1120,7 +1125,7 @@ export class ReportEffects {
                 '1.2-2',
               )
               v.gt_withdrawals = this.currencyPipe.transform(
-                v.grandTotal_withdrawals,
+                v.grandTotal_withdrawalsToFundingSource,
                 'USD',
                 'symbol',
                 '1.2-2',

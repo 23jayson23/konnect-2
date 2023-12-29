@@ -3622,11 +3622,13 @@ export class ReportTableComponent implements OnInit {
 
                 v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
                 v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)
-                v.gt_cin = this.misc.transformCurrency(v.grandTotal_cashIn)
-                v.gt_cout = this.misc.transformCurrency(v.grandTotal_cashOut)
-                v.gt_deposits = this.misc.transformCurrency(v.grandTotal_deposits)
+                v.gt_cin = this.misc.transformCurrency(v.grandTotal_withdrawalsToGamingActivity)
+                v.gt_cout = this.misc.transformCurrency(v.grandTotal_depositFromGamingActivity)
+                v.gt_deposits = this.misc.transformCurrency(v.grandTotal_depositFromFundingSource)
                 v.gt_end_bal = this.misc.transformCurrency(v.grandTotal_endingBalance)
-                v.gt_withdrawals = this.misc.transformCurrency(v.grandTotal_withdrawals)
+                v.gt_withdrawals = this.misc.transformCurrency(
+                  v.grandTotal_withdrawalsToFundingSource,
+                )
 
                 return v
               })
