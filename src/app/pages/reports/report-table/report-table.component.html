@@ -1608,7 +1608,7 @@
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
-                    <th *ngFor="let column of playerActivityDetailed" [nzColumnKey]="column.dataIndex"
+                    <th *ngFor="let column of playerActivityDetailed" [nzColumnKey]="column.dataIndex" [nzSortFn]="true"
                       [class]="column.class">{{ column.title }}</th>
                   </tr>
                 </thead>
