@@ -4557,7 +4557,11 @@ export class ReportTableComponent implements OnInit {
       title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
     } else if (this.tabSelected === '14') {
       title =
-        this.currentTab === 1 ? 'Player Activity Detailed Report' : 'Player Activity Summary Report'
+        this.currentTab === 1
+          ? 'Player Activity Daily Report'
+          : this.currentTab === 2
+          ? 'Player Activity Summary Report'
+          : 'Player Activity Detailed Report'
     }
     this.downloading = true
     // this.setOptions()
