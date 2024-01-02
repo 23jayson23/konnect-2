@@ -147,6 +147,11 @@ export class ReportsComponent implements OnInit {
       key: '25',
       code: 'PCSR',
     },
+    {
+      name: 'Player Session Report',
+      key: '26',
+      code: 'psr',
+    },
   ]
   keyword: any
   constructor(

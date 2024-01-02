@@ -116,6 +116,10 @@ export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_SUCCESSFUL =
 export const REPORT_SYSTEM_ERRORS_EXCEPTIONS_UNSUCCESSFUL =
   'Get ReportSystemErrorsandExceptions Unsuccessful'
 
+export const REPORT_PATRON_INFO = 'Get ReportPatronInfo'
+export const REPORT_PATRON_INFO_SUCCESSFUL = 'Get ReportPatronInfo Successful'
+export const REPORT_PATRON_INFO_UNSUCCESSFUL = 'Get ReportPatronInfo Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -155,6 +159,20 @@ export class PlayerStatusChangeReportSuccess implements Action {
 }
 export class PlayerStatusChangeReportUnSuccess implements Action {
   readonly type = REPORT_PLAYER_STATUS_CHANGE_UNSUCCESSFUL
+  constructor() {}
+}
+
+// patron info Report
+export class PatronInfoReport implements Action {
+  readonly type = REPORT_PATRON_INFO
+  constructor(public payload: any) {}
+}
+export class PatronInfoReportSuccess implements Action {
+  readonly type = REPORT_PATRON_INFO_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class PatronInfoReportUnSuccess implements Action {
+  readonly type = REPORT_PATRON_INFO_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -501,6 +519,9 @@ export type Actions =
   | ReportPlayerAccountSummary
   | ReportPlayerAccountSummarySuccess
   | ReportPlayerAccountSummaryUnSuccess
+  | PatronInfoReport
+  | PatronInfoReportSuccess
+  | PatronInfoReportUnSuccess
   | ReportPlayerAccountDetailed
   | ReportPlayerAccountDetailedSuccess
   | ReportPlayerAccountDetailedUnSuccess

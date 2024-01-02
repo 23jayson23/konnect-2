@@ -91,6 +91,7 @@ export class ReportTableComponent implements OnInit {
   filtered_newCSRNewData: any = []
   filtered_latest_data: any = []
   filtered_PSCR: any = []
+  filtered_patronInfo: any = []
   overallusedata: any = []
 
   filterBy: [] = []
@@ -1638,9 +1639,49 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
     },
   ]
+  patronInfo = [
+    {
+      title: 'Account ID',
+      dataIndex: 'accountId',
+      class: 'text-center',
+      sortFn: (a, b) => a.accountId.localeCompare(b.accountId),
+    },
+    {
+      title: 'Player Card Number',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'Player First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Player Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Last Transaction Date',
+      dataIndex: 'lastTransactionDate',
+      class: 'text-center',
+      sortFn: (a, b) =>
+        new Date(a.lastTransactionDate).getTime() - new Date(b.lastTransactionDate).getTime(),
+    },
+    {
+      title: 'Account Status',
+      dataIndex: 'accountStatus',
+      class: 'text-center',
+      sortFn: (a, b) => a.accountStatus.localeCompare(b.accountStatus),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   playerStatusChangeReportData = []
+  patronInfoData = []
   wageringDetailedReportData = []
   playerActivityData = []
   wageringBalanceSummaryAccountData = []
@@ -1791,6 +1832,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '25') {
       this.getPlayerStatusChangeReport()
       this.report_fields = this.playerStatusChange
+    } else if (tab == '26') {
+      this.getPatronInfoReport()
+      this.report_fields = this.patronInfo
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -1926,6 +1970,30 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           this.playerStatusChangeReportData = dataList.data
           this.filtered_PSCR = this.playerStatusChangeReportData
+        }
+      }, 250)
+    })
+  }
+  getPatronInfoReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.PatronInfoReport({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getPatronInfoReport)).subscribe(state => {
+      const dataList = state.ReportPatronInfoReport
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          this.patronInfoData = dataList.data
+          this.filtered_patronInfo = this.patronInfoData
         }
       }, 250)
     })
@@ -4529,6 +4597,54 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.playerStatusChange.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '26') {
+      this.report
+        .getPatronInfoReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.lastTransactionDate =
+                typeof v.lastTransactionDate !== 'object' ? v.lastTransactionDate : ''
+              v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+              return v
+            })
+            // if has grand total return true
+            this.has_gt = false
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.patronInfo.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.patronInfo.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

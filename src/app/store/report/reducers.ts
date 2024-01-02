@@ -33,6 +33,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_CASHIER_SUMMARY:
     case act.REPORT_LIMIT_ACTIVITY:
     case act.REPORT_PLAYER_STATUS_CHANGE:
+    case act.REPORT_PATRON_INFO:
       return {
         ...state,
         loading: true,
@@ -63,6 +64,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_CASHIER_SUMMARY_SUCCESSFUL:
     case act.REPORT_LIMIT_ACTIVITY_SUCCESSFUL:
     case act.REPORT_PLAYER_STATUS_CHANGE_SUCCESSFUL:
+    case act.REPORT_PATRON_INFO_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -95,6 +97,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_CASHIER_SUMMARY_UNSUCCESSFUL:
     case act.REPORT_LIMIT_ACTIVITY_UNSUCCESSFUL:
     case act.REPORT_PLAYER_STATUS_CHANGE_UNSUCCESSFUL:
+    case act.REPORT_PATRON_INFO_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -131,3 +134,4 @@ export const getCashierTransactionReport = (state: any) => state
 export const getCashierSummaryReport = (state: any) => state
 export const getLimitActivityReport = (state: any) => state
 export const getPlayerStatusReport = (state: any) => state
+export const getPatronInfoReport = (state: any) => state
