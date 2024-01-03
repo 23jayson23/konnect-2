@@ -65,3 +65,7 @@ button.ant-btn-link {
 button.btn-back {
   color: $dark !important;
 }
+
+.hovered {
+  background-color: var(--kit-border);
+}

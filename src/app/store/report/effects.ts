@@ -1294,13 +1294,18 @@ export class ReportEffects {
         map(res => {
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
-            v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
-            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
-            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
-            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-            v.lastTransactionDate =
-              typeof v.lastTransactionDate !== 'object' ? v.lastTransactionDate : ''
-            v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+            v.cashTransactionAmount = this.currencyPipe.transform(
+              v.cashTransactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.currentBalance = this.currencyPipe.transform(
+              v.currentBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
             return v
           })
           this.reportTransactionSession = []

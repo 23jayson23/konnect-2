@@ -2082,6 +2082,7 @@ export class ReportTableComponent implements OnInit {
   }
   accountIds = []
   accountIdsCount = []
+  rowHover = false
   getTransactionSessionReport() {
     this.setOptions()
     this.store.dispatch(
@@ -4802,6 +4803,9 @@ export class ReportTableComponent implements OnInit {
               let count = 1
 
               data.data.map(data => {
+                data.cashTransactionAmount = this.misc.transformCurrency(data.cashTransactionAmount)
+                data.currentBalance = this.misc.transformCurrency(data.currentBalance)
+
                 if (this.accountIds.indexOf(data.accountId) == -1) {
                   count = 1
                   this.accountIds.push(data.accountId)
@@ -4809,6 +4813,7 @@ export class ReportTableComponent implements OnInit {
                 } else {
                   this.accountIdsCount[this.accountIds.indexOf(data.accountId)] = ++count
                   data.show = false
+                  data.accountId = ''
                 }
               })
 
@@ -4821,11 +4826,11 @@ export class ReportTableComponent implements OnInit {
               this.loadingJson = false
               this.downloading = false
 
-              this.JsonFields = this.patronInfo.map(a => {
+              this.JsonFields = this.transactionSession.map(a => {
                 return a.title
               })
               this.JsonTable.forEach(element => {
-                this.JsonData += this.patronInfo.map(a => {
+                this.JsonData += this.transactionSession.map(a => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4863,8 +4868,8 @@ export class ReportTableComponent implements OnInit {
     } else if (this.tabSelected === '26') {
       title =
         this.currentTab === 1
-          ? 'Player Session Patron Info Report'
-          : 'Player Session Transaction Session Report'
+          ? 'Player Session Report (Patron Info)'
+          : 'Player Session Report (Transaction Session)'
     }
     this.downloading = true
     // this.setOptions()

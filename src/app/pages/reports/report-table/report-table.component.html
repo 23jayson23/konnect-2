@@ -3174,11 +3174,12 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of filtered_transactionSession">
+                  <tr *ngFor="let data of filtered_transactionSession" (mouseover)="rowHover = data.accountId" (mouseout)="rowHover = false">
                     <td
                       *ngIf="data.show"
                       [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
                       class="align-top"
+                      [class.hovered]="rowHover == data.accountId"
                     >{{ data.accountId }}</td>
                     <td>{{ data.accTransactionId }}</td>
                     <td style="min-width: 300px">{{ data.transactionDate }}</td>
