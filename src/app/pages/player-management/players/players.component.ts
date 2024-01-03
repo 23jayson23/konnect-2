@@ -455,7 +455,7 @@ export class PlayersComponent implements OnInit {
         this.dataFromCSV = existing.data.map((e, index) => {
           e.firstName = list[index].firstName
           e.lastName = list[index].lastName
-          e.dob = list[index].lastName
+          e.dob = list[index].dob
           e.status = list[index].status
           e.existing = e.existing == 'true' ? true : false
           return e
