@@ -49,9 +49,7 @@
                     </ng-container>
                 </ng-container>
                 <ng-container *ngIf="report_id === '26.2'">
-                    <td
-                      *ngIf="data.show"
-                      [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
+                    <td [ngClass]="{'accountIdBorder' : data.show, 'accountIdBorderless' : !data.show}"
                       class="align-top"
                     >{{ data.accountId }}</td>
                     <td>{{ data.accTransactionId }}</td>

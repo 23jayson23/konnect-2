@@ -138,3 +138,13 @@
   text-transform: uppercase;
   margin-bottom: 14px;
 }
+
+.accountIdBorder {
+  border: 1px solid !important;
+  border-bottom: none !important;
+}
+
+.accountIdBorderless {
+  border-top: none !important;
+  border-bottom: none !important;
+}
