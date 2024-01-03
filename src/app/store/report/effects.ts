@@ -40,6 +40,7 @@ export class ReportEffects {
   reportCTR: [] = []
   reportLimitActivity: [] = []
   reportPatronInfo: [] = []
+  reportTransactionSession: [] = []
   playerStatusChangeReport: [] = []
   reportCashierSummaryReport: [] = []
   CSROverallData = []
@@ -1277,6 +1278,34 @@ export class ReportEffects {
           this.reportPatronInfo = []
           this.reportPatronInfo['ReportPatronInfoReport'] = res
           return new act.PatronInfoReportSuccess(this.reportPatronInfo)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getTransactionSessionReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_TRANSACTION_SESSION),
+    map((action: act.TransactionSessionReport) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getTransactionSessionReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.lastTransactionDate =
+              typeof v.lastTransactionDate !== 'object' ? v.lastTransactionDate : ''
+            v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+            return v
+          })
+          this.reportTransactionSession = []
+          this.reportTransactionSession['ReportTransactionSession'] = res
+          return new act.PatronInfoReportSuccess(this.reportTransactionSession)
         }),
       )
     }),

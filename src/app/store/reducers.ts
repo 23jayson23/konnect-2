@@ -159,6 +159,10 @@ export const getFailedTransactions = createSelector(
   fromReport.getReportFailedTransactions,
 )
 export const getPatronInfoReport = createSelector(getReportState, fromPlayer.getPatronInfoReport)
+export const getTransactionSessionReport = createSelector(
+  getReportState,
+  fromReport.getTransactionSessionReport,
+)
 export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,

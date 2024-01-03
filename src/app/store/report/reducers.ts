@@ -135,3 +135,4 @@ export const getCashierSummaryReport = (state: any) => state
 export const getLimitActivityReport = (state: any) => state
 export const getPlayerStatusReport = (state: any) => state
 export const getPatronInfoReport = (state: any) => state
+export const getTransactionSessionReport = (state: any) => state

@@ -3114,14 +3114,14 @@
 
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Transaction Session" *ngIf="false" (nzClick)="resetFilter(); clickTab('26', 2)">
+            <nz-tab nzTitle="Transaction Session" (nzClick)="resetFilter(); clickTab('26', 2)">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
-                      <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet ? clickTab('26', 2) : ''"></nz-date-picker>
+                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                        (ngModelChange)="dateRange == '' ? getTransactionSessionReport() : ''"></nz-range-picker>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -3133,7 +3133,7 @@
                 </div>
                 <div class="col-xl-5">
                   <div class="row">
-                    <div [ngClass]="keyword || dateSet ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
+                    <div [ngClass]="keyword || dateRange.length > 0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
                       <!-- <nz-form-item class="table-search">
                         <nz-input-group nzPrefixIcon="search">
                           <input nz-input [(ngModel)]="keyword" 
@@ -3141,20 +3141,20 @@
                         </nz-input-group>
                       </nz-form-item> -->
                     </div>
-                    <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; clickTab('26', 2);"  >Go</button>
+                    <div [ngClass]="keyword || dateRange.length > 0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getTransactionSessionReport()">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';clickTab('26', 2);">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length > 0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; getTransactionSessionReport()">Reset</button>
                     </div>  
                   </div>
                 </div>
               </div>
               <nz-table
               #sortTable
-              class="table overflow-auto" 
+              class="table overflow-auto rowspan-table" 
               nzShowSizeChanger
-              [nzData]="filtered_latest_data"
+              [nzData]="filtered_transactionSession"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
               [nzTotal]="pageTotal"
@@ -3164,17 +3164,31 @@
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
-                    <th *ngFor="let column of CashierSummaryOverall" [nzColumnKey]="column.dataIndex"
-                      [class]="column.class">{{ column.title }}</th>
+                    <th [nzSortDirections]="column.sortDirections"
+                        [nzSortOrder]="column.sortOrder"
+                        [nzSortFn]="column.sortFn"
+                        *ngFor="let column of transactionSession"
+                        [nzColumnKey]="column.dataIndex"
+                        [class]="column.class"
+                    >{{ column.title }}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of filtered_latest_data.data">
-                    <td>{{ data.CATEGORY}}</td>
-                    <td>{{ data.CURRENT_DAY_TOTAL }}</td>
-                    <td>{{ data.MONTH_TO_DATE_TOTALS }}</td>
-                    <td>{{ data.YEAR_TO_DATE_TOTALS }}</td>
-                    <td>{{ data.PREVIOUS_YEAR_TOTALS }}</td>
+                  <tr *ngFor="let data of filtered_transactionSession">
+                    <td
+                      *ngIf="data.show"
+                      [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
+                      class="align-top"
+                    >{{ data.accountId }}</td>
+                    <td>{{ data.accTransactionId }}</td>
+                    <td style="min-width: 300px">{{ data.transactionDate }}</td>
+                    <td>{{ data.accountType }}</td>
+                    <td>{{ data.cashTransactionAmount }}</td>
+                    <td>{{ data.transactionType }}</td>
+                    <td style="min-width: 300px">{{ data.Client }}</td>
+                    <td>{{ data.clientId }}</td>
+                    <td>{{ data.currentBalance }}</td>
+                    <td>{{ data.transactionReason }}</td>
                   </tr>
                 </tbody>
               </nz-table>
@@ -3205,6 +3219,8 @@
     [agingSub]="agingSub"
     [agingCurrency]="agingCurrency"
     [period]="period"
+    [accountIds]="accountIds"
+    [accountIdsCount]="accountIdsCount"
     >
   </app-report>
   <button id='printPDF' hidden printTitle="{{report_title+' '+version+' '+formattedDate}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>

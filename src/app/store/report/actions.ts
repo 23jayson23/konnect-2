@@ -120,6 +120,10 @@ export const REPORT_PATRON_INFO = 'Get ReportPatronInfo'
 export const REPORT_PATRON_INFO_SUCCESSFUL = 'Get ReportPatronInfo Successful'
 export const REPORT_PATRON_INFO_UNSUCCESSFUL = 'Get ReportPatronInfo Unsuccessful'
 
+export const REPORT_TRANSACTION_SESSION = 'Get ReportTransactionSession'
+export const REPORT_TRANSACTION_SESSION_SUCCESSFUL = 'Get ReportTransactionSession Successful'
+export const REPORT_TRANSACTION_SESSION_UNSUCCESSFUL = 'Get ReportTransactionSession Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -173,6 +177,20 @@ export class PatronInfoReportSuccess implements Action {
 }
 export class PatronInfoReportUnSuccess implements Action {
   readonly type = REPORT_PATRON_INFO_UNSUCCESSFUL
+  constructor() {}
+}
+
+// transaction session Report
+export class TransactionSessionReport implements Action {
+  readonly type = REPORT_TRANSACTION_SESSION
+  constructor(public payload: any) {}
+}
+export class TransactionSessionReportSuccess implements Action {
+  readonly type = REPORT_TRANSACTION_SESSION_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class TransactionSessionReportUnSuccess implements Action {
+  readonly type = REPORT_TRANSACTION_SESSION_UNSUCCESSFUL
   constructor() {}
 }
 
@@ -519,6 +537,9 @@ export type Actions =
   | ReportPlayerAccountSummary
   | ReportPlayerAccountSummarySuccess
   | ReportPlayerAccountSummaryUnSuccess
+  | TransactionSessionReport
+  | TransactionSessionReportSuccess
+  | TransactionSessionReportUnSuccess
   | PatronInfoReport
   | PatronInfoReportSuccess
   | PatronInfoReportUnSuccess

@@ -42,9 +42,27 @@
             <tr *ngIf="report_data.length == 0">
                 <td style="border-color: black; color: red; font-size: 2em" class="text-center" colspan="99">NO DATA</td>
             </tr>
-             <tr *ngFor="let data of report_data">
-                <ng-container *ngFor="let r of report_fields">
-                    <td [class]="r.class">{{ data[r.dataIndex] }}</td>
+            <tr *ngFor="let data of report_data">
+                <ng-container *ngIf="report_id !== '26.2'">
+                    <ng-container *ngFor="let r of report_fields">
+                        <td [class]="r.class">{{ data[r.dataIndex] }}</td>
+                    </ng-container>
+                </ng-container>
+                <ng-container *ngIf="report_id === '26.2'">
+                    <td
+                      *ngIf="data.show"
+                      [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
+                      class="align-top"
+                    >{{ data.accountId }}</td>
+                    <td>{{ data.accTransactionId }}</td>
+                    <td style="min-width: 300px">{{ data.transactionDate }}</td>
+                    <td>{{ data.accountType }}</td>
+                    <td>{{ data.cashTransactionAmount }}</td>
+                    <td>{{ data.transactionType }}</td>
+                    <td style="min-width: 300px">{{ data.Client }}</td>
+                    <td>{{ data.clientId }}</td>
+                    <td>{{ data.currentBalance }}</td>
+                    <td>{{ data.transactionReason }}</td>
                 </ng-container>
             </tr>
             <tr *ngIf="has_gt && (report_id === '14' || report_id === '14.3') && gt_data">

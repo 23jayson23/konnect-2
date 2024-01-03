@@ -24,6 +24,8 @@ export class ReportComponent implements OnInit {
   @Input('doc_gen') doc_gen: any = ''
   @Input('selected_day') selected_day: any = ''
   @Input('period') period: any = ''
+  @Input('accountIds') accountIds: any = ''
+  @Input('accountIdsCount') accountIdsCount: any = ''
 
   constructor() {}
 
