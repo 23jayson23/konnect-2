@@ -284,7 +284,7 @@ export class reportService {
         enddate: options ? options.enddate : enddate,
         page: data.payload.page,
         limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
+        sortColumn: 'accountId',
         sortType: data.payload.sortType,
       },
     })
