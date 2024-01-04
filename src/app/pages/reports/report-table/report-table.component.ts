@@ -1642,6 +1642,12 @@ export class ReportTableComponent implements OnInit {
   ]
   patronInfo = [
     {
+      title: 'Patron Type',
+      dataIndex: 'patronType',
+      class: 'text-center',
+      sortFn: (a, b) => a.patronType.localeCompare(b.patronType),
+    },
+    {
       title: 'Account ID',
       dataIndex: 'accountId',
       class: 'text-center',
