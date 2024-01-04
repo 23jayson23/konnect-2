@@ -1854,6 +1854,10 @@ export class ReportTableComponent implements OnInit {
       this.filterBy = []
       this.pageIndex = 1
     }
+    this.currentSort = {
+      key: null,
+      value: null,
+    }
 
     this.tabSelected = tab
     this.report_id = tab
@@ -5180,7 +5184,10 @@ export class ReportTableComponent implements OnInit {
 
   sortField: any
   sortOrder: any
-  currentSort: any
+  currentSort = {
+    key: null,
+    value: null,
+  }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
