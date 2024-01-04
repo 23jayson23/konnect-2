@@ -5180,12 +5180,13 @@ export class ReportTableComponent implements OnInit {
 
   sortField: any
   sortOrder: any
-
+  currentSort: any
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
-    const sortField = (currentSort && currentSort.key) || null
-    const sortOrder = (currentSort && currentSort.value) || null
+    if (currentSort) this.currentSort = currentSort
+    const sortField = this.currentSort.key
+    const sortOrder = this.currentSort.value
     this.sortField =
       sortField && sortField != 'propertyId' && sortField != 'propertyName' ? sortField : ''
     if (sortField != 'propertyId' && sortField != 'propertyName') {
