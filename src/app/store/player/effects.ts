@@ -109,18 +109,6 @@ export class PlayertEffects {
       return this.playerService.getPlayerLimits(playerData).pipe(
         map(res => {
           res.data = res.data.map(v => {
-            v.dailyMaxAmount = this.currencyPipe.transform(
-              v.dailyMaxAmount,
-              'USD',
-              'symbol',
-              '1.2-2',
-            )
-            v.monthlyMaxAmount = this.currencyPipe.transform(
-              v.monthlyMaxAmount,
-              'USD',
-              'symbol',
-              '1.2-2',
-            )
             return v
           })
           this.playerLimits = []
