@@ -108,4 +108,3 @@ export const getCreditFactor = (state: any) => (state.authorized ? state.creditF
 export const cashOutResult = (state: any) => state
 export const internalAdjustmentResult = (state: any) => state
 export const getPatronNotifHistory = (state: any) => state
-export const getPatronInfoReport = (state: any) => state

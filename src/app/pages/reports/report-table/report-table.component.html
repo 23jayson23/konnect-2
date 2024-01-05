@@ -3046,156 +3046,97 @@
               </nz-dropdown-menu>
             </div>
           </div>
-          <nz-tabset>
-            <nz-tab nzTitle="Patron Info" (nzClick)="resetFilter(); clickTab('26', 1)">
-              <div class="row justify-content-between mb-3">
-                <div class="col-xl-7">
-                  <div class="row">
-                    <div class="col-xs-12 col-md-6 col">
-                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (ngModelChange)="dateRange == '' ? getPatronInfoReport() : ''"></nz-range-picker>
-                    </div>
-                    <!-- <div class="col-xl-5 pr-0">
-                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
-                        [(ngModel)]="filterBy" nzSize="large">
-                        <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
-                      </nz-select>
-                    </div>  -->
-                  </div>
+          <div class="row justify-content-between mb-3">
+            <div class="col-xl-7">
+              <div class="row">
+                <div class="col-xs-12 col-md-6 col">
+                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                    [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                    (ngModelChange)="dateRange == '' ? getPatronInfoReport() : ''"></nz-range-picker>
                 </div>
-                <div class="col-xl-5">
-                  <div class="row">
-                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                      <!-- <nz-form-item class="table-search">
-                        <nz-input-group nzPrefixIcon="search">
-                          <input nz-input [(ngModel)]="keyword" 
-                            [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 1)" nzSize="large" />
-                        </nz-input-group>
-                      </nz-form-item> -->
-                    </div>
-                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getPatronInfoReport()"  >Go</button>
-                    </div>
-                    <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; getPatronInfoReport()">Reset</button>
-                    </div>  
-                  </div>
-                </div>
+                <!-- <div class="col-xl-5 pr-0">
+                  <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                    [(ngModel)]="filterBy" nzSize="large">
+                    <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                  </nz-select>
+                </div>  -->
               </div>
-              <nz-table
-              #sortTable
-              class="table overflow-auto" 
-              nzShowSizeChanger
-              [nzData]="filtered_patronInfo"
-              [nzFrontPagination]="false"
-              [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
-              (nzQueryParams)="onQueryParamsChange($event)">
-                <thead>
-                  <tr>
-                    <th *ngFor="let column of patronInfo" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
-                      [class]="column.class">{{ column.title }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let data of sortTable.data">
-                    <td>{{ data.patronType }}</td>
-                    <td>{{ data.accountId }}</td>
-                    <td>{{ data.playerCardNumber }}</td>
-                    <td>{{ data.firstName }}</td>
-                    <td>{{ data.lastName }}</td>
-                    <td>{{ data.lastTransactionDate }}</td>
-                    <td>{{ data.accountStatus }}</td>
-                  </tr>
-                </tbody>
+            </div>
+            <div class="col-xl-5">
+              <div class="row">
+                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
+                  <!-- <nz-form-item class="table-search">
+                    <nz-input-group nzPrefixIcon="search">
+                      <input nz-input [(ngModel)]="keyword" 
+                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 1)" nzSize="large" />
+                    </nz-input-group>
+                  </nz-form-item> -->
+                </div>
+                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getPatronInfoReport()"  >Go</button>
+                </div>
+                <div class="col-xl-3">
+                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; getPatronInfoReport()">Reset</button>
+                </div>  
+              </div>
+            </div>
+          </div>
+          <nz-table
+          #sortTable
+          class="table overflow-auto" 
+          nzShowSizeChanger
+          [nzData]="filtered_patronInfo"
+          [nzFrontPagination]="false"
+          [nzLoading]="loading"
+          [nzTotal]="pageTotal"
+          [nzPageSize]="pageSize"
+          [nzPageIndex]="pageIndex"
+          [nzPageSizeOptions] = "[100, 250, 500]"
+          (nzQueryParams)="onQueryParamsChange($event)">
+            <thead>
+              <tr>
+                <ng-container *ngFor="let column of patronInfo">
+                  <th
+                    *ngIf="column.dataIndex == 'accountId'"
+                    [nzSortDirections]="column.sortDirections"
+                    [nzSortOrder]="column.sortOrder"
+                    [nzSortFn]="column.sortFn"
+                    [class]="column.class"
+                    [nzColumnKey]="column.dataIndex"
+                    [class]="column.class"
+                  >{{ column.title }}</th>
+                  <th
+                    *ngIf="column.dataIndex != 'accountId'"
+                    [class]="column.class"
+                  >
+                    {{ column.title }}
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of sortTable.data" (mouseover)="rowHover = data.accountId" (mouseout)="rowHover = false">
+                <td
+                  *ngIf="data.show"
+                  [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
+                  class="align-top"
+                  [class.hovered]="rowHover == data.accountId"
+                >{{ data.accountId }}</td>
+                <td>{{ data.playerCardNumber }}</td>
+                <td>{{ data.firstName }}</td>
+                <td>{{ data.lastName }}</td>
+                <td>{{ data.transactionId }}</td>
+                <td style="min-width: 300px">{{ data.transactionDate }}</td>
+                <td>{{ data.cashTransactionAmount }}</td>
+                <td>{{ data.transactionType }}</td>
+                <td style="min-width: 150px">{{ data.Client }}</td>
+                <td>{{ data.clientId }}</td>
+                <td>{{ data.currentBalance }}</td>
+                <td>{{ data.transactionReason }}</td>
+              </tr>
+            </tbody>
 
-              </nz-table>
-            </nz-tab>
-            <nz-tab nzTitle="Transaction Session" (nzClick)="resetFilter(); clickTab('26', 2)">
-              <div class="row justify-content-between mb-3">
-                <div class="col-xl-7">
-                  <div class="row">
-                    <div class="col-xs-12 col-md-6 col">
-                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
-                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (ngModelChange)="dateRange == '' ? getTransactionSessionReport() : ''"></nz-range-picker>
-                    </div> 
-                    <!-- <div class="col-xl-5 pr-0">
-                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
-                        [(ngModel)]="filterBy" nzSize="large">
-                        <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
-                      </nz-select>
-                    </div>  -->
-                  </div>
-                </div>
-                <div class="col-xl-5">
-                  <div class="row">
-                    <div [ngClass]="keyword || dateRange.length > 0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                      <!-- <nz-form-item class="table-search">
-                        <nz-input-group nzPrefixIcon="search">
-                          <input nz-input [(ngModel)]="keyword" 
-                            [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 2)" nzSize="large" />
-                        </nz-input-group>
-                      </nz-form-item> -->
-                    </div>
-                    <div [ngClass]="keyword || dateRange.length > 0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getTransactionSessionReport()">Go</button>
-                    </div>
-                    <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length > 0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; getTransactionSessionReport()">Reset</button>
-                    </div>  
-                  </div>
-                </div>
-              </div>
-              <nz-table
-              #sortTable
-              class="table overflow-auto rowspan-table" 
-              nzShowSizeChanger
-              [nzData]="filtered_transactionSession"
-              [nzFrontPagination]="false"
-              [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
-              (nzQueryParams)="onQueryParamsChange($event)">
-                <thead>
-                  <tr>
-                    <th [nzSortDirections]="column.sortDirections"
-                        [nzSortOrder]="column.sortOrder"
-                        [nzSortFn]="column.sortFn"
-                        *ngFor="let column of transactionSession"
-                        [nzColumnKey]="column.dataIndex"
-                        [class]="column.class"
-                    >{{ column.title }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let data of filtered_transactionSession" (mouseover)="rowHover = data.accountId" (mouseout)="rowHover = false">
-                    <td
-                      *ngIf="data.show"
-                      [attr.rowspan]="accountIdsCount[accountIds.indexOf(data.accountId)]"
-                      class="align-top"
-                      [class.hovered]="rowHover == data.accountId"
-                    >{{ data.accountId }}</td>
-                    <td>{{ data.accTransactionId }}</td>
-                    <td style="min-width: 300px">{{ data.transactionDate }}</td>
-                    <td>{{ data.accountType }}</td>
-                    <td>{{ data.cashTransactionAmount }}</td>
-                    <td>{{ data.transactionType }}</td>
-                    <td style="min-width: 300px">{{ data.Client }}</td>
-                    <td>{{ data.clientId }}</td>
-                    <td>{{ data.currentBalance }}</td>
-                    <td>{{ data.transactionReason }}</td>
-                  </tr>
-                </tbody>
-              </nz-table>
-            </nz-tab>
-          </nz-tabset>
+          </nz-table>
         </div>
       </div>
     </div>

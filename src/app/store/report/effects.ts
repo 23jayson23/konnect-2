@@ -1264,17 +1264,50 @@ export class ReportEffects {
     switchMap(([payload, settings]) => {
       return this.reportService.getPatronInfoReport(payload).pipe(
         map(res => {
+          let accountIds = []
+          let accountIdsCount = []
+          let count = 1
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
             v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
             v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
             v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-            v.lastTransactionDate =
-              typeof v.lastTransactionDate !== 'object' ? v.lastTransactionDate : ''
-            v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
+            v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+            v.transactionDate = typeof v.transactionDate !== 'object' ? v.transactionDate : ''
+            v.cashTransactionAmount =
+              typeof v.cashTransactionAmount !== 'object' ? v.cashTransactionAmount : ''
+            v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+            v.Client = typeof v.Client !== 'object' ? v.Client : ''
+            v.clientId = typeof v.clientId !== 'object' ? v.clientId : ''
+            v.currentBalance = typeof v.currentBalance !== 'object' ? v.currentBalance : ''
+            v.transactionReason = typeof v.transactionReason !== 'object' ? v.transactionReason : ''
+
+            v.cashTransactionAmount = this.currencyPipe.transform(
+              v.cashTransactionAmount,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.currentBalance = this.currencyPipe.transform(
+              v.currentBalance,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+
+            if (accountIds.indexOf(v.accountId) == -1) {
+              count = 1
+              accountIds.push(v.accountId)
+              v.show = true
+            } else {
+              accountIdsCount[accountIds.indexOf(v.accountId)] = ++count
+              v.show = false
+            }
             return v
           })
+          res.accountIds = accountIds
+          res.accountIdsCount = accountIdsCount
           this.reportPatronInfo = []
           this.reportPatronInfo['ReportPatronInfoReport'] = res
           return new act.PatronInfoReportSuccess(this.reportPatronInfo)

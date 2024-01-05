@@ -293,7 +293,7 @@ export class reportService {
     let date = new Date()
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
-    return this.http.getv2(`InternalReport/PlayerSessionReport`, {
+    return this.http.getv2(`InternalReport/PatronInfoSessionReport`, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
@@ -301,7 +301,7 @@ export class reportService {
         enddate: options ? options.enddate : enddate,
         page: data.payload.page,
         limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
+        sortColumn: data.payload.sortColumn ? data.payload.sortColumn : 'accountId',
         sortType: data.payload.sortType,
       },
     })

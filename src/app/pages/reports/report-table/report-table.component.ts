@@ -1642,47 +1642,101 @@ export class ReportTableComponent implements OnInit {
   ]
   patronInfo = [
     {
-      title: 'Patron Type',
-      dataIndex: 'patronType',
-      class: 'text-center',
-      sortFn: (a, b) => a.patronType.localeCompare(b.patronType),
-    },
-    {
       title: 'Account ID',
       dataIndex: 'accountId',
       class: 'text-center',
       sortFn: (a, b) => a.accountId.localeCompare(b.accountId),
+      sortOrder: null,
+      sortDirections: ['ascend', 'descend', null],
     },
     {
       title: 'Player Card Number',
       dataIndex: 'playerCardNumber',
       class: 'text-center',
       sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+      sortOrder: null,
+      sortDirections: [null],
     },
     {
       title: 'Player First Name',
       dataIndex: 'firstName',
       class: 'text-center',
       sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+      sortOrder: null,
+      sortDirections: [null],
     },
     {
       title: 'Player Last Name',
       dataIndex: 'lastName',
       class: 'text-center',
       sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+      sortOrder: null,
+      sortDirections: [null],
     },
     {
-      title: 'Last Transaction Date',
-      dataIndex: 'lastTransactionDate',
+      title: 'Transaction ID',
+      dataIndex: 'transactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionId.localeCompare(b.transactionId),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Transaction Date',
+      dataIndex: 'transactionDate',
       class: 'text-center',
       sortFn: (a, b) =>
-        new Date(a.lastTransactionDate).getTime() - new Date(b.lastTransactionDate).getTime(),
+        new Date(a.transactionDate).getTime() - new Date(b.transactionDate).getTime(),
+      sortOrder: null,
+      sortDirections: [null],
     },
     {
-      title: 'Account Status',
-      dataIndex: 'accountStatus',
+      title: 'Cash Transaction Amount',
+      dataIndex: 'cashTransactionAmount',
       class: 'text-center',
-      sortFn: (a, b) => a.accountStatus.localeCompare(b.accountStatus),
+      sortFn: (a, b) => a.cashTransactionAmount.localeCompare(b.cashTransactionAmount),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionType.localeCompare(b.transactionType),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Client',
+      dataIndex: 'Client',
+      class: 'text-center',
+      sortFn: (a, b) => a.Client.localeCompare(b.Client),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Client ID',
+      dataIndex: 'clientId',
+      class: 'text-center',
+      sortFn: (a, b) => a.clientId.localeCompare(b.clientId),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Current Balance',
+      dataIndex: 'currentBalance',
+      class: 'text-center',
+      sortFn: (a, b) => a.currentBalance.localeCompare(b.currentBalance),
+      sortOrder: null,
+      sortDirections: [null],
+    },
+    {
+      title: 'Transaction Reason',
+      dataIndex: 'transactionReason',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionReason.localeCompare(b.transactionReason),
+      sortOrder: null,
+      sortDirections: [null],
     },
   ]
   transactionSession = [
@@ -1843,7 +1897,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   // If report has multiple tabs, add the id in array
-  multipleTabs = ['14', '15', '23', '26']
+  multipleTabs = ['14', '15', '23']
   tabType = ''
   changeTab(tab) {
     if (this.tabSelected != tab) {
@@ -1927,6 +1981,10 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '25') {
       this.getPlayerStatusChangeReport()
       this.report_fields = this.playerStatusChange
+    } else if (tab == '26') {
+      this.getPatronInfoReport()
+      this.report_fields = this.patronInfo
+      this.pageSize = 100
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -2084,6 +2142,12 @@ export class ReportTableComponent implements OnInit {
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
+          this.accountIds = []
+          this.accountIdsCount = []
+          let count = 1
+
+          this.accountIds = dataList.accountIds
+          this.accountIdsCount = dataList.accountIdsCount
           this.patronInfoData = dataList.data
           this.filtered_patronInfo = this.patronInfoData
         }
@@ -4742,117 +4806,90 @@ export class ReportTableComponent implements OnInit {
           },
         )
     } else if (this.tabSelected === '26') {
-      if (this.currentTab == 1) {
-        this.report
-          .getPatronInfoReport({
-            payload: {
-              limit: this.pageTotal,
-              page: 1,
-              options: this.options,
-              sortColumn: this.sortField,
-              sortType: this.sortOrder,
-            },
-          })
-          .subscribe(
-            async (data: any) => {
-              this.report_total = data.total
-              let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
-                // if data retrieved is object, return to 0
-                v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
-                v.playerCardNumber =
-                  typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
-                v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
-                v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-                v.lastTransactionDate =
-                  typeof v.lastTransactionDate !== 'object' ? v.lastTransactionDate : ''
-                v.accountStatus = typeof v.accountStatus !== 'object' ? v.accountStatus : ''
-                return v
+      this.report
+        .getPatronInfoReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            this.accountIds = []
+            this.accountIdsCount = []
+            this.report_id = '26.2'
+            let count = 1
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+              v.transactionDate = typeof v.transactionDate !== 'object' ? v.transactionDate : ''
+              v.cashTransactionAmount =
+                typeof v.cashTransactionAmount !== 'object' ? v.cashTransactionAmount : ''
+              v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
+              v.Client = typeof v.Client !== 'object' ? v.Client : ''
+              v.clientId = typeof v.clientId !== 'object' ? v.clientId : ''
+              v.currentBalance = typeof v.currentBalance !== 'object' ? v.currentBalance : ''
+              v.transactionReason =
+                typeof v.transactionReason !== 'object' ? v.transactionReason : ''
+
+              v.cashTransactionAmount = this.currencyPipe.transform(
+                v.cashTransactionAmount,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.currentBalance = this.currencyPipe.transform(
+                v.currentBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+
+              v.cashTransactionAmount = this.misc.transformCurrency(v.cashTransactionAmount)
+              v.currentBalance = this.misc.transformCurrency(v.currentBalance)
+
+              if (this.accountIds.indexOf(v.accountId) == -1) {
+                count = 1
+                this.accountIds.push(v.accountId)
+                v.show = true
+              } else {
+                this.accountIdsCount[this.accountIds.indexOf(v.accountId)] = ++count
+                v.show = false
+                v.accountId = ''
+              }
+              return v
+            })
+            // if has grand total return true
+            this.has_gt = false
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.patronInfo.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.patronInfo.map(a => {
+                return element[a.dataIndex]
               })
-              // if has grand total return true
-              this.has_gt = false
-
-              this.loadingJson = false
-              this.downloading = false
-
-              this.JsonFields = this.patronInfo.map(a => {
-                return a.title
-              })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.patronInfo.map(a => {
-                  return element[a.dataIndex]
-                })
-                this.JsonData += '\n'
-              })
-              this.printCSV(title, pdf)
-            },
-            err => {
-              this.notification.warning('Download Failed', `Please try again.`)
-              this.downloading = false
-            },
-          )
-      } else if (this.currentTab == 2) {
-        this.report_id = '26.2'
-        this.report
-          .getTransactionSessionReport({
-            payload: {
-              limit: this.pageTotal,
-              page: 1,
-              options: this.options,
-              sortColumn: this.sortField,
-              sortType: this.sortOrder,
-            },
-          })
-          .subscribe(
-            async (data: any) => {
-              this.report_total = data.total
-              let tmpData = data.data
-
-              this.accountIds = []
-              this.accountIdsCount = []
-              let count = 1
-
-              data.data.map(data => {
-                data.cashTransactionAmount = this.misc.transformCurrency(data.cashTransactionAmount)
-                data.currentBalance = this.misc.transformCurrency(data.currentBalance)
-
-                if (this.accountIds.indexOf(data.accountId) == -1) {
-                  count = 1
-                  this.accountIds.push(data.accountId)
-                  data.show = true
-                } else {
-                  this.accountIdsCount[this.accountIds.indexOf(data.accountId)] = ++count
-                  data.show = false
-                  data.accountId = ''
-                }
-              })
-
-              this.JsonTable = data.data.map(v => {
-                return v
-              })
-              // if has grand total return true
-              this.has_gt = false
-
-              this.loadingJson = false
-              this.downloading = false
-
-              this.JsonFields = this.transactionSession.map(a => {
-                return a.title
-              })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.transactionSession.map(a => {
-                  return element[a.dataIndex]
-                })
-                this.JsonData += '\n'
-              })
-              this.printCSV(title, pdf)
-            },
-            err => {
-              this.notification.warning('Download Failed', `Please try again.`)
-              this.downloading = false
-            },
-          )
-      }
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -4875,11 +4912,6 @@ export class ReportTableComponent implements OnInit {
           : this.currentTab === 2
           ? 'Player Activity Summary Report'
           : 'Player Activity Detailed Report'
-    } else if (this.tabSelected === '26') {
-      title =
-        this.currentTab === 1
-          ? 'Player Session Report (Patron Info)'
-          : 'Player Session Report (Transaction Session)'
     }
     this.downloading = true
     // this.setOptions()
@@ -5245,14 +5277,6 @@ export class ReportTableComponent implements OnInit {
         this.tabType = 'OVERALL'
       }
       this.getCashierSummaryReport(this.tabType)
-    } else if (page === '26') {
-      if (this.currentTab === 1) {
-        this.report_fields = this.patronInfo
-        this.getPatronInfoReport()
-      } else if (this.currentTab === 2) {
-        this.report_fields = this.transactionSession
-        this.getTransactionSessionReport()
-      }
     }
   }
 
