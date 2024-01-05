@@ -52,12 +52,14 @@
                     <td [ngClass]="{'accountIdBorder' : data.show, 'accountIdBorderless' : !data.show}"
                       class="align-top"
                     >{{ data.accountId }}</td>
-                    <td>{{ data.accTransactionId }}</td>
+                    <td>{{ data.playerCardNumber }}</td>
+                    <td>{{ data.firstName }}</td>
+                    <td>{{ data.lastName }}</td>
+                    <td>{{ data.transactionId }}</td>
                     <td style="min-width: 300px">{{ data.transactionDate }}</td>
-                    <td>{{ data.accountType }}</td>
                     <td>{{ data.cashTransactionAmount }}</td>
                     <td>{{ data.transactionType }}</td>
-                    <td style="min-width: 300px">{{ data.Client }}</td>
+                    <td style="min-width: 150px">{{ data.Client }}</td>
                     <td>{{ data.clientId }}</td>
                     <td>{{ data.currentBalance }}</td>
                     <td>{{ data.transactionReason }}</td>
