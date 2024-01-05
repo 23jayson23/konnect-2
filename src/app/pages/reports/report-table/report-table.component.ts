@@ -4841,19 +4841,6 @@ export class ReportTableComponent implements OnInit {
               v.transactionReason =
                 typeof v.transactionReason !== 'object' ? v.transactionReason : ''
 
-              v.cashTransactionAmount = this.currencyPipe.transform(
-                v.cashTransactionAmount,
-                'USD',
-                'symbol',
-                '1.2-2',
-              )
-              v.currentBalance = this.currencyPipe.transform(
-                v.currentBalance,
-                'USD',
-                'symbol',
-                '1.2-2',
-              )
-
               v.cashTransactionAmount = this.misc.transformCurrency(v.cashTransactionAmount)
               v.currentBalance = this.misc.transformCurrency(v.currentBalance)
 
