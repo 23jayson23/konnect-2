@@ -155,7 +155,7 @@
             <td>{{ data.firstName }}</td>
             <td>{{ data.lastName }}</td>
             <td>{{ data.dob }}</td>
-            <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status.toUpperCase() }}</td>
+            <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status ? data.status.toUpperCase() : '' }}</td>
           </tr>
         </ng-container>
       </tbody>

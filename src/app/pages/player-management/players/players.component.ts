@@ -359,6 +359,7 @@ export class PlayersComponent implements OnInit {
     let list = data.map(l => {
       return { playerId: l.playerId }
     })
+    this.fileName = ''
     return this.playerService.bulkBanned({ list }).subscribe(
       async upload => {
         this.getPlayerList()
