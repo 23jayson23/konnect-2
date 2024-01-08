@@ -317,27 +317,63 @@
                             <span class="text-gray-7 text-uppercase text-bold">User Limits</span>
                           </div>
                           <div class="row item">
-                            <div class="col-md-12 col-lg-4">
-                              <nz-space *ngIf="isEdit">
-                                <a *ngIf="permission.hasAccessTo('global_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="updateAggregate()">
-                                  <span style="font-weight: 400">Save Changes</span>
-                                </a>
-                                <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
-                                  <span style="font-weight: 400">Cancel</span>
-                                </a>
-                              </nz-space>
-                              <nz-space *ngIf="!isEdit">
-                                <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalLimits()">
-                                  <span style="font-weight: 400">Edit</span>
-                                  <i nz-icon nzType="edit" nzTheme="outline"></i>
-                                </a>
-                              </nz-space>
+                            <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                              <nz-switch
+                                nzSize="large"
+                                [ngModel]="userLimits"
+                                (ngModelChange)="userLimits = !userLimits"
+                                [ngModelOptions]="{standalone: true}">
+                              </nz-switch>
+                              <span class="ml-2 text-dark text-capitalize">{{userLimits ? 'Enabled' : 'Disabled'}}</span>
                             </div>
+                          </div>
+                        </div>
+                        <div class="row item py-0" [hidden]="!userLimits" style="border-bottom: solid 1px #505050;">
+                            <div class="col-md-12 col-lg-8">
+                              <div class="row item">
+                                <div class="col-sm-3">
+                                  <span class="text-gray-7">Self-Limit Settings</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                  <div *ngIf="isEdit">
+                                    <button nz-button nz-dropdown [nzDropdownMenu]="menu" (ngModelChange)="Duration">
+                                      {{ Duration }}
+                                      <span nz-icon nzType="down"></span>
+                                    </button>
+                                    <nz-dropdown-menu #menu="nzDropdownMenu">
+                                      <ul nz-menu nzSelectable>
+                                        <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day)" [nzLabel]="day" nz-menu-item>{{day}}</li>
+                                      </ul>
+                                    </nz-dropdown-menu>
+                                  </div>
+                                  <button *ngIf="!isEdit" nz-button>
+                                  {{oldDuration}}
+                                  </button>
+                                  <span class="ml-2 text-dark">days</span>
+                                </div>
+                              </div>
+                            </div>
+                          <div class="row item">
+                            <nz-space *ngIf="isEdit">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="updateAggregate()">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalLimits()">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
                           </div>
                         </div>
                        <nz-table
                         #sortTable
                         class="table overflow-auto"
+                        [hidden]="!userLimits"
                         nzShowSizeChanger
                         [nzData]="limits"
                         [nzFrontPagination]="false"
