@@ -1361,24 +1361,44 @@ export class SettingsComponent implements OnInit {
   limitGameTypeCounter = 0
   updateLimits() {
     if (this.limitGameTypeCounter < this.limitsType.length) {
-      if(parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
-        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount)&&
-        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) == parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)){
+      if (
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
+          0 ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
+          0 ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
+          0
+      ) {
+        this.notification.error(
+          this.limitsType[this.limitGameTypeCounter],
+          `Please enter a valid amount for ${this.limitsType[this.limitGameTypeCounter]} limit.`,
+        )
+        this.limitGameTypeCounter++
+        return this.updateLimits()
+      }
+      if (
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ==
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) &&
+        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ==
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      ) {
         this.limitGameTypeCounter++
         return this.updateLimits()
       } else {
         return this.settings
-        .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
-        .subscribe(
-          async data => {
-            this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
-            this.limitGameTypeCounter++
-            this.updateLimits()
-          },
-          error => {
-            return this.notification.error('Error', error.error.message)
-          },
-        )
+          .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
+          .subscribe(
+            async data => {
+              this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
+              this.limitGameTypeCounter++
+              this.updateLimits()
+            },
+            error => {
+              return this.notification.error('Error', error.error.message)
+            },
+          )
       }
     } else {
       this.resetLimitsDefault()
@@ -1399,13 +1419,16 @@ export class SettingsComponent implements OnInit {
       parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
-      return
+      return this.updateLimits()
     }
-    if(
-      parseFloat(this.aggregateEdit.dailyMaxAmount) == parseFloat(this.aggregateClean.dailyMaxAmount) &&
-      parseFloat(this.aggregateEdit.weeklyMaxAmount) == parseFloat(this.aggregateClean.weeklyMaxAmount) &&
-      parseFloat(this.aggregateEdit.monthlyMaxAmount) == parseFloat(this.aggregateClean.monthlyMaxAmount)
-      ){
+    if (
+      parseFloat(this.aggregateEdit.dailyMaxAmount) ==
+        parseFloat(this.aggregateClean.dailyMaxAmount) &&
+      parseFloat(this.aggregateEdit.weeklyMaxAmount) ==
+        parseFloat(this.aggregateClean.weeklyMaxAmount) &&
+      parseFloat(this.aggregateEdit.monthlyMaxAmount) ==
+        parseFloat(this.aggregateClean.monthlyMaxAmount)
+    ) {
       return this.updateLimits()
     }
 

@@ -2161,6 +2161,21 @@ export class PlayerDetailsComponent implements OnInit {
         )
       })
       if (
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
+          0 ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
+          0 ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
+          0
+      ) {
+        this.notification.error(
+          this.limitsType[this.limitGameTypeCounter],
+          `Please enter a valid amount for ${this.limitsType[this.limitGameTypeCounter]} limit.`,
+        )
+        this.limitGameTypeCounter++
+        return this.updatePlayerLimits()
+      }
+      if (
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ==
@@ -2237,7 +2252,7 @@ export class PlayerDetailsComponent implements OnInit {
       parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
-      return
+      return this.updatePlayerLimits
     }
 
     if (this.globalLimits) {
