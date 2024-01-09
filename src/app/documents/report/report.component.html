@@ -1,10 +1,108 @@
 <div>
     <table>
-        <tr><td>Version Number: {{version_number}}</td></tr>
-        <tr *ngIf="period"><td>Date/Time Period: {{period}}</td></tr>
-        <tr><td>Document Generated: {{doc_gen}}</td></tr>
-        <tr><td class="lg-text">{{report_title}}</td></tr>
-        <tr *ngIf="dateHeader"><td class="md-text">{{dateHeader}}</td></tr>
+        <thead>
+            <tr>
+                <td>
+                    <table>
+                        <tr><td>Version Number: {{version_number}}</td></tr>
+                        <tr *ngIf="period"><td>Date/Time Period: {{period}}</td></tr>
+                        <tr><td>Document Generated: {{doc_gen}}</td></tr>
+                        <tr><td class="lg-text">{{report_title}}</td></tr>
+                        <tr *ngIf="dateHeader"><td class="md-text">{{dateHeader}}</td></tr>
+                    </table>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <table class="bordered-table">
+                        <thead>
+                            <tr>
+                                <th *ngFor="let column of report_fields" [class]="column.class">{{ column.title }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngIf="report_data.length == 0">
+                                <td style="border-color: black; color: red; font-size: 2em" class="text-center" colspan="99">NO DATA</td>
+                            </tr>
+                            <tr *ngFor="let data of report_data">
+                                <ng-container *ngIf="report_id !== '26.2'">
+                                    <ng-container *ngFor="let r of report_fields">
+                                        <td [class]="r.class">{{ data[r.dataIndex] }}</td>
+                                    </ng-container>
+                                </ng-container>
+                                <ng-container *ngIf="report_id === '26.2'">
+                                    <td [ngClass]="{'accountIdBorder' : data.show, 'accountIdBorderless' : !data.show}"
+                                      class="align-top"
+                                    >{{ data.accountId }}</td>
+                                    <td>{{ data.playerCardNumber }}</td>
+                                    <td>{{ data.firstName }}</td>
+                                    <td>{{ data.lastName }}</td>
+                                    <td>{{ data.transactionId }}</td>
+                                    <td style="min-width: 300px">{{ data.transactionDate }}</td>
+                                    <td>{{ data.cashTransactionAmount }}</td>
+                                    <td>{{ data.transactionType }}</td>
+                                    <td style="min-width: 150px">{{ data.Client }}</td>
+                                    <td>{{ data.clientId }}</td>
+                                    <td>{{ data.currentBalance }}</td>
+                                    <td>{{ data.transactionReason }}</td>
+                                </ng-container>
+                            </tr>
+                            <tr *ngIf="has_gt && (report_id === '14' || report_id === '14.3') && gt_data">
+                                <td *ngIf="report_id === '14'" class="text-right md-text" colspan="6">Grand Total</td>
+                                <td *ngIf="report_id === '14.3'" class="text-right md-text" colspan="7">Grand Total</td>
+                                <td class="text-center">{{gt_data.gt_beg_bal}}</td>
+                                <td class="text-center">{{gt_data.gt_deposits}}</td>
+                                <td class="text-center">{{gt_data.gt_cin}}</td>
+                                <td class="text-center">{{gt_data.gt_cout}}</td>
+                                <td class="text-center">{{gt_data.gt_withdrawals}}</td>
+                                <td class="text-center">{{gt_data.gt_adjustment}}</td>
+                                <td class="text-center">{{gt_data.gt_end_bal}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '15' && gt_data">
+                                <td class="text-right md-text" colspan="8">Grand Total</td>
+                                <td class="text-center">{{gt_data.gt_cin}}</td>
+                                <td class="text-center">{{gt_data.gt_cout}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && (report_id === '16' || report_id === '17') && gt_data">
+                                <td class="text-right md-text">Grand Total</td>
+                                <td class="text-center">{{gt_data.total_wat_in_out_device}}</td>
+                                <td class="text-center">{{gt_data.total_wat_in_out_system}}</td>
+                                <td class="text-center">{{gt_data.total_variance}}</td>
+                                <td class="text-center">{{gt_data.total_variancePctg}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '18' && gt_data">
+                                <td class="text-right md-text" colspan="7">Grand Total</td>
+                                <td class="text-center">{{gt_data.grandTotal_Amount}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '18' && gt_data">
+                                <td class="text-right md-text" colspan="7">Failed Transaction Count</td>
+                                <td class="text-center">{{gt_data.total}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '20' && gt_data">
+                                <td class="text-right md-text" colspan="12">Grand Total</td>
+                                <td class="text-center">{{gt_data.prevTotal_Amount}}</td>
+                                <td class="text-center">{{gt_data.adjustedTotal_Amount}}</td>
+                                <td class="text-center">{{gt_data.finalTotal_Amount}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '22'">
+                                <td class="text-right md-text" colspan="10">Grand Total</td>
+                                <td class="text-center">{{gt_data.debit_Total}}</td>
+                                <td class="text-center">{{gt_data.credit_Total}}</td>
+                                <td class="text-center">{{gt_data.transaction_Total}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table *ngIf="report_total" style="width:100%;" class="lg-text">
+                       <tr *ngFor="let t of tot_arr">
+                           <td>{{t.name}}</td>
+                           <td class="text-right">{{report_total[t['code']] | currency}}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="bordered-table" *ngIf="aging_overview && report_title == 'Aging Report'">
         <thead>
@@ -32,89 +130,4 @@
             </tr>
         </tbody>
     </table>
-    <table class="bordered-table">
-        <tbody>
-            <tr>
-                <th *ngFor="let column of report_fields" [class]="column.class">{{ column.title }}</th>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr *ngIf="report_data.length == 0">
-                <td style="border-color: black; color: red; font-size: 2em" class="text-center" colspan="99">NO DATA</td>
-            </tr>
-            <tr *ngFor="let data of report_data">
-                <ng-container *ngIf="report_id !== '26.2'">
-                    <ng-container *ngFor="let r of report_fields">
-                        <td [class]="r.class">{{ data[r.dataIndex] }}</td>
-                    </ng-container>
-                </ng-container>
-                <ng-container *ngIf="report_id === '26.2'">
-                    <td [ngClass]="{'accountIdBorder' : data.show, 'accountIdBorderless' : !data.show}"
-                      class="align-top"
-                    >{{ data.accountId }}</td>
-                    <td>{{ data.playerCardNumber }}</td>
-                    <td>{{ data.firstName }}</td>
-                    <td>{{ data.lastName }}</td>
-                    <td>{{ data.transactionId }}</td>
-                    <td style="min-width: 300px">{{ data.transactionDate }}</td>
-                    <td>{{ data.cashTransactionAmount }}</td>
-                    <td>{{ data.transactionType }}</td>
-                    <td style="min-width: 150px">{{ data.Client }}</td>
-                    <td>{{ data.clientId }}</td>
-                    <td>{{ data.currentBalance }}</td>
-                    <td>{{ data.transactionReason }}</td>
-                </ng-container>
-            </tr>
-            <tr *ngIf="has_gt && (report_id === '14' || report_id === '14.3') && gt_data">
-                <td *ngIf="report_id === '14'" class="text-right md-text" colspan="6">Grand Total</td>
-                <td *ngIf="report_id === '14.3'" class="text-right md-text" colspan="7">Grand Total</td>
-                <td class="text-center">{{gt_data.gt_beg_bal}}</td>
-                <td class="text-center">{{gt_data.gt_deposits}}</td>
-                <td class="text-center">{{gt_data.gt_cin}}</td>
-                <td class="text-center">{{gt_data.gt_cout}}</td>
-                <td class="text-center">{{gt_data.gt_withdrawals}}</td>
-                <td class="text-center">{{gt_data.gt_adjustment}}</td>
-                <td class="text-center">{{gt_data.gt_end_bal}}</td>
-            </tr>
-            <tr *ngIf="has_gt && report_id === '15' && gt_data">
-                <td class="text-right md-text" colspan="8">Grand Total</td>
-                <td class="text-center">{{gt_data.gt_cin}}</td>
-                <td class="text-center">{{gt_data.gt_cout}}</td>
-            </tr>
-            <tr *ngIf="has_gt && (report_id === '16' || report_id === '17') && gt_data">
-                <td class="text-right md-text">Grand Total</td>
-                <td class="text-center">{{gt_data.total_wat_in_out_device}}</td>
-                <td class="text-center">{{gt_data.total_wat_in_out_system}}</td>
-                <td class="text-center">{{gt_data.total_variance}}</td>
-                <td class="text-center">{{gt_data.total_variancePctg}}</td>
-            </tr>
-            <tr *ngIf="has_gt && report_id === '18' && gt_data">
-                <td class="text-right md-text" colspan="7">Grand Total</td>
-                <td class="text-center">{{gt_data.grandTotal_Amount}}</td>
-            </tr>
-            <tr *ngIf="has_gt && report_id === '18' && gt_data">
-                <td class="text-right md-text" colspan="7">Failed Transaction Count</td>
-                <td class="text-center">{{gt_data.total}}</td>
-            </tr>
-            <tr *ngIf="has_gt && report_id === '20' && gt_data">
-                <td class="text-right md-text" colspan="12">Grand Total</td>
-                <td class="text-center">{{gt_data.prevTotal_Amount}}</td>
-                <td class="text-center">{{gt_data.adjustedTotal_Amount}}</td>
-                <td class="text-center">{{gt_data.finalTotal_Amount}}</td>
-            </tr>
-            <tr *ngIf="has_gt && report_id === '22'">
-                <td class="text-right md-text" colspan="10">Grand Total</td>
-                <td class="text-center">{{gt_data.debit_Total}}</td>
-                <td class="text-center">{{gt_data.credit_Total}}</td>
-                <td class="text-center">{{gt_data.transaction_Total}}</td>
-            </tr>
-        </tbody>
-    </table>
-    <table *ngIf="report_total" style="width:100%;" class="lg-text">
-       <tr *ngFor="let t of tot_arr">
-           <td>{{t.name}}</td>
-           <td class="text-right">{{report_total[t['code']] | currency}}</td>
-        </tr>
-    </table>
 </div>
-
