@@ -2252,7 +2252,7 @@ export class PlayerDetailsComponent implements OnInit {
       parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
-      return this.updatePlayerLimits
+      return this.updatePlayerLimits()
     }
 
     if (this.globalLimits) {
