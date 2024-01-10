@@ -191,7 +191,7 @@ export class DashboardTableComponent implements OnInit {
 
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
-      this.config.getConfig().program == 'ardent' ? ' (D)' : this.config.getVersion()
+      this.config.getConfig().program == 'ardent' ? ' (E)' : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
