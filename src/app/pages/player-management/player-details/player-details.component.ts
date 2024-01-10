@@ -748,6 +748,8 @@ export class PlayerDetailsComponent implements OnInit {
       this.playerLimits = state.PlayerLimits
       setTimeout(() => {
         if (this.playerLimits) {
+          this.Duration = this.playerLimits['data'][0].limitDuration
+          this.userLimits = this.playerLimits['data'][0].limitEnabled
           this.patronLimits()
         }
       }, 25)
@@ -822,16 +824,13 @@ export class PlayerDetailsComponent implements OnInit {
   Duration = ''
   oldDuration = ''
   SetDataValue(x) {
-    let data = x
-    this.Duration = data
+    this.Duration = x
     this.patronLimits()
   }
   globalLimits = []
   patronLimits() {
     let data = this.playerLimits['data']
-    this.userLimits = data[0].limitEnabled
     this.limits = data.filter(limit => limit.gameTypeId != '3')
-    this.oldDuration = data[0].limitDuration
     this.limitsType = []
     this.limits.map(limit => {
       limit.dailyMaxAmount = this.currencyPipe
@@ -939,7 +938,6 @@ export class PlayerDetailsComponent implements OnInit {
       return limit
     })
   }
-
   resetDetailsDefault() {
     this.firstName = this.playerFName
     this.lastName = this.playerLName
@@ -969,6 +967,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.globalLimits = []
+    this.Duration = ''
     this.isEdit = false
     this.isAdd = false
   }
