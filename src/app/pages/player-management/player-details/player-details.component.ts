@@ -967,7 +967,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.globalLimits = []
-    this.Duration = ''
     this.isEdit = false
     this.isAdd = false
   }
