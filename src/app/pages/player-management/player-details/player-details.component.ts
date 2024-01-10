@@ -336,6 +336,8 @@ export class PlayerDetailsComponent implements OnInit {
       dailyMaxAmount: '',
       weeklyMaxAmount: '',
       monthlyMaxAmount: '',
+      limitDuration:'',
+      limitEnabled:true
     },
   ]
   aggregateEdit = {
@@ -343,12 +345,17 @@ export class PlayerDetailsComponent implements OnInit {
     dailyMaxAmount: '',
     weeklyMaxAmount: '',
     monthlyMaxAmount: '',
+    limitDuration:'',
+    limitEnabled:true
   }
   aggregateClean = {
     playerId: '',
     dailyMaxAmount: '',
     weeklyMaxAmount: '',
     monthlyMaxAmount: '',
+    limitDuration:'',
+    limitEnabled:true
+
   }
   statements = [
     {
@@ -850,14 +857,14 @@ export class PlayerDetailsComponent implements OnInit {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: this.Duration,
+        limitDuration: limit.limitDuration == '' || '0' ? '30' : this.Duration,
         limitEnabled: this.userLimits,
       }
       this.limitsClean[limit.gameType] = {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: this.Duration,
+        limitDuration: limit.limitDuration == '' || '0' ? '30' : this.Duration,
         limitEnabled: this.userLimits,
       }
       this.limitsType.push(limit.gameType)
@@ -928,12 +935,16 @@ export class PlayerDetailsComponent implements OnInit {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
+        limitDuration: limit.limitDuration == '' || '0' ? '30' : this.Duration,
+        limitEnabled: this.userLimits
       }
       this.aggregateClean = {
         playerId: this.id,
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
+        limitDuration: limit.limitDuration == '' || '0' ? '30' : this.Duration,
+        limitEnabled: this.userLimits
       }
       return limit
     })
@@ -962,7 +973,6 @@ export class PlayerDetailsComponent implements OnInit {
         this.limitsType[i]
       ].monthlyMaxAmount
     }
-
     this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
     this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
