@@ -1407,7 +1407,7 @@
             </div>
           </div>
           <nz-tabset>
-            <nz-tab nzTitle="Daily Report" (nzClick)="resetFilter(); clickTab('14', 1)">
+            <nz-tab nzTitle="Daily Report" *ngIf="config.getConfig().program != 'ardent-bmm'" (nzClick)="resetFilter(); clickTab('14', 1)">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
