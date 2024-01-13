@@ -2970,6 +2970,7 @@ export class ReportTableComponent implements OnInit {
   loadingJson: boolean = false
   has_gt: boolean = false
   padding: number = 0
+  footerpadding:number = 0
 
   setJson(title, pdf?) {
     this.getCutOff()
@@ -3033,7 +3034,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 5
             this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
               return a.title
             })
@@ -3092,7 +3093,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 12
             this.JsonFields = this.wageringDetailedReport.map(a => {
               return a.title
             })
@@ -3141,7 +3142,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 7
             this.JsonFields = this.wageringBalanceSummaryAccount.map(a => {
               return a.title
             })
@@ -3187,7 +3188,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 6
             this.JsonFields = this.playerAccountSummary.map(a => {
               return a.title
             })
@@ -3232,7 +3233,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 6
             this.JsonFields = this.playerAccountDetailed.map(a => {
               return a.title
             })
@@ -3280,7 +3281,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 8
             this.JsonFields = this.liability.map(a => {
               return a.title
             })
@@ -3326,7 +3327,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 6
             this.JsonFields = this.CSD.map(a => {
               return a.title
             })
@@ -3373,7 +3374,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 5
             this.JsonFields = this.SA.map(a => {
               return a.title
             })
@@ -3418,7 +3419,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 7
             this.JsonFields = this.WATDetail.map(a => {
               return a.title
             })
@@ -3462,7 +3463,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 3
             this.JsonFields = this.WATSummaryGaming.map(a => {
               return a.title
             })
@@ -3506,7 +3507,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 3
             this.JsonFields = this.WATSummaryOverall.map(a => {
               return a.title
             })
@@ -3559,7 +3560,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 8
             this.JsonFields = this.WATSummaryOverall.map(a => {
               return a.title
             })
@@ -3607,7 +3608,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 6
             this.JsonFields = this.EL.map(a => {
               return a.title
             })
@@ -3676,7 +3677,7 @@ export class ReportTableComponent implements OnInit {
               // if has grand total return true
               this.has_gt = true
               this.padding = 6
-
+              this.footerpadding = 12
               this.loadingJson = false
               this.downloading = false
 
@@ -3832,6 +3833,7 @@ export class ReportTableComponent implements OnInit {
 
               this.loadingJson = false
               this.downloading = false
+              this.footerpadding = 4
 
               this.JsonFields = this.reportSummary.map(a => {
                 return a.title
@@ -3901,6 +3903,7 @@ export class ReportTableComponent implements OnInit {
               // if has grand total return true
               this.has_gt = true
               this.padding = 7
+              this.footerpadding = 13
 
               this.loadingJson = false
               this.downloading = false
@@ -3968,6 +3971,7 @@ export class ReportTableComponent implements OnInit {
               // if has grand total return true
               this.has_gt = true
               this.padding = 8
+              this.footerpadding = 9
 
               this.loadingJson = false
               this.downloading = false
@@ -4087,7 +4091,7 @@ export class ReportTableComponent implements OnInit {
 
               this.loadingJson = false
               this.downloading = false
-
+              this.footerpadding = 4
               this.JsonFields = this.reportSummary.map(a => {
                 return a.title
               })
@@ -4152,7 +4156,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 4
             this.JsonFields = this.WATInOutRecon.map(a => {
               return a.title
             })
@@ -4216,7 +4220,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 4
             this.JsonFields = this.WATOutRecon.map(a => {
               return a.title
             })
@@ -4279,7 +4283,7 @@ export class ReportTableComponent implements OnInit {
             // if has grand total return true
             this.has_gt = true
             this.padding = 7
-
+            this.footerpadding = 11
             this.loadingJson = false
             this.downloading = false
 
@@ -4339,7 +4343,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 11
             this.JsonFields = this.System_Errors_Exceptions.map(a => {
               return a.title
             })
@@ -4403,7 +4407,7 @@ export class ReportTableComponent implements OnInit {
             // if has grand total return true
             this.has_gt = true
             this.padding = 12
-
+            this.footerpadding = 14
             this.loadingJson = false
             this.downloading = false
 
@@ -4569,7 +4573,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 3
             this.JsonFields = this.CashlessMonthEnd.map(a => {
               return a.title
             })
@@ -4629,7 +4633,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 12
             this.JsonFields = this.CashierTransactionReport.map(a => {
               return a.title
             })
@@ -4674,7 +4678,7 @@ export class ReportTableComponent implements OnInit {
               })
               this.loadingJson = false
               this.downloading = false
-
+              this.footerpadding = 4
               this.JsonFields = this.CashierSummary.map(a => {
                 return a.title
               })
@@ -4690,7 +4694,7 @@ export class ReportTableComponent implements OnInit {
               })
               this.loadingJson = false
               this.downloading = false
-
+              this.footerpadding = 4
               this.JsonFields = this.CashierSummaryOverall.map(a => {
                 return a.title
               })
@@ -4739,7 +4743,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 8
             this.JsonFields = this.LimitActivityReport.map(a => {
               return a.title
             })
@@ -4788,7 +4792,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 5
             this.JsonFields = this.playerStatusChange.map(a => {
               return a.title
             })
@@ -4860,7 +4864,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = 11
             this.JsonFields = this.patronInfo.map(a => {
               return a.title
             })
@@ -4984,6 +4988,19 @@ export class ReportTableComponent implements OnInit {
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
+    if(this.tabSelected != '14' &&
+      this.tabSelected != '15' &&
+      this.tabSelected != '16' &&
+      this.tabSelected != '17' &&
+      this.tabSelected != '18' &&
+      this.tabSelected != '20' &&
+      this.tabSelected != '22'){
+      csvStr += '\n\n'+comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
+    }else if
+    (this.tabSelected === '14' && this.currentTab == 2 ||
+      this.tabSelected  === '15' && this.currentTab === 2){
+      csvStr += '\n\n'+comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
+    }
     if (this.has_gt && this.grand_total) {
       csvStr += comma.repeat(this.padding - 1)
       if (this.tabSelected === '14') {
@@ -5002,9 +5019,11 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.gt_adjustment +
           ',' +
           this.grand_total.gt_end_bal +
-          '\n'
+          '\n\n'
+          csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       } else if (this.tabSelected === '15') {
-        csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n'
+        csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout +'\n\n'
+        csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       } else if (this.tabSelected === '16' || this.tabSelected === '17') {
         csvStr +=
           'Grand Total,' +
@@ -5015,7 +5034,8 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.total_variance +
           ',' +
           this.grand_total.total_variancePctg +
-          '\n'
+          '\n\n'
+          csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       } else if (this.tabSelected === '18') {
         csvStr +=
           'Grand Total,' +
@@ -5024,7 +5044,8 @@ export class ReportTableComponent implements OnInit {
           comma.repeat(this.padding - 1) +
           'Failed Transaction Count,' +
           this.grand_total.total +
-          '\n'
+          '\n\n'
+          csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       } else if (this.tabSelected === '20') {
         csvStr +=
           'Grand Total,' +
@@ -5032,7 +5053,8 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.adjustedTotal_Amount +
           ',' +
-          this.grand_total.finalTotal_Amount
+          this.grand_total.finalTotal_Amount+'\n\n'
+          csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       } else if (this.tabSelected === '22') {
         csvStr +=
           'Grand Total,' +
@@ -5040,7 +5062,8 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.credit_Total +
           ',' +
-          this.grand_total.transaction_Total
+          this.grand_total.transaction_Total+'\n\n'
+          csvStr += comma.repeat(this.footerpadding)+'Page: 1/1'+'\n'
       }
     } else if (this.has_gt && !this.grand_total) {
       csvStr += 'No Data,'
