@@ -5057,7 +5057,7 @@ export class ReportTableComponent implements OnInit {
       setTimeout(() => {
         if (this.report_data) {
           const style = document.createElement('style')
-          style.innerHTML = `@media print { @page { size: landscape; margin: 0 0 40px 0; } }`
+          style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
           document.getElementById('printPDF').click()
         }
