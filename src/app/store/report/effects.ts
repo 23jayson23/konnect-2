@@ -1254,6 +1254,13 @@ export class ReportEffects {
       )
     }),
   )
+  rsCall(payload) {
+    if (payload.payload.options.value) {
+      return this.reportService.getPlayerSessionSearch(payload)
+    } else {
+      return this.reportService.getPatronInfoReport(payload)
+    }
+  }
   @Effect()
   getPatronInfoReport: Observable<any> = this.actions.pipe(
     ofType(act.REPORT_PATRON_INFO),
@@ -1262,7 +1269,7 @@ export class ReportEffects {
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([payload, settings]) => {
-      return this.reportService.getPatronInfoReport(payload).pipe(
+      return this.rsCall(payload).pipe(
         map(res => {
           let accountIds = []
           let accountIdsCount = []
