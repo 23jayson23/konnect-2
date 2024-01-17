@@ -381,7 +381,8 @@
                         [nzTotal]="pageTotal"
                         [nzPageSize]="pageSize"
                         [nzPageIndex]="pageIndex"
-                        [nzPageSizeOptions] = "[10, 20, 50, 100]">
+                        [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                        [nzTemplateMode]="sortTable.data.length == 0">
                         <thead>
                           <tr>
                             <th style="padding: 8px !important" *ngFor="let column of PlayerLimitsTitle" [class]="column.class">
@@ -548,6 +549,17 @@
                               nzSize="medium"
                               style="max-width: 10rem"/>
                               <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
+                            </td>
+                            <td *ngIf="isEdit">
+                              <a
+                                *ngIf="sortTable.data.length == 0"
+                                nz-button
+                                nzType="link"
+                                class="text-success"
+                                (click)="isAdd = true"
+                              >
+                                <i class="icon fe fe-plus-circle"></i>
+                              </a>
                             </td>
                           </tr>
                         </tbody>
