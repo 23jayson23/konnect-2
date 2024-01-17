@@ -306,6 +306,19 @@ export class reportService {
       },
     })
   }
+  getPlayerSessionSearch(data?): Observable<any> {
+    let options = data.payload.options
+    let query = options ? options.value : ''
+    let page = data.payload.page
+    let limit = data.payload.limit
+    return this.http.getv2(`Search/SearchPatronInfoSession`, {
+      params: {
+        query,
+        page,
+        limit,
+      },
+    })
+  }
   getPlayerActivityReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options

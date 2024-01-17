@@ -3054,23 +3054,23 @@
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (ngModelChange)="dateRange == '' ? getPatronInfoReport() : ''"></nz-range-picker>
                 </div>
-                <!-- <div class="col-xl-5 pr-0">
-                  <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                <div class="col-xl-5 pr-0">
+                  <!-- <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
                     [(ngModel)]="filterBy" nzSize="large">
                     <nz-option *ngFor="let item of liability" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
-                  </nz-select>
-                </div>  -->
+                  </nz-select> -->
+                  <nz-form-item style="width: '100%'" class="table-search">
+                    <nz-input-group nzPrefixIcon="search">
+                      <input nz-input [(ngModel)]="keyword" 
+                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; getPatronInfoReport()" nzSize="large" />
+                    </nz-input-group>
+                  </nz-form-item>
+                </div>
               </div>
             </div>
             <div class="col-xl-5">
               <div class="row">
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                  <!-- <nz-form-item class="table-search">
-                    <nz-input-group nzPrefixIcon="search">
-                      <input nz-input [(ngModel)]="keyword" 
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true; clickTab('15', 1)" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item> -->
                 </div>
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
                   <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getPatronInfoReport()"  >Go</button>
