@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
   isShown = false
   metadata
   version = `${this.config.getProgramVersion()}${
-    this.config.getConfig().program == 'ardent' ? ' (E)' : this.config.getVersion()
+    this.config.getConfig().program == 'ardent' ? ' (G)' : this.config.getVersion()
   }`
   interval: any
   timeLeft: any
