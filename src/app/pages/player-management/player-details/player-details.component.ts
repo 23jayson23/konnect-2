@@ -78,8 +78,11 @@ export class PlayerDetailsComponent implements OnInit {
   limitDateByMonthly: string = 'monthly'
   selfLimit: any
   userLimits: boolean = false
+  seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
+  bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
+  sePatronHolder: boolean = false
   sePatron: boolean = false
   public paymentModal = false
   public cashoutModal = false
@@ -771,6 +774,7 @@ export class PlayerDetailsComponent implements OnInit {
   patronInfo() {
     let data = this.playerData['data'].find(k => {
       this.bannedPatron = k.status == 'BANNED'
+      this.bannedPatronHolder = k.status == 'BANNED'
       return k.accountNumber == this.currentid
     })
 
@@ -2337,6 +2341,12 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
 
+  resetSwitches() {
+    this.bannedPatron = this.bannedPatronHolder
+    this.sePatron = this.sePatronHolder
+    this.seDayLimit = this.seDayLimitHolder
+  }
+
   updatePatronStatus() {
     let data = {
       playerId: this.id,
@@ -2349,6 +2359,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.notification.success('Success', `${e.message}`)
       },
       error => {
+        this.bannedPatron = this.bannedPatronHolder
         this.notification.error('Error', `${error.error.message}`)
       },
     )
@@ -2390,6 +2401,8 @@ export class PlayerDetailsComponent implements OnInit {
         this.isEdit = false
       },
       error => {
+        this.sePatron = this.sePatronHolder
+        this.seDayLimit = this.seDayLimitHolder
         this.notification.error('Error', `${error.error.message}`)
       },
     )
@@ -2402,7 +2415,9 @@ export class PlayerDetailsComponent implements OnInit {
     return this.playerService.getPatronSelfExclusion(data).subscribe(
       async e => {
         this.sePatron = e.data[0].patronExclusion
+        this.sePatronHolder = e.data[0].patronExclusion
         this.seDayLimit = e.data[0].numberOfDays
+        this.seDayLimitHolder = e.data[0].numberOfDays
       },
       error => {
         this.notification.error('Error', `${error.error.message}`)

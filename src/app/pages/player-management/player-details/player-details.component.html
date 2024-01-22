@@ -576,7 +576,7 @@
                               <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updatePatronStatus(); updatePatronExclusion()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false">
+                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; resetSwitches()">
                                 <span style="font-weight: 400">Cancel</span>
                               </a>
                             </nz-space>
