@@ -753,7 +753,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.store.pipe(select(Reducers.getPlayerLimits)).subscribe(state => {
       this.playerLimits = state.PlayerLimits
       setTimeout(() => {
-        if (this.playerLimits) {
+        if (this.playerLimits && this.playerLimits['data'][0]) {
           this.Duration = this.playerLimits['data'][0].limitDuration
           this.userLimits = this.playerLimits['data'][0].limitEnabled
           this.patronLimits()
