@@ -638,6 +638,7 @@ export class EmployeesComponent implements OnInit {
         break
       case '2':
         this.getGroupList()
+        this.invalidFormatError = false
         break
       case '3':
         this.getRoleList()
@@ -736,13 +737,14 @@ export class EmployeesComponent implements OnInit {
   }
 
   addGroupOk(): void {
-    const alphanumericRegex = /^[a-zA-Z0-9]\\S+$/
+    const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9]*[a-zA-Z0-9]$/
 
     if (!alphanumericRegex.test(this.editGroupForm.GroupCode)) {
       this.invalidFormatError = true
       return
     }
     this.invalidFormatError = false
+
     this.editGroupForm.GroupProgramId = this.editGroupForm.GroupProgramId
       ? this.editGroupForm.GroupProgramId
       : '-1'
