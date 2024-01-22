@@ -1358,6 +1358,7 @@ export class SettingsComponent implements OnInit {
         this.limitGameTypeCounter++
         return this.updateLimits()
       }
+
       if (
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
@@ -1402,6 +1403,17 @@ export class SettingsComponent implements OnInit {
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
       return this.updateLimits()
+    }
+    if (
+      parseFloat(this.aggregateEdit.dailyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
+      parseFloat(this.aggregateEdit.weeklyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+      parseFloat(this.aggregateEdit.monthlyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+    ) {
+      this.notification.error('Error', 'Propertly Limits cannot be greater than Aggregate Limits')
+      return
     }
     if (
       parseFloat(this.aggregateEdit.dailyMaxAmount) ==
