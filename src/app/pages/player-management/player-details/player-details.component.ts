@@ -2284,14 +2284,15 @@ export class PlayerDetailsComponent implements OnInit {
           'Individual limit must be equal or lower than the global limit.',
         )
       } else if (
-        parseFloat(aggregate[0].dailyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
-        parseFloat(aggregate[0].weeklyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
-        parseFloat(aggregate[0].monthlyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+        parseFloat(this.aggregateEdit.dailyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
+        parseFloat(this.aggregateEdit.weeklyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+        parseFloat(this.aggregateEdit.monthlyMaxAmount) <
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
         this.notification.error('Error', 'Property Limits cannot be greater than Aggregate Limits.')
+        return
       } else {
         this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
