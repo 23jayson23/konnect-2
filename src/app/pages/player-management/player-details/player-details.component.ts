@@ -2285,11 +2285,11 @@ export class PlayerDetailsComponent implements OnInit {
         )
       } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) <
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
         parseFloat(this.aggregateEdit.weeklyMaxAmount) <
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
         parseFloat(this.aggregateEdit.monthlyMaxAmount) <
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
         this.notification.error('Error', 'Property Limits cannot be greater than Aggregate Limits.')
         return
@@ -2336,7 +2336,7 @@ export class PlayerDetailsComponent implements OnInit {
 
   deleteLimit() {
     return this.playerService.deleteLimit(this.id, this.limitDelete).subscribe(async data => {
-      this.notification.success('Success', data.message)
+      this.notification.success('Success', 'Successfully deleted Individual Property Limits.')
       this.getPlayerLimits()
       this.isDelete = false
     })
