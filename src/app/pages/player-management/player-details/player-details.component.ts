@@ -2337,6 +2337,13 @@ export class PlayerDetailsComponent implements OnInit {
   deleteLimit() {
     return this.playerService.deleteLimit(this.id, this.limitDelete).subscribe(async data => {
       this.notification.success('Success', 'Successfully deleted Individual Property Limits.')
+      this.newLimit = {
+        gameType: '',
+        gameTypeId: '',
+        dailyMaxAmount: '0.00',
+        weeklyMaxAmount: '0.00',
+        monthlyMaxAmount: '0.00',
+      }
       this.getPlayerLimits()
       this.isDelete = false
     })
