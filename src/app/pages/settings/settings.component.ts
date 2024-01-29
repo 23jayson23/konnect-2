@@ -1437,6 +1437,32 @@ export class SettingsComponent implements OnInit {
     )
   }
 
+  addToList() {
+    if (this.newLimit.gameType && !this.existingGameType(this.limits, this.newLimit)) {
+      // Pushes the newly added limits to the limit list
+      this.limits.push(this.newLimit)
+      this.limitsEdit[this.newLimit.gameType] = this.newLimit
+
+      // After adding to the list -> reset and hide fields
+      this.newLimit = {
+        gameType: '',
+        dailyMaxAmount: '0.00',
+        weeklyMaxAmount: '0.00',
+        monthlyMaxAmount: '0.00',
+      }
+      this.isAdd = false
+    }
+  }
+
+  existingGameType(array, compare) {
+    for (let i = 0; i < array.length; i++) {
+      if (array[i].gameType.toLowerCase() == compare.gameType.toLowerCase()) {
+        return true
+      }
+    }
+    return false
+  }
+
   addNewLimit() {
     return this.settings.addNewLimit(this.newLimit).subscribe(
       async data => {
