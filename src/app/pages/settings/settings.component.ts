@@ -1412,7 +1412,7 @@ export class SettingsComponent implements OnInit {
       parseFloat(this.aggregateEdit.monthlyMaxAmount) <
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
     ) {
-      this.notification.error('Error', 'Propertly Limits cannot be greater than Aggregate Limits')
+      this.notification.error('Error', 'Property Limits cannot be greater than Aggregate Limits')
       return
     }
     if (
