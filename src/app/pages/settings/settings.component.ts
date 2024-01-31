@@ -1338,6 +1338,7 @@ export class SettingsComponent implements OnInit {
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.isEdit = false
     this.isAdd = false
+    this.cancelList()
   }
 
   limitGameTypeCounter = 0
@@ -1437,9 +1438,12 @@ export class SettingsComponent implements OnInit {
     )
   }
 
+  newLimitsList = []
+
   addToList() {
     if (this.newLimit.gameType && !this.existingGameType(this.limits, this.newLimit)) {
       // Pushes the newly added limits to the limit list
+      this.newLimitsList.push(this.newLimit)
       this.limits.push(this.newLimit)
       this.limitsEdit[this.newLimit.gameType] = this.newLimit
 
@@ -1451,6 +1455,16 @@ export class SettingsComponent implements OnInit {
         monthlyMaxAmount: '0.00',
       }
       this.isAdd = false
+    }
+  }
+
+  cancelList() {
+    for (let i = 0; i < this.limits.length; i++) {
+      for (let j = 0; j < this.newLimitsList.length; j++) {
+        if (this.limits[i].gameType == this.newLimitsList[j].gameType) {
+          return this.limits.splice(i)
+        }
+      }
     }
   }
 
