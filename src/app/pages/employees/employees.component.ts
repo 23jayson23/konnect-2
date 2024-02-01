@@ -756,6 +756,7 @@ export class EmployeesComponent implements OnInit {
   addGroupCancel(): void {
     this.editGroupForm = {}
     this.GroupModal = false
+    this.invalidFormatError = false
   }
 
   isListRole = true
