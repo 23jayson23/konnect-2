@@ -183,7 +183,7 @@
                   <div class="row item">
                     <div class="col-md-12 col-lg-4">
                       <nz-space *ngIf="isEdit">
-                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAggregate()">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit()">
                           <span style="font-weight: 400">Save Changes</span>
                         </a>
                         <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">

@@ -1515,17 +1515,28 @@ export class SettingsComponent implements OnInit {
     return false
   }
 
+  newLimitCounter = 0
   addNewLimit() {
-    return this.settings.addNewLimit(this.newLimit).subscribe(
-      async data => {
-        this.notification.success('Success', data.message)
-        this.getLimits()
-        this.isAdd = false
-      },
-      error => {
-        this.notification.error('Error', error.error.message)
-      },
-    )
+    if (this.newLimitCounter < this.newLimitsList.length) {
+      this.settings.addNewLimit(this.newLimitsList[this.newLimitCounter]).subscribe(
+        async data => {
+          this.notification.success('Success', data.message)
+          this.newLimitCounter++
+          this.addNewLimit()
+        },
+        error => {
+          this.notification.error('Error', error.error.message)
+          this.newLimitCounter++
+          this.addNewLimit()
+        },
+      )
+    } else {
+      this.cancelList()
+      this.getLimits()
+      this.updateAggregate()
+      this.newLimitsList = []
+      this.newLimitCounter = 0
+    }
   }
 
   cancelNewLimit() {
