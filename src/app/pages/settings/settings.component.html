@@ -183,7 +183,7 @@
                   <div class="row item">
                     <div class="col-md-12 col-lg-4">
                       <nz-space *ngIf="isEdit">
-                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAggregate()">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit()">
                           <span style="font-weight: 400">Save Changes</span>
                         </a>
                         <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault()">
@@ -219,7 +219,7 @@
                 </thead>
                 <tbody>
                   <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
-                    <td>{{data.gameType}}</td>
+                    <td style="width: 10rem">{{data.gameType}}</td>
                     <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
@@ -258,12 +258,12 @@
                         nz-button
                         nzType="link"
                         class="text-danger"
-                        (click)="isDelete = true; limitDelete = data"
+                        (click)="checkInList(data)"
                       >
                         <i class="icon fe fe-trash-2"></i>
                       </a>
                       <a
-                        *ngIf="last"
+                        *ngIf="last && !isAdd"
                         nz-button
                         nzType="link"
                         class="text-success"
@@ -317,18 +317,18 @@
                       <a
                         nz-button
                         nzType="link"
-                        class="text-success"
-                        (click)="addNewLimit()"
+                        class="text-danger"
+                        (click)="cancelNewLimit(); isAdd = false"
                       >
-                        Confirm
+                        <i class="icon fe fe-trash-2"></i>
                       </a>
                       <a
                         nz-button
                         nzType="link"
-                        class="text-gray-7"
-                        (click)="cancelNewLimit(); isAdd = false"
+                        class="text-success"
+                        (click)="addToList()"
                       >
-                        Cancel
+                      <i class="icon fe fe-check-circle"></i>
                       </a>
                     </td>
                   </tr>

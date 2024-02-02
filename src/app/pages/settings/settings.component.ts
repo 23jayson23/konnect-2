@@ -1338,6 +1338,7 @@ export class SettingsComponent implements OnInit {
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.isEdit = false
     this.isAdd = false
+    this.cancelList()
   }
 
   limitGameTypeCounter = 0
@@ -1437,17 +1438,105 @@ export class SettingsComponent implements OnInit {
     )
   }
 
+  newLimitsList = []
+
+  addToList() {
+    if (
+      this.newLimit.gameType &&
+      !this.existingGameType(this.limits, this.newLimit) &&
+      this.newLimit.dailyMaxAmount != '0.00' &&
+      this.newLimit.weeklyMaxAmount != '0.00' &&
+      this.newLimit.monthlyMaxAmount != '0.00'
+    ) {
+      // Pushes the newly added limits to the limit list
+      this.newLimitsList.push(this.newLimit)
+      this.limits.push(this.newLimit)
+      this.limitsEdit[this.newLimit.gameType] = this.newLimit
+
+      // After adding to the list -> reset and hide fields
+      this.newLimit = {
+        gameType: '',
+        dailyMaxAmount: '0.00',
+        weeklyMaxAmount: '0.00',
+        monthlyMaxAmount: '0.00',
+      }
+      this.isAdd = false
+    } else if (!this.newLimit.gameType) {
+      this.notification.error('Error', 'Game Type cannot be blank')
+    } else if (this.existingGameType(this.limits, this.newLimit)) {
+      this.notification.error('Error', 'Existing game type')
+    } else if (
+      this.newLimit.dailyMaxAmount == '0.00' ||
+      this.newLimit.weeklyMaxAmount == '0.00' ||
+      this.newLimit.monthlyMaxAmount == '0.00'
+    ) {
+      this.notification.error('Error', 'Amounts cannot be 0')
+    }
+  }
+
+  cancelList() {
+    for (let i = 0; i < this.limits.length; i++) {
+      for (let j = 0; j < this.newLimitsList.length; j++) {
+        if (this.limits[i].gameType == this.newLimitsList[j].gameType) {
+          return this.limits.splice(i)
+        }
+      }
+    }
+  }
+
+  checkInList(limit) {
+    let inList = this.newLimitsList.filter(l => {
+      return l.gameType == limit.gameType
+    })
+    if (inList.length > 0) {
+      this.deleteOneInList(limit)
+    } else {
+      this.isDelete = true
+      this.limitDelete = limit
+    }
+  }
+
+  deleteOneInList(toRemove) {
+    let newLimits = []
+    for (let i = 0; i < this.limits.length; i++) {
+      if (this.limits[i].gameType != toRemove.gameType) {
+        newLimits.push(this.limits[i])
+      }
+    }
+    this.limits = newLimits
+  }
+
+  existingGameType(array, compare) {
+    for (let i = 0; i < array.length; i++) {
+      if (array[i].gameType.toLowerCase() == compare.gameType.toLowerCase()) {
+        return true
+      }
+    }
+    return false
+  }
+
+  newLimitCounter = 0
   addNewLimit() {
-    return this.settings.addNewLimit(this.newLimit).subscribe(
-      async data => {
-        this.notification.success('Success', data.message)
-        this.getLimits()
-        this.isAdd = false
-      },
-      error => {
-        this.notification.error('Error', error.error.message)
-      },
-    )
+    if (this.newLimitCounter < this.newLimitsList.length) {
+      this.settings.addNewLimit(this.newLimitsList[this.newLimitCounter]).subscribe(
+        async data => {
+          this.notification.success('Success', data.message)
+          this.newLimitCounter++
+          this.addNewLimit()
+        },
+        error => {
+          this.notification.error('Error', error.error.message)
+          this.newLimitCounter++
+          this.addNewLimit()
+        },
+      )
+    } else {
+      this.cancelList()
+      this.getLimits()
+      this.updateAggregate()
+      this.newLimitsList = []
+      this.newLimitCounter = 0
+    }
   }
 
   cancelNewLimit() {
