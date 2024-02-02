@@ -1441,7 +1441,13 @@ export class SettingsComponent implements OnInit {
   newLimitsList = []
 
   addToList() {
-    if (this.newLimit.gameType && !this.existingGameType(this.limits, this.newLimit)) {
+    if (
+      this.newLimit.gameType &&
+      !this.existingGameType(this.limits, this.newLimit) &&
+      this.newLimit.dailyMaxAmount != '0.00' &&
+      this.newLimit.weeklyMaxAmount != '0.00' &&
+      this.newLimit.monthlyMaxAmount != '0.00'
+    ) {
       // Pushes the newly added limits to the limit list
       this.newLimitsList.push(this.newLimit)
       this.limits.push(this.newLimit)
@@ -1455,6 +1461,16 @@ export class SettingsComponent implements OnInit {
         monthlyMaxAmount: '0.00',
       }
       this.isAdd = false
+    } else if (!this.newLimit.gameType) {
+      this.notification.error('Error', 'Game Type cannot be blank')
+    } else if (this.existingGameType(this.limits, this.newLimit)) {
+      this.notification.error('Error', 'Existing game type')
+    } else if (
+      this.newLimit.dailyMaxAmount == '0.00' ||
+      this.newLimit.weeklyMaxAmount == '0.00' ||
+      this.newLimit.monthlyMaxAmount == '0.00'
+    ) {
+      this.notification.error('Error', 'Amounts cannot be 0')
     }
   }
 
@@ -1466,6 +1482,28 @@ export class SettingsComponent implements OnInit {
         }
       }
     }
+  }
+
+  checkInList(limit) {
+    let inList = this.newLimitsList.filter(l => {
+      return l.gameType == limit.gameType
+    })
+    if (inList.length > 0) {
+      this.deleteOneInList(limit)
+    } else {
+      this.isDelete = true
+      this.limitDelete = limit
+    }
+  }
+
+  deleteOneInList(toRemove) {
+    let newLimits = []
+    for (let i = 0; i < this.limits.length; i++) {
+      if (this.limits[i].gameType != toRemove.gameType) {
+        newLimits.push(this.limits[i])
+      }
+    }
+    this.limits = newLimits
   }
 
   existingGameType(array, compare) {
