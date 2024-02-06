@@ -758,7 +758,7 @@ export class PlayerDetailsComponent implements OnInit {
       this.userLimits = data.isSuccess
     },
     error =>{
-      this.userLimits = error.isSuccess
+      this.userLimits = false
     }
    )
   }
