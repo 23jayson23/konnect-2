@@ -266,4 +266,7 @@ export class playerService {
       playerId: params.playerId,
     })
   }
+  getCheckPatronLimits(params): Observable<any> {
+    return this.http.get(`patron/CheckPatronSelfLimit/${params}`)
+  }
 }

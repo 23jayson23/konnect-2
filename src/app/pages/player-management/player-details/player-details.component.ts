@@ -110,6 +110,8 @@ export class PlayerDetailsComponent implements OnInit {
   Reason: any = ''
   RequestedAmount: any = ''
   ApprovedAmount: any = ''
+  UserDayLimits = ['30', '90', '180', '365']
+  Duration = ''
   adLineUpd: boolean = false
   adLineAdd: boolean = false
   isDelete = false
@@ -750,7 +752,16 @@ export class PlayerDetailsComponent implements OnInit {
       // this.getMarkerInfo()
     }, 1500)
   }
-
+  getCheckPatronLimits(): void {
+   this.playerService.getCheckPatronLimits(this.id).subscribe(
+    async(data:any)=>{
+      this.userLimits = data.isSuccess
+    },
+    error =>{
+      this.userLimits = false
+    }
+   )
+  }
   getPlayerLimits(): void {
     this.store.dispatch(new PlayerActions.PlayerLimits(this.id))
     this.store.pipe(select(Reducers.getPlayerLimits)).subscribe(state => {
@@ -758,7 +769,6 @@ export class PlayerDetailsComponent implements OnInit {
       setTimeout(() => {
         if (this.playerLimits && this.playerLimits['data'][0]) {
           this.Duration = this.playerLimits['data'][0].limitDuration
-          this.userLimits = this.playerLimits['data'][0].limitEnabled
           this.patronLimits()
         }
       }, 25)
@@ -830,9 +840,25 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
-  UserDayLimits = ['30', '90', '180', '365']
-  Duration = ''
-  oldDuration = ''
+
+  EnabledUserLimit(){
+    this.aggregateEdit = {
+      ...this.Aggregation[0],
+      ...this.aggregateEdit,
+      limitDuration: '30',
+      limitEnabled : true
+    }
+    return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
+      async data => {
+        this.updatePlayerLimits()
+        this.notification.success('Success', data.message)
+        return this.getPlayerLimits()
+      },
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
+    )
+  }
   SetDataValue(x) {
     this.Duration = x
     this.patronLimits()
@@ -840,7 +866,6 @@ export class PlayerDetailsComponent implements OnInit {
   globalLimits = []
   patronLimits() {
     let data = this.playerLimits['data']
-    this.oldDuration = data[0].limitDuration
     this.limits = data.filter(limit => limit.gameTypeId != '3')
     this.limitsType = []
     this.limits.map(limit => {
@@ -853,7 +878,6 @@ export class PlayerDetailsComponent implements OnInit {
       limit.monthlyMaxAmount = this.currencyPipe
         .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
         .replace(',', '')
-
       this.limitsEdit[limit.gameType] = {
         playerId: this.id,
         gameType: limit.gameType,
@@ -861,15 +885,15 @@ export class PlayerDetailsComponent implements OnInit {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: limit.limitDuration === '' ? '30' : this.Duration,
-        limitEnabled: this.userLimits,
+        limitDuration: this.Duration,
+        limitEnabled: true,
       }
       this.limitsClean[limit.gameType] = {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: limit.limitDuration === '' ? '30' : this.Duration,
-        limitEnabled: this.userLimits,
+        limitDuration: this.Duration,
+        limitEnabled: true,
       }
       this.limitsType.push(limit.gameType)
       return limit
@@ -885,7 +909,7 @@ export class PlayerDetailsComponent implements OnInit {
             .replace(',', ''),
           monthlyMaxAmount: this.currencyPipe
             .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
+            .replace(',', '')
         }
       : {}
     this.limitsClean['TABLE'] = this.limitsClean['TABLE']
@@ -899,7 +923,7 @@ export class PlayerDetailsComponent implements OnInit {
             .replace(',', ''),
           monthlyMaxAmount: this.currencyPipe
             .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
+            .replace(',', '')
         }
       : {}
 
@@ -921,19 +945,19 @@ export class PlayerDetailsComponent implements OnInit {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: limit.limitDuration === '' ? '30' : this.Duration,
-        limitEnabled: this.userLimits,
+        limitDuration: this.Duration,
+        limitEnabled: true,
       }
       this.aggregateClean = {
         playerId: this.id,
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: limit.weeklyMaxAmount,
         monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: limit.limitDuration === '' ? '30' : this.Duration,
-        limitEnabled: this.userLimits,
+        limitDuration: this.Duration,
+        limitEnabled: true,
       }
       return limit
-    })
+    })  
   }
   resetDetailsDefault() {
     this.firstName = this.playerFName
@@ -1352,6 +1376,7 @@ export class PlayerDetailsComponent implements OnInit {
         break
       case '2':
         this.getPlayerLimits()
+        this.getCheckPatronLimits()
         break
       case '3':
         this.getPatronSelfExclusion()
@@ -2253,7 +2278,7 @@ export class PlayerDetailsComponent implements OnInit {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
       })
-      if (this.aggregateEdit.limitDuration != this.oldDuration) {
+      if (this.Aggregation[0].limitDuration != this.Duration) {
         return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
             this.notification.success('Success', 'SelfLimit Settings Updated')

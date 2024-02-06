@@ -320,8 +320,9 @@
                             <div class="col-md-6 col-lg-4 d-flex align-items-center">
                               <nz-switch
                                 nzSize="large"
+                                [nzDisabled]="userLimits"
                                 [ngModel]="userLimits"
-                                (ngModelChange)="userLimits = !userLimits"
+                                (ngModelChange)="userLimits = !userLimits ; EnabledUserLimit()"
                                 [ngModelOptions]="{standalone: true}">
                               </nz-switch>
                               <span class="ml-2 text-dark text-capitalize">{{userLimits ? 'Enabled' : 'Disabled'}}</span>
@@ -336,18 +337,18 @@
                                 </div>
                                 <div class="d-flex align-items-center">
                                   <div *ngIf="isEdit">
-                                    <button nz-button nz-dropdown [nzDropdownMenu]="menu" (ngModelChange)="Duration">
-                                      {{ Duration }}
+                                    <button nz-button nz-dropdown [nzDropdownMenu]="menuDuration" (ngModelChange)="Duration">
+                                     {{Duration}}
                                       <span nz-icon nzType="down"></span>
                                     </button>
-                                    <nz-dropdown-menu #menu="nzDropdownMenu">
+                                    <nz-dropdown-menu #menuDuration="nzDropdownMenu">
                                       <ul nz-menu nzSelectable>
                                         <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day)" [nzLabel]="day" nz-menu-item>{{day}}</li>
                                       </ul>
                                     </nz-dropdown-menu>
                                   </div>
                                   <button *ngIf="!isEdit" nz-button>
-                                  {{oldDuration}}
+                                  {{Duration}}
                                   </button>
                                   <span class="ml-2 text-dark">days</span>
                                 </div>
