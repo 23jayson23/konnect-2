@@ -1370,6 +1370,16 @@ export class SettingsComponent implements OnInit {
       ) {
         this.limitGameTypeCounter++
         return this.updateLimits()
+      } else if (
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
+          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      ) {
+        return this.notification.error(
+          'Error',
+          'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
+        )
       } else {
         return this.settings
           .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
