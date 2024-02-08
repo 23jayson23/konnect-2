@@ -1465,6 +1465,14 @@ export class SettingsComponent implements OnInit {
         parseFloat(this.newLimit.monthlyMaxAmount) > parseFloat(this.aggregateEdit.monthlyMaxAmount)
       ) {
         this.notification.error('Error', 'Cannot accept limits that is greater than aggregate.')
+      } else if (
+        parseFloat(this.newLimit.dailyMaxAmount) > parseFloat(this.newLimit.weeklyMaxAmount) ||
+        parseFloat(this.newLimit.weeklyMaxAmount) > parseFloat(this.newLimit.monthlyMaxAmount)
+      ) {
+        return this.notification.error(
+          'Error',
+          'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
+        )
       } else {
         // Pushes the newly added limits to the limit list
         this.newLimitsList.push(this.newLimit)
