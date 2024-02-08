@@ -1448,19 +1448,28 @@ export class SettingsComponent implements OnInit {
       this.newLimit.weeklyMaxAmount != '0.00' &&
       this.newLimit.monthlyMaxAmount != '0.00'
     ) {
-      // Pushes the newly added limits to the limit list
-      this.newLimitsList.push(this.newLimit)
-      this.limits.push(this.newLimit)
-      this.limitsEdit[this.newLimit.gameType] = this.newLimit
+      if (
+        parseFloat(this.newLimit.dailyMaxAmount) > parseFloat(this.aggregateEdit.dailyMaxAmount) ||
+        parseFloat(this.newLimit.weeklyMaxAmount) >
+          parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
+        parseFloat(this.newLimit.monthlyMaxAmount) > parseFloat(this.aggregateEdit.monthlyMaxAmount)
+      ) {
+        this.notification.error('Error', 'Cannot accept limits that is greater than aggregate.')
+      } else {
+        // Pushes the newly added limits to the limit list
+        this.newLimitsList.push(this.newLimit)
+        this.limits.push(this.newLimit)
+        this.limitsEdit[this.newLimit.gameType] = this.newLimit
 
-      // After adding to the list -> reset and hide fields
-      this.newLimit = {
-        gameType: '',
-        dailyMaxAmount: '0.00',
-        weeklyMaxAmount: '0.00',
-        monthlyMaxAmount: '0.00',
+        // After adding to the list -> reset and hide fields
+        this.newLimit = {
+          gameType: '',
+          dailyMaxAmount: '0.00',
+          weeklyMaxAmount: '0.00',
+          monthlyMaxAmount: '0.00',
+        }
+        this.isAdd = false
       }
-      this.isAdd = false
     } else if (!this.newLimit.gameType) {
       this.notification.error(
         'Error',
