@@ -1454,9 +1454,9 @@ export class SettingsComponent implements OnInit {
     if (
       this.newLimit.gameType &&
       !this.existingGameType(this.limits, this.newLimit) &&
-      this.newLimit.dailyMaxAmount != '0.00' &&
-      this.newLimit.weeklyMaxAmount != '0.00' &&
-      this.newLimit.monthlyMaxAmount != '0.00'
+      parseFloat(this.newLimit.dailyMaxAmount) != 0 &&
+      parseFloat(this.newLimit.weeklyMaxAmount) != 0 &&
+      parseFloat(this.newLimit.monthlyMaxAmount) != 0
     ) {
       if (
         parseFloat(this.newLimit.dailyMaxAmount) > parseFloat(this.aggregateEdit.dailyMaxAmount) ||
@@ -1491,9 +1491,9 @@ export class SettingsComponent implements OnInit {
         'Duplicate Game Type. The game type you entered already exists in the system. Please choose a different and unique game type.',
       )
     } else if (
-      this.newLimit.dailyMaxAmount == '0.00' ||
-      this.newLimit.weeklyMaxAmount == '0.00' ||
-      this.newLimit.monthlyMaxAmount == '0.00'
+      parseFloat(this.newLimit.dailyMaxAmount) == 0 ||
+      parseFloat(this.newLimit.weeklyMaxAmount) == 0 ||
+      parseFloat(this.newLimit.monthlyMaxAmount) == 0
     ) {
       this.notification.error(
         'Error',

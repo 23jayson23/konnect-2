@@ -753,14 +753,14 @@ export class PlayerDetailsComponent implements OnInit {
     }, 1500)
   }
   getCheckPatronLimits(): void {
-   this.playerService.getCheckPatronLimits(this.id).subscribe(
-    async(data:any)=>{
-      this.userLimits = data.isSuccess
-    },
-    error =>{
-      this.userLimits = false
-    }
-   )
+    this.playerService.getCheckPatronLimits(this.id).subscribe(
+      async (data: any) => {
+        this.userLimits = data.isSuccess
+      },
+      error => {
+        this.userLimits = false
+      },
+    )
   }
   getPlayerLimits(): void {
     this.store.dispatch(new PlayerActions.PlayerLimits(this.id))
@@ -841,12 +841,12 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
 
-  EnabledUserLimit(){
+  EnabledUserLimit() {
     this.aggregateEdit = {
       ...this.Aggregation[0],
       ...this.aggregateEdit,
       limitDuration: '30',
-      limitEnabled : true
+      limitEnabled: true,
     }
     return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
       async data => {
@@ -909,7 +909,7 @@ export class PlayerDetailsComponent implements OnInit {
             .replace(',', ''),
           monthlyMaxAmount: this.currencyPipe
             .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', '')
+            .replace(',', ''),
         }
       : {}
     this.limitsClean['TABLE'] = this.limitsClean['TABLE']
@@ -923,7 +923,7 @@ export class PlayerDetailsComponent implements OnInit {
             .replace(',', ''),
           monthlyMaxAmount: this.currencyPipe
             .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', '')
+            .replace(',', ''),
         }
       : {}
 
@@ -957,7 +957,7 @@ export class PlayerDetailsComponent implements OnInit {
         limitEnabled: true,
       }
       return limit
-    })  
+    })
   }
   resetDetailsDefault() {
     this.firstName = this.playerFName
@@ -989,6 +989,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.globalLimits = []
     this.isEdit = false
     this.isAdd = false
+    this.cancelList()
   }
 
   getFeeInfo(): void {
@@ -2332,20 +2333,139 @@ export class PlayerDetailsComponent implements OnInit {
     }
   }
 
-  addNewLimit() {
+  newLimitsList = []
+
+  addToList() {
     let hasGameType = this.availableGames.filter(ag => ag.gameType == this.newLimit.gameType)
     this.newLimit.gameTypeId = hasGameType.length > 0 ? hasGameType[0].gameTypeId : null
-    if (this.newLimit.gameTypeId) {
-      return this.playerService.addNewLimit(this.id, this.newLimit).subscribe(
+    if (
+      this.newLimit.gameType &&
+      !this.existingGameType(this.limits, this.newLimit) &&
+      parseFloat(this.newLimit.dailyMaxAmount) != 0 &&
+      parseFloat(this.newLimit.weeklyMaxAmount) != 0 &&
+      parseFloat(this.newLimit.monthlyMaxAmount) != 0
+    ) {
+      if (
+        parseFloat(this.newLimit.dailyMaxAmount) > parseFloat(this.aggregateEdit.dailyMaxAmount) ||
+        parseFloat(this.newLimit.weeklyMaxAmount) >
+          parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
+        parseFloat(this.newLimit.monthlyMaxAmount) > parseFloat(this.aggregateEdit.monthlyMaxAmount)
+      ) {
+        this.notification.error('Error', 'Cannot accept limits that is greater than aggregate.')
+      } else {
+        // Pushes the newly added limits to the limit list
+        this.newLimitsList.push(this.newLimit)
+        this.limits.push(this.newLimit)
+        this.limitsEdit[this.newLimit.gameType] = this.newLimit
+
+        // After adding to the list -> reset and hide fields
+        this.newLimit = {
+          gameType: '',
+          gameTypeId: '',
+          dailyMaxAmount: '0.00',
+          weeklyMaxAmount: '0.00',
+          monthlyMaxAmount: '0.00',
+        }
+        this.isAdd = false
+      }
+    } else if (!this.newLimit.gameType) {
+      this.notification.error(
+        'Error',
+        'Blank Game Type. The game type field must be filled in to proceed. Please enter a valid game type before attempting to save or update the information.',
+      )
+    } else if (this.existingGameType(this.limits, this.newLimit)) {
+      this.notification.error(
+        'Error',
+        'Duplicate Game Type. The game type you entered already exists in the system. Please choose a different and unique game type.',
+      )
+    } else if (
+      parseFloat(this.newLimit.dailyMaxAmount) == 0 ||
+      parseFloat(this.newLimit.weeklyMaxAmount) == 0 ||
+      parseFloat(this.newLimit.monthlyMaxAmount) == 0
+    ) {
+      this.notification.error(
+        'Error',
+        'Zero Limit. Limits must be greater than zero but less than or equal to the property limits. Please enter a valid limit that is greater than zero and adheres to the overall restrictions.',
+      )
+    }
+  }
+
+  cancelList() {
+    for (let i = 0; i < this.limits.length; i++) {
+      for (let j = 0; j < this.newLimitsList.length; j++) {
+        if (this.limits[i].gameType == this.newLimitsList[j].gameType) {
+          return this.limits.splice(i)
+        }
+      }
+    }
+  }
+
+  checkInList(limit) {
+    let inList = this.newLimitsList.filter(l => {
+      return l.gameType == limit.gameType
+    })
+    if (inList.length > 0) {
+      this.deleteOneInList(limit)
+    } else {
+      this.isDelete = true
+      this.limitDelete = limit
+    }
+  }
+
+  deleteOneInList(toRemove) {
+    let newLimits = []
+    for (let i = 0; i < this.limits.length; i++) {
+      if (this.limits[i].gameType != toRemove.gameType) {
+        newLimits.push(this.limits[i])
+      }
+    }
+    this.limits = newLimits
+  }
+
+  existingGameType(array, compare) {
+    for (let i = 0; i < array.length; i++) {
+      if (array[i].gameType.toLowerCase() == compare.gameType.toLowerCase()) {
+        return true
+      }
+    }
+    return false
+  }
+
+  newLimitCounter = 0
+  addNewLimit() {
+    // let hasGameType = this.availableGames.filter(ag => ag.gameType == this.newLimit.gameType)
+    // this.newLimit.gameTypeId = hasGameType.length > 0 ? hasGameType[0].gameTypeId : null
+    // if (this.newLimit.gameTypeId) {
+    //   return this.playerService.addNewLimit(this.id, this.newLimit).subscribe(
+    //     async data => {
+    //       this.notification.success('Success', data.message)
+    //       this.getPlayerLimits()
+    //       this.isAdd = false
+    //     },
+    //     error => {
+    //       this.notification.error('Error', error.error.message)
+    //     },
+    //   )
+    // }
+    if (this.newLimitCounter < this.newLimitsList.length) {
+      this.playerService.addNewLimit(this.id, this.newLimitsList[this.newLimitCounter]).subscribe(
         async data => {
           this.notification.success('Success', data.message)
-          this.getPlayerLimits()
-          this.isAdd = false
+          this.newLimitCounter++
+          this.addNewLimit()
         },
         error => {
           this.notification.error('Error', error.error.message)
+          this.newLimitCounter++
+          this.addNewLimit()
         },
       )
+    } else {
+      this.cancelList()
+      this.getPlayerLimits()
+      this.updateAggregate()
+      this.newLimitsList = []
+      this.newLimitCounter = 0
     }
   }
 
