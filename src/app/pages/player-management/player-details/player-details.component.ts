@@ -832,7 +832,6 @@ export class PlayerDetailsComponent implements OnInit {
         })
         this.globalExclusionDay = days[0].settingValue
         this.dayLimits.splice(0, this.dayLimits.indexOf(this.globalExclusionDay))
-        this.seDayLimit = this.dayLimits[0]
       },
       err => {
         this.notification.error('Error', 'Cannot get global self-exclusion day limit')
