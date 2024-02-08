@@ -1376,6 +1376,7 @@ export class SettingsComponent implements OnInit {
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
+        this.isEdit = false
         return this.notification.error(
           'Error',
           'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
@@ -1424,7 +1425,7 @@ export class SettingsComponent implements OnInit {
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
     ) {
       this.notification.error('Error', 'Property Limits cannot be greater than Aggregate Limits')
-      return
+      return (this.isEdit = false)
     }
     if (
       parseFloat(this.aggregateEdit.dailyMaxAmount) ==
