@@ -583,7 +583,7 @@
                               </a>
                             </nz-space>
                             <nz-space *ngIf="!isEdit">
-                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalDayLimit()">
+                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalDayLimit(); checkExclusionIfLower()">
                                 <span style="font-weight: 400">Edit</span>
                                 <i nz-icon nzType="edit" nzTheme="outline"></i>
                               </a>

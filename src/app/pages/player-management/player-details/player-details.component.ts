@@ -2578,6 +2578,15 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
 
+  checkExclusionIfLower() {
+    if (parseInt(this.seDayLimit) < parseInt(this.globalExclusionDay)) {
+      this.notification.error(
+        'Error',
+        'The individual self-exclusion day limit should be equal or greater than the property self-exclusion setting.',
+      )
+    }
+  }
+
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
