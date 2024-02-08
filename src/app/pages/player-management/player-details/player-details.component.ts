@@ -2283,7 +2283,7 @@ export class PlayerDetailsComponent implements OnInit {
       if (this.Aggregation[0].limitDuration != this.Duration) {
         return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
-            this.notification.success('Success', 'SelfLimit Settings Updated')
+            this.notification.success('Success', 'Self-Limit Settings Updated')
             return this.updatePlayerLimits()
           },
           error => {
