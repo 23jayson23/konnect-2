@@ -1462,15 +1462,24 @@ export class SettingsComponent implements OnInit {
       }
       this.isAdd = false
     } else if (!this.newLimit.gameType) {
-      this.notification.error('Error', 'Game Type cannot be blank')
+      this.notification.error(
+        'Error',
+        'Blank Game Type. The game type field must be filled in to proceed. Please enter a valid game type before attempting to save or update the information.',
+      )
     } else if (this.existingGameType(this.limits, this.newLimit)) {
-      this.notification.error('Error', 'Existing game type')
+      this.notification.error(
+        'Error',
+        'Duplicate Game Type. The game type you entered already exists in the system. Please choose a different and unique game type.',
+      )
     } else if (
       this.newLimit.dailyMaxAmount == '0.00' ||
       this.newLimit.weeklyMaxAmount == '0.00' ||
       this.newLimit.monthlyMaxAmount == '0.00'
     ) {
-      this.notification.error('Error', 'Amounts cannot be 0')
+      this.notification.error(
+        'Error',
+        'Zero Limit. Limits must be greater than zero but less than or equal to the property limits. Please enter a valid limit that is greater than zero and adheres to the overall restrictions.',
+      )
     }
   }
 
