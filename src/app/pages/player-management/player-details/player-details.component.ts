@@ -2381,7 +2381,7 @@ export class PlayerDetailsComponent implements OnInit {
     } else if (!this.newLimit.gameType) {
       this.notification.error(
         'Error',
-        'Blank Game Type. The game type field must be filled in to proceed. Please enter a valid game type before attempting to save or update the information.',
+        'Blank Game Type. The game type field must be filled in to proceed. Please select a game type from the dropdown before attempting to save or update the information.',
       )
     } else if (this.existingGameType(this.limits, this.newLimit)) {
       this.notification.error(
