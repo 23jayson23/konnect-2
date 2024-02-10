@@ -1632,7 +1632,7 @@ export class SettingsComponent implements OnInit {
     this.newDay = days
   }
 
-  public resetValues() {
+  resetValues() {
     if (!this.isAddPressed) {
       this.newLimit.gameType = ''
       this.newLimit.dailyMaxAmount = '0.00'
