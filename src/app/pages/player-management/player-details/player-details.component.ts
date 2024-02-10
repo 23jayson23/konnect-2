@@ -116,6 +116,7 @@ export class PlayerDetailsComponent implements OnInit {
   adLineAdd: boolean = false
   isDelete = false
   isAdd = false
+  isAddPressed: boolean = false
   limitDelete = {
     gameType: '',
   }
@@ -2605,5 +2606,14 @@ export class PlayerDetailsComponent implements OnInit {
     this.pageSize = pageSize
     this.pageIndex = pageIndex
     // this.getPlayerActList(params)
+  }
+
+  public resetValues() {
+    if (!this.isAddPressed) {
+      this.newLimit.gameType = ''
+      this.newLimit.dailyMaxAmount = '0.00'
+      this.newLimit.weeklyMaxAmount = '0.00'
+      this.newLimit.monthlyMaxAmount = '0.00'
+    }
   }
 }

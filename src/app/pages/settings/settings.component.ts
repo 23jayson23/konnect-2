@@ -46,6 +46,7 @@ export class SettingsComponent implements OnInit {
   enableIP = false
   enableSelfIP = false
   enableGeo = false
+  isAddPressed: boolean = false
   notifSettings = {
     NOTIFICATION_SENDER_KEY: '',
     NOTIFICATION_SENDER_EMAIL_ADDRESS: '',
@@ -1583,6 +1584,7 @@ export class SettingsComponent implements OnInit {
       weeklyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     }
+    this.resetValues()
   }
 
   deleteLimit() {
@@ -1628,5 +1630,14 @@ export class SettingsComponent implements OnInit {
   }
   selfExcludeDays(days) {
     this.newDay = days
+  }
+
+  public resetValues() {
+    if (!this.isAddPressed) {
+      this.newLimit.gameType = ''
+      this.newLimit.dailyMaxAmount = '0.00'
+      this.newLimit.weeklyMaxAmount = '0.00'
+      this.newLimit.monthlyMaxAmount = '0.00'
+    }
   }
 }
