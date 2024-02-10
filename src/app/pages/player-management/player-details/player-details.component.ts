@@ -2608,7 +2608,7 @@ export class PlayerDetailsComponent implements OnInit {
     // this.getPlayerActList(params)
   }
 
-  public resetValues() {
+  resetValues() {
     if (!this.isAddPressed) {
       this.newLimit.gameType = ''
       this.newLimit.dailyMaxAmount = '0.00'
