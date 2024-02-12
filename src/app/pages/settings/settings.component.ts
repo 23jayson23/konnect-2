@@ -1569,7 +1569,6 @@ export class SettingsComponent implements OnInit {
       )
     } else {
       this.cancelList()
-      this.getLimits()
       this.updateAggregate()
       this.newLimitsList = []
       this.newLimitCounter = 0
