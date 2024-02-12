@@ -647,10 +647,12 @@
                                 </ul>
                               </nz-dropdown-menu>
                             </div>
-                            <button *ngIf="!isEdit" nz-button>
+                            <button *ngIf="!isEdit" nz-button >
                               {{ seDayLimit }}
                             </button>
-                            <span class="ml-2 text-dark">days</span>
+                            <span class="ml-2 text-dark">days </span> <span class="ml-4 text-red" *ngIf="isEdit && errorMessage">
+                              <i>{{ errorMessage }}</i>
+                            </span>
                           </div>
                         </div>
                       </div>

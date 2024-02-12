@@ -116,6 +116,7 @@ export class PlayerDetailsComponent implements OnInit {
   adLineAdd: boolean = false
   isDelete = false
   isAdd = false
+  errorMessage: string
   limitDelete = {
     gameType: '',
   }
@@ -2539,6 +2540,7 @@ export class PlayerDetailsComponent implements OnInit {
 
   selfExcludeDays(days) {
     this.seDayLimit = days
+    this.checkExclusionIfLower()
     if (days == '0') {
       this.sePatron = false
     } else {
@@ -2586,12 +2588,10 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   checkExclusionIfLower() {
-    if (parseInt(this.seDayLimit) < parseInt(this.globalExclusionDay)) {
-      this.notification.error(
-        'Error',
-        'The individual self-exclusion day limit should be equal or greater than the property self-exclusion setting.',
-      )
-    }
+    this.errorMessage =
+      parseInt(this.seDayLimit) < parseInt(this.globalExclusionDay)
+        ? 'The individual self-exclusion day limit should be equal or greater than the property self-exclusion setting.'
+        : ''
   }
 
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
