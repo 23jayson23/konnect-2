@@ -12,6 +12,7 @@ import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
 import { MiscFunctions } from 'src/app/misc'
 import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
+import { reportService } from 'src/app/services/report'
 
 interface DataItem {
   playercardnumber: string
@@ -57,6 +58,7 @@ export class PlayersComponent implements OnInit {
   today = new Date()
   dateRange: any = [Date, Date]
   statColors: any = []
+  playerTotal:any = []
   version: any = ''
   pdf_data: any = []
   pdf_fields: any = []
@@ -259,40 +261,87 @@ export class PlayersComponent implements OnInit {
 
   JsonFields: any = []
   JsonData: any = ''
+  filteredTable:any = []
   JsonTable: any
   loadingJson: boolean = false
   pdf_title: any = ''
   formattedDate: any
   JsonToCSV(title, pdf?) {
-    this.JsonFields = this.listOfColumn.filter(a => {
-      return a.upload == 1 || a.upload == 2
+    this.setOptions()
+    if (this.sortField && this.sortOrder) {
+      this.sortField = this.sortField.indexOf('Currency')
+        ? this.sortField.replace('Currency', '')
+        : this.sortField
+      let isNumber = false
+      if (isNumber) {
+        this.filteredTable = this.filteredTable
+          .slice()
+          .sort((a, b) =>
+            this.sortOrder == 'ascend'
+              ? a[this.sortField] - b[this.sortField]
+              : b[this.sortField] - a[this.sortField],
+          )
+      } else {
+        this.filteredTable = this.filteredTable
+          .slice()
+          .sort((a, b) =>
+            this.sortOrder == 'ascend'
+              ? a[this.sortField].localeCompare(b[this.sortField])
+              : b[this.sortField].localeCompare(a[this.sortField]),
+          )
+      }
+    }
+    this.playerService.getPlayerList({
+      data: {
+        limit: this.pageTotal,
+        page: 1,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      },
     })
-    this.pdf_fields = this.JsonFields
-
-    this.JsonFields = this.JsonFields.map(a => a.title)
-    this.JsonData = ''
-
-    this.JsonTable = this.filteredPlayerList.map(value => {
-      value.status = value.status.toUpperCase()
-      return value
-    })
-
-    this.filteredPlayerList.forEach((element: any) => {
-      this.JsonData +=
-        element.accountNumber +
-        ',' +
-        element.firstName +
-        ',' +
-        element.lastName +
-        ',' +
-        element.accountCreationDate +
-        ',' +
-        element.lastUpdatedBy +
-        ',' +
-        element.status +
-        '\n'
-    })
-
+    .subscribe(
+      async(data:any)=>{
+        this.pageTotal = data.total
+        this.JsonTable = data.data.map(v => {
+        v.accountCreationDate = typeof v.accountCreationDate !== 'object' ? v.accountCreationDate : ''
+        v.accountNumber = typeof v.accountNumber !== 'object' ? v.accountNumber : ''
+        v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+        v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+        v.lastUpdatedBy = typeof v.lastUpdatedBy !== 'object' ? v.lastUpdatedBy : ''
+        v.status = v.status.toUpperCase()
+        return v
+        })
+        this.JsonFields = this.listOfColumn.filter(a => {
+          return a.upload == 1 || a.upload == 2
+        })
+        this.pdf_fields = this.JsonFields
+        this.JsonFields = this.JsonFields.map(a => a.title)
+        this.JsonData = ''
+        this.JsonTable.forEach(element => {
+          this.JsonData += 
+          element.accountNumber +
+          ',' +
+          element.firstName +
+          ',' +
+          element.lastName +
+          ',' +
+          element.accountCreationDate +
+          ',' +
+          element.lastUpdatedBy +
+          ',' +
+          element.status +
+          '\n'
+        })
+        this.printCSV(title, pdf)
+      }
+    )
+  }
+  upload(): void {
+    this.csvData = []
+    this.isVisible = true
+  }
+  printCSV(title, pdf?){
     this.pdf_title = title
     var currentDate = new Date()
     this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
@@ -332,11 +381,6 @@ export class PlayersComponent implements OnInit {
         }
       }, 500)
     }
-  }
-
-  upload(): void {
-    this.csvData = []
-    this.isVisible = true
   }
 
   submitCSV(): void {
