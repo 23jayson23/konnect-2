@@ -1582,6 +1582,7 @@ export class SettingsComponent implements OnInit {
       weeklyMaxAmount: '0.00',
       monthlyMaxAmount: '0.00',
     }
+    this.resetValues()
   }
 
   deleteLimit() {
@@ -1627,5 +1628,12 @@ export class SettingsComponent implements OnInit {
   }
   selfExcludeDays(days) {
     this.newDay = days
+  }
+
+  resetValues() {
+      this.newLimit.gameType = ''
+      this.newLimit.dailyMaxAmount = '0.00'
+      this.newLimit.weeklyMaxAmount = '0.00'
+      this.newLimit.monthlyMaxAmount = '0.00'
   }
 }

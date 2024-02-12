@@ -2603,4 +2603,11 @@ export class PlayerDetailsComponent implements OnInit {
     this.pageIndex = pageIndex
     // this.getPlayerActList(params)
   }
+
+  resetValues() {
+      this.newLimit.gameType = ''
+      this.newLimit.dailyMaxAmount = '0.00'
+      this.newLimit.weeklyMaxAmount = '0.00'
+      this.newLimit.monthlyMaxAmount = '0.00'
+  }
 }
