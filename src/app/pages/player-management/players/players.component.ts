@@ -58,7 +58,7 @@ export class PlayersComponent implements OnInit {
   today = new Date()
   dateRange: any = [Date, Date]
   statColors: any = []
-  playerTotal:any = []
+  playerTotal: any = []
   version: any = ''
   pdf_data: any = []
   pdf_fields: any = []
@@ -73,7 +73,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (C)'
+        ? ''
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -261,7 +261,7 @@ export class PlayersComponent implements OnInit {
 
   JsonFields: any = []
   JsonData: any = ''
-  filteredTable:any = []
+  filteredTable: any = []
   JsonTable: any
   loadingJson: boolean = false
   pdf_title: any = ''
@@ -291,26 +291,27 @@ export class PlayersComponent implements OnInit {
           )
       }
     }
-    this.playerService.getPlayerList({
-      data: {
-        limit: this.pageTotal,
-        page: 1,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      },
-    })
-    .subscribe(
-      async(data:any)=>{
+    this.playerService
+      .getPlayerList({
+        data: {
+          limit: this.pageTotal,
+          page: 1,
+          options: this.options,
+          sortColumn: this.sortField,
+          sortType: this.sortOrder,
+        },
+      })
+      .subscribe(async (data: any) => {
         this.pageTotal = data.total
         this.JsonTable = data.data.map(v => {
-        v.accountCreationDate = typeof v.accountCreationDate !== 'object' ? v.accountCreationDate : ''
-        v.accountNumber = typeof v.accountNumber !== 'object' ? v.accountNumber : ''
-        v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
-        v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-        v.lastUpdatedBy = typeof v.lastUpdatedBy !== 'object' ? v.lastUpdatedBy : ''
-        v.status = v.status.toUpperCase()
-        return v
+          v.accountCreationDate =
+            typeof v.accountCreationDate !== 'object' ? v.accountCreationDate : ''
+          v.accountNumber = typeof v.accountNumber !== 'object' ? v.accountNumber : ''
+          v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+          v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+          v.lastUpdatedBy = typeof v.lastUpdatedBy !== 'object' ? v.lastUpdatedBy : ''
+          v.status = v.status.toUpperCase()
+          return v
         })
         this.JsonFields = this.listOfColumn.filter(a => {
           return a.upload == 1 || a.upload == 2
@@ -319,29 +320,28 @@ export class PlayersComponent implements OnInit {
         this.JsonFields = this.JsonFields.map(a => a.title)
         this.JsonData = ''
         this.JsonTable.forEach(element => {
-          this.JsonData += 
-          element.accountNumber +
-          ',' +
-          element.firstName +
-          ',' +
-          element.lastName +
-          ',' +
-          element.accountCreationDate +
-          ',' +
-          element.lastUpdatedBy +
-          ',' +
-          element.status +
-          '\n'
+          this.JsonData +=
+            element.accountNumber +
+            ',' +
+            element.firstName +
+            ',' +
+            element.lastName +
+            ',' +
+            element.accountCreationDate +
+            ',' +
+            element.lastUpdatedBy +
+            ',' +
+            element.status +
+            '\n'
         })
         this.printCSV(title, pdf)
-      }
-    )
+      })
   }
   upload(): void {
     this.csvData = []
     this.isVisible = true
   }
-  printCSV(title, pdf?){
+  printCSV(title, pdf?) {
     this.pdf_title = title
     var currentDate = new Date()
     this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
