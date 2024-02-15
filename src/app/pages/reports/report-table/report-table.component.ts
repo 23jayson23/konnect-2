@@ -2252,7 +2252,7 @@ export class ReportTableComponent implements OnInit {
               this.playerActivityData = []
             }
           } else if (this.tabType == 'DETAILED') {
-            this.startDateExport = this.options.startcdate
+            this.startDateExport = this.options.startdate
             this.endDateExport = this.options.enddate
             if (tmpData.length > 0) {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
