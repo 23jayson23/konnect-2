@@ -2403,6 +2403,7 @@ export class PlayerDetailsComponent implements OnInit {
     for (let i = 0; i < this.limits.length; i++) {
       for (let j = 0; j < this.newLimitsList.length; j++) {
         if (this.limits[i].gameType == this.newLimitsList[j].gameType) {
+          this.newLimitsList.splice(j)
           return this.limits.splice(i)
         }
       }
@@ -2605,9 +2606,9 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   resetValues() {
-      this.newLimit.gameType = ''
-      this.newLimit.dailyMaxAmount = '0.00'
-      this.newLimit.weeklyMaxAmount = '0.00'
-      this.newLimit.monthlyMaxAmount = '0.00'
+    this.newLimit.gameType = ''
+    this.newLimit.dailyMaxAmount = '0.00'
+    this.newLimit.weeklyMaxAmount = '0.00'
+    this.newLimit.monthlyMaxAmount = '0.00'
   }
 }
