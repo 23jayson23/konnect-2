@@ -2512,7 +2512,7 @@ export class PlayerDetailsComponent implements OnInit {
   updatePatronStatus() {
     let data = {
       playerId: this.id,
-      status: this.bannedPatron ? 'BANNED' : 'ACTIVE',
+      status: this.bannedPatron ? 'BANNED' : this.sePatron ? 'SUSPENDED' : 'ACTIVE',
     }
     return this.playerService.updatePatronStatus(data).subscribe(
       async e => {
