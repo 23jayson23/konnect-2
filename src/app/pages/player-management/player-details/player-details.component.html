@@ -575,7 +575,7 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updatePatronExclusion(); updatePatronStatus()">
+                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updatePatronExclusion()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; resetSwitches()">

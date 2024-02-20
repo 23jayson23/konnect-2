@@ -2562,11 +2562,13 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerDetails()
         this.getPatronSelfExclusion()
         this.isEdit = false
+        this.updatePatronStatus()
       },
       error => {
         this.sePatron = this.sePatronHolder
         this.seDayLimit = this.seDayLimitHolder
         this.notification.error('Error', `${error.error.message}`)
+        this.updatePatronStatus()
       },
     )
   }
