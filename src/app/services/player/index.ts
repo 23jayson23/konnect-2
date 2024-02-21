@@ -269,4 +269,17 @@ export class playerService {
   getCheckPatronLimits(params): Observable<any> {
     return this.http.get(`patron/CheckPatronSelfLimit/${params}`)
   }
+  getPlayersSearch(payload?): Observable<any> {
+    let options = payload.data.options
+    let query = options ? options.value : ''
+    let page = payload.data.page
+    let limit = payload.data.limit
+    return this.http.getv2(`search/SearchPlayerList`, {
+      params: {
+        query,
+        page,
+        limit,
+      },
+    })
+  }
 }
