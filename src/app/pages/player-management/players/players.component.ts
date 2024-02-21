@@ -141,7 +141,6 @@ export class PlayersComponent implements OnInit {
   options: any = ''
   sortField: any
   sortOrder: any
-
   setOptions() {
     let start = '',
       end = ''
@@ -201,8 +200,11 @@ export class PlayersComponent implements OnInit {
     //   this.filteredPlayerList = res.data
     // })
   }
+  debouncer = setTimeout(()=>{},300)
   filterPlayer() {
-    const options = {
+    clearTimeout(this.debouncer)
+    this.debouncer = setTimeout(()=>{
+       const options = {
       tokenize: true,
       fieldNormWeight: 0,
       threshold: 0.0,
@@ -227,6 +229,7 @@ export class PlayersComponent implements OnInit {
       : lists
     this.optionsFilter = options.keys.join('|')
     this.getPlayerList()
+    },500)
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
