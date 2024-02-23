@@ -3701,7 +3701,7 @@ export class ReportTableComponent implements OnInit {
             } else if (this.currentTab === 2) {
               this.JsonTable = [
                 {
-                  CATEGORY: 'Total Beginning Balance',
+                  CATEGORY: 'Total Opening Balance',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(
@@ -3728,7 +3728,7 @@ export class ReportTableComponent implements OnInit {
                       ),
                 },
                 {
-                  CATEGORY: 'Total Deposits',
+                  CATEGORY: 'Total Deposit from Funding Source',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalDeposits.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalDeposits.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalDeposits.CURRENT_DAY_TOTAL),
@@ -3743,7 +3743,7 @@ export class ReportTableComponent implements OnInit {
                     : this.misc.transformCurrency(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS),
                 },
                 {
-                  CATEGORY: 'Total Cash In',
+                  CATEGORY: 'Total Withdrawals to Gaming Activity',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalCashIn.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalCashIn.CURRENT_DAY_TOTAL),
@@ -3758,7 +3758,7 @@ export class ReportTableComponent implements OnInit {
                     : this.misc.transformCurrency(data.data[0].totalCashIn.YEAR_TO_DATE_TOTALS),
                 },
                 {
-                  CATEGORY: 'Total Cash Out',
+                  CATEGORY: 'Total Deposit from Gaming Activity',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalCashlOut.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL),
@@ -3773,7 +3773,7 @@ export class ReportTableComponent implements OnInit {
                     : this.misc.transformCurrency(data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS),
                 },
                 {
-                  CATEGORY: 'Total Withdrawals',
+                  CATEGORY: 'Total Withdrawals to Funding Source',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalWithdrawals.CURRENT_DAY_TOTAL),
@@ -3815,7 +3815,7 @@ export class ReportTableComponent implements OnInit {
                       ),
                 },
                 {
-                  CATEGORY: 'Total Ending Balance',
+                  CATEGORY: 'Total Closing Balance',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalendingBalance.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(

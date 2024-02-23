@@ -783,7 +783,7 @@ export class ReportEffects {
           if (this.tabType == 'SUMMARY') {
             res.data = [
               {
-                CATEGORY: 'Total Beginning Balance',
+                CATEGORY: 'Total Opening Balance',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -818,7 +818,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Deposits',
+                CATEGORY: 'Total Deposit from Funding Source',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalDeposits.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalDeposits.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -853,7 +853,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Cash In',
+                CATEGORY: 'Total Withdrawals to Gaming Activity',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalCashIn.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -888,7 +888,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Cash Out',
+                CATEGORY: 'Total Deposit from Gaming Activity',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalCashlOut.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -923,7 +923,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Withdrawals',
+                CATEGORY: 'Total Withdrawals to Funding Source',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalWithdrawals.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalWithdrawals.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -993,7 +993,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Ending Balance',
+                CATEGORY: 'Total Closing Balance',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalendingBalance.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
