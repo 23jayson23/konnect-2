@@ -1067,6 +1067,12 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) => a.closingBalance - b.closingBalance,
     },
+    {
+      title: 'Processed By',
+      dataIndex: 'processedBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.processedBy - b.processedBy,
+    },
   ]
   WATDetail = [
     {
@@ -3888,6 +3894,7 @@ export class ReportTableComponent implements OnInit {
                 )
                 v.adjustments = this.misc.transformCurrency(v.adjustments)
                 v.closingBalance = this.misc.transformCurrency(v.closingBalance)
+                v.processedBy = v.playerCardNumber ? v.processedBy || 'SYSTEM' : ''
 
                 v.gt_adjustment = this.misc.transformCurrency(v.grandTotal_adjustments)
                 v.gt_beg_bal = this.misc.transformCurrency(v.grandTotal_beginningBalance)

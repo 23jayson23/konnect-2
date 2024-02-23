@@ -1630,6 +1630,7 @@
                     <td>{{ data.withdrawalsToFundingSource }}</td>
                     <td>{{ data.adjustments }}</td>
                     <td>{{ data.closingBalance }}</td>
+                    <td>{{ data.processedBy || 'SYSTEM' }}</td>
                   </tr>
                   <tr *ngIf="sortTable.data.length > 0">
                     <td colspan="7"><b>Grand Total</b></td>
@@ -1640,6 +1641,7 @@
                     <td >{{grand_total_display.gt_withdrawals}}</td>
                     <td >{{grand_total_display.gt_adjustment}}</td>
                     <td >{{grand_total_display.gt_end_bal}}</td>
+                    <td></td>
                   </tr>
                 </tbody>
               </nz-table>
