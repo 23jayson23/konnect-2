@@ -2039,6 +2039,8 @@ export class ReportTableComponent implements OnInit {
 
     start = this.dateSet
       ? moment(this.dateSet).format(date_format)
+      : this.tabSelected == '14' && this.currentTab === 2
+      ? moment(new Date()).format(date_format)
       : this.misc.defaultReportStartDate
     this.selected_day = start
 
@@ -3759,18 +3761,18 @@ export class ReportTableComponent implements OnInit {
                 },
                 {
                   CATEGORY: 'Total Deposit from Gaming Activity',
-                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
-                    ? data.data[0].totalCashlOut.CURRENT_DAY_TOTAL
-                    : this.misc.transformCurrency(data.data[0].totalCashlOut.CURRENT_DAY_TOTAL),
-                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS)
-                    ? data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS),
-                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS)
-                    ? data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS),
-                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS)
-                    ? data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS),
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashOut.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalCashOut.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalCashOut.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalCashOut.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashOut.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashOut.MONTH_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS),
                 },
                 {
                   CATEGORY: 'Total Withdrawals to Funding Source',
@@ -5249,6 +5251,7 @@ export class ReportTableComponent implements OnInit {
   currentTab = 1
   clickTab(page, id) {
     this.currentTab = id
+    let date_format = 'YYYY-MM-DD'
 
     if (page === '14') {
       if (this.currentTab === 1) {

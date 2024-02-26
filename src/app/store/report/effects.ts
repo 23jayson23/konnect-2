@@ -889,34 +889,34 @@ export class ReportEffects {
               },
               {
                 CATEGORY: 'Total Deposit from Gaming Activity',
-                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashlOut.CURRENT_DAY_TOTAL)
-                  ? res.data[0].totalCashlOut.CURRENT_DAY_TOTAL
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashOut.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalCashOut.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
-                      res.data[0].totalCashlOut.CURRENT_DAY_TOTAL,
+                      res.data[0].totalCashOut.CURRENT_DAY_TOTAL,
                       'USD',
                       'symbol',
                       '1.2-2',
                     ),
-                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS)
-                  ? res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalCashOut.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashOut.MONTH_TO_DATE_TOTALS
                   : this.currencyPipe.transform(
-                      res.data[0].totalCashlOut.MONTH_TO_DATE_TOTALS,
+                      res.data[0].totalCashOut.MONTH_TO_DATE_TOTALS,
                       'USD',
                       'symbol',
                       '1.2-2',
                     ),
-                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS)
-                  ? res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS
                   : this.currencyPipe.transform(
-                      res.data[0].totalCashlOut.PREVIOUS_YEAR_TOTALS,
+                      res.data[0].totalCashOut.PREVIOUS_YEAR_TOTALS,
                       'USD',
                       'symbol',
                       '1.2-2',
                     ),
-                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS)
-                  ? res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalCashOut.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalCashOut.YEAR_TO_DATE_TOTALS
                   : this.currencyPipe.transform(
-                      res.data[0].totalCashlOut.YEAR_TO_DATE_TOTALS,
+                      res.data[0].totalCashOut.YEAR_TO_DATE_TOTALS,
                       'USD',
                       'symbol',
                       '1.2-2',
