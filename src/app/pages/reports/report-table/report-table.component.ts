@@ -3731,21 +3731,6 @@ export class ReportTableComponent implements OnInit {
                 },
                 {
                   CATEGORY: 'Total Deposit from Funding Source',
-                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalDeposits.CURRENT_DAY_TOTAL)
-                    ? data.data[0].totalDeposits.CURRENT_DAY_TOTAL
-                    : this.misc.transformCurrency(data.data[0].totalDeposits.CURRENT_DAY_TOTAL),
-                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
-                    ? data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS),
-                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
-                    ? data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS),
-                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
-                    ? data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS),
-                },
-                {
-                  CATEGORY: 'Total Withdrawals to Gaming Activity',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalCashIn.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalCashIn.CURRENT_DAY_TOTAL),
@@ -3760,7 +3745,7 @@ export class ReportTableComponent implements OnInit {
                     : this.misc.transformCurrency(data.data[0].totalCashIn.YEAR_TO_DATE_TOTALS),
                 },
                 {
-                  CATEGORY: 'Total Deposit from Gaming Activity',
+                  CATEGORY: 'Total Withdrawals to Gaming Activity',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashOut.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalCashOut.CURRENT_DAY_TOTAL
                     : this.misc.transformCurrency(data.data[0].totalCashOut.CURRENT_DAY_TOTAL),
@@ -3773,6 +3758,21 @@ export class ReportTableComponent implements OnInit {
                   YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS)
                     ? data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS
                     : this.misc.transformCurrency(data.data[0].totalCashOut.YEAR_TO_DATE_TOTALS),
+                },
+                {
+                  CATEGORY: 'Total Deposit from Gaming Activity',
+                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalDeposits.CURRENT_DAY_TOTAL)
+                    ? data.data[0].totalDeposits.CURRENT_DAY_TOTAL
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.CURRENT_DAY_TOTAL),
+                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
+                    ? data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.MONTH_TO_DATE_TOTALS),
+                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
+                    ? data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS),
+                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
+                    ? data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
+                    : this.misc.transformCurrency(data.data[0].totalDeposits.YEAR_TO_DATE_TOTALS),
                 },
                 {
                   CATEGORY: 'Total Withdrawals to Funding Source',

@@ -819,41 +819,6 @@ export class ReportEffects {
               },
               {
                 CATEGORY: 'Total Deposit from Funding Source',
-                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalDeposits.CURRENT_DAY_TOTAL)
-                  ? res.data[0].totalDeposits.CURRENT_DAY_TOTAL
-                  : this.currencyPipe.transform(
-                      res.data[0].totalDeposits.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
-                  ? res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
-                  ? res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
-                  ? res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-              },
-              {
-                CATEGORY: 'Total Withdrawals to Gaming Activity',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalCashIn.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -888,7 +853,7 @@ export class ReportEffects {
                     ),
               },
               {
-                CATEGORY: 'Total Deposit from Gaming Activity',
+                CATEGORY: 'Total Withdrawals to Gaming Activity',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashOut.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalCashOut.CURRENT_DAY_TOTAL
                   : this.currencyPipe.transform(
@@ -917,6 +882,41 @@ export class ReportEffects {
                   ? res.data[0].totalCashOut.YEAR_TO_DATE_TOTALS
                   : this.currencyPipe.transform(
                       res.data[0].totalCashOut.YEAR_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+              },
+              {
+                CATEGORY: 'Total Deposit from Gaming Activity',
+                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalDeposits.CURRENT_DAY_TOTAL)
+                  ? res.data[0].totalDeposits.CURRENT_DAY_TOTAL
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.CURRENT_DAY_TOTAL,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS)
+                  ? res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.MONTH_TO_DATE_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS)
+                  ? res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.PREVIOUS_YEAR_TOTALS,
+                      'USD',
+                      'symbol',
+                      '1.2-2',
+                    ),
+                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS)
+                  ? res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS
+                  : this.currencyPipe.transform(
+                      res.data[0].totalDeposits.YEAR_TO_DATE_TOTALS,
                       'USD',
                       'symbol',
                       '1.2-2',
