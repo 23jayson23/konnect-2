@@ -3913,7 +3913,7 @@ export class ReportTableComponent implements OnInit {
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               // if has grand total return true
               this.has_gt = true
-              this.padding = 7
+              this.padding = 8
               this.footerpadding = this.playerActivityDetailed.length - 1
 
               this.loadingJson = false
@@ -5001,7 +5001,7 @@ export class ReportTableComponent implements OnInit {
     csvStr += this.JsonData
     if (this.has_gt && this.grand_total) {
       csvStr += comma.repeat(this.padding - 1)
-      if (this.tabSelected === '14') {
+      if (this.tabSelected === '14' && this.currentTab === 1) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.gt_beg_bal +
@@ -5017,6 +5017,17 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.gt_adjustment +
           ',' +
           this.grand_total.gt_end_bal +
+          '\n\n'
+      } else if (this.tabSelected === '14' && this.currentTab === 3) {
+        csvStr +=
+          'Grand Total,' +
+          this.grand_total.gt_deposits +
+          ',' +
+          this.grand_total.gt_cin +
+          ',' +
+          this.grand_total.gt_cout +
+          ',' +
+          this.grand_total.gt_withdrawals +
           '\n\n'
       } else if (this.tabSelected === '15') {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n\n'
