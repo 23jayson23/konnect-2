@@ -783,41 +783,6 @@ export class ReportEffects {
           if (this.tabType == 'SUMMARY') {
             res.data = [
               {
-                CATEGORY: 'Total Opening Balance',
-                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
-                  ? res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
-                  : this.currencyPipe.transform(
-                      res.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS)
-                  ? res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS)
-                  ? res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS)
-                  ? res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-              },
-              {
                 CATEGORY: 'Total Deposit from Funding Source',
                 CURRENT_DAY_TOTAL: isNaN(res.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                   ? res.data[0].totalCashIn.CURRENT_DAY_TOTAL
@@ -987,41 +952,6 @@ export class ReportEffects {
                   ? res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
                   : this.currencyPipe.transform(
                       res.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-              },
-              {
-                CATEGORY: 'Total Closing Balance',
-                CURRENT_DAY_TOTAL: isNaN(res.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
-                  ? res.data[0].totalendingBalance.CURRENT_DAY_TOTAL
-                  : this.currencyPipe.transform(
-                      res.data[0].totalendingBalance.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                MONTH_TO_DATE_TOTALS: isNaN(res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS)
-                  ? res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                PREVIOUS_YEAR_TOTALS: isNaN(res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS)
-                  ? res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2',
-                    ),
-                YEAR_TO_DATE_TOTALS: isNaN(res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS)
-                  ? res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS
-                  : this.currencyPipe.transform(
-                      res.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS,
                       'USD',
                       'symbol',
                       '1.2-2',

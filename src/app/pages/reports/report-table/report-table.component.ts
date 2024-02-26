@@ -3703,33 +3703,6 @@ export class ReportTableComponent implements OnInit {
             } else if (this.currentTab === 2) {
               this.JsonTable = [
                 {
-                  CATEGORY: 'Total Opening Balance',
-                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL)
-                    ? data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL
-                    : this.misc.transformCurrency(
-                        data.data[0].totalbeginningBalance.CURRENT_DAY_TOTAL,
-                      ),
-                  MONTH_TO_DATE_TOTALS: isNaN(
-                    data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
-                  )
-                    ? data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalbeginningBalance.MONTH_TO_DATE_TOTALS,
-                      ),
-                  PREVIOUS_YEAR_TOTALS: isNaN(
-                    data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
-                  )
-                    ? data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalbeginningBalance.PREVIOUS_YEAR_TOTALS,
-                      ),
-                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS)
-                    ? data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalbeginningBalance.YEAR_TO_DATE_TOTALS,
-                      ),
-                },
-                {
                   CATEGORY: 'Total Deposit from Funding Source',
                   CURRENT_DAY_TOTAL: isNaN(data.data[0].totalCashIn.CURRENT_DAY_TOTAL)
                     ? data.data[0].totalCashIn.CURRENT_DAY_TOTAL
@@ -3814,29 +3787,6 @@ export class ReportTableComponent implements OnInit {
                     ? data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS
                     : this.misc.transformCurrency(
                         data.data[0].totalAdjustments.YEAR_TO_DATE_TOTALS,
-                      ),
-                },
-                {
-                  CATEGORY: 'Total Closing Balance',
-                  CURRENT_DAY_TOTAL: isNaN(data.data[0].totalendingBalance.CURRENT_DAY_TOTAL)
-                    ? data.data[0].totalendingBalance.CURRENT_DAY_TOTAL
-                    : this.misc.transformCurrency(
-                        data.data[0].totalendingBalance.CURRENT_DAY_TOTAL,
-                      ),
-                  MONTH_TO_DATE_TOTALS: isNaN(data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS)
-                    ? data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalendingBalance.MONTH_TO_DATE_TOTALS,
-                      ),
-                  PREVIOUS_YEAR_TOTALS: isNaN(data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS)
-                    ? data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalendingBalance.PREVIOUS_YEAR_TOTALS,
-                      ),
-                  YEAR_TO_DATE_TOTALS: isNaN(data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS)
-                    ? data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS
-                    : this.misc.transformCurrency(
-                        data.data[0].totalendingBalance.YEAR_TO_DATE_TOTALS,
                       ),
                 },
               ]
