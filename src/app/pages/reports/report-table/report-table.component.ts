@@ -4978,6 +4978,8 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.gt_cout +
           ',' +
           this.grand_total.gt_withdrawals +
+          ',' +
+          this.grand_total.gt_adjustment +
           '\n\n'
       } else if (this.tabSelected === '15') {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n\n'
