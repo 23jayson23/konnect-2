@@ -71,26 +71,32 @@ export class Permission implements OnInit {
       if (this.session && this.session.data.programsPermissions) {
         menuAccess[access] = this.session.data.programsPermissions[0].modules
           .filter(module => {
-            return module.moduleName == access.key
+            return module.moduleName == access.key && module.status == 'A'
           })
           .map(mainModule => {
-            this.allAccess[mainModule.moduleName] = mainModule.rolePermissions
-              ? mainModule.rolePermissions.split('~')
-              : []
-
-            mainModule.subModules.map(subModule => {
-              this.allAccess[subModule.moduleName] = subModule.rolePermissions
-                ? subModule.rolePermissions.split('~')
+            if (mainModule.status == 'A') {
+              this.allAccess[mainModule.moduleName] = mainModule.rolePermissions
+                ? mainModule.rolePermissions.split('~')
                 : []
 
-              if (subModule.subModules) {
-                subModule.subModules.map(childModule => {
-                  this.allAccess[childModule.moduleName] = childModule.rolePermissions
-                    ? childModule.rolePermissions.split('~')
+              mainModule.subModules.map(subModule => {
+                if (subModule.status == 'A') {
+                  this.allAccess[subModule.moduleName] = subModule.rolePermissions
+                    ? subModule.rolePermissions.split('~')
                     : []
-                })
-              }
-            })
+
+                  if (subModule.subModules) {
+                    subModule.subModules.map(childModule => {
+                      if (childModule.status == 'A') {
+                        this.allAccess[childModule.moduleName] = childModule.rolePermissions
+                          ? childModule.rolePermissions.split('~')
+                          : []
+                      }
+                    })
+                  }
+                }
+              })
+            }
           })
 
         // menuAccess[access] = this.session.SubModulePermission.filter(submodule => {
