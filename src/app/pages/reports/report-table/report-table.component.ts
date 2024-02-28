@@ -1018,6 +1018,12 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.gamingDeviceId.localeCompare(b.gamingDeviceId),
     },
     {
+      title: 'Transaction ID',
+      dataIndex: 'transactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionId.localeCompare(b.transactionId),
+    },
+    {
       title: 'Transaction Date/Time',
       dataIndex: 'transactionDateTime',
       class: 'text-center',
@@ -3810,6 +3816,7 @@ export class ReportTableComponent implements OnInit {
               this.JsonTable = data.data.map(v => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+                v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
                 v.playerCardNumber =
                   typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
                 v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
@@ -3860,10 +3867,11 @@ export class ReportTableComponent implements OnInit {
 
                 return v
               })
+              this.JsonTable = this.JsonTable.slice(0, this.JsonTable.length - 1)
               this.grand_total = tmpData.slice(tmpData.length - 1)[0]
               // if has grand total return true
               this.has_gt = true
-              this.padding = 8
+              this.padding = 9
               this.footerpadding = this.playerActivityDetailed.length - 1
 
               this.loadingJson = false

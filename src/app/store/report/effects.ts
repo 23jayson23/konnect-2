@@ -961,6 +961,7 @@ export class ReportEffects {
           } else if (this.tabType == 'DETAILED') {
             res.data = res.data.map(v => {
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
