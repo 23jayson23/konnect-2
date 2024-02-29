@@ -133,7 +133,7 @@ const routes: Routes = [
 export class AppRoutingModule {
   constructor(public LocalService: LocalService, private router: Router) {
     if (this.LocalService.getJsonValue('userInfo') == '') {
-      router.navigate(['/auth/login'])
+      this.router.navigate(['/auth/login'])
     }
   }
 }
