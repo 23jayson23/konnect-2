@@ -1074,6 +1074,18 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.closingBalance - b.closingBalance,
     },
     {
+      title: 'Funding Source',
+      dataIndex: 'fundingSource',
+      class: 'text-center',
+      sortFn: (a, b) => a.fundingSource - b.fundingSource,
+    },
+    {
+      title: 'Funding Destination',
+      dataIndex: 'fundingDestination',
+      class: 'text-center',
+      sortFn: (a, b) => a.fundingDestination - b.fundingDestination,
+    },
+    {
       title: 'Processed By',
       dataIndex: 'processedBy',
       class: 'text-center',
@@ -3816,6 +3828,9 @@ export class ReportTableComponent implements OnInit {
               this.JsonTable = data.data.map(v => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+                v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
+                v.fundingDestination =
+                  typeof v.fundingDestination !== 'object' ? v.fundingDestination : ''
                 v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
                 v.playerCardNumber =
                   typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
