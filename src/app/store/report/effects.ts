@@ -962,6 +962,9 @@ export class ReportEffects {
             res.data = res.data.map(v => {
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+              v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
+              v.fundingDestination =
+                typeof v.fundingDestination !== 'object' ? v.fundingDestination : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
