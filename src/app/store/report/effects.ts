@@ -1068,6 +1068,100 @@ export class ReportEffects {
               )
               return v
             })
+          } else if (this.tabType == 'CONSOLIDATED') {
+            res.data = res.data.map(v => {
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.internalTransactionId =
+                typeof v.internalTransactionId !== 'object' ? v.internalTransactionId : ''
+              v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+              v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
+              v.fundingDestination =
+                typeof v.fundingDestination !== 'object' ? v.fundingDestination : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.gamingDeviceId = typeof v.gamingDeviceId !== 'object' ? v.gamingDeviceId : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.openingBalance = typeof v.openingBalance !== 'object' ? v.openingBalance : 0
+              v.depositToGamingActivity =
+                typeof v.depositToGamingActivity !== 'object' ? v.depositToGamingActivity : 0
+              v.withdrawalsToFundingSource =
+                typeof v.withdrawalsToFundingSource !== 'object' ? v.withdrawalsToFundingSource : 0
+              v.adjustments = typeof v.adjustments !== 'object' ? v.adjustments : 0
+              v.closingBalance = typeof v.closingBalance !== 'object' ? v.closingBalance : 0
+
+              v.openingBalance = this.currencyPipe.transform(
+                v.openingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.depositToGamingActivity = this.currencyPipe.transform(
+                v.depositToGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.withdrawalsToFundingSource = this.currencyPipe.transform(
+                v.withdrawalsToFundingSource,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.adjustments = this.currencyPipe.transform(v.adjustments, 'USD', 'symbol', '1.2-2')
+              v.closingBalance = this.currencyPipe.transform(
+                v.closingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+
+              v.gt_adjustment = this.currencyPipe.transform(
+                v.grandTotal_adjustments,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_beg_bal = this.currencyPipe.transform(
+                v.grandTotal_beginningBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_cin = this.currencyPipe.transform(
+                v.grandTotal_withdrawalsToGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_cout = this.currencyPipe.transform(
+                v.grandTotal_depositFromGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_deposits = this.currencyPipe.transform(
+                v.grandTotal_depositToGamingActivity,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_end_bal = this.currencyPipe.transform(
+                v.grandTotal_endingBalance,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              v.gt_withdrawals = this.currencyPipe.transform(
+                v.grandTotal_withdrawalsToFundingSource,
+                'USD',
+                'symbol',
+                '1.2-2',
+              )
+              return v
+            })
           } else {
             res.data = res.data.map(v => {
               // if data retrieved is object, return to 0

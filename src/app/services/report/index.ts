@@ -328,13 +328,18 @@ export class reportService {
         ? 'InternalReport/ActivityReports'
         : data.payload.type == 'SUMMARY'
         ? 'InternalReport/ActivitySummaryReports'
-        : 'InternalReport/DetailedPlayerActivityReports'
+        : data.payload.type == 'DETAILED'
+        ? 'InternalReport/DetailedPlayerActivityReports'
+        : 'InternalReport/ConsolidatedPlayerActivityReports'
     return this.http.getv2(url, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
         startdate: options ? options.startdate : '1970-1-1',
-        enddate: data.payload.type == 'DETAILED' ? options.enddate : '',
+        enddate:
+          data.payload.type == 'DETAILED' || data.payload.type == 'CONSOLIDATED'
+            ? options.enddate
+            : '',
         page: data.payload.page,
         limit: data.payload.limit,
         sortColumn: data.payload.sortColumn,
