@@ -72,6 +72,17 @@
                                 <td class="text-center"></td>
                                 <td></td>
                             </tr>
+                            <tr *ngIf="has_gt && report_id === '14.4' && gt_data">
+                                <td class="text-right md-text" colspan="8">Grand Total</td>
+                                <td class="text-center"></td>
+                                <td class="text-center">{{gt_data.gt_deposits}}</td>
+                                <td class="text-center">{{gt_data.gt_withdrawals}}</td>
+                                <td class="text-center">{{gt_data.gt_adjustment}}</td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                                <td class="text-center"></td>
+                            </tr>
                             <tr *ngIf="has_gt && report_id === '15' && gt_data">
                                 <td class="text-right md-text" colspan="8">Grand Total</td>
                                 <td class="text-center">{{gt_data.gt_cin}}</td>
