@@ -5055,7 +5055,9 @@ export class ReportTableComponent implements OnInit {
           ? 'Player Activity Daily Report'
           : this.currentTab === 2
           ? 'Player Activity Summary Report'
-          : 'Player Activity Detailed Report'
+          : this.currentTab === 3
+          ? 'Player Activity Detailed Report'
+          : 'Player Activity Detailed Report (Consolidated)'
     }
     this.downloading = true
     // this.setOptions()
