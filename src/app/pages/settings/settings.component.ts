@@ -329,6 +329,7 @@ export class SettingsComponent implements OnInit {
         break
       case 11:
         this.getLimits()
+        this.resetLimitsDefault()
         break
       case 12:
         this.getExclusion()
