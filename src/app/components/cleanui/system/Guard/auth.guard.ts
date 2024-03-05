@@ -35,12 +35,12 @@ export class AuthGuard implements CanActivate {
     let expiry = logTime + dateTimerInterval
     const allow = currentUser && expiry > +new Date().getTime()
 
-    // if (allow) {
-    //   // logged in so return true
-    return true
-    // }
+    if (allow) {
+      // logged in so return true
+      return true
+    }
     // not logged in so redirect to login page with the return url
-    // this.router.navigate(['/auth/login'], { queryParams: { returnUrl: state.url } })
-    // return false
+    this.router.navigate(['/auth/login'])
+    return false
   }
 }
