@@ -1142,7 +1142,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
     },
     {
-      title: 'Opening Balance',
+      title: 'Opening Balance (Unwagered)*',
       dataIndex: 'openingBalance',
       className: 'amount',
       class: 'text-center',
@@ -1167,7 +1167,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
     },
     {
-      title: 'Closing Balance',
+      title: 'Closing Balance (Unwagered)*',
       dataIndex: 'closingBalance',
       className: 'amount',
       class: 'text-center',
@@ -5183,6 +5183,8 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.gt_withdrawals +
           ',' +
           this.grand_total.gt_adjustment +
+          '\n' +
+          '*Note: an unwagered balance should not accumulate when "pass-through" feature is enabled.' +
           '\n\n'
       } else if (this.tabSelected === '15') {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n\n'
