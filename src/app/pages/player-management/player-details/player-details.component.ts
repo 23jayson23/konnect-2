@@ -2567,7 +2567,11 @@ export class PlayerDetailsComponent implements OnInit {
       error => {
         this.sePatron = this.sePatronHolder
         this.seDayLimit = this.seDayLimitHolder
-        this.notification.error('Error', `${error.error.message}`)
+        if (error.error.message != 'The self exclusion inputs has not been changed.') {
+          this.notification.error('Error', `${error.error.message}`)
+        } else {
+          this.notification.success('Success', 'Successfully Updated Patron Self-Exclusion.')
+        }
         this.updatePatronStatus()
       },
     )
