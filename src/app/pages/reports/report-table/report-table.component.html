@@ -1737,6 +1737,11 @@
                     <td></td>
                     <td></td>
                   </tr>
+                  <tr *ngIf="sortTable.data.length > 0">
+                    <td colspan="16">
+                      <i>*Note: an unwagered balance should not accumulate when "pass-through" feature is enabled.</i>
+                    </td>
+                  </tr>
                 </tbody>
               </nz-table>
             </nz-tab>
