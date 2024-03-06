@@ -2475,8 +2475,21 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <th *ngFor="let column of AuditTrailReport" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"
-                  [class]="column.class">{{ column.title }}</th>
+                <ng-container *ngFor="let column of AuditTrailReport">
+                  <th
+                    *ngIf="column.dataIndex != 'cashierId' && column.dataIndex !='adjustmentNote' && column.dataIndex !='adjustedTransactionValue'"
+                    [nzSortFn]="true"
+                    [class]="column.class"
+                    [nzColumnKey]="column.dataIndex"
+                    [class]="column.class"
+                  >{{ column.title }}</th>
+                  <th
+                    *ngIf="column.dataIndex == 'cashierId' || column.dataIndex =='adjustmentNote' || column.dataIndex =='adjustedTransactionValue'"
+                    [class]="column.class"
+                  >
+                    {{ column.title }}
+                  </th>
+                </ng-container>
               </tr>
             </thead>
             <tbody>
