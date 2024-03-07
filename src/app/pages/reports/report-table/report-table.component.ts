@@ -3968,6 +3968,12 @@ export class ReportTableComponent implements OnInit {
                 v.closingBalance = typeof v.closingBalance !== 'object' ? v.closingBalance : 0
 
                 v.openingBalance = this.misc.transformCurrency(v.openingBalance)
+                v.depositFromGamingActivity = this.misc.transformCurrency(
+                  v.depositFromGamingActivity,
+                )
+                v.withdrawalsToFundingSource = this.misc.transformCurrency(
+                  v.withdrawalsToFundingSource,
+                )
                 v.depositFromFundingSource = this.misc.transformCurrency(v.depositFromFundingSource)
                 v.withdrawalsToGamingActivity = this.misc.transformCurrency(
                   v.withdrawalsToGamingActivity,
