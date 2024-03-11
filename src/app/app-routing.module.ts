@@ -1,11 +1,10 @@
 import { NgModule } from '@angular/core'
-import { Routes, RouterModule, Router } from '@angular/router'
+import { Routes, RouterModule } from '@angular/router'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { SharedModule } from 'src/app/shared.module'
 import { LayoutsModule } from 'src/app/layouts/layouts.module'
 import { AppPreloader } from 'src/app/app-routing-loader'
 import { AuthGuard } from 'src/app/components/cleanui/system/Guard/auth.guard'
-import { LocalService } from './services/local.service'
 
 // layouts & notfound
 import { LayoutAuthComponent } from 'src/app/layouts/Auth/auth.component'
@@ -23,7 +22,7 @@ const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        // canActivate: [AuthGuard],
+        canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/dashboard/dashboard.module').then(m => m.DashboardModule),
       },
@@ -57,7 +56,7 @@ const routes: Routes = [
       },
       {
         path: 'profile',
-        // canActivate: [AuthGuard],
+        canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/profile/profile.module').then(m => m.ProfileModule),
       },
@@ -130,10 +129,4 @@ const routes: Routes = [
   providers: [AppPreloader],
   exports: [RouterModule],
 })
-export class AppRoutingModule {
-  constructor(public LocalService: LocalService, private router: Router) {
-    if (this.LocalService.getJsonValue('userInfo') == '') {
-      this.router.navigate(['/auth/login'])
-    }
-  }
-}
+export class AppRoutingModule {}
