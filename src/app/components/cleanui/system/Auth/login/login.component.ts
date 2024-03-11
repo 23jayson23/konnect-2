@@ -222,7 +222,8 @@ export class LoginComponent implements OnInit {
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
           this.error = {
             show: 'error',
-            message: `Something went wrong with the provided credentials, please try again.`,
+            message: `You have had too many failed attempts within a short period of time. Please try again in ${remaining} ${mes}.`,
+            // message: `Something went wrong with the provided credentials, please try again.`,
           }
           // this.notification.warning(
           //   'Too Many Failed Login Attempts',
@@ -232,7 +233,8 @@ export class LoginComponent implements OnInit {
         } else {
           this.error = {
             show: 'error',
-            message: `You have entered an invalid ${this.settings['USERNAME_LABEL']} or ${this.settings['PASSWORD_LABEL']}. Please try again.`,
+            message: 'Something went wrong with the provided credentials, please try again.',
+            // message: `You have entered an invalid ${this.settings['USERNAME_LABEL']} or ${this.settings['PASSWORD_LABEL']}. Please try again.`,
           }
           // this.notification.warning(
           //   'Auth Failed',
