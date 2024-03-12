@@ -42,13 +42,13 @@ export class PlayertEffects {
     public currencyPipe: CurrencyPipe,
     public misc: MiscFunctions,
   ) {}
-  psCall(payload?) {
-    if (payload.data.options.value) {
-      return this.playerService.getPlayersSearch(payload)
-    } else {
-      return this.playerService.getPlayerList(payload)
-    }
-  }
+  // psCall(payload?) {
+  //   if (payload.data.options.value) {
+  //     return this.playerService.getPlayersSearch(payload)
+  //   } else {
+  //     return this.playerService.getPlayerList(payload)
+  //   }
+  // }
   @Effect()
   getPlayerList: Observable<any> = this.actions.pipe(
     ofType(act.PLAYER_LIST),
@@ -57,7 +57,7 @@ export class PlayertEffects {
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([payload, settings]) => {
-      return this.psCall(payload).pipe(
+      return this.playerService.getPlayerList(payload).pipe(
         map(res => {
           res.data = res.data.map(v => {
             v.status = v.status.toLowerCase()
