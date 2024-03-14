@@ -73,7 +73,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ''
+        ? ' (B)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -200,36 +200,36 @@ export class PlayersComponent implements OnInit {
     //   this.filteredPlayerList = res.data
     // })
   }
-  debouncer = setTimeout(()=>{},300)
+  debouncer = setTimeout(() => {}, 300)
   filterPlayer() {
     clearTimeout(this.debouncer)
-    this.debouncer = setTimeout(()=>{
-       const options = {
-      tokenize: true,
-      fieldNormWeight: 0,
-      threshold: 0.0,
-      location: 0,
-      distance: 300,
-      maxPatternLength: 32,
-      minMatchCharLength: 1,
-      ignoreLocation: true,
-      keys:
-        this.keyword.length > 0
-          ? this.keyword
-          : ['cwapatronid', 'lastname', 'firstname', 'created', 'status'],
-    }
-    const lists = this.playerList
-    const fuse = new Fuse(lists, options)
+    this.debouncer = setTimeout(() => {
+      const options = {
+        tokenize: true,
+        fieldNormWeight: 0,
+        threshold: 0.0,
+        location: 0,
+        distance: 300,
+        maxPatternLength: 32,
+        minMatchCharLength: 1,
+        ignoreLocation: true,
+        keys:
+          this.keyword.length > 0
+            ? this.keyword
+            : ['cwapatronid', 'lastname', 'firstname', 'created', 'status'],
+      }
+      const lists = this.playerList
+      const fuse = new Fuse(lists, options)
 
-    this.filteredPlayerList = []
-    this.filteredPlayerList = this.playerFilter
-      ? fuse.search(this.playerFilter).map(item => {
-          return item.item
-        })
-      : lists
-    this.optionsFilter = options.keys.join('|')
-    this.getPlayerList()
-    },500)
+      this.filteredPlayerList = []
+      this.filteredPlayerList = this.playerFilter
+        ? fuse.search(this.playerFilter).map(item => {
+            return item.item
+          })
+        : lists
+      this.optionsFilter = options.keys.join('|')
+      this.getPlayerList()
+    }, 500)
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params

@@ -203,19 +203,18 @@ export class ReportTableComponent implements OnInit {
     {
       title: 'Account ID',
       class: 'text-center',
-      dataIndex : 'accountId'
-      
+      dataIndex: 'accountId',
     },
     {
-      title:'Player First Name',
+      title: 'Player First Name',
       class: 'text-center',
-      dataIndex : 'firstName'
+      dataIndex: 'firstName',
     },
     {
-      title:'Player Last Name', 
+      title: 'Player Last Name',
       class: 'text-center',
-      dataIndex : 'lastName'
-    }
+      dataIndex: 'lastName',
+    },
   ]
   wageringDetailedReport = [
     {
@@ -2016,7 +2015,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ''
+        ? ' (B)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2197,21 +2196,25 @@ export class ReportTableComponent implements OnInit {
     if (this.search == true) this.pageIndex = 1
     this.search = false
 
-    if((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0) ||( this.tabSelected === '26')) {
+    if (
+      (this.filterBy && this.keyword) ||
+      (this.dateRange && this.dateRange.length > 0) ||
+      this.tabSelected === '26'
+    ) {
       // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
       let filters = this.filterBy.length > 0 ? this.filterBy : this.defFilterBy
       let filterby = filters
-      .join('|')
-      .toLowerCase()
-      .replace(/_/g, '')
-      .replace(/currency/gi, '')
+        .join('|')
+        .toLowerCase()
+        .replace(/_/g, '')
+        .replace(/currency/gi, '')
       this.options = {
         filter: filterby,
         value: this.keyword,
         startdate: start,
         enddate: end,
       }
-    }else{
+    } else {
       this.options = {
         filter: '',
         value: '',
