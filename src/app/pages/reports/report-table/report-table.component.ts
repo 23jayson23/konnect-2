@@ -199,6 +199,23 @@ export class ReportTableComponent implements OnInit {
         new Date(a.TRANSACTION_DATE).getTime() - new Date(b.TRANSACTION_DATE).getTime(),
     },
   ]
+  PlayerSessionFilter = [
+    {
+      title: 'Account ID',
+      class: 'text-center',
+      dataIndex: 'accountId',
+    },
+    {
+      title: 'Player First Name',
+      class: 'text-center',
+      dataIndex: 'firstName',
+    },
+    {
+      title: 'Player Last Name',
+      class: 'text-center',
+      dataIndex: 'lastName',
+    },
+  ]
   wageringDetailedReport = [
     {
       title: 'Account Number',
@@ -1998,7 +2015,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ''
+        ? ' (B)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2178,14 +2195,12 @@ export class ReportTableComponent implements OnInit {
     }
     if (this.search == true) this.pageIndex = 1
     this.search = false
-    this.options = {
-      filter: '',
-      value: '',
-      startdate: start,
-      enddate: end,
-    }
 
-    if ((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0)) {
+    if (
+      (this.filterBy && this.keyword) ||
+      (this.dateRange && this.dateRange.length > 0) ||
+      this.tabSelected === '26'
+    ) {
       // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
       let filters = this.filterBy.length > 0 ? this.filterBy : this.defFilterBy
       let filterby = filters
@@ -2194,8 +2209,15 @@ export class ReportTableComponent implements OnInit {
         .replace(/_/g, '')
         .replace(/currency/gi, '')
       this.options = {
-        filter: '',
+        filter: filterby,
         value: this.keyword,
+        startdate: start,
+        enddate: end,
+      }
+    } else {
+      this.options = {
+        filter: '',
+        value: '',
         startdate: start,
         enddate: end,
       }
