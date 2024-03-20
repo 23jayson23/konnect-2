@@ -2195,12 +2195,29 @@ export class ReportTableComponent implements OnInit {
     }
     if (this.search == true) this.pageIndex = 1
     this.search = false
-
+    this.options = {
+      filter: '',
+      value: '',
+      startdate: start,
+      enddate: end,
+    }
     if (
       (this.filterBy && this.keyword) ||
-      (this.dateRange && this.dateRange.length > 0) ||
-      this.tabSelected === '26'
+      (this.dateRange && this.dateRange.length > 0 && this.tabSelected === '26')
     ) {
+      let filters =
+        this.filterBy.length > 0 ? this.filterBy : ['accountId', 'firstName', 'lastName']
+      let filterby = filters
+        .join('|')
+        .replace(/_/g, '')
+        .replace(/currency/gi, '')
+      this.options = {
+        filter: filterby,
+        value: this.keyword,
+        startdate: start,
+        enddate: end,
+      }
+    } else if ((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0)) {
       // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
       let filters = this.filterBy.length > 0 ? this.filterBy : this.defFilterBy
       let filterby = filters
@@ -2215,12 +2232,7 @@ export class ReportTableComponent implements OnInit {
         enddate: end,
       }
     } else {
-      this.options = {
-        filter: '',
-        value: '',
-        startdate: start,
-        enddate: end,
-      }
+      this.options = ''
     }
   }
   search: Boolean = false
