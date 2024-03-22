@@ -100,7 +100,10 @@ export class LoginComponent implements OnInit {
       })
     }
     if (localStorage.getItem('timeout') == 'true') {
-      this.notification.warning('Timeout', `Your session has been logged out. Please log back in again.`)
+      this.notification.warning(
+        'Timeout',
+        `Your session has been logged out. Please log back in again.`,
+      )
       localStorage.setItem('timeout', '')
     }
   }
@@ -221,7 +224,10 @@ export class LoginComponent implements OnInit {
           let mes = Number(remaining) > 1 ? 'minutes' : 'minute'
           this.error = {
             show: 'error',
-            message: `You have had too many failed attempts within a short period of time. Please try again in ${remaining} ${mes}.`,
+            message:
+              remaining == '0'
+                ? 'You have had too many failed attempts within a short period of time. Please try again in 1 minute.'
+                : `You have had too many failed attempts within a short period of time. Please try again in ${remaining} ${mes}.`,
             // message: `Something went wrong with the provided credentials, please try again.`,
           }
           // this.notification.warning(
