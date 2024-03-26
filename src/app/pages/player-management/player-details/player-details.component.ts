@@ -80,6 +80,7 @@ export class PlayerDetailsComponent implements OnInit {
   userLimits: boolean = false
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
+  listType: any = 'grid'
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
   sePatronHolder: boolean = false
@@ -114,6 +115,7 @@ export class PlayerDetailsComponent implements OnInit {
   Duration = ''
   adLineUpd: boolean = false
   adLineAdd: boolean = false
+  isVisible = false
   isDelete = false
   isAdd = false
   errorMessage: string
@@ -312,6 +314,28 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'Notifications',
       code: 'patron_notif',
       key: '10',
+    },
+  ]
+  kycDocuments = [
+    {
+      name: 'ID Capture',
+      icon: '../assets/icons/icon-id-green.svg',
+    },
+    {
+      name: 'Selfie Photo',
+      icon: '../assets/icons/icon-smile-green.svg',
+    },
+    {
+      name: 'Player Signature',
+      icon: '../assets/icons/icon-signature-green.svg',
+    },
+    {
+      name: 'Sign Terms and Aggreement',
+      icon: '../assets/icons/icon-note-green.svg',
+    },
+    {
+      name: 'Signed Policy Aggreement',
+      icon: '../assets/icons/icon-note-green.svg',
     },
   ]
   filteredStatementList = []
@@ -2616,5 +2640,8 @@ export class PlayerDetailsComponent implements OnInit {
     this.newLimit.dailyMaxAmount = '0.00'
     this.newLimit.weeklyMaxAmount = '0.00'
     this.newLimit.monthlyMaxAmount = '0.00'
+  }
+  showModal() {
+    this.isVisible = true
   }
 }

@@ -657,7 +657,58 @@
                         </div>
                       </div>
                     </nz-tab>
-                    <nz-tab *ngIf="permission.hasAccessTo('kyc_documents', 'R')" (nzClick)="clickPersonalTab('4')" nzTitle="KYC Documents"></nz-tab>
+                    <nz-tab *ngIf="permission.hasAccessTo('kyc_documents', 'R')" (nzClick)="clickPersonalTab('4')" nzTitle="KYC Documents">
+                      <div class="list KYC">
+                        <div class="list gap-2">
+                          <ng-container *ngFor="let r of kycDocuments">
+                            <div class="row-item p-3">
+                              <button nz-button (click)="showModal()">
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <div class="p-3">
+                                      <img src={{r.icon}}>
+                                    </div>
+                                  <div class="text-left mt-2">
+                                    <span style="font-size: 16px;">{{r.name}}</span><br>
+                                    <div class="row">
+                                      <div class="d-flex justify-content-between align-items-center">
+                                        <span class="col-md-2">Status:</span>
+                                        <span class="badge-status">Verified</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-center p-3">
+                                  <div class="text-right">
+                                    <span>783Kb</span><br>
+                                    <span>Uploaded 2days ago</span>
+                                  </div>
+                                </div>
+                              </button>
+                            </div>
+                          </ng-container>
+                        </div>
+                      </div>
+                      <nz-modal [(nzVisible)]="isVisible" nzCloseIcon="">
+                        <div nzModalContent class="px-3 pt-3">
+                          <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
+                          <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
+                            <input hidden type="file" (change)="getFiles($event)" onclick="this.value=null" accept=".csv,text/csv">
+                            <p class="ant-upload-drag-icon m-0">
+                              {{ fileName ? fileName : !uploadError ? 'UPLOAD' : 'REUPLOAD' }}
+                              <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
+                            </p>
+                            <p class="ant-upload-text m-0">{{!uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.'}}</p>
+                          </label>
+                        </div>
+                      
+                        <ng-container *nzModalFooter>
+                          <div class="text-center">
+                            <button class="ant-btn" (click)="handleCancel()">Cancel</button>
+                            <button class="ant-btn ant-btn-primary" nz-button [nzLoading]="isLoading" [disabled]="uploadError || errorFromApi || csvData.length == 0" (click)="submitCSV()">Upload</button>
+                          </div>
+                        </ng-container>
+                      </nz-modal>
+                    </nz-tab>
                   </nz-tabset>
                 </div>
               </div>
