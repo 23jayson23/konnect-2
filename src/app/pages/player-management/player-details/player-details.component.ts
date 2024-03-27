@@ -322,14 +322,17 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-id-green.svg',
     },
     {
+      modalId: '2',
       name: 'Selfie Photo',
       icon: '../assets/icons/icon-smile-green.svg',
     },
     {
+      modalId: '3',
       name: 'Player Signature',
       icon: '../assets/icons/icon-signature-green.svg',
     },
     {
+      modalId: '4',
       name: 'Signed Terms and Agreement',
       icon: '../assets/icons/icon-note-green.svg',
     },
@@ -709,6 +712,7 @@ export class PlayerDetailsComponent implements OnInit {
   ]
   form: FormGroup
   isidCaptureVisible: boolean
+  isSelfieVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -2649,11 +2653,16 @@ export class PlayerDetailsComponent implements OnInit {
       case '1':
         this.isidCaptureVisible = true
         break
+
+      case '2':
+        this.isSelfieVisible = true
+        break
     }
   }
 
   closeModal() {
     this.isidCaptureVisible = false
+    this.isSelfieVisible = false
   }
 
   downloadImages() {

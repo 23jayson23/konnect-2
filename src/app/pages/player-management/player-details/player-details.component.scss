@@ -675,6 +675,16 @@ nz-divider {
   border-radius: 6px;
 }
 
+.selfie-image-container {
+  background: #f3f3f3 !important;
+  width: 302px !important;
+  height: 449px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+}
+
 .close-button {
   background: none;
   border: none;
