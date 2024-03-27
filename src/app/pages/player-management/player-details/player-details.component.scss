@@ -663,3 +663,21 @@ nz-divider {
     background-color: $warning;
   }
 }
+
+.image-container {
+  background: #f3f3f3 !important;
+  width: 217px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}

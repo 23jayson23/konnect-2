@@ -115,7 +115,6 @@ export class PlayerDetailsComponent implements OnInit {
   Duration = ''
   adLineUpd: boolean = false
   adLineAdd: boolean = false
-  isVisible = false
   isDelete = false
   isAdd = false
   errorMessage: string
@@ -318,6 +317,7 @@ export class PlayerDetailsComponent implements OnInit {
   ]
   kycDocuments = [
     {
+      modalId: '1',
       name: 'ID Capture',
       icon: '../assets/icons/icon-id-green.svg',
     },
@@ -330,11 +330,12 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-signature-green.svg',
     },
     {
-      name: 'Sign Terms and Aggreement',
+      name: 'Signed Terms and Agreement',
       icon: '../assets/icons/icon-note-green.svg',
     },
     {
-      name: 'Signed Policy Aggreement',
+      modalId: '',
+      name: 'Signed Policy Agreement',
       icon: '../assets/icons/icon-note-green.svg',
     },
   ]
@@ -707,6 +708,7 @@ export class PlayerDetailsComponent implements OnInit {
     { code: 'DECLINE', desc: 'Decline' },
   ]
   form: FormGroup
+  isidCaptureVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -2641,7 +2643,20 @@ export class PlayerDetailsComponent implements OnInit {
     this.newLimit.weeklyMaxAmount = '0.00'
     this.newLimit.monthlyMaxAmount = '0.00'
   }
-  showModal() {
-    this.isVisible = true
+
+  showModal(modalId: string) {
+    switch (modalId) {
+      case '1':
+        this.isidCaptureVisible = true
+        break
+    }
+  }
+
+  closeModal() {
+    this.isidCaptureVisible = false
+  }
+
+  downloadImages() {
+    this.closeModal()
   }
 }
