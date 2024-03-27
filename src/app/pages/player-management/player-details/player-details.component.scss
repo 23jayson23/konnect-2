@@ -685,9 +685,26 @@ nz-divider {
   border-radius: 6px;
 }
 
+.signature-image-container {
+  background: #f3f3f3 !important;
+  border: 2px dashed #41bd8f;
+  border-spacing: 15px !important;
+  width: 390px !important;
+  height: 140px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+}
+
 .close-button {
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
+}
+
+.btn {
+  height: 49px;
+  width: 161px;
 }

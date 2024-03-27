@@ -713,6 +713,7 @@ export class PlayerDetailsComponent implements OnInit {
   form: FormGroup
   isidCaptureVisible: boolean
   isSelfieVisible: boolean
+  isSignatureVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -2657,12 +2658,17 @@ export class PlayerDetailsComponent implements OnInit {
       case '2':
         this.isSelfieVisible = true
         break
+
+      case '3':
+        this.isSignatureVisible = true
+        break
     }
   }
 
   closeModal() {
     this.isidCaptureVisible = false
     this.isSelfieVisible = false
+    this.isSignatureVisible = false
   }
 
   downloadImages() {
