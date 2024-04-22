@@ -97,13 +97,13 @@ const s3 = {
     },
     "master": {
         url: {
-            qa: 'kontrol-master-qa.koinpayments.com',
+            qa: 'kontrol-master-qa.koinpayments.com'
         },
         dist_id: {
             qa: 'E3T2S85AKWZAV'
         },
         api: {
-            qa: 'https://konnectapi-master-qa.koinpayments.com/kontrol',
+            qa: 'https://konnectapi-master-qa.koinpayments.com/kontrol'
         }[env],
         encryption: {
             SERVICE:"KONTROL",
