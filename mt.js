@@ -94,8 +94,24 @@ const s3 = {
             SECRET: "wJRz98PKuKGGeXQA",
             API_KEY: "ACS5PUXBZ3802Y25"
         }
+    },
+    "master": {
+        url: {
+            qa: 'kontrol-master-qa.koinpayments.com',
+        },
+        dist_id: {
+            qa: 'E3T2S85AKWZAV'
+        },
+        api: {
+            qa: 'https://konnectapi-master-qa.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            SERVICE:"KONTROL",
+            ID: "KONTROLADMIN",
+            SECRET: "fdda4cffda417e64dd8f8e2bb2e3814ef5f8dd55",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
     }
-
 }
 
 if (env != "docker") {
