@@ -19,7 +19,6 @@ import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
-
 interface PlayerActList {
   created: string
   modified: string
@@ -80,6 +79,7 @@ export class PlayerDetailsComponent implements OnInit {
   userLimits: boolean = false
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
+  listType: any = 'grid'
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
   sePatronHolder: boolean = false
@@ -116,6 +116,9 @@ export class PlayerDetailsComponent implements OnInit {
   adLineAdd: boolean = false
   isDelete = false
   isAdd = false
+  base64Image: any = []
+  kycDocumentTitle: any
+  version: any
   errorMessage: string
   limitDelete = {
     gameType: '',
@@ -314,6 +317,39 @@ export class PlayerDetailsComponent implements OnInit {
       key: '10',
     },
   ]
+  kycDocuments: any = [
+    {
+      modalId: '1',
+      name: 'ID Capture',
+      playerDocType: 'ID_FRONT',
+      icon: '../assets/icons/icon-id-green.svg',
+    },
+    {
+      modalId: '2',
+      name: 'Selfie Photo',
+      playerDocType: 'SELFIE',
+      icon: '../assets/icons/icon-smile-green.svg',
+    },
+    {
+      modalId: '3',
+      name: 'Player Signature',
+      playerDocType: 'SIGNATURE',
+      icon: '../assets/icons/icon-signature-green.svg',
+    },
+    {
+      modalId: '4',
+      name: 'Signed Terms and Agreement',
+      playerDocType: 'TERMS',
+      icon: '../assets/icons/icon-note-green.svg',
+    },
+    // {
+    //   modalId: '',
+    //   name: 'Signed Policy Agreement',
+    //   playerDocType:'ID_FRONT',
+    //   icon: '../assets/icons/icon-note-green.svg'
+    // },
+  ]
+  KYCDocument = []
   filteredStatementList = []
   dataList1 = []
   dataList2 = []
@@ -683,6 +719,10 @@ export class PlayerDetailsComponent implements OnInit {
     { code: 'DECLINE', desc: 'Decline' },
   ]
   form: FormGroup
+  isidCaptureVisible: boolean
+  isSelfieVisible: boolean
+  isSignatureVisible: boolean
+  isAgreementVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -727,6 +767,14 @@ export class PlayerDetailsComponent implements OnInit {
     this.limitActivityAdd = this.permission.hasAccessTo('limit_activity', 'A')
     this.limitActivityEdit = this.permission.hasAccessTo('limit_activity', 'E')
     this.getReadAccess()
+    this.getVersion()
+  }
+  getVersion() {
+    this.version = `${this.config.getProgramVersion()}${
+      this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
+        ? ' (B)'
+        : this.config.getVersion()
+    }`
   }
 
   getReadAccess() {
@@ -1383,6 +1431,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPatronSelfExclusion()
         break
       case '4':
+        this.getS3ImageById()
         break
     }
   }
@@ -2616,5 +2665,117 @@ export class PlayerDetailsComponent implements OnInit {
     this.newLimit.dailyMaxAmount = '0.00'
     this.newLimit.weeklyMaxAmount = '0.00'
     this.newLimit.monthlyMaxAmount = '0.00'
+  }
+
+  BACKANDFRONT: any = []
+  sizeImage: any
+  S3Image: any
+  SIGNATURE: any
+  S3ImageFront: any
+  S3ImageBack: any
+  ImageTitle: any
+  mimeType: any
+  SELFIE: any
+  No_image: boolean = false
+  No_image_Back: boolean = false
+  TERMS: any
+
+  getS3ImageById() {
+    return this.playerService.getS3Image(this.id).subscribe(
+      async data => {
+        this.base64Image = data.data
+        this.base64Image.filter(x => {
+          x.playerDocType === 'ID_FRONT' || x.playerDocType === 'ID_BACK'
+            ? this.BACKANDFRONT.push(x)
+            : {}
+        })
+        this.SELFIE = this.base64Image.filter(x => x.playerDocType === 'SELFIE')
+        this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
+        this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
+        this.getImageInfo()
+      },
+      err => {
+        this.notification.error('Error', err.error.message)
+      },
+    )
+  }
+  infoData: any = {}
+
+  getImageInfo() {
+    for (let x = 0; x < this.kycDocuments.length; x++) {
+      console.log(this.base64Image)
+      this.kycDocuments[x] = {
+        daysUploaded: this.base64Image[x + 1].daysUploaded,
+        sizeImage: this.base64Image[x + 1].contentLength,
+        status: this.base64Image[x + 1].docStatus.toLowerCase(),
+        docStatus: this.base64Image[x + 1].docStatus,
+        ...this.kycDocuments[x],
+      }
+    }
+    console.log(this.kycDocuments)
+  }
+
+  showModal(modalId: string) {
+    switch (modalId) {
+      case '1':
+        this.IDCapture()
+        break
+
+      case '2':
+        this.SelfiePhoto()
+        break
+
+      case '3':
+        this.Signature()
+        break
+
+      case '4':
+        this.Terms()
+        break
+    }
+  }
+  IDCapture() {
+    this.ImageTitle = 'ID Capture'
+    this.S3ImageBack = this.BACKANDFRONT[0].imageURL
+    this.S3ImageFront = this.BACKANDFRONT[1].imageURL
+    this.isidCaptureVisible = true
+  }
+  SelfiePhoto() {
+    this.S3ImageFront = this.SELFIE[0].imageURL
+    this.ImageTitle = 'Selfie'
+    this.mimeType = this.SELFIE[0].mimeType
+    this.isSelfieVisible = true
+  }
+  Signature() {
+    this.S3ImageFront = this.SIGNATURE[0].imageURL
+    this.ImageTitle = 'Signature'
+    this.isSignatureVisible = true
+  }
+  Terms() {
+    this.S3ImageFront = this.TERMS[0].imageURL
+    this.ImageTitle = 'Terms'
+    this.isAgreementVisible = true
+  }
+  closeModal() {
+    this.S3ImageFront = ''
+    this.S3ImageBack = ''
+    this.S3Image = ''
+    this.ImageTitle = ''
+    this.isidCaptureVisible = false
+    this.isSelfieVisible = false
+    this.isSignatureVisible = false
+    this.isAgreementVisible = false
+  }
+  formattedDate: any
+  downloadImages(title: any) {
+    this.ImageTitle = title
+    var currentDate = new Date()
+    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+    setTimeout(() => {
+      const style = document.createElement('style')
+      style.innerHTML = `@media print { @page { size: portrait; margin: 0.2in 0.5in 0.5in 0.5in; } }`
+      document.head.appendChild(style)
+      document.getElementById('printPDF').click()
+    }, 500)
   }
 }

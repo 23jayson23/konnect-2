@@ -12,6 +12,9 @@ export class PlayersPDFComponent implements OnInit {
   @Input('version_number') version_number: any = ''
   @Input('doc_gen') doc_gen: any = ''
   @Input('period') period: any = ''
+  @Input('ImageTitle') ImageTitle: any = ''
+  @Input('imageURL') imageURL: any = ''
+  @Input('imageBack') imageBack: any = ''
 
   constructor() {}
 
