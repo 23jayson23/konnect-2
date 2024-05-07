@@ -817,7 +817,6 @@ export class PlayerDetailsComponent implements OnInit {
       this.playerLimits = state.PlayerLimits
       setTimeout(() => {
         if (this.playerLimits && this.playerLimits['data'][0]) {
-          console.log('playerLimits',this.playerLimits)
           this.Duration = this.playerLimits['data'][0].limitDuration
           let playerAggre = this.playerLimits['data'].filter(x=> x.gameType === 'AGGREGATE')
           if(playerAggre[0].gameType == 'AGGREGATE'){
@@ -827,8 +826,6 @@ export class PlayerDetailsComponent implements OnInit {
           }
         }
       }, 25)
-    },error=>{
-      console.log(error)
     })
   }
 
@@ -2287,7 +2284,6 @@ export class PlayerDetailsComponent implements OnInit {
           'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
         )
       } else {
-        console.log(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
