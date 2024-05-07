@@ -76,7 +76,7 @@ export class PlayerDetailsComponent implements OnInit {
   limitDateByWeekly: string = 'weekly'
   limitDateByMonthly: string = 'monthly'
   selfLimit: any
-  userLimits: boolean = false
+  userLimits: boolean
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
   listType: any = 'grid'
@@ -803,10 +803,10 @@ export class PlayerDetailsComponent implements OnInit {
   }
   getCheckPatronLimits(): void {
     this.playerService.getCheckPatronLimits(this.id).subscribe(
-      async (data: any) => {
+      async(data: any) => {
         this.userLimits = data.isSuccess
       },
-      error => {
+      err => {
         this.userLimits = false
       },
     )
@@ -817,10 +817,18 @@ export class PlayerDetailsComponent implements OnInit {
       this.playerLimits = state.PlayerLimits
       setTimeout(() => {
         if (this.playerLimits && this.playerLimits['data'][0]) {
+          console.log('playerLimits',this.playerLimits)
           this.Duration = this.playerLimits['data'][0].limitDuration
-          this.patronLimits()
+          let playerAggre = this.playerLimits['data'].filter(x=> x.gameType === 'AGGREGATE')
+          if(playerAggre[0].gameType == 'AGGREGATE'){
+            this.patronLimits()
+          }else{
+            return this.notification.error('Error','This Player has No Aggregate')
+          }
         }
       }, 25)
+    },error=>{
+      console.log(error)
     })
   }
 
@@ -903,7 +911,8 @@ export class PlayerDetailsComponent implements OnInit {
         return this.getPlayerLimits()
       },
       error => {
-        return this.notification.error('Error', error.error.message)
+        this.userLimits = false
+        return this.notification.error('Error', 'You Cannot Enabled UserLimits')
       },
     )
   }
@@ -2278,6 +2287,7 @@ export class PlayerDetailsComponent implements OnInit {
           'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
         )
       } else {
+        console.log(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
