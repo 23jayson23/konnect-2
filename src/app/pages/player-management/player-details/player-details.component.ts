@@ -323,24 +323,36 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'ID Capture',
       playerDocType: 'ID_FRONT',
       icon: '../assets/icons/icon-id-green.svg',
+      sizeImage:'0',
+      docStatus:'Not Uploaded',
+      daysUploaded:'0'
     },
     {
       modalId: '2',
       name: 'Selfie Photo',
       playerDocType: 'SELFIE',
       icon: '../assets/icons/icon-smile-green.svg',
+      sizeImage:'0',
+      docStatus:'Not Uploaded',
+      daysUploaded:'0'
     },
     {
       modalId: '3',
       name: 'Player Signature',
       playerDocType: 'SIGNATURE',
       icon: '../assets/icons/icon-signature-green.svg',
+      sizeImage:'0',
+      docStatus:'Not Uploaded',
+      daysUploaded:'0'
     },
     {
       modalId: '4',
       name: 'Signed Terms and Agreement',
       playerDocType: 'TERMS',
       icon: '../assets/icons/icon-note-green.svg',
+      sizeImage:'0',
+      docStatus:'Not Uploaded',
+      daysUploaded:'0'
     },
     // {
     //   modalId: '',
@@ -2673,7 +2685,10 @@ export class PlayerDetailsComponent implements OnInit {
     this.newLimit.monthlyMaxAmount = '0.00'
   }
 
-  BACKANDFRONT: any = []
+  FRONTID: any
+  BACKID:any
+  FRONTBACK:any
+  allNewData:any = []
   sizeImage: any
   S3Image: any
   SIGNATURE: any
@@ -2690,14 +2705,12 @@ export class PlayerDetailsComponent implements OnInit {
     return this.playerService.getS3Image(this.id).subscribe(
       async data => {
         this.base64Image = data.data
-        this.base64Image.filter(x => {
-          x.playerDocType === 'ID_FRONT' || x.playerDocType === 'ID_BACK'
-            ? this.BACKANDFRONT.push(x)
-            : {}
-        })
+        this.FRONTID = this.base64Image.filter(x =>x.playerDocType ==='ID_FRONT')
+        this.BACKID = this.base64Image.filter(x =>x.playerDocType ==='ID_BACK')
         this.SELFIE = this.base64Image.filter(x => x.playerDocType === 'SELFIE')
         this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
         this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
+        this.FRONTBACK = this.FRONTID.concat(this.BACKID)
         this.getImageInfo()
       },
       err => {
@@ -2705,19 +2718,25 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
-  infoData: any = {}
-
+  infoData: any = []
+  
   getImageInfo() {
-    for (let x = 0; x < this.kycDocuments.length; x++) {
-      console.log(this.base64Image)
-      this.kycDocuments[x] = {
-        daysUploaded: this.base64Image[x + 1].daysUploaded,
-        sizeImage: this.base64Image[x + 1].contentLength,
-        status: this.base64Image[x + 1].docStatus.toLowerCase(),
-        docStatus: this.base64Image[x + 1].docStatus,
-        ...this.kycDocuments[x],
+    this.infoData = [
+      this.FRONTBACK.length === 0 ? {} : this.FRONTBACK[0] || this.FRONTBACK[1],
+      this.SELFIE.length === 0 ? {} : this.SELFIE[0],
+      this.SIGNATURE.length === 0 ? {} : this.SIGNATURE[0],
+      this.TERMS.length === 0 ? {} : this.TERMS[0],
+    ]
+    console.log(this.infoData)
+    this.kycDocuments.map((x,y)=>{
+      if(this.infoData[y].playerDocType  == x.playerDocType){
+        x.sizeImage = this.infoData[y].contentLength,
+        x.docStatus = this.infoData[y].docStatus.toLowerCase(),
+        x.daysUploaded = this.infoData[y].daysUploaded
       }
-    }
+      return x
+    })
+    
     console.log(this.kycDocuments)
   }
 
@@ -2742,8 +2761,8 @@ export class PlayerDetailsComponent implements OnInit {
   }
   IDCapture() {
     this.ImageTitle = 'ID Capture'
-    this.S3ImageBack = this.BACKANDFRONT[0].imageURL
-    this.S3ImageFront = this.BACKANDFRONT[1].imageURL
+    this.S3ImageBack = this.BACKID[0].imageURL
+    this.S3ImageFront = this.FRONTID[0].imageURL
     this.isidCaptureVisible = true
   }
   SelfiePhoto() {
