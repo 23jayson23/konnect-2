@@ -19,6 +19,8 @@ import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
+import { DomSanitizer } from '@angular/platform-browser'
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 interface PlayerActList {
   created: string
   modified: string
@@ -751,6 +753,7 @@ export class PlayerDetailsComponent implements OnInit {
     private modal: NzModalService,
     private report: reportService,
     public decimalPipe: DecimalPipe,
+    private Sanitizer :DomSanitizer,
   ) {
     this.form = fb.group({
       mobile: [''],
@@ -2755,6 +2758,7 @@ export class PlayerDetailsComponent implements OnInit {
         break
 
       case '4':
+        this.isAgreementVisible = true
         this.Terms()
         break
     }
@@ -2776,10 +2780,11 @@ export class PlayerDetailsComponent implements OnInit {
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
+  SanitizeURl:any
   Terms() {
-    this.S3ImageFront = this.TERMS[0].imageURL
+    // this.S3ImageFront = this.TERMS[0].imageURL
     this.ImageTitle = 'Terms'
-    this.isAgreementVisible = true
+    this.SanitizeURl = 'https://s3.us-east-2.amazonaws.com/konnect-dmm-qa.koinmobility.com/59JULm8q9gsp13PI/MQU1l3Fr2ZkDnuwU/lbXaxcO9jraQppeXo6jZmvKx19yTqwxf.pdf?X-Amz-Expires=3600&response-content-disposition=inline%3B%20filename%3D%22lbXaxcO9jraQppeXo6jZmvKx19yTqwxf.pdf%22&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIARYAEVUI3TTCHMF5A/20240510/us-east-2/s3/aws4_request&X-Amz-Date=20240510T172048Z&X-Amz-SignedHeaders=host&X-Amz-Signature=4b72c2138a65bab8a72f62e187d51ec398e010b708752e81693b79e84f39cd9d'
   }
   closeModal() {
     this.S3ImageFront = ''

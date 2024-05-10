@@ -736,7 +736,7 @@
                       </div>
                       <ng-container *nzModalFooter>
                         <div class="text-center">
-                          <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle);" [disabled]="No_image">Download</button>
+                          <!-- <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle);" [disabled]="No_image">Download</button> -->
                         </div>
                       </ng-container>
                       </nz-modal>
@@ -770,9 +770,9 @@
                         <ng-container *nzModalFooter>
                           <div class="d-flex justify-content-between align-items-center  pr-4 pb-4">
                             <div></div>
-                              <div>
+                              <!-- <div>
                                 <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle)" [nzDisabled]="No_image">Download</button>
-                              </div>
+                              </div> -->
                             </div>
                         </ng-container>
                       </nz-modal>
@@ -809,14 +809,14 @@
                         <ng-container *nzModalFooter>
                           <div class="d-flex justify-content-between align-items-center  pr-4 pb-4">
                             <div></div>
-                              <div>
+                              <!-- <div>
                                 <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle)" [nzDisabled]="No_image">Download</button>
-                              </div>
+                              </div> -->
                             </div>
                         </ng-container>
                       </nz-modal>
                       <!--SIGNED AGREEMENT MODAL-->
-                      <nz-modal nzWidth="420"
+                      <nz-modal nzWidth="700"
                       [(nzVisible)]="isAgreementVisible"
                       (nzOnCancel)="closeModal()">
                         <div nzModalContent>            
@@ -840,7 +840,14 @@
                                     </defs>
                                 </svg>
                                 </div>
-                                <img *ngIf="!No_image" src={{S3ImageFront}}>
+                                <pdf-viewer [src]="SanitizeURl"
+                                  [render-text]="true"
+                                  [original-size]="false"
+                                  [fit-to-page]="true"
+                                  style="width: 550px; height: 500px"
+                                  ></pdf-viewer>
+                                <!-- <iframe [src]="" width="auto" height="auto"></iframe> -->
+                                <!-- <img *ngIf="!No_image" src={{S3ImageFront}}> -->
                               </div>
                             </div>
                           </div>
@@ -848,9 +855,9 @@
                         <ng-container *nzModalFooter>
                           <div class="d-flex justify-content-between align-items-center  pr-4 pb-4">
                             <div></div>
-                              <div>
+                              <!-- <div>
                                 <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle)" [nzDisabled]="No_image">Download</button>
-                              </div>
+                              </div> -->
                             </div>
                         </ng-container>
                       </nz-modal>
@@ -860,7 +867,6 @@
               </div>
             </div>
           </div>
-
         </div>
         <div *ngIf="tab.key == '3' && permission.hasAccessTo('player_activity','R')">
           <div class="card">
