@@ -683,6 +683,10 @@ export class SettingsComponent implements OnInit {
           async (data: any) => {
             this.notification.success('Success', `${data.message}`)
             this.getIPAddress()
+            this.isIpValid = false 
+            this.isIpModified = false 
+            this.newIPAddress = false; 
+            this.newIPDesc = false
             this.addIPModal = false
             this.newIPAddress = ''
             this.newIPDesc = ''

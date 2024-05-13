@@ -755,7 +755,7 @@
   </div>
 </div>
 <nz-modal nzWidth="500" nzVisible="{{addIPModal}}" class="fw-500"
-  [nzTitle]="(ipEdit?'Edit':'New')+ ' IP Address'" (nzOnCancel)="addIPModal=false">
+  [nzTitle]="(ipEdit?'Edit':'New')+ ' IP Address'" (nzOnCancel)="addIPModal=false; isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">
   <div nzModalContent >
     <form nz-form [nzLayout]="'vertical'" role="form">
       <nz-form-item>
@@ -766,13 +766,13 @@
           </div>
           <div  *ngIf="ipEdit" nz-col nzSpan="4" class="mr-4">
             <span class="text-gray-7">Status</span>
-            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="newIPStat=$event; isIpModified = true"  [ngModelOptions]="{standalone: true}" ></nz-switch>
+            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="isIpModified = true; newIPStat=$event" [ngModelOptions]="{standalone: true}" ></nz-switch>
           </div>
         </div>
       </nz-form-item>
       <nz-form-item>
         <div nz-row>
-          <div nz-col nzSpan="23" class="mr-4">
+          <div nz-col nzSpan="23" class="mr-4"> 
             <span class="text-gray-7">Description</span>
             <input type="text" nz-input nzSize="large" (keyup)="isIpModified = true" placeholder="Description" [(ngModel)]="newIPDesc"
               [ngModelOptions]="{standalone: true}" />
@@ -782,7 +782,7 @@
     </form>
   </div>
   <div *nzModalFooter>
-    <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false">Cancel</button>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false;isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">Cancel</button>
     <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpValid || !isIpModified || !newIPAddress || !newIPDesc">Save</button>
   </div>
 </nz-modal>
