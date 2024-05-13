@@ -783,7 +783,7 @@
   </div>
   <div *nzModalFooter>
     <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false;isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">Cancel</button>
-    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpValid || !isIpModified || !newIPAddress || !newIPDesc">Save</button>
+    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpModified || !newIPAddress || !newIPDesc" [disabled]="!isIpValid">Save</button>
   </div>
 </nz-modal>
 <nz-modal nzWidth="auto" nzVisible="{{viewUnderwriting}}" 
