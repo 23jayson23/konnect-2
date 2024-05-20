@@ -94,6 +94,7 @@ export class ReportTableComponent implements OnInit {
   filtered_patronInfo: any = []
   filtered_transactionSession: any = []
   overallusedata: any = []
+  newJsonTable: any = []
 
   filterBy: [] = []
   defFilterBy: any = []
@@ -3858,7 +3859,8 @@ export class ReportTableComponent implements OnInit {
               this.JsonFields = this.Player_Activity.map(a => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable.forEach(element => {
                 this.JsonData += this.Player_Activity.map(a => {
                   return element[a.dataIndex]
                 })
@@ -4041,7 +4043,8 @@ export class ReportTableComponent implements OnInit {
               this.JsonFields = this.playerActivityDetailed.map(a => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable.forEach(element => {
                 this.JsonData += this.playerActivityDetailed.map(a => {
                   return element[a.dataIndex]
                 })
@@ -4104,7 +4107,8 @@ export class ReportTableComponent implements OnInit {
               this.JsonFields = this.playerActivityConsolidated.map(a => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable.forEach(element => {
                 this.JsonData += this.playerActivityConsolidated.map(a => {
                   return element[a.dataIndex]
                 })
@@ -4172,7 +4176,8 @@ export class ReportTableComponent implements OnInit {
               this.JsonFields = this.liabilityNew.map(a => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable.forEach(element => {
                 this.JsonData += this.liabilityNew.map(a => {
                   return element[a.dataIndex]
                 })
@@ -4353,7 +4358,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.WATInOutRecon.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
+            this.newJsonTable = this.JsonTable.slice(0, -1)
+            this.newJsonTable.forEach(element => {
               this.JsonData += this.WATInOutRecon.map(a => {
                 return element[a.dataIndex]
               })
@@ -4417,7 +4423,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.WATOutRecon.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
+            this.newJsonTable = this.JsonTable.slice(0, -1)
+            this.newJsonTable.forEach(element => {
               this.JsonData += this.WATOutRecon.map(a => {
                 return element[a.dataIndex]
               })
@@ -4483,7 +4490,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.failedTransactions.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
+            this.newJsonTable = this.JsonTable.slice(0, -1)
+            this.newJsonTable.forEach(element => {
               this.JsonData += this.failedTransactions.map(a => {
                 return element[a.dataIndex]
               })
@@ -4607,7 +4615,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.AuditTrailReport.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
+            this.newJsonTable = this.JsonTable.slice(0, -1)
+            this.newJsonTable.forEach(element => {
               this.JsonData += this.AuditTrailReport.map(a => {
                 return element[a.dataIndex]
               })
@@ -4830,7 +4839,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.CashierTransactionReport.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
+            this.newJsonTable = this.JsonTable.slice(0, -1)
+            this.newJsonTable.forEach(element => {
               this.JsonData += this.CashierTransactionReport.map(a => {
                 return element[a.dataIndex]
               })
@@ -5272,7 +5282,7 @@ export class ReportTableComponent implements OnInit {
     }
     csvStr += '\n\n' + comma.repeat(this.footerpadding) + 'Page: 1/1' + '\n'
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
-    this.report_data = this.JsonTable
+    this.report_data = this.has_gt && this.grand_total ? this.newJsonTable : this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)
