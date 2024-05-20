@@ -340,7 +340,7 @@ export class reportService {
         startdate: options ? options.startdate : '1970-1-1',
         enddate:
           data.payload.type == 'DETAILED' || data.payload.type == 'CONSOLIDATED'
-            ? options.enddate
+            ? options.enddate  || enddate
             : '',
         page: data.payload.page,
         limit: data.payload.limit,

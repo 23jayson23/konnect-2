@@ -5108,6 +5108,11 @@ export class ReportTableComponent implements OnInit {
           : this.currentTab === 3
           ? 'Player Activity Detailed Report'
           : 'Player Activity Detailed Report (Consolidated)'
+    }else if (this.tabSelected === '23'){
+      title = 
+      this.currentTab === 1
+      ? 'Cashier Summary Report'
+      : 'Cashier Summary Report (Overall)'
     }
     this.downloading = true
     // this.setOptions()
