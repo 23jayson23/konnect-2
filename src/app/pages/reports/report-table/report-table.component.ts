@@ -783,13 +783,13 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.MONTH_TO_DATE_TOTALS.localCompare(b.MONTH_TO_DATE_TOTALS),
     },
     {
-      title: 'Previous Year Total',
+      title: 'Year to Date Totals',
       dataIndex: 'YEAR_TO_DATE_TOTALS',
       class: 'text-center',
       sortFn: (a, b) => a.YEAR_TO_DATE_TOTALS.localCompare(b.YEAR_TO_DATE_TOTALS),
     },
     {
-      title: 'Year To Date Totals',
+      title: 'Previous Year Totals',
       dataIndex: 'PREVIOUS_YEAR_TOTALS',
       class: 'text-center',
       sortFn: (a, b) => a.PREVIOUS_YEAR_TOTALS.localCompare(b.PREVIOUS_YEAR_TOTALS),
