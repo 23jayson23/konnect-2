@@ -55,6 +55,7 @@ export class SetupPasswordComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe(params => {
       this.id = params['linkedid']
     })
+    this.checkUrlExpired()
     this.settings = this.permission.loginSettings()
     this.user = JSON.parse(this.localService.getJsonValue('userInfo'))
   }
@@ -152,6 +153,21 @@ export class SetupPasswordComponent implements OnInit {
           },
         )
     }
+  }
+  checkUrlExpired() {
+    return this.jwtAuthService
+      .checkUrlExpired({
+        linkedId: this.id,
+      })
+      .subscribe(
+        async data => {
+          this.notification.success('Success', data.message)
+        },
+        err => {
+          this.notification.warning('Invalid', err.error.message)
+          this.router.navigate(['/auth/login'])
+        },
+      )
   }
   cancel() {
     this.localService.setJsonValue('sessionId', '')
