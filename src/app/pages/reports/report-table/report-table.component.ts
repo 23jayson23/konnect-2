@@ -1036,6 +1036,12 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.gamingDeviceId.localeCompare(b.gamingDeviceId),
     },
     {
+      title: 'Game Type',
+      dataIndex: 'gameType',
+      class: 'text-center',
+      sortFn: (a, b) => a.gameType.localeCompare(b.gameType),
+    },
+    {
       title: 'Transaction ID',
       dataIndex: 'transactionId',
       class: 'text-center',
