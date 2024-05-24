@@ -1010,6 +1010,7 @@ export class SettingsComponent implements OnInit {
       })
       .subscribe(
         async (data: any) => {
+          this.getIPAddress()
           this.notification.success(
             'Success',
             e ? 'IP Address successfully whitelisted' : 'IP Address successfully blocked ',
