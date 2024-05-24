@@ -27,43 +27,43 @@
                 <nz-form-item>
                     <nz-form-label class="label" >First Name</nz-form-label>
                     <nz-form-control [nzValidateStatus]="error.field.indexOf('fname') >= 0 ? error.show : ''">
-                      <input type="text" nz-input [(ngModel)]="userInfo.firstName" (keydown)="misc.lettersOnly($event)"  nzSize="large"  placeholder="First Name" formControlName="fname"/>
+                      <input type="text" nz-input (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.firstName" (keydown)="misc.lettersOnly($event)"  nzSize="large"  placeholder="First Name" formControlName="fname"/>
                     </nz-form-control>
                 </nz-form-item>
 
                 <nz-form-item>
                     <nz-form-label class="label" >Last Name</nz-form-label>
                     <nz-form-control [nzValidateStatus]="error.field.indexOf('lname') >= 0 ? error.show : ''">
-                      <input type="text" nz-input [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)"/>
+                      <input type="text" nz-input (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.lastName"  nzSize="large" formControlName="lname" placeholder="Last Name" (keydown)="misc.lettersOnly($event)"/>
                     </nz-form-control>
                 </nz-form-item>
 
                 <nz-form-item>
                   <nz-form-label class="label" >Contact Number</nz-form-label>
                   <nz-form-control [nzValidateStatus]="error.field.indexOf('phone') >= 0 ? error.show : ''">
-                    <input type="text" nz-input maxlength='14' (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Contact Number" formControlName="phone"/>
+                    <input type="text" nz-input maxlength='14' (keydown.enter)="$event.preventDefault()" (keyup)="misc.reformstring($event, '', form.controls['phone'])" (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.mobile"  nzSize="large" placeholder="Contact Number" formControlName="phone"/>
                   </nz-form-control>
                 </nz-form-item>
 
                 <nz-form-item>
                   <nz-form-label class="label" >{{settings['USERNAME_LABEL']}}</nz-form-label>
-                  <input type="text" nz-input readonly class='disabled' [(ngModel)]="userInfo.username" nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname"/>
+                  <input type="text" nz-input readonly class='disabled' (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.username" nzSize="large" [placeholder]="settings['USERNAME_LABEL']" formControlName="uname"/>
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Date of Birth</nz-form-label>
                   <nz-form-control [nzValidateStatus]="error.field.indexOf('dob') >= 0 ? error.show : ''">
-                    <nz-date-picker nz-input maxlength='10' (keydown)="misc.numbersOnly($event)" nzPlaceHolder="yyyy-mm-dd" (keyup)="misc.dateFormat($event)" [nzDisabledDate]="disabledDate" class='field-style-1' [(ngModel)]="userInfo.dob"  nzSize="large" formControlName="dob" ></nz-date-picker>
+                    <nz-date-picker (keydown.enter)="$event.preventDefault()" (keyup)="misc.numbersOnly($event)" nzPlaceHolder="yyyy-mm-dd" (keyup)="misc.dateFormat($event)" [nzDisabledDate]="disabledDate" class='field-style-1' [(ngModel)]="userInfo.dob"  nzSize="large" formControlName="dob" ></nz-date-picker>
                   </nz-form-control>
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Title</nz-form-label>
                   <!-- <nz-form-control [nzValidateStatus]="error.show"> -->
-                    <input type="text" nz-input [(ngModel)]="userInfo.title" nzSize="large" placeholder="Title" formControlName="title" (keydown)="misc.lettersOnly($event)"/>
+                    <input type="text" nz-input (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.title" nzSize="large" placeholder="Title" formControlName="title" (keydown)="misc.lettersOnly($event)"/>
                   <!-- </nz-form-control> -->
                 </nz-form-item>
                 <nz-form-item>
                   <nz-form-label class="label" >Role</nz-form-label>
-                  <nz-select nzSize="large" class="dropdown-select" disabled nz-input nzPlaceHolder="Select Role" [(ngModel)]="userInfo.userRoleId"
+                  <nz-select nzSize="large" class="dropdown-select" disabled nz-input nzPlaceHolder="Select Role" (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.userRoleId"
                   [ngModelOptions]="{standalone: true}">
                   <nz-option *ngFor="let rl of roleList" nzValue="{{rl.rolesId}}" nzLabel="{{rl.rolesName}}"></nz-option>
                 </nz-select>
@@ -71,7 +71,7 @@
                 <nz-form-item>
                   <nz-form-label class="label" >Badge Number</nz-form-label>
                   <!-- <nz-form-control [nzValidateStatus]="error.show"> -->
-                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge"/>
+                  <input type="text" nz-input (keydown)="misc.numbersOnly($event)" (keydown.enter)="$event.preventDefault()" [(ngModel)]="userInfo.badgeNumber"   nzSize="large" placeholder="Badge Number" formControlName="badge"/>
                   <!-- </nz-form-control> -->
                 </nz-form-item>
 
