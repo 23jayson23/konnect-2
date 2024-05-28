@@ -2780,11 +2780,10 @@ export class PlayerDetailsComponent implements OnInit {
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
-  SanitizeURl:any
+
   Terms() {
     this.S3ImageFront = this.TERMS[0].imageURL
     this.ImageTitle = 'Terms'
-    // this.SanitizeURl = this.SanitizeURl.bypassSecurityTrustUrl(this.S3ImageFront);
  }
   closeModal() {
     this.S3ImageFront = ''
