@@ -19,6 +19,8 @@ import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
+import { DomSanitizer } from '@angular/platform-browser'
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 interface PlayerActList {
   created: string
   modified: string
@@ -751,6 +753,7 @@ export class PlayerDetailsComponent implements OnInit {
     private modal: NzModalService,
     private report: reportService,
     public decimalPipe: DecimalPipe,
+    private Sanitizer :DomSanitizer,
   ) {
     this.form = fb.group({
       mobile: [''],
@@ -2755,6 +2758,7 @@ export class PlayerDetailsComponent implements OnInit {
         break
 
       case '4':
+        this.isAgreementVisible = true
         this.Terms()
         break
     }
@@ -2776,11 +2780,11 @@ export class PlayerDetailsComponent implements OnInit {
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
+
   Terms() {
     this.S3ImageFront = this.TERMS[0].imageURL
     this.ImageTitle = 'Terms'
-    this.isAgreementVisible = true
-  }
+ }
   closeModal() {
     this.S3ImageFront = ''
     this.S3ImageBack = ''
