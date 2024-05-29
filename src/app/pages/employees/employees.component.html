@@ -441,7 +441,7 @@
                     <span class="text-gray-7">Role Name</span>
                     <input
                       type="text"
-                      (keyup)="isRoleModified = true"
+                      (ngModelChange)="addRoleForm.RoleName"
                       nz-input
                       nzSize="large"
                       placeholder="Role Name"
@@ -452,16 +452,16 @@
                 </div>
                 <div class="col-12 col-lg-6">
                   <nz-form-item>
-                    <span class="text-gray-7">Role Description</span>
-                    <input
-                      type="text"
-                      (keyup)="isRoleModified = true"
-                      nz-input
-                      nzSize="large"
-                      placeholder="Role Description"
-                      [(ngModel)]="addRoleForm.RoleDescription"
-                      [ngModelOptions]="{ standalone: true }"
-                    />
+                      <span class="text-gray-7">Role Description</span>
+                      <input
+                        type="text"
+                        (ngModelChange)="addRoleForm.RoleDescription"
+                        nz-input
+                        nzSize="large"
+                        placeholder="Role Description"
+                        [(ngModel)]="addRoleForm.RoleDescription"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
                   </nz-form-item>
                 </div>
               </div>
@@ -472,6 +472,7 @@
                     <nz-select
                       nzSize="large"
                       nzPlaceHolder="Select Group"
+                      (ngModelChange)="isRoleModified = previousValue.GroupId != addRoleForm.GroupId"
                       [(ngModel)]="addRoleForm.GroupId"
                       [ngModelOptions]="{ standalone: true }"
                     >
@@ -795,7 +796,7 @@
                   [disabled]="
                     !addRoleForm.RoleDescription ||
                     !addRoleForm.RoleName ||
-                    ! isRoleModified ||
+                    !isRoleModified ||
                     (permission.hasAccessTo('groups', 'R') && !addRoleForm.GroupId)
                   "
                   (click)="addRoleOk()"
