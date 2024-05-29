@@ -27,6 +27,11 @@ export class ConfigService {
       code: 'ACRESV3',
       version: 'v3',
     },
+    {
+      program: 'lnw-sds',
+      code: 'LNW-SDS',
+      version: 'V1',
+    },
   ]
 
   constructor(private http: HttpClient) {}

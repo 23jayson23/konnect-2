@@ -111,7 +111,24 @@ const s3 = {
             SECRET: "fdda4cffda417e64dd8f8e2bb2e3814ef5f8dd55",
             API_KEY: "ACS5PUXBZ3802Y25"
         }
-    }
+    },
+    "lnw-sds": {
+        url: {
+            qa: 'kontrol-lnw-sds-cert.koinpayments.com'
+        },
+        dist_id: {
+            qa: 'E1CZFMSJ85VCM6'
+        },
+        api: {
+            qa: 'https://kontrolapi-lnw-sds-cert.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    },
+    
 }
 
 if (env != "docker") {
