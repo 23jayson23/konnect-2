@@ -2232,8 +2232,6 @@ export class ReportTableComponent implements OnInit {
         startdate: start,
         enddate: end,
       }
-    } else {
-      this.options = ''
     }
   }
   search: Boolean = false
