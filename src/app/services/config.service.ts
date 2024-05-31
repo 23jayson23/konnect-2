@@ -29,7 +29,7 @@ export class ConfigService {
     },
     {
       program: 'lnw-sds',
-      code: 'LNW-SDS',
+      code: 'LNW',
       version: 'V1',
     },
   ]
