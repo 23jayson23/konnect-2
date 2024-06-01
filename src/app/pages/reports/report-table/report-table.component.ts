@@ -2016,7 +2016,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? '(B)'
+        ? ''
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -5106,11 +5106,8 @@ export class ReportTableComponent implements OnInit {
           : this.currentTab === 3
           ? 'Player Activity Detailed Report'
           : 'Player Activity Detailed Report (Consolidated)'
-    }else if (this.tabSelected === '23'){
-      title = 
-      this.currentTab === 1
-      ? 'Cashier Summary Report'
-      : 'Cashier Summary Report (Overall)'
+    } else if (this.tabSelected === '23') {
+      title = this.currentTab === 1 ? 'Cashier Summary Report' : 'Cashier Summary Report (Overall)'
     }
     this.downloading = true
     // this.setOptions()
