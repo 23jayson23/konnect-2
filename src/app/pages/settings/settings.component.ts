@@ -42,6 +42,7 @@ export class SettingsComponent implements OnInit {
   newIPAddress: any
   newIPDesc: any
   newIPStat: any
+  newIPStats: any
   ipEdit: any
   enableIP = false
   enableSelfIP = false
@@ -851,7 +852,7 @@ export class SettingsComponent implements OnInit {
     if (data) {
       this.newIPAddress = data.iP_ADDRESS
       this.newIPDesc = data.description
-      this.newIPStat = data.status == 'Active' ? true : false
+      this.newIPStat = this.newIPStats ? true : false
       this.ipEdit = data.id
     } else {
       this.ipEdit = ''
@@ -1001,6 +1002,7 @@ export class SettingsComponent implements OnInit {
     }
   }
   changeStatus(e, data) {
+    this.newIPStats = e
     return this.settings
       .updateIPStatus({
         ID: data.id,
@@ -1010,7 +1012,6 @@ export class SettingsComponent implements OnInit {
       })
       .subscribe(
         async (data: any) => {
-          this.getIPAddress()
           this.notification.success(
             'Success',
             e ? 'IP Address successfully whitelisted' : 'IP Address successfully blocked ',
