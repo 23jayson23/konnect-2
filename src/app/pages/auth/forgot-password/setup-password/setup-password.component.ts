@@ -54,8 +54,8 @@ export class SetupPasswordComponent implements OnInit {
   ngOnInit(): void {
     this.activatedRoute.queryParams.subscribe(params => {
       this.id = params['linkedid']
+      this.checkIfLinkIsValid(this.id)
     })
-    this.checkUrlExpired()
     this.settings = this.permission.loginSettings()
     this.user = JSON.parse(this.localService.getJsonValue('userInfo'))
   }
@@ -110,65 +110,54 @@ export class SetupPasswordComponent implements OnInit {
   onSubmit() {
     // this.router.navigate(['/auth/forgot-password/success'])
     if (this.password !== this.cpassword) {
-      // this.notification.error('Error', `New password mismatch!`)
-      this.error = {
-        show: 'error',
-        message: `New ${this.settings['PASSWORD_LABEL']} mismatch!`,
-      }
+      this.notification.error('Error', `New password mismatch!`)
     } else {
-      // this.store.dispatch(
-      //   new UserActions.SetPassword({
-      //     id: this.id,
-      //     oldPassword: this.user ? this.user.data.password : '',
-      //     password: this.password,
-      //   }),
-      // )
-      this.jwtAuthService
-        .setPassword({
+      let data = {}
+      if (this.id != '0') {
+        data = {
           id: this.id,
           oldPassword: this.user ? this.user.data.password : '',
           password: this.password,
-        })
-        .subscribe(
-          async response => {
-            let message = response.message
-            if (message == 'Successfully Update Password.')
-              message = 'Successfully Update ' + this.settings['PASSWORD_LABEL']
-            this.notification.success('Success', message)
-            this.localService.setJsonValue('sessionId', '')
-            this.router.navigate(['/auth/forgot-password/success'])
-            this.error = {
-              show: '',
-              message: '',
-            }
-          },
-          err => {
-            let error = err.error.message
-            if (error === 'Password has been used.')
-              error = `${this.settings['PASSWORD_LABEL']} has been used.`
-            this.error = {
-              show: 'error',
-              message: error,
-            }
-          },
-        )
+        }
+      } else {
+        data = {
+          oldPassword: this.user ? this.user.data.password : '',
+          password: this.password,
+        }
+      }
+      this.store.dispatch(new UserActions.SetPassword(data))
     }
   }
-  checkUrlExpired() {
-    return this.jwtAuthService
-      .checkUrlExpired({
-        linkedId: this.id,
-      })
-      .subscribe(
-        async data => {
-          this.notification.success('Success', data.message)
-        },
+
+  checkIfLinkIsValid(id) {
+    if (id != '0') {
+      this.jwtAuthService.checkUrlExpired(id).subscribe(
+        async (data: any) => {},
         err => {
-          this.notification.warning('Invalid', err.error.message)
-          this.router.navigate(['/auth/login'])
+          this.router.navigate(['/auth/404'])
         },
       )
+    }
   }
+
+  // checkUrlExpired() {
+  //   return this.jwtAuthService
+  //     .checkUrlExpired({
+  //       linkedId: this.id,
+  //     })
+  //     .subscribe(
+  //       async data => {
+  //         this.notification.success('Success', data.message)
+  //       },
+  //       err => {
+  //         this.localService.setJsonValue('sessionId', '')
+  //         this.localService.setJsonValue('userInfo', '')
+  //         this.notification.warning('Invalid', err.error.message)
+  //         this.router.navigate(['/auth/login'])
+  //       },
+  //     )
+  // }
+
   cancel() {
     this.localService.setJsonValue('sessionId', '')
     this.localService.setJsonValue('userInfo', '')
