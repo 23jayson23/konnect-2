@@ -369,7 +369,7 @@
                 </nz-form-item>
               </div>
               <div class="col text-right" *ngIf="roleAdd">
-                <button nz-button nzSize="large" nzType="primary" (click)="addRole()">
+                <button nz-button nzSize="large" nzType="primary" (click)="addRole();isCheckingButton = true">
                   <span class="font-size-14">Add New</span>
                   <i nz-icon class="font-size-14" nzType="plus"></i>
                 </button>
@@ -411,7 +411,7 @@
                         nz-button
                         nzType="link"
                         class="text-secondary"
-                        (click)="addRole(data)"
+                        (click)="addRole(data); isRoleModifiedButton = true"
                         *ngIf="roleUpd"
                         ><i nz-icon nzType="edit" nzTheme="outline"></i
                       ></a>
@@ -511,7 +511,7 @@
                         <input
                           type="checkbox"
                           [checked]="addPermCheck.includes(ml.moduleId + '|All')"
-                          (click)="permChange($event, ml.moduleId, '|All', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|All', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         /><span></span>
                       </td>
                       <td>
@@ -524,7 +524,7 @@
                           [disabled]="!ml.moduleAllowedPermission.includes('R')"
                           [ngModelOptions]="{ standalone: true }"
                           [checked]="addPermCheck.includes(ml.moduleId + '|R')"
-                          (click)="permChange($event, ml.moduleId, '|R', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|R', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         />
                         <span></span>
                       </td>
@@ -535,7 +535,7 @@
                           [disabled]="!ml.moduleAllowedPermission.includes('E')"
                           [ngModelOptions]="{ standalone: true }"
                           [checked]="addPermCheck.includes(ml.moduleId + '|E')"
-                          (click)="permChange($event, ml.moduleId, '|E', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|E', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         />
                         <span></span>
                       </td>
@@ -546,7 +546,7 @@
                           [ngModelOptions]="{ standalone: true }"
                           [disabled]="!ml.moduleAllowedPermission.includes('A')"
                           [checked]="addPermCheck.includes(ml.moduleId + '|A')"
-                          (click)="permChange($event, ml.moduleId, '|A', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|A', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         />
                         <span></span>
                       </td>
@@ -557,7 +557,7 @@
                           [disabled]="!ml.moduleAllowedPermission.includes('D')"
                           [ngModelOptions]="{ standalone: true }"
                           [checked]="addPermCheck.includes(ml.moduleId + '|D')"
-                          (click)="permChange($event, ml.moduleId, '|D', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|D', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         />
                         <span></span>
                       </td>
@@ -568,7 +568,7 @@
                           [disabled]="!ml.moduleAllowedPermission.includes('P')"
                           [ngModelOptions]="{ standalone: true }"
                           [checked]="addPermCheck.includes(ml.moduleId + '|P')"
-                          (click)="permChange($event, ml.moduleId, '|P', ml);isRoleModified = true"
+                          (click)="permChange($event, ml.moduleId, '|P', ml);isCheking ? modiefiedCheck : isRoleModified = true"
                         />
                         <span></span>
                       </td>
@@ -590,7 +590,7 @@
                               modules[ml.moduleName + '|R']
                             "
                             (click)="
-                              permChange($event, s.moduleId, '|R', s, ml.moduleId, ml.moduleId);isRoleModified = true
+                              permChange($event, s.moduleId, '|R', s, ml.moduleId, ml.moduleId);isCheking ? modiefiedCheck  : isRoleModified = true
                             "
                             [disabled]="
                               !modules[ml.moduleName + '|R'] ||
@@ -610,7 +610,7 @@
                               modules[ml.moduleName + '|E']
                             "
                             (click)="
-                              permChange($event, s.moduleId, '|E', s, ml.moduleId, ml.moduleId);isRoleModified = true
+                              permChange($event, s.moduleId, '|E', s, ml.moduleId, ml.moduleId);isCheking ? modiefiedCheck  : isRoleModified = true
                             "
                             [disabled]="
                               !modules[ml.moduleName + '|E'] ||
@@ -630,7 +630,7 @@
                               modules[ml.moduleName + '|A']
                             "
                             (click)="
-                              permChange($event, s.moduleId, '|A', s, ml.moduleId, ml.moduleId);isRoleModified = true
+                              permChange($event, s.moduleId, '|A', s, ml.moduleId, ml.moduleId);isCheking ? modiefiedCheck : isRoleModified = true
                             "
                             [disabled]="
                               !modules[ml.moduleName + '|A'] ||
@@ -650,7 +650,7 @@
                               modules[ml.moduleName + '|D']
                             "
                             (click)="
-                              permChange($event, s.moduleId, '|D', s, ml.moduleId, ml.moduleId);isRoleModified = true
+                              permChange($event, s.moduleId, '|D', s, ml.moduleId, ml.moduleId);isCheking ? modiefiedCheck : isRoleModified = true
                             "
                             [disabled]="
                               !modules[ml.moduleName + '|D'] ||
@@ -670,7 +670,7 @@
                               modules[ml.moduleName + '|P']
                             "
                             (click)="
-                              permChange($event, s.moduleId, '|P', s, ml.moduleId, ml.moduleId);isRoleModified = true
+                              permChange($event, s.moduleId, '|P', s, ml.moduleId, ml.moduleId);isCheking ? modiefiedCheck : isRoleModified = true
                             "
                             [disabled]="
                               !modules[ml.moduleName + '|P'] ||
@@ -693,7 +693,7 @@
                                 addPermCheck.includes(sm.moduleId + '|R') &&
                                 modules[ml.moduleName + '|R']
                               "
-                              (click)="permChange($event, sm.moduleId, '|R');isRoleModified = true"
+                              (click)="permChange($event, sm.moduleId, '|R');isCheking ? modiefiedCheck : isRoleModified = true"
                               [disabled]="
                                 !modules[ml.moduleName + '|R'] ||
                                 !addPermCheck.includes(s.moduleId + '|R') ||
@@ -712,7 +712,7 @@
                                 addPermCheck.includes(sm.moduleId + '|E') &&
                                 modules[ml.moduleName + '|E']
                               "
-                              (click)="permChange($event, sm.moduleId, '|E');isRoleModified = true"
+                              (click)="permChange($event, sm.moduleId, '|E');isCheking ? modiefiedCheck : isRoleModified = true"
                               [disabled]="
                                 !modules[ml.moduleName + '|E'] ||
                                 !addPermCheck.includes(s.moduleId + '|E') ||
@@ -731,7 +731,7 @@
                                 addPermCheck.includes(sm.moduleId + '|A') &&
                                 modules[ml.moduleName + '|A']
                               "
-                              (click)="permChange($event, sm.moduleId, '|A');isRoleModified = true"
+                              (click)="permChange($event, sm.moduleId, '|A');isCheking ? modiefiedCheck : isRoleModified = true"
                               [disabled]="
                                 !modules[ml.moduleName + '|A'] ||
                                 !addPermCheck.includes(s.moduleId + '|A') ||
@@ -750,7 +750,7 @@
                                 addPermCheck.includes(sm.moduleId + '|D') &&
                                 modules[ml.moduleName + '|D']
                               "
-                              (click)="permChange($event, sm.moduleId, '|D');isRoleModified = true"
+                              (click)="permChange($event, sm.moduleId, '|D');isCheking ? modiefiedCheck: isRoleModified = true"
                               [disabled]="
                                 !modules[ml.moduleName + '|D'] ||
                                 !addPermCheck.includes(s.moduleId + '|D') ||
@@ -770,7 +770,7 @@
                                 modules[ml.moduleName + '|P']
                               "
                               (click)="
-                                permChange($event, sm.moduleId, '|P', '', ml.moduleId, s.moduleId);isRoleModified = true
+                                permChange($event, sm.moduleId, '|P', '', ml.moduleId, s.moduleId);isCheking ? modiefiedCheck: isRoleModified = true
                               "
                               [disabled]="
                                 !modules[ml.moduleName + '|P'] ||
@@ -791,6 +791,21 @@
                   Cancel
                 </button>
                 <button
+                *ngIf="isCheckingButton"
+                  nz-button
+                  nzType="primary"
+                  [disabled]="
+                    !addRoleForm.RoleDescription ||
+                    !addRoleForm.RoleName ||
+                    !modifiedCheck ||
+                    (permission.hasAccessTo('groups', 'R') && !addRoleForm.GroupId)
+                  "
+                  (click)="addRoleOk()"
+                >
+                  Submit
+                </button>
+                <button
+                  *ngIf="isRoleModifiedButton"
                   nz-button
                   nzType="primary"
                   [disabled]="

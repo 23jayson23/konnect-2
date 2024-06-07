@@ -651,6 +651,9 @@ export class EmployeesComponent implements OnInit {
   isUserModified = false
   isGroupModified = false
   isRoleModified = false
+  isCheckingButton =false
+  modifiedCheck = false
+  isRoleModifiedButton  = false
   previousValue: any = {}
   getPreviousValue(data) {
     this.previousValue = data
@@ -766,6 +769,7 @@ export class EmployeesComponent implements OnInit {
 
   addRole(roleData?): void {
     this.isRoleModified = false
+    this.modifiedCheck = false
     this.allowedPermissions = []
     this.addPermCheck = []
     this.modules = []
@@ -841,6 +845,9 @@ export class EmployeesComponent implements OnInit {
   addRoleCancel(): void {
     this.addPermCheck = []
     this.addRoleForm = {}
+    this.isCheckingButton =false
+    this.modifiedCheck = false
+    this.isRoleModifiedButton  = false
     // this.RoleModal = false
     this.isListRole = true
     this.isFormRole = false
@@ -869,7 +876,7 @@ export class EmployeesComponent implements OnInit {
     let stat = event.target.checked
     let c = moduleId + type
     let perms = this.getPerm(moduleId)
-
+    this.modifiedCheck = stat
     if (type != '|All') {
       if (stat) {
         if (this.addPermCheck.indexOf(c) === -1) this.addPermCheck.push(c)
