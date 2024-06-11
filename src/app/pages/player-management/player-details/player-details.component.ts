@@ -21,6 +21,7 @@ import { reportService } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
 import { DomSanitizer } from '@angular/platform-browser'
 import { PdfViewerModule } from 'ng2-pdf-viewer'
+import { el } from 'date-fns/locale'
 interface PlayerActList {
   created: string
   modified: string
@@ -74,6 +75,7 @@ export class PlayerDetailsComponent implements OnInit {
   clicked = false
   hasPdf = false
   isEdit = false
+  AggreEdit = false
   limitDateByDaily: string = 'daily'
   limitDateByWeekly: string = 'weekly'
   limitDateByMonthly: string = 'monthly'
@@ -916,17 +918,26 @@ export class PlayerDetailsComponent implements OnInit {
       limitDuration: '30',
       limitEnabled: true,
     }
-    return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-      async data => {
-        this.updatePlayerLimits()
-        this.notification.success('Success', data.message)
-        return this.getPlayerLimits()
-      },
-      error => {
-        this.userLimits = false
-        return this.notification.error('Error', 'You Cannot Enabled UserLimits')
-      },
-    )
+    if(
+      parseFloat(this.Aggregation[0].dailyMaxAmount) === 0 ||
+      parseFloat(this.Aggregation[0].weeklyMaxAmount) === 0 ||
+      parseFloat(this.Aggregation[0].monthlyMaxAmount) === 0
+    ){
+      this.isEdit = true
+      this.getGlobalLimits()
+    }else{
+      return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
+        async data => {
+          this.updatePlayerLimits()
+          this.getPlayerLimits()
+          this.notification.success('Success', data.message)
+        },
+        error => {
+          this.userLimits = false
+          return this.notification.error('Error', 'You Cannot Enabled UserLimits')
+        },
+      )
+    }
   }
   SetDataValue(x) {
     this.Duration = x
@@ -967,34 +978,34 @@ export class PlayerDetailsComponent implements OnInit {
       this.limitsType.push(limit.gameType)
       return limit
     })
-    this.limitsEdit['TABLE'] = this.limitsEdit['TABLE']
-      ? {
-          ...this.limitsEdit['TABLE'],
-          dailyMaxAmount: this.currencyPipe
-            .transform(this.limitsEdit['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-          weeklyMaxAmount: this.currencyPipe
-            .transform(this.limitsEdit['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-          monthlyMaxAmount: this.currencyPipe
-            .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-        }
-      : {}
-    this.limitsClean['TABLE'] = this.limitsClean['TABLE']
-      ? {
-          ...this.limitsClean['TABLE'],
-          dailyMaxAmount: this.currencyPipe
-            .transform(this.limitsClean['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-          weeklyMaxAmount: this.currencyPipe
-            .transform(this.limitsClean['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-          monthlyMaxAmount: this.currencyPipe
-            .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-            .replace(',', ''),
-        }
-      : {}
+    // this.limitsEdit['TABLE'] = this.limitsEdit['TABLE']
+    //   ? {
+    //       ...this.limitsEdit['TABLE'],
+    //       dailyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsEdit['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //       weeklyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsEdit['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //       monthlyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //     }
+    //   : {}
+    // this.limitsClean['TABLE'] = this.limitsClean['TABLE']
+    //   ? {
+    //       ...this.limitsClean['TABLE'],
+    //       dailyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsClean['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //       weeklyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsClean['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //       monthlyMaxAmount: this.currencyPipe
+    //         .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
+    //         .replace(',', ''),
+    //     }
+    //   : {}
 
     this.Aggregation = []
     this.Aggregation = data.filter(limit => limit.gameTypeId == '3')
@@ -2335,6 +2346,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.aggregateEdit = {
       ...this.Aggregation[0],
       ...this.aggregateEdit,
+      limitEnabled: true,
     }
     if (
       parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
@@ -2393,8 +2405,9 @@ export class PlayerDetailsComponent implements OnInit {
       } else {
         this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
+            this.updatePlayerLimits()
             this.notification.success('Aggregate', data.message)
-            return this.updatePlayerLimits()
+            this.getPlayerLimits()
           },
           error => {
             return this.notification.error('Aggregate', error.error.message)
