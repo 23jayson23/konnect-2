@@ -789,7 +789,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ''
+        ? '(C)'
         : this.config.getVersion()
     }`
   }
@@ -918,14 +918,14 @@ export class PlayerDetailsComponent implements OnInit {
       limitDuration: '30',
       limitEnabled: true,
     }
-    if(
+    if (
       parseFloat(this.Aggregation[0].dailyMaxAmount) === 0 ||
       parseFloat(this.Aggregation[0].weeklyMaxAmount) === 0 ||
       parseFloat(this.Aggregation[0].monthlyMaxAmount) === 0
-    ){
+    ) {
       this.isEdit = true
       this.getGlobalLimits()
-    }else{
+    } else {
       return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
         async data => {
           this.updatePlayerLimits()

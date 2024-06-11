@@ -651,9 +651,9 @@ export class EmployeesComponent implements OnInit {
   isUserModified = false
   isGroupModified = false
   isRoleModified = false
-  isCheckingButton =false
+  isCheckingButton = false
   modifiedCheck = false
-  isRoleModifiedButton  = false
+  isRoleModifiedButton = false
   previousValue: any = {}
   getPreviousValue(data) {
     this.previousValue = data
@@ -845,9 +845,9 @@ export class EmployeesComponent implements OnInit {
   addRoleCancel(): void {
     this.addPermCheck = []
     this.addRoleForm = {}
-    this.isCheckingButton =false
+    this.isCheckingButton = false
     this.modifiedCheck = false
-    this.isRoleModifiedButton  = false
+    this.isRoleModifiedButton = false
     // this.RoleModal = false
     this.isListRole = true
     this.isFormRole = false
@@ -1252,7 +1252,7 @@ export class EmployeesComponent implements OnInit {
   }
   today = new Date()
   version: any = `${this.config.getProgramVersion()}${
-    this.config.getConfig().program == 'ardent' ? '' : this.config.getVersion()
+    this.config.getConfig().program == 'ardent' ? '(C)' : this.config.getVersion()
   }`
   dateHeader: any = ''
 

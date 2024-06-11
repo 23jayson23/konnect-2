@@ -1264,32 +1264,32 @@ export class ReportTableComponent implements OnInit {
   ]
   CashierSummaryFilter = [
     {
-      title : 'Cashier ID',
-      dataIndex:'cashierId',
+      title: 'Cashier ID',
+      dataIndex: 'cashierId',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title : 'Cashier Name',
-      dataIndex:'cashierName',
+      title: 'Cashier Name',
+      dataIndex: 'cashierName',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title : 'Total Debt',
-      dataIndex:'totalDebit',
+      title: 'Total Debt',
+      dataIndex: 'totalDebit',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title : 'Total Credit',
-      dataIndex:'totalCredit',
+      title: 'Total Credit',
+      dataIndex: 'totalCredit',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title : 'Total Transaction',
-      dataIndex:'Total Transaction',
+      title: 'Total Transaction',
+      dataIndex: 'Total Transaction',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
@@ -2048,7 +2048,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ''
+        ? '(C)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2237,10 +2237,20 @@ export class ReportTableComponent implements OnInit {
     if (
       (this.filterBy && this.keyword) ||
       (this.dateRange && this.dateRange.length > 0 && this.tabSelected === '26') ||
-      (this.dateRange && this.dateRange.length > 0 && this.tabSelected === '23' && this.currentTab === 1)
+      (this.dateRange &&
+        this.dateRange.length > 0 &&
+        this.tabSelected === '23' &&
+        this.currentTab === 1)
     ) {
       let filters =
-        this.filterBy.length > 0 ? this.filterBy : ['accountId', 'firstName', 'lastName'] || ['cashierId','cashierName','totalDebit','totalCredit']
+        this.filterBy.length > 0
+          ? this.filterBy
+          : ['accountId', 'firstName', 'lastName'] || [
+              'cashierId',
+              'cashierName',
+              'totalDebit',
+              'totalCredit',
+            ]
       let filterby = filters
         .join('|')
         .replace(/_/g, '')
