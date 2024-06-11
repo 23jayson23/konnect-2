@@ -94,7 +94,7 @@ export class Error403Component implements OnInit {
         this.loading = false
       },
       err => {
-        this.notification.error('Error', err.error.message)
+        this.notification.error('Error', 'Invalid email address.')
         this.loading = false
       },
     )
