@@ -10,6 +10,7 @@ import { NgxPrintModule } from 'ngx-print'
 import { ReceiptComponent } from 'src/app/documents/receipt/receipt.component'
 import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
 import { PlayersPDFComponent } from 'src/app/documents/players/players.component'
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 @NgModule({
   declarations: [PlayersComponent, PlayerDetailsComponent, ReceiptComponent, PlayersPDFComponent],
   imports: [
@@ -20,6 +21,7 @@ import { PlayersPDFComponent } from 'src/app/documents/players/players.component
     ReactiveFormsModule,
     NgxPrintModule,
     NgxGaugeModule,
+    PdfViewerModule,
   ],
   providers: [DatePipe, CurrencyPipe, DecimalPipe],
 })

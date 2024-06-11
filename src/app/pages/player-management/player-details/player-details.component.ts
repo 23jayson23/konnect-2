@@ -19,6 +19,8 @@ import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
 import { reportService } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
+import { DomSanitizer } from '@angular/platform-browser'
+import { PdfViewerModule } from 'ng2-pdf-viewer'
 interface PlayerActList {
   created: string
   modified: string
@@ -323,36 +325,36 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'ID Capture',
       playerDocType: 'ID_FRONT',
       icon: '../assets/icons/icon-id-green.svg',
-      sizeImage:'0',
-      docStatus:'Not Uploaded',
-      daysUploaded:'0'
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      daysUploaded: '0',
     },
     {
       modalId: '2',
       name: 'Selfie Photo',
       playerDocType: 'SELFIE',
       icon: '../assets/icons/icon-smile-green.svg',
-      sizeImage:'0',
-      docStatus:'Not Uploaded',
-      daysUploaded:'0'
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      daysUploaded: '0',
     },
     {
       modalId: '3',
       name: 'Player Signature',
       playerDocType: 'SIGNATURE',
       icon: '../assets/icons/icon-signature-green.svg',
-      sizeImage:'0',
-      docStatus:'Not Uploaded',
-      daysUploaded:'0'
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      daysUploaded: '0',
     },
     {
       modalId: '4',
       name: 'Signed Terms and Agreement',
       playerDocType: 'TERMS',
       icon: '../assets/icons/icon-note-green.svg',
-      sizeImage:'0',
-      docStatus:'Not Uploaded',
-      daysUploaded:'0'
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      daysUploaded: '0',
     },
     // {
     //   modalId: '',
@@ -751,6 +753,7 @@ export class PlayerDetailsComponent implements OnInit {
     private modal: NzModalService,
     private report: reportService,
     public decimalPipe: DecimalPipe,
+    private Sanitizer: DomSanitizer,
   ) {
     this.form = fb.group({
       mobile: [''],
@@ -784,7 +787,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? '(B)'
+        ? ''
         : this.config.getVersion()
     }`
   }
@@ -815,7 +818,7 @@ export class PlayerDetailsComponent implements OnInit {
   }
   getCheckPatronLimits(): void {
     this.playerService.getCheckPatronLimits(this.id).subscribe(
-      async(data: any) => {
+      async (data: any) => {
         this.userLimits = data.isSuccess
       },
       err => {
@@ -830,11 +833,11 @@ export class PlayerDetailsComponent implements OnInit {
       setTimeout(() => {
         if (this.playerLimits && this.playerLimits['data'][0]) {
           this.Duration = this.playerLimits['data'][0].limitDuration
-          let playerAggre = this.playerLimits['data'].filter(x=> x.gameType === 'AGGREGATE')
-          if(playerAggre[0].gameType == 'AGGREGATE'){
+          let playerAggre = this.playerLimits['data'].filter(x => x.gameType === 'AGGREGATE')
+          if (playerAggre[0].gameType == 'AGGREGATE') {
             this.patronLimits()
-          }else{
-            return this.notification.error('Error','This Player has No Aggregate')
+          } else {
+            return this.notification.error('Error', 'This Player has No Aggregate')
           }
         }
       }, 25)
@@ -2686,9 +2689,9 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   FRONTID: any
-  BACKID:any
-  FRONTBACK:any
-  allNewData:any = []
+  BACKID: any
+  FRONTBACK: any
+  allNewData: any = []
   sizeImage: any
   S3Image: any
   SIGNATURE: any
@@ -2705,8 +2708,8 @@ export class PlayerDetailsComponent implements OnInit {
     return this.playerService.getS3Image(this.id).subscribe(
       async data => {
         this.base64Image = data.data
-        this.FRONTID = this.base64Image.filter(x =>x.playerDocType ==='ID_FRONT')
-        this.BACKID = this.base64Image.filter(x =>x.playerDocType ==='ID_BACK')
+        this.FRONTID = this.base64Image.filter(x => x.playerDocType === 'ID_FRONT')
+        this.BACKID = this.base64Image.filter(x => x.playerDocType === 'ID_BACK')
         this.SELFIE = this.base64Image.filter(x => x.playerDocType === 'SELFIE')
         this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
         this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
@@ -2719,7 +2722,7 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
   infoData: any = []
-  
+
   getImageInfo() {
     this.infoData = [
       this.FRONTBACK.length === 0 ? {} : this.FRONTBACK[0] || this.FRONTBACK[1],
@@ -2728,15 +2731,15 @@ export class PlayerDetailsComponent implements OnInit {
       this.TERMS.length === 0 ? {} : this.TERMS[0],
     ]
     console.log(this.infoData)
-    this.kycDocuments.map((x,y)=>{
-      if(this.infoData[y].playerDocType  == x.playerDocType){
-        x.sizeImage = this.infoData[y].contentLength,
-        x.docStatus = this.infoData[y].docStatus.toLowerCase(),
-        x.daysUploaded = this.infoData[y].daysUploaded
+    this.kycDocuments.map((x, y) => {
+      if (this.infoData[y].playerDocType == x.playerDocType) {
+        ;(x.sizeImage = this.infoData[y].contentLength),
+          (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
+          (x.daysUploaded = this.infoData[y].daysUploaded)
       }
       return x
     })
-    
+
     console.log(this.kycDocuments)
   }
 
@@ -2755,6 +2758,7 @@ export class PlayerDetailsComponent implements OnInit {
         break
 
       case '4':
+        this.isAgreementVisible = true
         this.Terms()
         break
     }
@@ -2776,10 +2780,10 @@ export class PlayerDetailsComponent implements OnInit {
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
+
   Terms() {
     this.S3ImageFront = this.TERMS[0].imageURL
     this.ImageTitle = 'Terms'
-    this.isAgreementVisible = true
   }
   closeModal() {
     this.S3ImageFront = ''

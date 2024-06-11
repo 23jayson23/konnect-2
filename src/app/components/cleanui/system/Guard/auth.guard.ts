@@ -30,10 +30,14 @@ export class AuthGuard implements CanActivate {
     const currentUser = this.localService.getJsonValue('sessionId')
     const session_expiry = this.localService.getJsonValue('session_expiry')
     const logTime = this.localService.getJsonValue('log_time')
+    const user = JSON.parse(this.localService.getJsonValue('userInfo'))
     let timer = 10
     let dateTimerInterval = timer * 60 * 1000
     let expiry = logTime + dateTimerInterval
-    const allow = currentUser && expiry > +new Date().getTime()
+    const allow =
+      currentUser && expiry > +new Date().getTime() && user
+        ? user.data.isForceChangePassword == 0
+        : false
 
     if (allow) {
       // logged in so return true

@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
   metadata
   version = `${this.config.getProgramVersion()}${
     this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-      ? '(B)'
+      ? ''
       : this.config.getVersion()
   }`
   interval: any
@@ -211,7 +211,26 @@ export class LoginComponent implements OnInit {
 
     this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).subscribe(
       async response => {
-        this.localStore(response)
+        this.localService.setJsonValue('login_time', moment(new Date()))
+        this.localService.setJsonValue('userInfo', JSON.stringify(response))
+        this.localService.setJsonValue('sessionId', response.data.sessionId)
+
+        let dateTimerInterval = parseFloat(this.settings['SESSION_TIMEOUT']) * 60 * 1000
+        let lastTime = new Date().getTime()
+        this.localService.setJsonValue('log_time', lastTime)
+        this.localService.setJsonValue('session_expiry', lastTime + dateTimerInterval)
+        if (response.data.isForceChangePassword === '1') {
+          this.router.navigate(['/auth/forgot-password/setup-password'], {
+            queryParams: { linkedid: '0' },
+          }) // redirect to change pw
+        } else {
+          // console.log('dashboard na')
+          if (this.settings['SESSION_TIMEOUT']) {
+            this.idle.setIdle(this.settings['SESSION_TIMEOUT'])
+          }
+          this.router.navigate([this.returnUrl]) // redirect to root route on auth pages
+        }
+        store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
       },
       err => {
         const error = err.error
