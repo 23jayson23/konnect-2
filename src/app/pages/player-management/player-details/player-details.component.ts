@@ -329,6 +329,7 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-id-green.svg',
       sizeImage: '0',
       docStatus: 'Not Uploaded',
+      status: 'pending',
       daysUploaded: '0',
     },
     {
@@ -338,6 +339,7 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-smile-green.svg',
       sizeImage: '0',
       docStatus: 'Not Uploaded',
+      status: 'pending',
       daysUploaded: '0',
     },
     {
@@ -347,6 +349,7 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-signature-green.svg',
       sizeImage: '0',
       docStatus: 'Not Uploaded',
+      status: 'pending',
       daysUploaded: '0',
     },
     {
@@ -356,6 +359,7 @@ export class PlayerDetailsComponent implements OnInit {
       icon: '../assets/icons/icon-note-green.svg',
       sizeImage: '0',
       docStatus: 'Not Uploaded',
+      status: 'pending',
       daysUploaded: '0',
     },
     // {
@@ -2106,7 +2110,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.markerAdjModal = false
   }
   updateAdLineStatus() {
-    // console.log(this.addAdLineForm)
     parseFloat(this.makePaymentForm.amount.replace(/,/gi, ''))
     let requested = parseFloat(this.addAdLineForm.RequestedAmount.replace(/,/gi, ''))
     let approved = parseFloat(this.addAdLineForm.ApprovedAmount.replace(/,/gi, ''))
@@ -2743,17 +2746,15 @@ export class PlayerDetailsComponent implements OnInit {
       this.SIGNATURE.length === 0 ? {} : this.SIGNATURE[0],
       this.TERMS.length === 0 ? {} : this.TERMS[0],
     ]
-    console.log(this.infoData)
     this.kycDocuments.map((x, y) => {
       if (this.infoData[y].playerDocType == x.playerDocType) {
-        ;(x.sizeImage = this.infoData[y].contentLength),
+          (x.sizeImage = this.infoData[y].contentLength),
+          (x.status = 'active'),
           (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
           (x.daysUploaded = this.infoData[y].daysUploaded)
       }
       return x
     })
-
-    console.log(this.kycDocuments)
   }
 
   showModal(modalId: string) {
@@ -2771,7 +2772,6 @@ export class PlayerDetailsComponent implements OnInit {
         break
 
       case '4':
-        this.isAgreementVisible = true
         this.Terms()
         break
     }
@@ -2793,10 +2793,10 @@ export class PlayerDetailsComponent implements OnInit {
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
-
   Terms() {
     this.S3ImageFront = this.TERMS[0].imageURL
     this.ImageTitle = 'Terms'
+    this.isAgreementVisible = true
   }
   closeModal() {
     this.S3ImageFront = ''
