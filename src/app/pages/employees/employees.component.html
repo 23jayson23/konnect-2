@@ -441,7 +441,7 @@
                     <span class="text-gray-7">Role Name</span>
                     <input
                       type="text"
-                      (ngModelChange)="addRoleForm.RoleName"
+                      (ngModelChange)="isRoleModified = previousValue.Rolename != addRoleForm.RoleName"
                       nz-input
                       nzSize="large"
                       placeholder="Role Name"
@@ -455,7 +455,7 @@
                       <span class="text-gray-7">Role Description</span>
                       <input
                         type="text"
-                        (ngModelChange)="addRoleForm.RoleDescription"
+                        (ngModelChange)="isRoleModified = previousValue.RoleDescription != addRoleForm.RoleDescription"
                         nz-input
                         nzSize="large"
                         placeholder="Role Description"
