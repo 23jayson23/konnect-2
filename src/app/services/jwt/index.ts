@@ -75,6 +75,6 @@ export class jwtAuthService {
     return this.http.post('Identity/ConfirmVerification', data)
   }
   checkUrlExpired(data): Observable<any> {
-    return this.http.post('auth/CheckIfLinkIsValid', data)
+    return this.http.post('auth/CheckIfLinkIsValid', { linkedid: data })
   }
 }
