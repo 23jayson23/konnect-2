@@ -684,9 +684,9 @@ export class SettingsComponent implements OnInit {
           async (data: any) => {
             this.notification.success('Success', `${data.message}`)
             this.getIPAddress()
-            this.isIpValid = false 
-            this.isIpModified = false 
-            this.newIPAddress = false; 
+            this.isIpValid = false
+            this.isIpModified = false
+            this.newIPAddress = false
             this.newIPDesc = false
             this.addIPModal = false
             this.newIPAddress = ''
@@ -1535,6 +1535,7 @@ export class SettingsComponent implements OnInit {
     })
     if (inList.length > 0) {
       this.deleteOneInList(limit)
+      this.newLimitsList = []
     } else {
       this.isDelete = true
       this.limitDelete = limit

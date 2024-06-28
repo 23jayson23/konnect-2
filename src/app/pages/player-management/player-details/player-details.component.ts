@@ -2502,6 +2502,7 @@ export class PlayerDetailsComponent implements OnInit {
     })
     if (inList.length > 0) {
       this.deleteOneInList(limit)
+      this.newLimitsList = []
     } else {
       this.isDelete = true
       this.limitDelete = limit
@@ -2748,7 +2749,7 @@ export class PlayerDetailsComponent implements OnInit {
     ]
     this.kycDocuments.map((x, y) => {
       if (this.infoData[y].playerDocType == x.playerDocType) {
-          (x.sizeImage = this.infoData[y].contentLength),
+        ;(x.sizeImage = this.infoData[y].contentLength),
           (x.status = 'active'),
           (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
           (x.daysUploaded = this.infoData[y].daysUploaded)
