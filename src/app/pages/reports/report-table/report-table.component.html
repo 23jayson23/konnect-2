@@ -1611,8 +1611,21 @@
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
-                    <th *ngFor="let column of playerActivityDetailed" [nzColumnKey]="column.dataIndex" [nzSortFn]="true"
-                      [class]="column.class">{{ column.title }}</th>
+                    <ng-container *ngFor="let column of playerActivityDetailed">
+                      <th
+                        *ngIf="column.dataIndex != 'fundingSource' && column.dataIndex !='fundingDestination'"
+                        [nzSortFn]="true"
+                        [class]="column.class"
+                        [nzColumnKey]="column.dataIndex"
+                        [class]="column.class"
+                      >{{ column.title }}</th>
+                      <th
+                        *ngIf="column.dataIndex == 'fundingSource' || column.dataIndex =='fundingDestination'"
+                        [class]="column.class"
+                      >
+                        {{ column.title }}
+                      </th>
+                    </ng-container>
                   </tr>
                 </thead>
                 <tbody>

@@ -1096,13 +1096,13 @@ export class ReportTableComponent implements OnInit {
       title: 'Funding Source',
       dataIndex: 'fundingSource',
       class: 'text-center',
-      sortFn: (a, b) => a.fundingSource - b.fundingSource,
+      // sortFn: (a, b) => a.fundingSource - b.fundingSource,
     },
     {
       title: 'Funding Destination',
       dataIndex: 'fundingDestination',
       class: 'text-center',
-      sortFn: (a, b) => a.fundingDestination - b.fundingDestination,
+      // sortFn: (a, b) => a.fundingDestination - b.fundingDestination,
     },
     {
       title: 'Processed By',
