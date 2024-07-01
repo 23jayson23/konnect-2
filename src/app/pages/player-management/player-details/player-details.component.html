@@ -338,7 +338,7 @@
                                 <div class="d-flex align-items-center">
                                   <div *ngIf="isEdit">
                                     <button nz-button nz-dropdown [nzDropdownMenu]="menuDuration" (ngModelChange)="Duration">
-                                     {{Duration}}
+                                     {{Duration == '' || Duration == 0 || Duration == '0' ? '30 ': Duration}}
                                       <span nz-icon nzType="down"></span>
                                     </button>
                                     <nz-dropdown-menu #menuDuration="nzDropdownMenu">

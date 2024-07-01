@@ -2358,6 +2358,8 @@ export class PlayerDetailsComponent implements OnInit {
     ) {
       this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
       return this.updatePlayerLimits()
+    }else if(this.Duration === '0' || this.Duration == ''){
+      this.notification.error('Aggregate', 'Failed to Update Patron Limit : Please specify limit duration.')
     }
 
     if (this.globalLimits) {
