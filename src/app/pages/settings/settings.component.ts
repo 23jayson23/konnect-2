@@ -684,9 +684,9 @@ export class SettingsComponent implements OnInit {
           async (data: any) => {
             this.notification.success('Success', `${data.message}`)
             this.getIPAddress()
-            this.isIpValid = false 
-            this.isIpModified = false 
-            this.newIPAddress = false; 
+            this.isIpValid = false
+            this.isIpModified = false
+            this.newIPAddress = false
             this.newIPDesc = false
             this.addIPModal = false
             this.newIPAddress = ''
@@ -1534,6 +1534,7 @@ export class SettingsComponent implements OnInit {
       return l.gameType == limit.gameType
     })
     if (inList.length > 0) {
+      this.newLimitsList = []
       this.deleteOneInList(limit)
     } else {
       this.isDelete = true
