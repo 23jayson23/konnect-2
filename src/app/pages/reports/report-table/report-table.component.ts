@@ -4579,9 +4579,9 @@ export class ReportTableComponent implements OnInit {
 
               return v
             })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
+            // this.has_gt = true
             this.padding = 1
 
             this.loadingJson = false
@@ -4984,9 +4984,9 @@ export class ReportTableComponent implements OnInit {
               v.newMonthly = this.misc.transformCurrency(v.newMonthly)
               return v
             })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
+            // this.has_gt = true
             this.padding = 10
 
             this.loadingJson = false
