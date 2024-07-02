@@ -338,7 +338,7 @@
                                 <div class="d-flex align-items-center">
                                   <div *ngIf="isEdit">
                                     <button nz-button nz-dropdown [nzDropdownMenu]="menuDuration" (ngModelChange)="Duration">
-                                     {{Duration == '' || Duration == 0 || Duration == '0' ? '30 ': Duration}}
+                                      {{Duration}}
                                       <span nz-icon nzType="down"></span>
                                     </button>
                                     <nz-dropdown-menu #menuDuration="nzDropdownMenu">
@@ -515,9 +515,9 @@
                             </td>
                           </tr>
                           <tr *ngIf="Aggregation[0].gameType && Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
-                            <td>{{Aggregation[0].gameType}}</td>
+                            <td style="border-top:solid 1px #505050;">{{Aggregation[0].gameType}}</td>
                             <td
-                              style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem; border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.dailyMaxAmount"
@@ -529,7 +529,7 @@
                               <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td
-                              style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem;border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.weeklyMaxAmount"
@@ -541,7 +541,7 @@
                               <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].weeklyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td
-                              style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem;border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.monthlyMaxAmount"
@@ -552,7 +552,7 @@
                               style="max-width: 10rem"/>
                               <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
-                            <td *ngIf="isEdit">
+                            <td *ngIf="isEdit" style="border-top:solid 1px #505050;">
                               <a
                                 *ngIf="sortTable.data.length == 0"
                                 nz-button
