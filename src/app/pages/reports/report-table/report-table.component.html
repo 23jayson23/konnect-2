@@ -1834,7 +1834,7 @@
               [nzPageSize]="pageSize"
               [nzPageIndex]="pageIndex"
               [nzPageSizeOptions] = "[10, 20, 50, 100]"
-              (nzQueryParams)="onQueryParamsChange($event)">
+              (nzQueryParams)="onQueryParamsChangeSettle($event)">
                 <thead>
                   <tr>
                     <th *ngFor="let column of liabilityNew" [nzSortFn]="true" [nzColumnKey]="column.dataIndex"

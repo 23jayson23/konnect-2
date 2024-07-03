@@ -2622,8 +2622,8 @@ export class ReportTableComponent implements OnInit {
         limit: this.pageSize,
         page: this.pageIndex,
         options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
+        sortColumn: type === 'DETAILED' ? this.sortFieldSettle : this.sortField,
+        sortType: type === 'DETAILED' ? this.sortOrderSettle : this.sortOrder,
         type,
       }),
     )
@@ -5556,6 +5556,8 @@ export class ReportTableComponent implements OnInit {
 
   sortField: any
   sortOrder: any
+  sortFieldSettle: any
+  sortOrderSettle: any
   currentSort = {
     key: null,
     value: null,
@@ -5579,6 +5581,17 @@ export class ReportTableComponent implements OnInit {
     }
     this.pageSize = pageSize
 
+    this.pageIndex = pageIndex
+    this.changeTab(this.tabSelected)
+  }
+  onQueryParamsChangeSettle(params: NzTableQueryParams) {
+    const { pageSize, pageIndex, sort, filter } = params
+    const currentSort = sort.find(item => item.value !== null)
+    const sortField = (currentSort && currentSort.key) || null
+    const sortOrder = (currentSort && currentSort.value) || null
+    this.sortFieldSettle = sortField ? sortField : ''
+    this.sortOrderSettle = sortOrder == 'ascend' ? 'ASC' : 'DESC'
+    this.pageSize = pageSize
     this.pageIndex = pageIndex
     this.changeTab(this.tabSelected)
   }
