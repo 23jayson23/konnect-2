@@ -61,6 +61,7 @@ export class ReportTableComponent implements OnInit {
   mtSummaryData: any = []
   underwritingData: any = []
   limitAdjustmentData: any = []
+  exesrow = false
   patronCwaDetailsData: any = []
 
   filtered_wageringBalanceSummaryOverall: any = []
@@ -4584,9 +4585,9 @@ export class ReportTableComponent implements OnInit {
 
               return v
             })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
+            // this.has_gt = true
             this.padding = 1
 
             this.loadingJson = false
@@ -4926,13 +4927,15 @@ export class ReportTableComponent implements OnInit {
                 v.cashier_totalCredit = this.misc.transformCurrency(v.cashier_totalCredit)
                 return v
               })
+              this.exesrow = true
               this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.CashierSummary.length - 1
               this.JsonFields = this.CashierSummary.map(a => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable.forEach(element => {
                 this.JsonData += this.CashierSummary.map(a => {
                   return element[a.dataIndex]
                 })
@@ -4942,6 +4945,7 @@ export class ReportTableComponent implements OnInit {
               this.JsonTable = this.filtered_latest_data.data.map(res => {
                 return res
               })
+              this.exesrow = false
               this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.CashierSummaryOverall.length - 1
@@ -4986,9 +4990,9 @@ export class ReportTableComponent implements OnInit {
               v.newMonthly = this.misc.transformCurrency(v.newMonthly)
               return v
             })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
+            // this.has_gt = true
             this.padding = 10
 
             this.loadingJson = false
@@ -5331,7 +5335,8 @@ export class ReportTableComponent implements OnInit {
     }
     csvStr += '\n\n' + comma.repeat(this.footerpadding) + 'Page: 1/1' + '\n'
     if (csvStr != '') csvStr = csvStr.substring(0, csvStr.length - 1)
-    this.report_data = this.has_gt && this.grand_total ? this.newJsonTable : this.JsonTable
+    this.report_data =
+      (this.has_gt && this.grand_total) || this.exesrow ? this.newJsonTable : this.JsonTable
     if (!pdf) {
       var hiddenElement = document.createElement('a')
       hiddenElement.href = 'data:text/csv;charset=utf-8,' + encodeURI(csvStr)

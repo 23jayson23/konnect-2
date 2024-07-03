@@ -308,7 +308,7 @@ export class reportService {
   }
   getPlayerSessionSearch(data?): Observable<any> {
     let options = data.payload.options
-    let filter =  options ? options.filter : ''
+    let filter = options ? options.filter : ''
     let query = options ? options.value : ''
     let page = data.payload.page
     let limit = data.payload.limit
@@ -340,7 +340,7 @@ export class reportService {
         startdate: options ? options.startdate : '1970-1-1',
         enddate:
           data.payload.type == 'DETAILED' || data.payload.type == 'CONSOLIDATED'
-            ? options.enddate  || enddate
+            ? options.enddate || enddate
             : '',
         page: data.payload.page,
         limit: data.payload.limit,
@@ -507,12 +507,19 @@ export class reportService {
   getCashierSummaryReport(data?): Observable<any> {
     let date = new Date()
     let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashierSummaryReports`, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
+        startdate:
+          data.payload.type == 'OVERALL'
+            ? options
+              ? options.enddate
+              : enddate
+            : options
+            ? options.startdate
+            : '1970-1-1',
         enddate: options ? options.enddate : enddate,
         page: data.payload.page,
         limit: data.payload.limit,
