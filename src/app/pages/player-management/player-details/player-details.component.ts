@@ -2524,6 +2524,7 @@ export class PlayerDetailsComponent implements OnInit {
     if (inList.length > 0) {
       this.newLimitsList = []
       this.deleteOneInList(limit)
+      this.newLimitsList = []
     } else {
       this.isDelete = true
       this.limitDelete = limit
