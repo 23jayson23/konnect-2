@@ -5205,8 +5205,12 @@ export class ReportTableComponent implements OnInit {
   formattedDate: any
   JsonToCSV(title, pdf?) {
     // Get the current date
-    var currentDate = new Date()
-    this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
+    let currentDate = new Date()
+    let year = currentDate.getFullYear()
+    let month = String(currentDate.getMonth() + 1).padStart(2, '0')
+    let day = String(currentDate.getDate()).padStart(2, '0')
+    let formattedDate = `${year}-${month}-${day}`
+    this.formattedDate = formattedDate
 
     if (this.tabSelected === '15') {
       title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
@@ -5275,7 +5279,6 @@ export class ReportTableComponent implements OnInit {
   period = ''
   printCSV(title, pdf?) {
     this.updateDateTime()
-
     let date = this.startDateExport == '1970-1-1' ? [] : [this.startDateExport, this.endDateExport]
     let date_format = 'MMMM-DD-YYYY'
     let startBase = date[0] ? moment(date[0]).format(date_format) : ''
