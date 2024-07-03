@@ -2055,7 +2055,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? '(C)'
+        ? '(D)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2691,94 +2691,106 @@ export class ReportTableComponent implements OnInit {
                   CATEGORY: 'Total Debit',
                   CURRENT_DAY_TOTAL: isNaN(res.totalDebit.CURRENT_DAY_TOTAL)
                     ? res.totalDebit.CURRENT_DAY_TOTAL
-                    : this.currencyPipe.transform(res.totalDebit.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalDebit.CURRENT_DAY_TOTAL,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   MONTH_TO_DATE_TOTALS: isNaN(res.totalDebit.MONTH_TO_DATE_TOTALS)
                     ? res.totalDebit.MONTH_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.totalDebit.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalDebit.MONTH_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   YEAR_TO_DATE_TOTALS: isNaN(res.totalDebit.YEAR_TO_DATE_TOTALS)
                     ? res.totalDebit.YEAR_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.totalDebit.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalDebit.YEAR_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   PREVIOUS_YEAR_TOTALS: isNaN(res.totalDebit.PREVIOUS_YEAR_TOTALS)
                     ? res.totalDebit.PREVIOUS_YEAR_TOTALS
-                    : this.currencyPipe.transform(res.totalDebit.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalDebit.PREVIOUS_YEAR_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                 },
                 {
                   CATEGORY: 'Total Credit',
                   CURRENT_DAY_TOTAL: isNaN(res.totalCredit.CURRENT_DAY_TOTAL)
                     ? res.totalCredit.CURRENT_DAY_TOTAL
-                    : this.currencyPipe.transform(res.totalCredit.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalCredit.CURRENT_DAY_TOTAL,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   MONTH_TO_DATE_TOTALS: isNaN(res.totalCredit.MONTH_TO_DATE_TOTALS)
                     ? res.totalCredit.MONTH_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.totalCredit.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalCredit.MONTH_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   YEAR_TO_DATE_TOTALS: isNaN(res.totalCredit.YEAR_TO_DATE_TOTALS)
                     ? res.totalCredit.YEAR_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.totalCredit.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalCredit.YEAR_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   PREVIOUS_YEAR_TOTALS: isNaN(res.totalCredit.PREVIOUS_YEAR_TOTALS)
                     ? res.totalCredit.PREVIOUS_YEAR_TOTALS
-                    : this.currencyPipe.transform(res.totalCredit.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.totalCredit.PREVIOUS_YEAR_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                 },
                 {
                   CATEGORY: 'Total Transaction',
                   CURRENT_DAY_TOTAL: isNaN(res.transactionTotal.CURRENT_DAY_TOTAL)
                     ? res.transactionTotal.CURRENT_DAY_TOTAL
-                    : this.currencyPipe.transform(res.transactionTotal.CURRENT_DAY_TOTAL,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.transactionTotal.CURRENT_DAY_TOTAL,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   MONTH_TO_DATE_TOTALS: isNaN(res.transactionTotal.MONTH_TO_DATE_TOTALS)
                     ? res.transactionTotal.MONTH_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.transactionTotal.MONTH_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.transactionTotal.MONTH_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   YEAR_TO_DATE_TOTALS: isNaN(res.transactionTotal.YEAR_TO_DATE_TOTALS)
                     ? res.transactionTotal.YEAR_TO_DATE_TOTALS
-                    : this.currencyPipe.transform(res.transactionTotal.YEAR_TO_DATE_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.transactionTotal.YEAR_TO_DATE_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                   PREVIOUS_YEAR_TOTALS: isNaN(res.transactionTotal.PREVIOUS_YEAR_TOTALS)
                     ? res.transactionTotal.PREVIOUS_YEAR_TOTALS
-                    : this.currencyPipe.transform(res.transactionTotal.PREVIOUS_YEAR_TOTALS,
-                      'USD',
-                      'symbol',
-                      '1.2-2'
-                    ),
+                    : this.currencyPipe.transform(
+                        res.transactionTotal.PREVIOUS_YEAR_TOTALS,
+                        'USD',
+                        'symbol',
+                        '1.2-2',
+                      ),
                 },
               ]
               return (this.filtered_latest_data = res)
