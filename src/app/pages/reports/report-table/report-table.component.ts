@@ -2155,7 +2155,7 @@ export class ReportTableComponent implements OnInit {
       this.setDateData ? this.getCashlessMonthEnd() : ''
       this.report_fields = this.CashlessMonthEnd
     } else if (tab === '22') {
-      this.getCashierTransactionReport()
+      this.setDateData ? this.getCashierTransactionReport() : ''
       this.report_fields = this.CashierTransactionReport
     } else if (tab == '24') {
       this.setDateData ? this.getLimitActivityReport() : ''
@@ -5653,5 +5653,6 @@ export class ReportTableComponent implements OnInit {
     this.filtered_watOutRecon = []
     this.filtered_CME = []
     this.filtered_patronInfo = []
+    this.filtered_CashierTransaction = []
   }
 }

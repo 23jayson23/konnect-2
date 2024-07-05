@@ -2084,11 +2084,17 @@
           <div class="row justify-content-between mb-3">
             <div class="col-xl-7">
               <div class="row">
-                <div class="col-xs-12 col-md-6 col">
-                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                <div class="col-xl-12 col-md-6 col row">
+                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();getFailedTransactions();"  >Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                    </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2096,24 +2102,6 @@
                     <nz-option *ngFor="let item of WATSummaryOverall" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
                   </nz-select>
                 </div>  -->
-              </div>
-            </div>
-            <div class="col-xl-5">
-              <div class="row">
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                  <!-- <nz-form-item class="table-search">
-                    <nz-input-group nzPrefixIcon="search">
-                      <input nz-input [(ngModel)]="keyword" 
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;getFailedTransactions()" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item> -->
-                </div>
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();getFailedTransactions();"  >Go</button>
-                </div>
-                <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
-                </div>  
               </div>
             </div>
           </div>
@@ -2205,11 +2193,17 @@
           <div class="row justify-content-between mb-3">
             <div class="col-xl-7">
               <div class="row">
-                <div class="col-xs-12 col-md-6 col">
-                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                <div class="col-xl-12 col-md-6 col row">
+                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left:20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;getSystemErrorsandExceptions();">Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                    </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2217,24 +2211,6 @@
                     <nz-option *ngFor="let item of WATSummaryOverall" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
                   </nz-select>
                 </div>  -->
-              </div>
-            </div>
-            <div class="col-xl-5">
-              <div class="row">
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                  <!-- <nz-form-item class="table-search">
-                    <nz-input-group nzPrefixIcon="search">
-                      <input nz-input [(ngModel)]="keyword" 
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;getFailedTransactions()" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item> -->
-                </div>
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;getSystemErrorsandExceptions();">Go</button>
-                </div>
-                <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
-                </div>  
               </div>
             </div>
           </div>
@@ -2539,10 +2515,16 @@
           <div class="row justify-content-between mb-3">
             <div class="col-xl-7">
               <div class="row">
-                <div class="col-xs-12 col-md-6 col">
-                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                <div class="col-xl-12 col-md-6 col row">
+                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? getCashierTransactionReport() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true ;resetDatabyTable() ;getCashierTransactionReport();">Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                    </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2550,24 +2532,6 @@
                     <nz-option *ngFor="let item of WATSummaryOverall" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
                   </nz-select>
                 </div>  -->
-              </div>
-            </div>
-            <div class="col-xl-5">
-              <div class="row">
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                  <!-- <nz-form-item class="table-search">
-                    <nz-input-group nzPrefixIcon="search">
-                      <input nz-input [(ngModel)]="keyword" 
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;getFailedTransactions()" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item> -->
-                </div>
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; getCashierTransactionReport();">Go</button>
-                </div>
-                <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';getCashierTransactionReport();">Reset</button>
-                </div>  
               </div>
             </div>
           </div>
