@@ -512,14 +512,7 @@ export class reportService {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
-        startdate:
-          data.payload.type == 'OVERALL'
-            ? options
-              ? options.enddate
-              : enddate
-            : options
-            ? options.startdate
-            : '1970-1-1',
+        startdate: options ? options.startdate : '1970-1-1',
         enddate: options ? options.enddate : enddate,
         page: data.payload.page,
         limit: data.payload.limit,

@@ -2034,13 +2034,12 @@ export class ReportTableComponent implements OnInit {
   CSRNewData = []
   CSROverallData = []
   newDataSummaryReport = []
-
+  setDateData: boolean = false
+  setTab: any
   today = new Date()
   yesterday = new Date()
   version: any = ''
-  disabledDate = (current: Date): boolean =>
-    // Can not select days before today and today
-    differenceInCalendarDays(current, this.yesterday) > 0
+  disabledDate = (current: Date): boolean => current > new Date()
 
   ngOnInit(): void {
     this.yesterday.setDate(this.yesterday.getDate() - 1)
@@ -2138,34 +2137,34 @@ export class ReportTableComponent implements OnInit {
       this.getReportEL()
       this.report_fields = this.EL
     } else if (tab === '16') {
-      this.getReportWatInRecon()
+      this.setDateData ? this.getReportWatInRecon() : ''
       this.report_fields = this.WATInOutRecon
     } else if (tab === '17') {
-      this.getReportWatOutRecon()
+      this.setDateData ? this.getReportWatOutRecon() : ''
       this.report_fields = this.WATOutRecon
     } else if (tab === '18') {
-      this.getFailedTransactions()
+      this.setDateData ? this.getFailedTransactions() : ''
       this.report_fields = this.failedTransactions
     } else if (tab === '19') {
-      this.getSystemErrorsandExceptions()
+      this.setDateData ? this.getSystemErrorsandExceptions() : ''
       this.report_fields = this.System_Errors_Exceptions
     } else if (tab === '20') {
-      this.getAuditTrailReport()
+      this.setDateData ? this.getAuditTrailReport() : ''
       this.report_fields = this.AuditTrailReport
     } else if (tab == '21') {
-      this.getCashlessMonthEnd()
+      this.setDateData ? this.getCashlessMonthEnd() : ''
       this.report_fields = this.CashlessMonthEnd
     } else if (tab === '22') {
       this.getCashierTransactionReport()
       this.report_fields = this.CashierTransactionReport
     } else if (tab == '24') {
-      this.getLimitActivityReport()
+      this.setDateData ? this.getLimitActivityReport() : ''
       this.report_fields = this.LimitActivityReport
     } else if (tab == '25') {
       this.getPlayerStatusChangeReport()
       this.report_fields = this.playerStatusChange
     } else if (tab == '26') {
-      this.getPatronInfoReport()
+      this.setDateData ? this.getPatronInfoReport() : ''
       this.report_fields = this.patronInfo
       this.pageSize = 100
     } else if (this.multipleTabs.indexOf(tab) != -1) {
@@ -2235,12 +2234,6 @@ export class ReportTableComponent implements OnInit {
     }
     if (this.search == true) this.pageIndex = 1
     this.search = false
-    this.options = {
-      filter: '',
-      value: '',
-      startdate: start,
-      enddate: end,
-    }
     if (
       (this.filterBy && this.keyword) ||
       (this.dateRange && this.dateRange.length > 0 && this.tabSelected === '26') ||
@@ -2282,6 +2275,15 @@ export class ReportTableComponent implements OnInit {
         startdate: start,
         enddate: end,
       }
+    } else if (this.dateSet) {
+      this.options = {
+        filter: '',
+        value: '',
+        startdate: this.selected_day,
+        enddate: '',
+      }
+    } else {
+      this.options = ''
     }
   }
   search: Boolean = false
@@ -5615,7 +5617,7 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.playerActivityConsolidated
         this.tabType = 'CONSOLIDATED'
       }
-      this.getPlayerActivityReport(this.tabType)
+      this.setTab === this.tabType ? this.getPlayerActivityReport(this.tabType) : ''
     } else if (page === '15') {
       if (this.currentTab === 1) {
         this.report_fields = this.liabilityNew
@@ -5624,7 +5626,7 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.reportSummary
         this.tabType = 'SUMMARY'
       }
-      this.getReportLiabilityNew(this.tabType)
+      this.setTab === this.tabType ? this.getReportLiabilityNew(this.tabType) : ''
     } else if (page === '23') {
       if (this.currentTab === 1) {
         this.report_fields = this.CashierSummary
@@ -5633,11 +5635,23 @@ export class ReportTableComponent implements OnInit {
         this.report_fields = this.CashierSummaryOverall
         this.tabType = 'OVERALL'
       }
-      this.getCashierSummaryReport(this.tabType)
+      this.setTab === this.tabType ? this.getCashierSummaryReport(this.tabType) : ''
     }
   }
 
   isNumber(data) {
     return data == 'No data found.'
+  }
+  resetDatabyTable() {
+    this.filtered_Audit_Trail_Report = []
+    this.filtered_liabilityNew = []
+    this.filtered_LimitActivityReport = []
+    this.filtered_watInRecon = []
+    this.filtered_latest_data = []
+    this.filtered_newCSRNewData = []
+    this.filtered_playerActivityReport = []
+    this.filtered_watOutRecon = []
+    this.filtered_CME = []
+    this.filtered_patronInfo = []
   }
 }
