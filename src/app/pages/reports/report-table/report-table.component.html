@@ -1395,19 +1395,19 @@
             </div>
           </div>
           <nz-tabset>
-            <nz-tab nzTitle="Daily Report" *ngIf="config.getConfig().program != 'ardent-bmm'" (nzClick)="resetFilter(); clickTab('14', 1);resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Daily Report" *ngIf="config.getConfig().program != 'ardent-bmm'" (nzClick)="resetFilter(); clickTab('14', 1);resetDatabyTable(); setTab = false;dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xl-12 col-md-6 col row">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet ? resetDatabyTable(): ''"></nz-date-picker>
+                        (ngModelChange)="!dateSet ? resetDatabyTable(): ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DAILY_REPORT';resetDatabyTable();clickTab('14',1);"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DAILY_REPORT';resetDatabyTable();dateRangeCheck ? clickTab('14',1) : showError();">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
                         </div>  
                     </div> 
                     <!-- <div class="col-xs-12 col-md-6 col">
@@ -1471,19 +1471,19 @@
                 </tbody>
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('14', 2);resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('14', 2);resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xl-12 col-md-6 col row">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet ? resetDatabyTable() : ''"></nz-date-picker>
+                        (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY';resetDatabyTable(); clickTab('14',2)"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY';resetDatabyTable(); dateRangeCheck ? clickTab('14',2) : showError()">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';replaceTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false; resetDatabyTable();">Reset</button>
                         </div>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1524,7 +1524,7 @@
                 </tbody>
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('14', 3);resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('14', 3);resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
@@ -1532,12 +1532,12 @@
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                         (nzOnCalendarChange)="onCalendarChange($event)"
-                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DETAILED';resetDatabyTable();clickTab('14',3)"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DETAILED';resetDatabyTable();dateRangeCheck ? clickTab('14',3) : showError()"  >Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
                         </div>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1618,7 +1618,7 @@
                 </tbody>
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Consolidated" (nzClick)="resetFilter(); clickTab('14', 4);resetDatabyTable();setTab = false">
+            <nz-tab nzTitle="Consolidated" (nzClick)="resetFilter(); clickTab('14', 4);resetDatabyTable();setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
@@ -1626,12 +1626,12 @@
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                         (nzOnCalendarChange)="onCalendarChange($event)"
-                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'CONSOLIDATED';resetDatabyTable(); clickTab('14',4)"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'CONSOLIDATED';resetDatabyTable(); dateRangeCheck ? clickTab('14',4) : showError()"  >Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1740,19 +1740,19 @@
             </div>
           </div>
           <nz-tabset>
-            <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('15', 1);resetDatabyTable();setTab = false">
+            <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('15', 1);resetDatabyTable();setTab = false ;dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xl-12 col-md-6 col row">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable(): '';checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'DETAILED';resetDatabyTable();clickTab('15',1)">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'DETAILED';resetDatabyTable();dateRangeCheck ? clickTab('15',1) : showError()">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1804,19 +1804,19 @@
 
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('15', 2);resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('15', 2);resetDatabyTable(); setTab = false ; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xl-12 col-md-6 col row">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet ? resetDatabyTable(): ''"></nz-date-picker>
+                        (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event);"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY'; resetDatabyTable();clickTab('15',2);"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY'; resetDatabyTable(); dateRangeCheck ? clickTab('15',2) : showError()">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable()">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable(); dateRangeCheck = false;">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1904,12 +1904,12 @@
                 <div class="col-xl-12 col-md-6 col row">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : '';checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();getReportWatInRecon();"  >Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();dateRangeCheck ? getReportWatInRecon(): showError();"  >Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2002,12 +2002,12 @@
                 <div class="col-xl-12 col-md-6 col row">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData=true;resetDatabyTable();getReportWatOutRecon();"  >Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData=true;resetDatabyTable();dateRangeCheck ? getReportWatOutRecon() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2101,12 +2101,12 @@
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();getFailedTransactions();"  >Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();dateRangeCheck ? getFailedTransactions() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2210,12 +2210,12 @@
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left:20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;getSystemErrorsandExceptions();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;dateRangeCheck ? getSystemErrorsandExceptions() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2316,12 +2316,12 @@
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (nzOnCalendarChange)="onCalendarChange($event)"
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true; resetDatabyTable();getAuditTrailReport();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true; resetDatabyTable(); dateRangeCheck ? getAuditTrailReport() : showError()">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2436,12 +2436,12 @@
                 <div class="col-xl-12 col-md-6 col row">
                   <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                     [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                    (ngModelChange)="!dateSet ? resetDatabyTable() : ''"></nz-date-picker>
+                    (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                     <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;resetDatabyTable();getCashlessMonthEnd();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;resetDatabyTable();dateRangeCheck ? getCashlessMonthEnd() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                     </div>
                 </div>
                 <!-- <div class="col-xl-5 pr-0">
@@ -2630,14 +2630,14 @@
             </div>
           </div>
           <nz-tabset>
-            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('23', 1);resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('23', 1);resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xs-12 col-md-6 col">
                       <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     </div>
                     <div class="col-xl-5 pr-0">
                       <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -2658,10 +2658,10 @@
                       </nz-form-item>
                     </div>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'SUMMARY';resetDatabyTable();clickTab('23',1)"  >Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'SUMMARY';resetDatabyTable();dateRangeCheck ? clickTab('23',1) : showError()">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable()">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable()">Reset</button>
                     </div>  
                   </div>
                 </div>
@@ -2696,19 +2696,19 @@
 
               </nz-table>
             </nz-tab>
-            <nz-tab nzTitle="Overall" (nzClick)="resetFilter(); clickTab('23', 2); resetDatabyTable(); setTab = false">
+            <nz-tab nzTitle="Overall" (nzClick)="resetFilter(); clickTab('23', 2); resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
                 <div class="col-xl-7">
                   <div class="row">
                     <div class="col-xl-12 col-md-6 col row">
                       <nz-date-picker nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
-                        (ngModelChange)="!dateSet ? resetDatabyTable() : ''"></nz-date-picker>
+                        (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" (click)="search = true;  setTab = 'OVERALL';resetDatabyTable();clickTab('23',2);"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" (click)="search = true;  setTab = 'OVERALL';resetDatabyTable();dateRangeCheck ? clickTab('23',2) : showError();">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ; resetDatabyTable();">Reset</button>
                         </div>  
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -2794,13 +2794,13 @@
               <div class="row">
                 <div class="col-xl-12 col-md-6 col row">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 10px;"
-                    [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ; resetDatabyTable();getLimitActivityReport();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ; resetDatabyTable(); dateRangeCheck ? getLimitActivityReport() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable()">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2980,7 +2980,7 @@
                 <div class="col-xl-5">
                   <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                 </div>
                 <div class="col-xl-5 pr-0">
                   <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
@@ -3001,10 +3001,10 @@
                   </nz-form-item>
                 </div>
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ;resetDatabyTable();getPatronInfoReport()">Go</button>
+                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ;resetDatabyTable();dateRangeCheck ? getPatronInfoReport() : showError()">Go</button>
                 </div>
                 <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; resetDatabyTable()">Reset</button>
+                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; resetDatabyTable();dateRangeCheck = false">Reset</button>
                 </div>  
               </div>
             </div>
