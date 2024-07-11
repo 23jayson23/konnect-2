@@ -2132,7 +2132,7 @@ export class ReportTableComponent implements OnInit {
       this.getReportWATSummaryOverall()
       this.report_fields = this.WATSummaryOverall
     } else if (tab === '12') {
-      this.getReportUserAccessLogs()
+      this.setDateData ? this.getReportUserAccessLogs() : ''
       this.report_fields = this.UserAccessLogs
     } else if (tab === '13') {
       this.getReportEL()
@@ -5670,5 +5670,6 @@ export class ReportTableComponent implements OnInit {
     this.filtered_CME = []
     this.filtered_patronInfo = []
     this.filtered_CashierTransaction = []
+    this.filtered_SystemErrors = []
   }
 }
