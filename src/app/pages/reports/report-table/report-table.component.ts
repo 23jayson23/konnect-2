@@ -5644,12 +5644,11 @@ export class ReportTableComponent implements OnInit {
     return data == 'No data found.'
   }
   checkRange(params: any) {
-    console.log(params)
     if (!params) {
-      console.log('for date Set')
+      this.setDateData = false
       return (this.dateRangeCheck = false)
     } else if (params.length == 0) {
-      console.log('dateRange')
+      this.setDateData = false
       return (this.dateRangeCheck = false)
     } else {
       return (this.dateRangeCheck = true)

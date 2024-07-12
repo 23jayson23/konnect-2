@@ -1170,7 +1170,7 @@
               <div class="page-title fw-500 text-dark">User Access Logs</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -1181,7 +1181,19 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                [nzDropdownMenu]="menu">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('User Access Logs')">
@@ -1203,10 +1215,10 @@
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : '';checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ;resetDatabyTable();dateRangeCheck ? getReportUserAccessLogs() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true  : '';resetDatabyTable();dateRangeCheck ? getReportUserAccessLogs() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false;filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -1370,7 +1382,18 @@
               <div class="page-title fw-500 text-dark">Player Activity Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setTab" [disabled]="!setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -1381,7 +1404,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Player Activity Report')">
@@ -1404,10 +1427,10 @@
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="!dateSet ? resetDatabyTable(): ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DAILY_REPORT';resetDatabyTable();dateRangeCheck ? clickTab('14',1) : showError();">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setTab = 'DAILY_REPORT' : '';resetDatabyTable();dateRangeCheck ? clickTab('14',1) : showError();">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ;resetDatabyTable();setTab = false">Reset</button>
                         </div>  
                     </div> 
                     <!-- <div class="col-xs-12 col-md-6 col">
@@ -1480,10 +1503,10 @@
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY';resetDatabyTable(); dateRangeCheck ? clickTab('14',2) : showError()">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setTab = 'SUMMARY' : '';resetDatabyTable(); dateRangeCheck ? clickTab('14',2) : showError()">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false; resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false; resetDatabyTable();setTab = false">Reset</button>
                         </div>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1534,10 +1557,10 @@
                         (nzOnCalendarChange)="onCalendarChange($event)"
                         (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'DETAILED';resetDatabyTable();dateRangeCheck ? clickTab('14',3) : showError()"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setTab = 'DETAILED' : '';resetDatabyTable();dateRangeCheck ? clickTab('14',3) : showError()"  >Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();setTab = false">Reset</button>
                         </div>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1628,10 +1651,10 @@
                         (nzOnCalendarChange)="onCalendarChange($event)"
                         (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'CONSOLIDATED';resetDatabyTable(); dateRangeCheck ? clickTab('14',4) : showError()"  >Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setTab = 'CONSOLIDATED' : '';resetDatabyTable(); dateRangeCheck ? clickTab('14',4) : showError()"  >Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();setTab = false">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1715,7 +1738,18 @@
               <div class="page-title fw-500 text-dark">Liability Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setTab" [disabled]="!setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -1726,7 +1760,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Liability Report')">
@@ -1749,10 +1783,10 @@
                         [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="dateRange == '' ? resetDatabyTable(): '';checkRange($event)"></nz-range-picker>
                         <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'DETAILED';resetDatabyTable();dateRangeCheck ? clickTab('15',1) : showError()">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;resetDatabyTable();dateRangeCheck ? setTab = 'DETAILED' : '';dateRangeCheck ? clickTab('15',1) : showError();">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false ; setTab = false">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1813,10 +1847,10 @@
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event);"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY'; resetDatabyTable(); dateRangeCheck ? clickTab('15',2) : showError()">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;dateRangeCheck ? setTab = 'SUMMARY' : '' ; resetDatabyTable(); dateRangeCheck ? clickTab('15',2) : showError()">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable(); dateRangeCheck = false;">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable(); dateRangeCheck = false; setTab = false">Reset</button>
                         </div> 
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -1873,7 +1907,18 @@
               <div class="page-title fw-500 text-dark">WAT-IN Recon Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -1884,7 +1929,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('WAT-IN Recon Report')">
@@ -1906,10 +1951,10 @@
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : '';checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();dateRangeCheck ? getReportWatInRecon(): showError();"  >Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;dateRangeCheck ? setDateData = true : '';resetDatabyTable();dateRangeCheck ? getReportWatInRecon(): showError();"  >Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -1971,7 +2016,18 @@
               <div class="page-title fw-500 text-dark">WAT-OUT Recon Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -1982,7 +2038,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>    
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('WAT-OUT Recon Report')">
@@ -2004,10 +2060,10 @@
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData=true;resetDatabyTable();dateRangeCheck ? getReportWatOutRecon() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;dateRangeCheck ? setDateData=true : '';resetDatabyTable();dateRangeCheck ? getReportWatOutRecon() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false;setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2069,7 +2125,18 @@
               <div class="page-title fw-500 text-dark">Failed Transactions Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" nz-button nz-dropdown [disabled]="!setDateData" nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2080,13 +2147,13 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -2103,10 +2170,10 @@
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;setDateData = true;resetDatabyTable();dateRangeCheck ? getFailedTransactions() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;dateRangeCheck ? setDateData = true : '';resetDatabyTable();dateRangeCheck ? getFailedTransactions() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false;setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2178,7 +2245,18 @@
               <div class="page-title fw-500 text-dark">System Errors and Exceptions</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2189,7 +2267,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('System Errors and Exceptions')">
@@ -2212,10 +2290,10 @@
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;dateRangeCheck ? getSystemErrorsandExceptions() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true : '';dateRangeCheck ? getSystemErrorsandExceptions() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false;setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2284,7 +2362,18 @@
               <div class="page-title fw-500 text-dark">Audit Trail Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" nz-button [disabled]="!setDateData" nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2295,7 +2384,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Audit Trail Report')">
@@ -2318,10 +2407,10 @@
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true; resetDatabyTable(); dateRangeCheck ? getAuditTrailReport() : showError()">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getAuditTrailReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2405,7 +2494,18 @@
               <div class="page-title fw-500 text-dark">Cashless Month End Recon Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2416,7 +2516,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Cashless Month End Recon Report')">
@@ -2438,10 +2538,10 @@
                     [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
                     (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                     <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true;resetDatabyTable();dateRangeCheck ? getCashlessMonthEnd() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true : '';resetDatabyTable();dateRangeCheck ? getCashlessMonthEnd() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();dateRangeCheck = false; setDateData = false">Reset</button>
                     </div>
                 </div>
                 <!-- <div class="col-xl-5 pr-0">
@@ -2500,7 +2600,18 @@
               <div class="page-title fw-500 text-dark">Cashier Transaction Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!dateRangeCheck" [disabled]="!dateRangeCheck" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="dateRangeCheck" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2511,7 +2622,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Cashier Transaction Report')">
@@ -2605,7 +2716,18 @@
               <div class="page-title fw-500 text-dark">Cashier Summary Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setTab" [disabled]="!setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setTab" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2616,7 +2738,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Cashier Summary Report')">
@@ -2658,10 +2780,10 @@
                       </nz-form-item>
                     </div>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  setTab = 'SUMMARY';resetDatabyTable();dateRangeCheck ? clickTab('23',1) : showError()">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;  dateRangeCheck ? setTab = 'SUMMARY' : '';resetDatabyTable();dateRangeCheck ? clickTab('23',1) : showError()">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable()">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';dateRangeCheck = false ;resetDatabyTable();setTab = false">Reset</button>
                     </div>  
                   </div>
                 </div>
@@ -2705,10 +2827,10 @@
                         [(ngModel)]="dateSet" [ngModelOptions]="{standalone: true}"
                         (ngModelChange)="!dateSet ? resetDatabyTable() : ''; checkRange($event)"></nz-date-picker>
                         <div [ngClass]="keyword || dateSet ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                          <button nz-button nzSize="large" nzType="primary" (click)="search = true;  setTab = 'OVERALL';resetDatabyTable();dateRangeCheck ? clickTab('23',2) : showError();">Go</button>
+                          <button nz-button nzSize="large" nzType="primary" (click)="search = true;  dateRangeCheck ? setTab = 'OVERALL' : '';resetDatabyTable();dateRangeCheck ? clickTab('23',2) : showError();">Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ; resetDatabyTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';dateRangeCheck = false ; resetDatabyTable();setTab = false">Reset</button>
                         </div>  
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -2764,7 +2886,18 @@
               <div class="page-title fw-500 text-dark">Limit Activity Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2775,7 +2908,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>    
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Limit Activity Report')">
@@ -2797,10 +2930,10 @@
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ; resetDatabyTable(); dateRangeCheck ? getLimitActivityReport() : showError();">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true : '' ; resetDatabyTable(); dateRangeCheck ? getLimitActivityReport() : showError();">Go</button>
                     </div>
                     <div class="col-xl-3">
-                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false">Reset</button>
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';resetDatabyTable();dateRangeCheck = false;setDateData = false">Reset</button>
                     </div> 
                 </div> 
                 <!-- <div class="col-xl-5 pr-0">
@@ -2950,7 +3083,18 @@
               <div class="page-title fw-500 text-dark">Player Session Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" [disabled]="!setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -2961,7 +3105,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('Player Session Report')">
@@ -3001,10 +3145,10 @@
                   </nz-form-item>
                 </div>
                 <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setDateData = true ;resetDatabyTable();dateRangeCheck ? getPatronInfoReport() : showError()">Go</button>
+                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true : '' ;resetDatabyTable();dateRangeCheck ? getPatronInfoReport() : showError()">Go</button>
                 </div>
                 <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; resetDatabyTable();dateRangeCheck = false">Reset</button>
+                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword=''; resetDatabyTable();dateRangeCheck = false; setDateData = false">Reset</button>
                 </div>  
               </div>
             </div>
