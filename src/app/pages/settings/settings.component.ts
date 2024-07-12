@@ -24,6 +24,8 @@ declare const google
 })
 export class SettingsComponent implements OnInit {
   seDayLimit: string = '30'
+  rgHourLimit: string = '30'
+  rgDayLimit: string = '30'
   isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
@@ -1646,4 +1648,6 @@ export class SettingsComponent implements OnInit {
     this.newLimit.weeklyMaxAmount = '0.00'
     this.newLimit.monthlyMaxAmount = '0.00'
   }
+
+  errorMessage = 'If hours is set to zero (0), the change is effective immediately.'
 }
