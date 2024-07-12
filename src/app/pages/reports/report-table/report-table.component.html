@@ -1483,7 +1483,7 @@
                           <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; setTab = 'SUMMARY';resetDatabyTable(); clickTab('14',2)"  >Go</button>
                         </div>
                         <div class="col-xl-3">
-                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';replaceTable();">Reset</button>
+                          <button nz-button  *ngIf="keyword || dateSet" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateSet='';keyword='';resetDatabyTable();">Reset</button>
                         </div>
                     </div> 
                     <!-- <div class="col-xl-5 pr-0">
@@ -2083,10 +2083,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report')">
+                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
