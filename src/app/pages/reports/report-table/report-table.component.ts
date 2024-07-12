@@ -62,6 +62,7 @@ export class ReportTableComponent implements OnInit {
   underwritingData: any = []
   limitAdjustmentData: any = []
   exesrow = false
+  dateRangeCheck: any = false
   patronCwaDetailsData: any = []
 
   filtered_wageringBalanceSummaryOverall: any = []
@@ -2131,7 +2132,7 @@ export class ReportTableComponent implements OnInit {
       this.getReportWATSummaryOverall()
       this.report_fields = this.WATSummaryOverall
     } else if (tab === '12') {
-      this.getReportUserAccessLogs()
+      this.setDateData ? this.getReportUserAccessLogs() : ''
       this.report_fields = this.UserAccessLogs
     } else if (tab === '13') {
       this.getReportEL()
@@ -5641,6 +5642,21 @@ export class ReportTableComponent implements OnInit {
 
   isNumber(data) {
     return data == 'No data found.'
+  }
+  checkRange(params: any) {
+    console.log(params)
+    if (!params) {
+      console.log('for date Set')
+      return (this.dateRangeCheck = false)
+    } else if (params.length == 0) {
+      console.log('dateRange')
+      return (this.dateRangeCheck = false)
+    } else {
+      return (this.dateRangeCheck = true)
+    }
+  }
+  showError() {
+    this.notification.error('Error: Missing Date', 'Please enter a date to display the data')
   }
   resetDatabyTable() {
     this.filtered_Audit_Trail_Report = []
