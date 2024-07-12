@@ -5667,6 +5667,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_newCSRNewData = []
     this.filtered_playerActivityReport = []
     this.filtered_watOutRecon = []
+    this.filtered_failedTransactions = []
     this.filtered_CME = []
     this.filtered_patronInfo = []
     this.filtered_CashierTransaction = []

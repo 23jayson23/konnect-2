@@ -2083,10 +2083,10 @@
                   </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report')">
+                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="resetDatabyTable();JsonToCSV('Failed Transactions Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
