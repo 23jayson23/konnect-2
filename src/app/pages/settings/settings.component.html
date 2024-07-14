@@ -481,11 +481,10 @@
           </nz-tabset>
         </div>
       </nz-tab>
-      <nz-tab nzTitle="Responsible Gaming" *ngIf="permission.hasAccessTo('general','R')" (nzClick)="clickTab(9)" >
+      <nz-tab nzTitle="Responsible Gaming" *ngIf="permission.hasAccessTo('responsible_gaming','R')" (nzClick)="clickTab(13)" >
         <div class="inner-tab">
           <nz-tabset>   
-
-            <nz-tab nzTitle="Rg Settings" *ngIf="permission.hasAccessTo('global_exclusion','R')" (nzClick)="clickTab(13)">
+            <nz-tab nzTitle="Rg Settings" *ngIf="permission.hasAccessTo('rg_setting','R')" (nzClick)="clickTab(13)">
               <div id="authentication">
                 <div class="row item">
                   <div class="col-md-12 col-lg-6">
@@ -493,15 +492,15 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits()">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();sDaySettings ? updateSameDayIncreaseDecrease() : '';limitChangeRestriction ? updateLimitChangeRestriction() : '';getResponsibleGaming();isEdit = false">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
-                      <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; resetSwitches()">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getResponsibleGaming();isEdit = false">
                         <span style="font-weight: 400">Cancel</span>
                       </a>
                     </nz-space>
                     <nz-space *ngIf="!isEdit">
-                      <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; ">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; ">
                         <span style="font-weight: 400">Edit</span>
                         <i nz-icon nzType="edit" nzTheme="outline"></i>
                       </a>
@@ -510,79 +509,66 @@
                 </div>
 
                 <div class="row item">
-                  <div class="col-md-6 col-lg-4">
-                    <div class="col-lg-4"></div>
-                    <div class="col-md-12 col-lg-8">
-                      <span><label>
-                        Enter Number of Hours
-                      </label></span>
-                    </div>
+                  <div class="col-3 ml-3">
+                      <label>Enter Number of Hours</label>
                   </div>
-                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
-                    <div *ngIf="isEdit">
-                      <button nz-button nz-dropdown [nzDropdownMenu]="menu" [(ngModel)]="newHourLimit">
-                        {{ newHourLimit }}
-                        <span nz-icon nzType="down"></span>
-                      </button>
-                      <nz-dropdown-menu #menu="nzDropdownMenu">
-                        <ul nz-menu nzSelectable>
-                          <li [nzValue]="0" (click)="selfExcludeDays('0')" [nzLabel]="0" nz-menu-item>0</li>
-                          <li [nzValue]="30" (click)="selfExcludeDays('30')" [nzLabel]="30" nz-menu-item>30</li>
-                          <li [nzValue]="90" (click)="selfExcludeDays('90')" [nzLabel]="90" nz-menu-item>90</li>
-                          <li [nzValue]="180" (click)="selfExcludeDays('180')" [nzLabel]="180" nz-menu-item>180</li>
-                          <li [nzValue]="365" (click)="selfExcludeDays('365')" [nzLabel]="365" nz-menu-item>365</li>
-                        </ul>
-                      </nz-dropdown-menu>
+                  <div class="col-md-4 d-flex align-items-center">
+                    <div *ngIf="!isEdit">
+                      <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{limitChangeEffectivity}} nzSize="large" style="width: 75px!important;" />
+                      <span class="text-gray-7 ">hours</span>
                     </div>
-                    <button *ngIf="!isEdit" nz-button>
-                      {{ rgHourLimit }}
-                    </button>
-                    <span class="ml-2 mr-4">hours</span> <span *ngIf="isEdit && errorMessage">
-                      <label>{{ errorMessage }}</label>
-                    </span>
+                    <div *ngIf="isEdit">
+                      <input [disabled]="edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{limitChangeEffectivity}} [(ngModel)]="limitChangeEffectivity" nzSize="large" style="width: 75px!important;" />
+                      <span class="text-gray-7 ">hours</span>
+                    </div>
+                    <div class="col-lg-7" style="margin-left: 30px;">
+                      {{errorMessage}}
+                    </div>
                   </div>
                 </div>
-              </div>
               <nz-divider></nz-divider>
               <div class="row item">
-                <div class="col-md-6 col-lg-4">
-                  <div class="col-lg-4"></div>
-                  <div class="col-md-12 col-lg-8">
-                    <span class="text-gray-7 text-uppercase text-bold">Same Day Settings</span>
-                  </div>
+                <div class="col-xs col-3">
+                  <label class="text-gray-7 text-uppercase text-bold">Same Day Settings</label>
                 </div>
-                <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                <div class="col-3 ml-3 d-flex align-items-center">
                   <nz-switch
                     [disabled]="!isEdit"
                     nzSize="large"
                     [ngModel]="sDaySettings"
-                    (ngModelChange)="sDaySettings = !sDaySettings"
+                    (ngModelChange)="sDaySettings = !sDaySettings;updateSameDaySettings()"
                     [ngModelOptions]="{standalone: true}">
                   </nz-switch>
                   <span class="ml-2 text-dark text-capitalize">{{sDaySettings ? 'Enabled' : 'Disabled'}}</span>
                 </div>
               </div>
 
-              <div class="row ml-2" *ngIf="sDaySettings">
+              <div class="row item" *ngIf="sDaySettings">
                   <div class="col">
-                    <div class="row my-2">
-                      <div class="col-4">
+                    <div class="row my-3">
+                      <div class="col-3 ml-3">
                         <label>Allow Increase Limit</label> 
                       </div>
-                      <div>
-                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold">
+                      <div class="col-md-4 d-flex align-items-center">
+                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold"
+                          [disabled]="!isEdit"
+                          [ngModel]="sDayAllowIncrease"
+                          (ngModelChange)="getAllowIncreaseData($event);changeSameDay()">
                           <label nz-radio nzValue="true">Yes</label>
                           <label nz-radio nzValue="false">No</label>
                         </nz-radio-group>   
                       </div>
                     </div> 
                     <nz-divider></nz-divider>
-                    <div class="row my-2">
-                      <div class="col-4">
+                    <div class="row my-3">
+                      <div class="col-3 ml-3">
                         <label>Allow Decrease Limit</label> 
                       </div>
-                      <div>
-                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold">
+                      <div class="col-md-4 d-flex align-items-center">
+                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold"
+                        [disabled]="!isEdit"
+                        [ngModel]="sDayAllowDecrease"
+                        (ngModelChange)="getAllowDecreaseData($event);changeSameDay()">
                           <label nz-radio nzValue="true">Yes</label>
                           <label nz-radio nzValue="false">No</label>
                         </nz-radio-group>   
@@ -592,14 +578,11 @@
                   </div>
               </div>
 
-              <div class="row item py-0">
-                <div class="col-md-6 col-lg-4">
-                  <div class="col-lg-4"></div>
-                  <div class="col-md-12 col-lg-8">
-                    <span class="text-gray-7 text-uppercase text-bold">Limit Change Restriction</span>
-                  </div>
+              <div class="row item">
+                <div class="col-xs col-3">
+                  <label class="text-gray-7 text-uppercase text-bold">Limit Change Restriction</label>
                 </div>
-                <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                <div class="col-3 ml-3 d-flex align-items-center">
                   <nz-switch
                     [disabled]="!isEdit"
                     nzSize="large"
@@ -611,35 +594,24 @@
                 </div>
               </div>
 
-              <div class="row" *ngIf="limitChangeRestriction">
-                <div class="col-md-6 col-lg-4">
-                  <div class="col-lg-4"></div>
-                  <div class="col-md-12 col-lg-8">
-                    <span class="ml-2"><label>Enter Number of Days</label></span>
-                  </div>
+              <div class="row item" *ngIf="limitChangeRestriction">
+                <div class="col-3 ml-3">
+                  <label>Enter Number of Days</label>
                 </div>
-                <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                <div class="col-md-4 d-flex align-items-center">
+                  <div *ngIf="!isEdit">
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} nzSize="large" style="width: 75px!important;" />
+                    <span class="text-gray-7 ">days</span>
+                  </div>
                   <div *ngIf="isEdit">
-                    <button nz-button nz-dropdown [nzDropdownMenu]="menu" [(ngModel)]="newDayLimit">
-                      {{ newDaylimit }}
-                      <span nz-icon nzType="down"></span>
-                    </button>
-                    <nz-dropdown-menu #menu="nzDropdownMenu">
-                      <ul nz-menu nzSelectable>
-                        <li [nzValue]="0" (click)="selfExcludeDays('0')" [nzLabel]="0" nz-menu-item>0</li>
-                        <li [nzValue]="30" (click)="selfExcludeDays('30')" [nzLabel]="30" nz-menu-item>30</li>
-                        <li [nzValue]="90" (click)="selfExcludeDays('90')" [nzLabel]="90" nz-menu-item>90</li>
-                        <li [nzValue]="180" (click)="selfExcludeDays('180')" [nzLabel]="180" nz-menu-item>180</li>
-                        <li [nzValue]="365" (click)="selfExcludeDays('365')" [nzLabel]="365" nz-menu-item>365</li>
-                      </ul>
-                    </nz-dropdown-menu>
+                    <input [disabled]="edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} [(ngModel)]="EnterDays" nzSize="large" style="width: 75px!important;" />
+                    <span class="text-gray-7 ">days</span>
                   </div>
-                  <button *ngIf="!isEdit" nz-button>
-                    {{ rgDayLimit }}
-                  </button>
-                  <span class="ml-2 mr-4">days</span> 
                 </div>
+                <nz-divider></nz-divider>
+                <br>
               </div>
+            </div>
             </nz-tab>
 
             <nz-tab nzTitle="Property Limits" *ngIf="permission.hasAccessTo('global_limits','R')" (nzClick)="clickTab(11)">
