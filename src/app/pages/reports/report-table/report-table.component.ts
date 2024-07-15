@@ -5016,9 +5016,17 @@ export class ReportTableComponent implements OnInit {
                 return a.title
               })
               this.JsonTable.forEach(element => {
-                this.JsonData += this.CashierSummaryOverall.map(a => {
-                  return element[a.dataIndex]
-                })
+                this.JsonData +=
+                  element.CATEGORY +
+                  ',' +
+                  `"${element.CURRENT_DAY_TOTAL}"` +
+                  ',' +
+                  `"${element.MONTH_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.YEAR_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.PREVIOUS_YEAR_TOTALS}"` +
+                  ','
                 this.JsonData += '\n'
               })
             }
@@ -5312,6 +5320,7 @@ export class ReportTableComponent implements OnInit {
 
     csvStr += this.JsonFields.join(',') + '\n'
     csvStr += this.JsonData
+    console.log(csvStr)
     if (this.has_gt && this.grand_total) {
       csvStr += comma.repeat(this.padding - 1)
       if (this.tabSelected === '14' && this.currentTab === 1) {
