@@ -1159,11 +1159,11 @@ export class SettingsComponent implements OnInit {
   getReportingTime() {
     return this.settings.getReportTime().subscribe(async (data: any) => {
       data.data.map(report => {
-        report.reportLabel = report.reportName
-          .split('_REPORT_TIME')[0]
-          .replace(/_/g, ' ')
-          .replace(/([A-Z])/g, ' $1')
-          .trim()
+        let list = this.config.getReportList()
+        let filt = list.filter(l => {
+          return l.reportName == report.reportName
+        })
+        report.reportLabel = filt[0].reportDescription
       })
       this.filtered_ReportingTimeColumn = data.data.sort((a, b) =>
         a.reportLabel.localeCompare(b.reportLabel),

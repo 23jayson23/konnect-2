@@ -213,3 +213,10 @@ agm-map {
     padding: 9.5px !important;
   }
 }
+
+.hidden-column {
+  display: none;
+  nz-radio-group {
+    display: none;
+  }
+}
