@@ -840,6 +840,16 @@ export class PlayerDetailsComponent implements OnInit {
         if (this.playerLimits && this.playerLimits['data'][0]) {
           this.Duration = this.playerLimits['data'][0].limitDuration
           let playerAggre = this.playerLimits['data'].filter(x => x.gameType === 'AGGREGATE')
+          if (
+            parseFloat(this.playerLimits['data'][0].dailyMaxAmount) == 0 ||
+            parseFloat(this.playerLimits['data'][0].weeklyMaxAmount) == 0 ||
+            parseFloat(this.playerLimits['data'][0].monthlyMaxAmount) == 0
+          ) {
+            this.getGlobalLimits()
+            this.isEdit = true
+          } else {
+            this.isEdit = false
+          }
           if (playerAggre[0].gameType == 'AGGREGATE') {
             this.patronLimits()
           } else {
