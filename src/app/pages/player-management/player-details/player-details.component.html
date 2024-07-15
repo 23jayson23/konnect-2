@@ -359,7 +359,7 @@
                               <a *ngIf="permission.hasAccessTo('global_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); getPlayerLimits(); resetValues()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault(); getPlayerLimits(); resetValues()">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault(); getPlayerLimits(); resetValues();getGlobalLimits()">
                                 <span style="font-weight: 400">Cancel</span>
                               </a>
                             </nz-space>
