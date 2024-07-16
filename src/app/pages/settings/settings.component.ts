@@ -1674,23 +1674,23 @@ export class SettingsComponent implements OnInit {
     return this.settings.getLimitChangeRestriction().subscribe(
       async (data: any) => {
         this.LimitDays = data.data
-        this.sDaySettings
-          ? (this.limitChangeRestriction = false)
-          : (this.limitChangeRestriction = true)
+        // this.sDaySettings
+        //   ? (this.limitChangeRestriction = false)
+        //   : (this.limitChangeRestriction = true)
         let limitDataArr = []
         limitDataArr = this.LimitDays.split(' ')
         if (limitDataArr[4] <= '0' && limitDataArr[6] <= '0' && limitDataArr[8] <= '0') {
           this.EnterDays = 0
-          // this.limitChangeRestriction = false
+          this.limitChangeRestriction = false
         } else if (limitDataArr[4] == '0' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
           this.EnterDays = 1
-          // this.limitChangeRestriction = true
+          this.limitChangeRestriction = true
         } else if (limitDataArr[4] == '1' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
           this.EnterDays = 2
-          // this.limitChangeRestriction = true
+          this.limitChangeRestriction = true
         } else {
           this.EnterDays = parseInt(limitDataArr[4]) + 1
-          // this.limitChangeRestriction = true
+          this.limitChangeRestriction = true
         }
       },
       error => {
@@ -1752,25 +1752,36 @@ export class SettingsComponent implements OnInit {
     }
   }
   updateLimitChangeEffectivity() {
-    return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
-      async (data: any) => {
-        return this.notification.success('Success', data.message)
-      },
-      err => {
-        return this.notification.error('Error', err.error.message)
-      },
-    )
+    if (this.limitChangeEffectivity >= 0 && this.limitChangeEffectivity <= 24) {
+      return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
+        async (data: any) => {
+          this.getLimitChangeEffectivity()
+          return this.notification.success('Success', data.message)
+        },
+        err => {
+          return this.notification.error('Error', err.error.message)
+        },
+      )
+    } else {
+      this.isEdit = false
+      this.notification.error('Error', 'Value must be from 0 to 24 for hours.')
+    }
   }
   updateLimitChangeRestriction() {
-    return this.settings.updateLimitChangeRestriction(this.EnterDays.toString()).subscribe(
-      async (data: any) => {
-        return (this.limitChangeRestriction = true)
-      },
-      err => {
-        this.limitChangeRestriction = false
-        return this.notification.error('Error', err.error.message)
-      },
-    )
+    if (this.EnterDays >= 1 && this.EnterDays <= 31) {
+      return this.settings.updateLimitChangeRestriction(this.EnterDays.toString()).subscribe(
+        async (data: any) => {
+          return (this.limitChangeRestriction = true)
+        },
+        err => {
+          this.limitChangeRestriction = false
+          return this.notification.error('Error', err.error.message)
+        },
+      )
+    } else {
+      this.isEdit = false
+      this.notification.error('Error', 'Value must be from 1 to 31 for days.')
+    }
   }
   updateSameDaySettings() {
     return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
