@@ -154,4 +154,49 @@ export class settingsService {
       settingCode: params.code,
     })
   }
+  getLimitChangeRestriction(): Observable<any> {
+    return this.http.get(`General/GetRGSetting/LimitChangeRestriction`)
+  }
+  getAllowDecreaseLimit(): Observable<any> {
+    return this.http.get(`General/GetRGSetting/AllowDecreaseLimitOnSameDay`)
+  }
+  getAllowIncreaseLimit(): Observable<any> {
+    return this.http.get(`General/GetRGSetting/AllowIncreaseLimitOnSameDay`)
+  }
+  getLimitChangeEffectivity(): Observable<any> {
+    return this.http.get(`General/GetRGSetting/LimitChangeEffectivity`)
+  }
+  getSameDaySettings(): Observable<any> {
+    return this.http.get(`General/GetRGSetting/SameDaySettings`)
+  }
+  updateLimitChangeEffectivity(params): Observable<any> {
+    return this.http.put(`General/LimitChangeEffectivity`, {
+      settingCode: 'LimitChangeEffectivity',
+      settingValue: params,
+    })
+  }
+  updateLimitChangeRestriction(params): Observable<any> {
+    return this.http.put(`General/LimitChangeRestriction`, {
+      settingCode: 'LimitChangeRestriction',
+      settingValue: params,
+    })
+  }
+  updateSameDaySettings(params): Observable<any> {
+    return this.http.put(`general/SameDaySettings`, {
+      settingCode: 'SameDaySettings',
+      settingValue: params,
+    })
+  }
+  updateAllowIncreaseLimit(params): Observable<any> {
+    return this.http.put(`general/AllowIncreaseLimitOnSameDay`, {
+      settingCode: 'AllowIncreaseLimitOnSameDay',
+      settingValue: params,
+    })
+  }
+  updateAllowDecreaseLimit(params): Observable<any> {
+    return this.http.put(`general/AllowDecreaseLimitOnSameDay`, {
+      settingCode: 'AllowDecreaseLimitOnSameDay',
+      settingValue: params,
+    })
+  }
 }
