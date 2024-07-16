@@ -5654,9 +5654,11 @@ export class ReportTableComponent implements OnInit {
   checkRange(params: any) {
     if (!params) {
       this.setDateData = false
+      this.setTab = false
       return (this.dateRangeCheck = false)
     } else if (params.length == 0) {
       this.setDateData = false
+      this.setTab = false
       return (this.dateRangeCheck = false)
     } else {
       return (this.dateRangeCheck = true)
