@@ -5016,9 +5016,17 @@ export class ReportTableComponent implements OnInit {
                 return a.title
               })
               this.JsonTable.forEach(element => {
-                this.JsonData += this.CashierSummaryOverall.map(a => {
-                  return element[a.dataIndex]
-                })
+                this.JsonData +=
+                  element.CATEGORY +
+                  ',' +
+                  `"${element.CURRENT_DAY_TOTAL}"` +
+                  ',' +
+                  `"${element.MONTH_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.YEAR_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.PREVIOUS_YEAR_TOTALS}"` +
+                  ','
                 this.JsonData += '\n'
               })
             }
