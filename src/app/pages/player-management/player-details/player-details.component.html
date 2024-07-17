@@ -314,15 +314,36 @@
                       <div id="patron_info" >
                         <div class="row item py-0">
                           <div class="col-md-12 col-lg-8">
+                            <span class="text-gray-7 text-uppercase text-bold"></span>
+                          </div>
+                          <div class="row item">
+                            <nz-space *ngIf="isEdit">
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); getPlayerLimits(); resetValues()">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault();resetValues();getGlobalLimits();getPlayerLimits()">
+                                <span style="font-weight: 400">Cancel</span>
+                              </a>
+                            </nz-space>
+                            <nz-space *ngIf="!isEdit">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalLimits();">
+                                <span style="font-weight: 400">Edit</span>
+                                <i nz-icon nzType="edit" nzTheme="outline"></i>
+                              </a>
+                            </nz-space>
+                          </div>
+                        </div>
+                        <div class="row item py-0">
+                          <div class="col-xs-12 col-lg-8">
                             <span class="text-gray-7 text-uppercase text-bold">User Limits</span>
                           </div>
                           <div class="row item">
                             <div class="col-md-6 col-lg-4 d-flex align-items-center">
                               <nz-switch
                                 nzSize="large"
-                                [nzDisabled]="userLimits"
+                                [nzDisabled]="userLimits || !isEdit"
                                 [ngModel]="userLimits"
-                                (ngModelChange)="userLimits = !userLimits ; EnabledUserLimit()"
+                                (ngModelChange)="userLimits = !userLimits"
                                 [ngModelOptions]="{standalone: true}">
                               </nz-switch>
                               <span class="ml-2 text-dark text-capitalize">{{userLimits ? 'Enabled' : 'Disabled'}}</span>
@@ -354,22 +375,6 @@
                                 </div>
                               </div>
                             </div>
-                          <div class="row item">
-                            <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); getPlayerLimits(); resetValues()">
-                                <span style="font-weight: 400">Save Changes</span>
-                              </a>
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault(); getPlayerLimits(); resetValues();getGlobalLimits()">
-                                <span style="font-weight: 400">Cancel</span>
-                              </a>
-                            </nz-space>
-                            <nz-space *ngIf="!isEdit">
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalLimits()">
-                                <span style="font-weight: 400">Edit</span>
-                                <i nz-icon nzType="edit" nzTheme="outline"></i>
-                              </a>
-                            </nz-space>
-                          </div>
                         </div>
                        <nz-table
                         #sortTable
