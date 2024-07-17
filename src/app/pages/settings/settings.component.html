@@ -161,8 +161,8 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of sortTable.data">
-                    <td [ngClass]="{'hidden-column': data.reportName === 'PlayerAccountDetails_REPORT_TIME'}">{{ data.reportLabel }}</td>
+                  <tr [ngClass]="{'hidden-column': isHiddenReport(data.reportName)}" *ngFor="let data of sortTable.data">
+                    <td>{{ data.reportLabel }}</td>
                     <td>
                       <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group checkmark w-100 d-flex justify-content-around">
                         <label [disabled]="permission.hasAccessTo('reporting_time','E')" nz-radio nzValue="GamingDay">Gaming Day</label>

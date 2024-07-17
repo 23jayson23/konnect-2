@@ -1646,4 +1646,14 @@ export class SettingsComponent implements OnInit {
     this.newLimit.weeklyMaxAmount = '0.00'
     this.newLimit.monthlyMaxAmount = '0.00'
   }
+
+  isHiddenReport(reportName: string): boolean {
+    const hiddenReportName = [
+      'PlayerSession_REPORT_TIME',
+      'TransactionSession_REPORT_TIME',
+      'PlayerAccountDetails_REPORT_TIME',
+      'PlayerAccountSummary_REPORT_TIME',
+    ]
+    return hiddenReportName.includes(reportName)
+  }
 }
