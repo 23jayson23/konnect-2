@@ -1284,7 +1284,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title: 'Total Debt',
+      title: 'Total Debit',
       dataIndex: 'totalDebit',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
