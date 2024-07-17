@@ -693,7 +693,7 @@
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                     </td>
-                    <td *ngIf="isEdit">
+                    <!-- <td *ngIf="isEdit">
                       <a
                         nz-button
                         nzType="link"
@@ -702,7 +702,7 @@
                       >
                         <i class="icon fe fe-trash-2"></i>
                       </a>
-                      <!-- <a
+                      <a
                         *ngIf="last && !isAdd"
                         nz-button
                         nzType="link"
@@ -710,8 +710,8 @@
                         (click)="isAdd = true"
                       >
                         <i class="icon fe fe-plus-circle"></i>
-                      </a> -->
-                    </td>
+                      </a>
+                    </td> -->
                   </tr>
                   <tr *ngIf="isAdd">
                     <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
