@@ -2363,7 +2363,18 @@ export class PlayerDetailsComponent implements OnInit {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
       })
-      if (this.Aggregation[0].limitDuration != this.Duration) {
+      console.log(this.aggregateClean)
+      console.log(this.aggregateEdit)
+      console.log(this.Aggregation[0])
+      if (
+        this.Aggregation[0].limitDuration != this.Duration &&
+        parseFloat(this.aggregateEdit.dailyMaxAmount) ==
+          parseFloat(this.aggregateClean.dailyMaxAmount) &&
+        parseFloat(this.aggregateEdit.weeklyMaxAmount) ==
+          parseFloat(this.aggregateClean.weeklyMaxAmount) &&
+        parseFloat(this.aggregateEdit.monthlyMaxAmount) ==
+          parseFloat(this.aggregateClean.monthlyMaxAmount)
+      ) {
         return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
             this.notification.success('Success', 'Self-Limit Settings Updated')
