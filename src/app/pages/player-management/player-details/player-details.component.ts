@@ -2359,23 +2359,6 @@ export class PlayerDetailsComponent implements OnInit {
       limitDuration: this.Duration,
       limitEnabled: this.userLimits,
     }
-    if (
-      parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
-      parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
-      parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
-    ) {
-      this.isEdit = true
-      return this.notification.error(
-        'Aggregate',
-        'Please enter a valid amount for aggregate limit.',
-      )
-    } else if (this.Duration === '0' || this.Duration == '') {
-      this.notification.error(
-        'Aggregate',
-        'Failed to Update Patron Limit : Please specify limit duration.',
-      )
-    }
-
     if (this.globalLimits) {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
@@ -2392,6 +2375,21 @@ export class PlayerDetailsComponent implements OnInit {
         )
       }
       if (
+        parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
+        parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
+        parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
+      ) {
+        this.isEdit = true
+        return this.notification.error(
+          'Aggregate',
+          'Please enter a valid amount for aggregate limit.',
+        )
+      } else if (this.Duration === '0' || this.Duration === '') {
+        this.notification.error(
+          'Aggregate',
+          'Failed to Update Patron Limit : Please specify limit duration.',
+        )
+      } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) ==
           parseFloat(this.aggregateClean.dailyMaxAmount) &&
         parseFloat(this.aggregateEdit.weeklyMaxAmount) ==
@@ -2400,31 +2398,38 @@ export class PlayerDetailsComponent implements OnInit {
           parseFloat(this.aggregateClean.monthlyMaxAmount)
       ) {
         return this.updatePlayerLimits()
-      }
-      if (
+      } else if (
         parseFloat(aggregate[0].dailyMaxAmount) < parseFloat(this.aggregateEdit.dailyMaxAmount) ||
         parseFloat(aggregate[0].weeklyMaxAmount) < parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
         parseFloat(aggregate[0].monthlyMaxAmount) < parseFloat(this.aggregateEdit.monthlyMaxAmount)
       ) {
-        this.isEdit = true
-        this.notification.error(
+        this.isEdit = false
+        return this.notification.error(
           'Aggregate',
           'Individual limit must be equal or lower than the global limit.',
         )
-      }
-      if (
-        parseFloat(this.aggregateEdit.dailyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
-        parseFloat(this.aggregateEdit.weeklyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
-        parseFloat(this.aggregateEdit.monthlyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      } else if (
+        Object.keys(this.limitsEdit).length != 0 ||
+        Object.keys(this.limitsClean).length != 0
       ) {
-        this.isEdit = true
-        return this.notification.error(
-          'Error',
-          'Property Limits cannot be greater than Aggregate Limits.',
-        )
+        if (
+          parseFloat(this.aggregateEdit.dailyMaxAmount) <
+            parseFloat(
+              this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount,
+            ) ||
+          parseFloat(this.aggregateEdit.weeklyMaxAmount) <
+            parseFloat(
+              this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount,
+            ) ||
+          parseFloat(this.aggregateEdit.monthlyMaxAmount) <
+            parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+        ) {
+          this.isEdit = true
+          return this.notification.error(
+            'Error',
+            'Property Limits cannot be greater than Aggregate Limits.',
+          )
+        }
       } else {
         this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {

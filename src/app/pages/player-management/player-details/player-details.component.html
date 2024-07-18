@@ -326,7 +326,7 @@
                               </a>
                             </nz-space>
                             <nz-space *ngIf="!isEdit">
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getGlobalLimits();">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getPlayerLimits();getGlobalLimits()">
                                 <span style="font-weight: 400">Edit</span>
                                 <i nz-icon nzType="edit" nzTheme="outline"></i>
                               </a>
