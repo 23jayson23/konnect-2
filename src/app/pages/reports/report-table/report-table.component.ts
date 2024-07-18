@@ -5673,6 +5673,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_LimitActivityReport = []
     this.filtered_watInRecon = []
     this.filtered_latest_data = []
+    this.filtered_UserAccessLogs = []
     this.filtered_newCSRNewData = []
     this.filtered_playerActivityReport = []
     this.filtered_watOutRecon = []
