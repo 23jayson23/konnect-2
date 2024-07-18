@@ -161,7 +161,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let data of sortTable.data">
+                  <tr [ngClass]="{'hidden-column': isHiddenReport(data.reportName)}" *ngFor="let data of sortTable.data">
                     <td>{{ data.reportLabel }}</td>
                     <td>
                       <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group checkmark w-100 d-flex justify-content-around">

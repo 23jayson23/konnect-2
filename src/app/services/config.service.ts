@@ -34,7 +34,130 @@ export class ConfigService {
     },
   ]
 
+  reportList = [
+    {
+      reportName: 'UserAccessLogs_REPORT_TIME',
+      reportDescription: 'User Access Logs',
+    },
+    {
+      reportName: 'CashierSummaryReports_REPORT_TIME',
+      reportDescription: 'Cashier Summary Report',
+    },
+    {
+      reportName: 'LiabilityReports_REPORT_TIME',
+      reportDescription: 'Liability Report',
+    },
+    {
+      reportName: 'SystemAlterationLog_REPORT_TIME',
+      reportDescription: 'System Alteration Report/Log',
+    },
+    {
+      reportName: 'ExceptionReport/Log_REPORT_TIME',
+      reportDescription: 'Exception Report/Log',
+    },
+    {
+      reportName: 'WageringBalanceSummaryPerAccount_REPORT_TIME',
+      reportDescription: 'Wagering Balance Summary Report (Per Account)',
+    },
+    {
+      reportName: 'WageringDetailedReportPerAccount_REPORT_TIME',
+      reportDescription: 'Wagering Balance Detailed Report (Per Account)',
+    },
+    {
+      reportName: 'WageringBalanceSummaryOverall_REPORT_TIME',
+      reportDescription: 'Wagering Balance Summary Report (Overall)',
+    },
+    {
+      reportName: 'PlayerAccountDetails_REPORT_TIME',
+      reportDescription: 'hidden',
+    },
+    {
+      reportName: 'PlayerAccountSummary_REPORT_TIME',
+      reportDescription: 'hidden',
+    },
+    {
+      reportName: 'WatSummaryReportByGamingArea_REPORT_TIME',
+      reportDescription: 'Wagering Account Transfer Summary Report (Gaming Area)',
+    },
+    {
+      reportName: 'WatSummaryReportOverall_REPORT_TIME',
+      reportDescription: 'Wagering Account Transfer Summary Report (Overall)',
+    },
+    {
+      reportName: 'WatDetailReport_REPORT_TIME',
+      reportDescription: 'Wagering Account Transfer Detail Report (Gaming Area)',
+    },
+    {
+      reportName: 'LiabilityReportSummary_REPORT_TIME',
+      reportDescription: 'Liability Report (Old report)',
+    },
+    {
+      reportName: 'ActivityReport_REPORT_TIME',
+      reportDescription: 'Player Activity Report',
+    },
+    {
+      reportName: 'ActivityReportSummary_REPORT_TIME',
+      reportDescription: 'Patron / Player Account Summary Report',
+    },
+    {
+      reportName: 'WAT_In_Recon_REPORT_TIME',
+      reportDescription: 'WAT-In Recon Report',
+    },
+    {
+      reportName: 'WAT_Out_Recon_REPORT_TIME',
+      reportDescription: 'WAT-Out Recon Report',
+    },
+    {
+      reportName: 'SystemErrorAndException_REPORT_TIME',
+      reportDescription: 'System Errors and Exception',
+    },
+    {
+      reportName: 'FailedTransaction_REPORT_TIME',
+      reportDescription: 'Failed Transactions Report',
+    },
+    {
+      reportName: 'AuditTrail_REPORT_TIME',
+      reportDescription: 'Audit Trail Report',
+    },
+    {
+      reportName: 'CashlessMonthEndRecon_REPORT_TIME',
+      reportDescription: 'Cashless Month End Recon Report',
+    },
+    {
+      reportName: 'CashierTransaction_REPORT_TIME',
+      reportDescription: 'Cashier Transaction Report',
+    },
+    {
+      reportName: 'CashierDetailedReports_REPORT_TIME',
+      reportDescription: 'Cashier Detail Reports',
+    },
+    {
+      reportName: 'LimitActivity_REPORT_TIME',
+      reportDescription: 'Limit Activity Report',
+    },
+    {
+      reportName: 'DetailedPlayerActivity_REPORT_TIME',
+      reportDescription: 'Patron / Player Account Detailed Report',
+    },
+    {
+      reportName: 'PlayerSession_REPORT_TIME',
+      reportDescription: 'hidden',
+    },
+    {
+      reportName: 'TransactionSession_REPORT_TIME',
+      reportDescription: 'hidden',
+    },
+    {
+      reportName: 'PatronInfoSessionReport_REPORT_TIME',
+      reportDescription: 'Player Session Report',
+    },
+  ]
+
   constructor(private http: HttpClient) {}
+
+  getReportList() {
+    return this.reportList
+  }
 
   loadAppConfig() {
     return this.http

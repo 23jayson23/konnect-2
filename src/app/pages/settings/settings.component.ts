@@ -1173,11 +1173,11 @@ export class SettingsComponent implements OnInit {
   getReportingTime() {
     return this.settings.getReportTime().subscribe(async (data: any) => {
       data.data.map(report => {
-        report.reportLabel = report.reportName
-          .split('_REPORT_TIME')[0]
-          .replace(/_/g, ' ')
-          .replace(/([A-Z])/g, ' $1')
-          .trim()
+        let list = this.config.getReportList()
+        let filt = list.filter(l => {
+          return l.reportName == report.reportName
+        })
+        report.reportLabel = filt[0].reportDescription
       })
       this.filtered_ReportingTimeColumn = data.data.sort((a, b) =>
         a.reportLabel.localeCompare(b.reportLabel),
@@ -1661,6 +1661,15 @@ export class SettingsComponent implements OnInit {
     this.newLimit.monthlyMaxAmount = '0.00'
   }
 
+  isHiddenReport(reportName: string): boolean {
+    const hiddenReportName = [
+      'PlayerSession_REPORT_TIME',
+      'TransactionSession_REPORT_TIME',
+      'PlayerAccountDetails_REPORT_TIME',
+      'PlayerAccountSummary_REPORT_TIME',
+    ]
+    return hiddenReportName.includes(reportName)
+  }
   errorMessage = 'If hours is set to zero (0), the change is effective immediately.'
 
   getResponsibleGaming() {
