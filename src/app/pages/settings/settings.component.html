@@ -492,7 +492,7 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();sDaySettings ? updateSameDayIncreaseDecrease() : '';limitChangeRestriction ? updateLimitChangeRestriction() : '';isEdit = false">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();updateSameDaySettings();limitChangeRestriction ? updateLimitChangeRestriction() : '';isEdit = false">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
                       <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getResponsibleGaming();isEdit = false">
@@ -510,7 +510,7 @@
 
                 <div class="row item">
                   <div class="col-3 ml-3">
-                      <label>Enter Number of Hours{{hasError}}</label>
+                      <label>Enter Number of Hours</label>
                   </div>
                   <div class="col-md-4 d-flex align-items-center">
                     <div *ngIf="!isEdit">
@@ -536,7 +536,7 @@
                     [disabled]="!isEdit"
                     nzSize="large"
                     [ngModel]="sDaySettings"
-                    (ngModelChange)="sDaySettings = !sDaySettings;updateSameDaySettings()"
+                    (ngModelChange)="sDaySettings = !sDaySettings"
                     [ngModelOptions]="{standalone: true}">
                   </nz-switch>
                   <span class="ml-2 text-dark text-capitalize">{{sDaySettings ? 'Enabled' : 'Disabled'}}</span>

@@ -1797,6 +1797,7 @@ export class SettingsComponent implements OnInit {
           return this.getLimitChangeRestriction()
         },
         err => {
+          this.hasError = true
           this.limitChangeRestriction = false
           return this.notification.error('Error', err.error.message)
         },
@@ -1811,9 +1812,12 @@ export class SettingsComponent implements OnInit {
     return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
       async (data: any) => {
         !this.hasError ? this.notification.success('Success', 'Update SameDay Settings') : ''
+        this.updateAllowIncreaseLimit()
+        this.updateAllowDecreaseLimit()
         return this.getSameDaySettings()
       },
       err => {
+        this.hasError = true
         return this.notification.error('Error', err.error.message)
       },
     )
@@ -1825,7 +1829,8 @@ export class SettingsComponent implements OnInit {
         return this.getAllowIncreaseLimit()
       },
       err => {
-        this.notification.error('Error', err.error.message)
+        this.hasError = true
+        return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
       },
     )
   }
@@ -1836,7 +1841,8 @@ export class SettingsComponent implements OnInit {
         return this.getAllowDecreaseLimit()
       },
       err => {
-        return this.notification.error('Error', err.error.message)
+        this.hasError = true
+        return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
       },
     )
   }
