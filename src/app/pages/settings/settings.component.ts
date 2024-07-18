@@ -1856,27 +1856,9 @@ export class SettingsComponent implements OnInit {
         'Should only allow the Limit change restriction to enabled when one of the same day settings is set to “NO”',
       )
     } else {
-      this.updateAllowIncreaseLimit()
-      this.updateAllowDecreaseLimit()
+      this.updateSameDaySettings()
     }
   }
-  // updateAllRg(){
-  //   if(this.ChangeRgEffectivity){
-  //     this.updateLimitChangeEffectivity()
-  //   }
-  //   if(this.ChangeSameDaySettings){
-  //     this.updateSameDaySettings()
-  //   }
-  //   if(this.ChangeAllowIncrease){
-  //     this.updateAllowIncreaseLimit()
-  //   }
-  //   if(this.ChangeAllowDecrease){
-  //     this.updateAllowDecreaseLimit()
-  //   }
-  //   if(this.ChangeRgRestriction){
-  //     this.updateLimitChangeRestriction
-  //   }
-  // }
   getAllowIncreaseData(params: NzRadioGroupComponent) {
     this.sDayAllowIncrease = params
   }
