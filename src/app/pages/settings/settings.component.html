@@ -492,7 +492,7 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();sDaySettings ? updateSameDayIncreaseDecrease() : '';limitChangeRestriction ? updateLimitChangeRestriction() : '';getResponsibleGaming();isEdit = false">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();sDaySettings ? updateSameDayIncreaseDecrease() : '';limitChangeRestriction ? updateLimitChangeRestriction() : '';isEdit = false">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
                       <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getResponsibleGaming();isEdit = false">
@@ -500,7 +500,7 @@
                       </a>
                     </nz-space>
                     <nz-space *ngIf="!isEdit">
-                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; ">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; hasError = false ">
                         <span style="font-weight: 400">Edit</span>
                         <i nz-icon nzType="edit" nzTheme="outline"></i>
                       </a>
@@ -510,7 +510,7 @@
 
                 <div class="row item">
                   <div class="col-3 ml-3">
-                      <label>Enter Number of Hours</label>
+                      <label>Enter Number of Hours{{hasError}}</label>
                   </div>
                   <div class="col-md-4 d-flex align-items-center">
                     <div *ngIf="!isEdit">
