@@ -1,6 +1,6 @@
 import { Observable } from 'rxjs'
 import { MapLoaderService } from './../../services/map.loader'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService, NzRadioGroupComponent } from 'ng-zorro-antd'
 import { settingsService } from './../../services/settings/index'
 import { AfterViewInit, Component, OnInit } from '@angular/core'
 import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'
@@ -24,6 +24,8 @@ declare const google
 })
 export class SettingsComponent implements OnInit {
   seDayLimit: string = '30'
+  rgHourLimit: string = '30'
+  rgDayLimit: string = '30'
   isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
@@ -44,6 +46,13 @@ export class SettingsComponent implements OnInit {
   newIPStat: any
   newIPStats: any
   ipEdit: any
+  limitChangeEffectivity: any
+  LimitDays: any
+  EnterDays: any
+  sDayAllowIncrease: any
+  sDayAllowDecrease: any
+  limitChangeRestriction: boolean = false
+  sDaySettings: boolean = false
   enableIP = false
   enableSelfIP = false
   enableGeo = false
@@ -275,10 +284,12 @@ export class SettingsComponent implements OnInit {
       tabToSelect = 6
     } else if (this.permission.hasAccessTo('reporting_time', 'R')) {
       tabToSelect = 10
-    } else if (true) {
+    } else if (this.permission.hasAccessTo('global_limits', 'R')) {
       tabToSelect = 11
-    } else if (true) {
+    } else if (this.permission.hasAccessTo('global_exclusion', 'R')) {
       tabToSelect = 12
+    } else if (this.permission.hasAccessTo('responsible_gaming', 'R')) {
+      tabToSelect = 13
     }
     this.clickTab(tabToSelect)
     // this.setCurrentPosition()
@@ -334,6 +345,9 @@ export class SettingsComponent implements OnInit {
         break
       case 12:
         this.getExclusion()
+        break
+      case 13:
+        this.getResponsibleGaming()
         break
     }
   }
@@ -1655,5 +1669,180 @@ export class SettingsComponent implements OnInit {
       'PlayerAccountSummary_REPORT_TIME',
     ]
     return hiddenReportName.includes(reportName)
+  }
+  errorMessage = 'If hours is set to zero (0), the change is effective immediately.'
+
+  getResponsibleGaming() {
+    this.getLimitChangeEffectivity()
+    this.getSameDaySettings()
+    this.getAllowIncreaseLimit()
+    this.getAllowDecreaseLimit()
+    this.getLimitChangeRestriction()
+  }
+  getLimitChangeRestriction() {
+    return this.settings.getLimitChangeRestriction().subscribe(
+      async (data: any) => {
+        this.LimitDays = data.data
+        // this.sDaySettings
+        //   ? (this.limitChangeRestriction = false)
+        //   : (this.limitChangeRestriction = true)
+        let limitDataArr = []
+        limitDataArr = this.LimitDays.split(' ')
+        if (limitDataArr[4] <= '0' && limitDataArr[6] <= '0' && limitDataArr[8] <= '0') {
+          this.EnterDays = 0
+          this.limitChangeRestriction = false
+        } else if (limitDataArr[4] == '0' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
+          this.EnterDays = 1
+          this.limitChangeRestriction = true
+        } else if (limitDataArr[4] == '1' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
+          this.EnterDays = 2
+          this.limitChangeRestriction = true
+        } else {
+          this.EnterDays = parseInt(limitDataArr[4]) + 1
+          this.limitChangeRestriction = true
+        }
+      },
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+  getAllowDecreaseLimit() {
+    return this.settings.getAllowDecreaseLimit().subscribe(
+      async data => {
+        this.sDayAllowDecrease = data.data
+      },
+      error => {
+        this.notification.error('Error', error.error)
+      },
+    )
+  }
+  getAllowIncreaseLimit() {
+    return this.settings.getAllowIncreaseLimit().subscribe(
+      async (data: any) => {
+        this.sDayAllowIncrease = data.data
+      },
+      error => [this.notification.error('Error', error.error.message)],
+    )
+  }
+  getLimitChangeEffectivity() {
+    return this.settings.getLimitChangeEffectivity().subscribe(
+      async data => {
+        this.limitChangeEffectivity = data.data
+      },
+      error => {
+        this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+  getSameDaySettings() {
+    return this.settings.getSameDaySettings().subscribe(
+      async sameDay => {
+        this.sDaySettings = sameDay.data === 'true' ? true : false
+      },
+      error => {
+        this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+
+  changeSameDay() {
+    if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
+      this.sDaySettings = false
+      return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
+        async (data: any) => {
+          this.getLimitChangeRestriction()
+          // return this.notification.success('Success',data.message)
+        },
+        err => {
+          return this.notification.error('Error', err.error.message)
+        },
+      )
+    }
+  }
+  updateLimitChangeEffectivity() {
+    if (this.limitChangeEffectivity >= 0 && this.limitChangeEffectivity <= 24) {
+      return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
+        async (data: any) => {
+          this.getLimitChangeEffectivity()
+          return this.notification.success('Success', 'Update Limit Change Effectivity')
+        },
+        err => {
+          return this.notification.error('Error', err.error.message)
+        },
+      )
+    } else {
+      this.isEdit = false
+      this.notification.error('Error', 'Value must be from 0 to 24 for hours.')
+    }
+  }
+  updateLimitChangeRestriction() {
+    if (this.EnterDays >= 1 && this.EnterDays <= 31) {
+      return this.settings.updateLimitChangeRestriction(this.EnterDays.toString()).subscribe(
+        async (data: any) => {
+          this.limitChangeRestriction = true
+          return this.notification.success('Success', 'Update Limit Change Restriction')
+        },
+        err => {
+          this.limitChangeRestriction = false
+          return this.notification.error('Error', err.error.message)
+        },
+      )
+    } else {
+      this.isEdit = false
+      this.notification.error('Error', 'Value must be from 1 to 31 for days.')
+    }
+  }
+  updateSameDaySettings() {
+    return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
+      async (data: any) => {
+        this.getLimitChangeRestriction()
+        return this.notification.success('Success', 'Update SameDay Settings')
+      },
+      err => {
+        return this.notification.error('Error', err.error.message)
+      },
+    )
+  }
+  updateAllowIncreaseLimit() {
+    return this.settings.updateAllowIncreaseLimit(this.sDayAllowIncrease).subscribe(
+      async (data: any) => {
+        this.getAllowIncreaseLimit()
+        return this.notification.success('Success', 'Update SameDay Settings')
+      },
+      err => {
+        this.notification.error('Error', err.error.message)
+      },
+    )
+  }
+  updateAllowDecreaseLimit() {
+    return this.settings.updateAllowDecreaseLimit(this.sDayAllowDecrease).subscribe(
+      async (data: any) => {
+        this.getAllowDecreaseLimit()
+        return this.notification.success('Success', 'Update SameDay Settings')
+      },
+      err => {
+        return this.notification.error('Error', err.error.message)
+      },
+    )
+  }
+  updateSameDayIncreaseDecrease() {
+    if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.getAllowDecreaseLimit()
+      this.getAllowIncreaseLimit()
+      return this.notification.error(
+        'Error',
+        'Should only allow the Limit change restriction to enabled when one of the same day settings is set to “NO”',
+      )
+    } else {
+      this.updateAllowIncreaseLimit()
+      this.updateAllowDecreaseLimit()
+    }
+  }
+  getAllowIncreaseData(params: NzRadioGroupComponent) {
+    this.sDayAllowIncrease = params
+  }
+  getAllowDecreaseData(params: NzRadioGroupComponent) {
+    this.sDayAllowDecrease = params
   }
 }

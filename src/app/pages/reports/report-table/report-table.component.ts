@@ -1284,7 +1284,7 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
     },
     {
-      title: 'Total Debt',
+      title: 'Total Debit',
       dataIndex: 'totalDebit',
       class: 'text-center',
       sortFn: (a, b) => a.propertyId.localeCompare(b.propertyId),
@@ -2055,7 +2055,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? '(D)'
+        ? ' (F)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -5016,9 +5016,17 @@ export class ReportTableComponent implements OnInit {
                 return a.title
               })
               this.JsonTable.forEach(element => {
-                this.JsonData += this.CashierSummaryOverall.map(a => {
-                  return element[a.dataIndex]
-                })
+                this.JsonData +=
+                  element.CATEGORY +
+                  ',' +
+                  `"${element.CURRENT_DAY_TOTAL}"` +
+                  ',' +
+                  `"${element.MONTH_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.YEAR_TO_DATE_TOTALS}"` +
+                  ',' +
+                  `"${element.PREVIOUS_YEAR_TOTALS}"` +
+                  ','
                 this.JsonData += '\n'
               })
             }
@@ -5646,9 +5654,11 @@ export class ReportTableComponent implements OnInit {
   checkRange(params: any) {
     if (!params) {
       this.setDateData = false
+      this.setTab = false
       return (this.dateRangeCheck = false)
     } else if (params.length == 0) {
       this.setDateData = false
+      this.setTab = false
       return (this.dateRangeCheck = false)
     } else {
       return (this.dateRangeCheck = true)
