@@ -492,7 +492,7 @@
                   </div>
                   <div class="col-md-12 col-lg-4">
                     <nz-space *ngIf="isEdit">
-                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimitChangeEffectivity();updateSameDayIncreaseDecrease();limitChangeRestriction ? updateLimitChangeRestriction() : '';isEdit = false">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAllRg();">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
                       <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getResponsibleGaming();isEdit = false">

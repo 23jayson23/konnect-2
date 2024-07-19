@@ -1768,56 +1768,46 @@ export class SettingsComponent implements OnInit {
     }
   }
   updateLimitChangeEffectivity() {
-    if (this.limitChangeEffectivity >= 0 && this.limitChangeEffectivity <= 24) {
-      return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
-        async (data: any) => {
-          this.getLimitChangeEffectivity()
-          return !this.hasError
-            ? this.notification.success('Success', 'Update Limit Change Effectivity')
-            : ''
-        },
-        err => {
-          return this.notification.error('Error', err.error.message)
-        },
-      )
-    } else {
-      this.isEdit = false
-      this.hasError = true
-      this.notification.error('Error', 'Value must be from 0 to 24 for hours.')
-    }
+    return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
+      async (data: any) => {
+        this.getLimitChangeEffectivity()
+        return !this.hasError
+          ? this.notification.success('Success', 'Update Limit Change Effectivity')
+          : ''
+      },
+      err => {
+        return this.notification.error('Error', err.error.message)
+      },
+    )
   }
   updateLimitChangeRestriction() {
-    if (this.EnterDays >= 1 && this.EnterDays <= 31) {
-      return this.settings.updateLimitChangeRestriction(this.EnterDays.toString()).subscribe(
-        async (data: any) => {
-          !this.hasError
-            ? this.notification.success('Success', 'Update Limit Change Restriction')
-            : ''
-          this.limitChangeRestriction = true
-          return this.getLimitChangeRestriction()
-        },
-        err => {
-          this.hasError = true
-          this.limitChangeRestriction = false
-          return this.notification.error('Error', err.error.message)
-        },
-      )
-    } else {
-      this.isEdit = false
-      this.hasError = true
-      this.notification.error('Error', 'Value must be from 1 to 31 for days.')
-    }
+    return this.settings.updateLimitChangeRestriction(this.EnterDays.toString()).subscribe(
+      async (data: any) => {
+        !this.hasError
+          ? this.notification.success('Success', 'Update Limit Change Restriction')
+          : ''
+        this.limitChangeRestriction = true
+        this.isEdit = false
+        return this.getLimitChangeRestriction()
+      },
+      err => {
+        this.hasError = true
+        this.limitChangeRestriction = false
+        return this.notification.error('Error', err.error.message)
+      },
+    )
   }
   updateSameDaySettings() {
     return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
       async (data: any) => {
+        this.getSameDaySettings()
         !this.hasError ? this.notification.success('Success', 'Update SameDay Settings') : ''
         this.updateAllowIncreaseLimit()
-        this.updateAllowDecreaseLimit()
-        return this.getSameDaySettings()
+        return this.updateAllowDecreaseLimit()
       },
       err => {
         this.hasError = true
+        this.isEdit = false
         return this.notification.error('Error', err.error.message)
       },
     )
@@ -1830,6 +1820,7 @@ export class SettingsComponent implements OnInit {
       },
       err => {
         this.hasError = true
+        this.isEdit = false
         return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
       },
     )
@@ -1838,10 +1829,12 @@ export class SettingsComponent implements OnInit {
     return this.settings.updateAllowDecreaseLimit(this.sDayAllowDecrease).subscribe(
       async (data: any) => {
         !this.hasError ? this.notification.success('Success', 'Update Decrease Limit') : ''
-        return this.getAllowDecreaseLimit()
+        this.getAllowDecreaseLimit()
+        this.updateLimitChangeRestriction()
       },
       err => {
         this.hasError = true
+        this.isEdit = false
         return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
       },
     )
@@ -1857,6 +1850,39 @@ export class SettingsComponent implements OnInit {
       )
     } else {
       this.updateSameDaySettings()
+    }
+  }
+  updateAllRg() {
+    if (this.limitChangeEffectivity < 0 || this.limitChangeEffectivity > 24) {
+      this.isEdit = false
+      this.hasError = true
+      this.getResponsibleGaming()
+      return this.notification.error('Error', 'Value must be from 0 to 24 for hours.')
+    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.getResponsibleGaming()
+      this.hasError = true
+      return this.notification.error(
+        'Error',
+        'Should only allow the Limit change restriction to enabled when one of the same day settings is set to “NO”',
+      )
+    } else if (this.EnterDays < 1 || this.EnterDays > 31) {
+      this.getResponsibleGaming()
+      this.isEdit = false
+      this.hasError = true
+      return this.notification.error('Error', 'Value must be from 1 to 31 for days.')
+    } else {
+      return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
+        async (data: any) => {
+          this.getLimitChangeEffectivity()
+          !this.hasError
+            ? this.notification.success('Success', 'Update Limit Change Effectivity')
+            : ''
+          return this.updateSameDaySettings()
+        },
+        err => {
+          return this.notification.error('Error', err.error.message)
+        },
+      )
     }
   }
   getAllowIncreaseData(params: NzRadioGroupComponent) {
