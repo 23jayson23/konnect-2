@@ -2354,20 +2354,32 @@ export class PlayerDetailsComponent implements OnInit {
         )
       }
       if (
+        (this.Duration === '0' && parseFloat(this.aggregateEdit.dailyMaxAmount) === 0) ||
+        (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
+        (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0) ||
+        (this.Duration === '' && parseFloat(this.aggregateEdit.dailyMaxAmount) === 0) ||
+          (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
+          (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0)
+      ) {
+        this.isEdit = false
+        this.notification.error('Self Limit Settings', 'Please specify limit duration..')
+        return this.notification.error(
+          'Aggregate',
+          'Please enter a valid amount for aggregate limit.',
+        )
+      } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
         parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
         parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
       ) {
-        this.isEdit = true
+        this.isEdit = false
         return this.notification.error(
           'Aggregate',
           'Please enter a valid amount for aggregate limit.',
         )
       } else if (this.Duration === '0' || this.Duration === '') {
-        this.notification.error(
-          'Aggregate',
-          'Failed to Update Patron Limit : Please specify limit duration.',
-        )
+        this.isEdit = false
+        return this.notification.error('Self Limit Settings', 'Please specify limit duration.')
       } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) ==
           parseFloat(this.aggregateClean.dailyMaxAmount) &&
