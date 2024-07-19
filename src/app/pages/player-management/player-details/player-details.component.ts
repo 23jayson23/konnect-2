@@ -795,7 +795,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (F)'
+        ? ' (G)'
         : this.config.getVersion()
     }`
   }
@@ -2358,8 +2358,8 @@ export class PlayerDetailsComponent implements OnInit {
         (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
         (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0) ||
         (this.Duration === '' && parseFloat(this.aggregateEdit.dailyMaxAmount) === 0) ||
-          (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
-          (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0)
+        (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
+        (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0)
       ) {
         this.isEdit = false
         this.notification.error('Self Limit Settings', 'Please specify limit duration..')
