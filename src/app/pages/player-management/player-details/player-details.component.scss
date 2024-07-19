@@ -470,6 +470,10 @@ input {
 .grayed-out:hover {
   color: var(--kit-text) !important;
 }
+.gray-out:hover {
+  cursor: not-allowed;
+  color: var(--kit-text) !important;
+}
 .row.item {
   min-height: 70px;
   align-items: center;
