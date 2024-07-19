@@ -376,7 +376,7 @@
                                     </button>
                                     <nz-dropdown-menu #menuDuration="nzDropdownMenu">
                                       <ul nz-menu nzSelectable>
-                                        <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day);playerModified = prevLimit.Duration != Duration" [nzLabel]="day" nz-menu-item>{{day}}</li>
+                                        <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day);playerModified = prevLimit.Duration != Duration;selfLimitOnly = true" [nzLabel]="day" nz-menu-item>{{day}}</li>
                                       </ul>
                                     </nz-dropdown-menu>
                                   </div>
@@ -452,7 +452,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-danger"
-                                (click)="checkInList(data)"
+                                (click)="checkInList(data);playerModified = true"
                               >
                                 <i class="icon fe fe-trash-2"></i>
                               </a>
@@ -520,7 +520,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-danger"
-                                (click)="cancelNewLimit(); isAdd = false"
+                                (click)="cancelNewLimit(); isAdd = false;playerModified = false"
                               >
                                 <i class="icon fe fe-trash-2"></i>
                               </a>
@@ -528,7 +528,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-success"
-                                (click)="addToList()"
+                                (click)="addToList();playerModified = true"
                               >
                               <i class="icon fe fe-check-circle"></i>
                               </a>

@@ -76,6 +76,7 @@ export class PlayerDetailsComponent implements OnInit {
   hasPdf = false
   isEdit = false
   AggreEdit = false
+  selfLimitOnly = false
   limitDateByDaily: string = 'daily'
   limitDateByWeekly: string = 'weekly'
   limitDateByMonthly: string = 'monthly'
@@ -2263,6 +2264,7 @@ export class PlayerDetailsComponent implements OnInit {
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
           0
       ) {
+        this.playerModified = false
         this.notification.error(
           this.limitsType[this.limitGameTypeCounter],
           `Please enter a valid amount for ${this.limitsType[this.limitGameTypeCounter]} limit.`,
@@ -2277,6 +2279,7 @@ export class PlayerDetailsComponent implements OnInit {
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ==
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
+        this.playerModified = false
         this.limitGameTypeCounter++
         this.updatePlayerLimits()
       } else if (
@@ -2287,6 +2290,7 @@ export class PlayerDetailsComponent implements OnInit {
         parseFloat(aggregate[0].monthlyMaxAmount) <
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
+        this.playerModified = false
         this.notification.error(
           this.limitsType[this.limitGameTypeCounter],
           'Individual limit must be equal or lower than the global limit.',
@@ -2297,6 +2301,7 @@ export class PlayerDetailsComponent implements OnInit {
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
+        this.playerModified = false
         return this.notification.error(
           'Error',
           'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
@@ -2306,11 +2311,13 @@ export class PlayerDetailsComponent implements OnInit {
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
             async data => {
+              this.playerModified = false
               this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
               this.limitGameTypeCounter++
               this.updatePlayerLimits()
             },
             error => {
+              this.playerModified = false
               return this.notification.error('Error', error.error.message)
             },
           )
@@ -2346,25 +2353,6 @@ export class PlayerDetailsComponent implements OnInit {
         return limit.gameTypeId == '3'
       })
       if (
-        this.Aggregation[0].limitDuration != this.Duration &&
-        parseFloat(this.aggregateEdit.dailyMaxAmount) ==
-          parseFloat(this.aggregateClean.dailyMaxAmount) &&
-        parseFloat(this.aggregateEdit.weeklyMaxAmount) ==
-          parseFloat(this.aggregateClean.weeklyMaxAmount) &&
-        parseFloat(this.aggregateEdit.monthlyMaxAmount) ==
-          parseFloat(this.aggregateClean.monthlyMaxAmount)
-      ) {
-        return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-          async data => {
-            this.notification.success('Success', 'Self-Limit Settings Updated')
-            return this.updatePlayerLimits()
-          },
-          error => {
-            return this.notification.error('Error', error.error.message)
-          },
-        )
-      }
-      if (
         (this.Duration === '0' && parseFloat(this.aggregateEdit.dailyMaxAmount) === 0) ||
         (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
         (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0) ||
@@ -2373,25 +2361,46 @@ export class PlayerDetailsComponent implements OnInit {
         (this.Duration === '0' && parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0)
       ) {
         this.isEdit = false
+        this.playerModified = false
         this.notification.error('Self Limit Settings', 'Please specify limit duration.')
-        return this.notification.error(
-          'Aggregate',
-          'Please enter a valid amount for aggregate limit.',
-        )
-      }
-      if (
+        this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
+        return this.updatePlayerLimits()
+      } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) === 0 ||
         parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0 ||
         parseFloat(this.aggregateEdit.monthlyMaxAmount) === 0
       ) {
         this.isEdit = false
-        return this.notification.error(
-          'Aggregate',
-          'Please enter a valid amount for aggregate limit.',
-        )
+        this.notification.error('Aggregate', 'Please enter a valid amount for aggregate limit.')
+        return this.updatePlayerLimits()
       } else if (this.Duration === '0' || this.Duration === '') {
         this.isEdit = false
+        this.playerModified = false
         return this.notification.error('Self Limit Settings', 'Please specify limit duration.')
+      } else if (
+        parseFloat(aggregate[0].dailyMaxAmount) < parseFloat(this.aggregateEdit.dailyMaxAmount) ||
+        parseFloat(aggregate[0].weeklyMaxAmount) < parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
+        parseFloat(aggregate[0].monthlyMaxAmount) < parseFloat(this.aggregateEdit.monthlyMaxAmount)
+      ) {
+        this.isEdit = false
+        this.playerModified = false
+        return this.notification.error(
+          'Aggregate',
+          'Individual limit must be equal or lower than the global limit.',
+        )
+      } else if (this.Aggregation[0].limitDuration != this.Duration && this.selfLimitOnly) {
+        return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
+          async data => {
+            this.notification.success('Success', 'Self-Limit Settings Updated')
+            return this.updatePlayerLimits()
+          },
+          error => {
+            this.isEdit = false
+            this.playerModified = false
+            this.notification.error('Error', error.error.message)
+            return this.updatePlayerLimits()
+          },
+        )
       } else if (
         parseFloat(this.aggregateEdit.dailyMaxAmount) ==
           parseFloat(this.aggregateClean.dailyMaxAmount) &&
@@ -2401,58 +2410,18 @@ export class PlayerDetailsComponent implements OnInit {
           parseFloat(this.aggregateClean.monthlyMaxAmount)
       ) {
         return this.updatePlayerLimits()
-      } else if (
-        parseFloat(aggregate[0].dailyMaxAmount) < parseFloat(this.aggregateEdit.dailyMaxAmount) ||
-        parseFloat(aggregate[0].weeklyMaxAmount) < parseFloat(this.aggregateEdit.weeklyMaxAmount) ||
-        parseFloat(aggregate[0].monthlyMaxAmount) < parseFloat(this.aggregateEdit.monthlyMaxAmount)
-      ) {
-        this.isEdit = false
-        return this.notification.error(
-          'Aggregate',
-          'Individual limit must be equal or lower than the global limit.',
-        )
-      } else if (
-        Object.keys(this.limitsEdit).length != 0 ||
-        Object.keys(this.limitsClean).length != 0
-      ) {
-        if (
-          parseFloat(this.aggregateEdit.dailyMaxAmount) <
-            parseFloat(
-              this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount,
-            ) ||
-          parseFloat(this.aggregateEdit.weeklyMaxAmount) <
-            parseFloat(
-              this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount,
-            ) ||
-          parseFloat(this.aggregateEdit.monthlyMaxAmount) <
-            parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
-        ) {
-          this.isEdit = false
-          return this.notification.error(
-            'Error',
-            'Property Limits cannot be greater than Aggregate Limits.',
-          )
-        } else {
-          this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-            async data => {
-              this.notification.success('Aggregate', data.message)
-              return this.updatePlayerLimits()
-            },
-            error => {
-              this.isEdit = false
-              return this.notification.error('Aggregate', error.error.message)
-            },
-          )
-        }
       } else {
         this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
           async data => {
+            this.playerModified = false
             this.notification.success('Aggregate', data.message)
             return this.updatePlayerLimits()
           },
           error => {
             this.isEdit = false
-            return this.notification.error('Aggregate', error.error.message)
+            this.playerModified = false
+            this.notification.error('Aggregate', error.error.message)
+            return this.updatePlayerLimits()
           },
         )
       }
@@ -2625,8 +2594,9 @@ export class PlayerDetailsComponent implements OnInit {
         weeklyMaxAmount: '0.00',
         monthlyMaxAmount: '0.00',
       }
-      this.getPlayerLimits()
+      this.isEdit = false
       this.isDelete = false
+      this.getPlayerLimits()
     })
   }
 
