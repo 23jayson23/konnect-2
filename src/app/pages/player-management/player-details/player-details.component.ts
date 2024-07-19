@@ -120,6 +120,8 @@ export class PlayerDetailsComponent implements OnInit {
   adLineAdd: boolean = false
   isDelete = false
   isAdd = false
+  prevData: any
+  isModified = false
   base64Image: any = []
   kycDocumentTitle: any
   version: any
@@ -805,6 +807,9 @@ export class PlayerDetailsComponent implements OnInit {
         return tab
       })
   }
+  getPrevData(data?) {
+    this.prevData = data.data[0]
+  }
   getPlayerDetails(): void {
     this.thresholdConfig = {}
     this.store.dispatch(new PlayerActions.PlayerDetails(this.id))
@@ -813,6 +818,7 @@ export class PlayerDetailsComponent implements OnInit {
       this.currentid = this.id
       setTimeout(() => {
         if (this.playerData) {
+          this.getPrevData(this.playerData)
           this.patronInfo()
         }
       }, 1000)
@@ -915,43 +921,6 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
 
-  // EnabledUserLimit(params:any) {
-  //   return this.playerService.updatePlayerLimits(params).subscribe(
-  //     async data => {
-  //       this.updatePlayerLimits()
-  //       this.getPlayerLimits()
-  //     },
-  //     error => {
-  //       return console.log(error)
-  //     },
-  //   )
-  // }
-  // AggreZero() {
-  //   this.aggregateEdit = {
-  //     ...this.Aggregation[0],
-  //     ...this.aggregateEdit,
-  //     limitDuration: '30',
-  //     limitEnabled: true,
-  //   }
-  //   return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-  //     async data => {
-  //       this.updatePlayerLimits()
-
-  //       if (
-  //         parseFloat(this.Aggregation[0].dailyMaxAmount) === 0 ||
-  //         parseFloat(this.Aggregation[0].weeklyMaxAmount) === 0 ||
-  //         parseFloat(this.Aggregation[0].monthlyMaxAmount) === 0
-  //       ) {
-  //         this.isEdit = true
-  //         this.getGlobalLimits()
-  //       }
-  //     },
-  //     error => {
-  //       this.userLimits = false
-  //       return this.notification.error('Error', error.error.message)
-  //     },
-  //   )
-  // }
   SetDataValue(x) {
     this.Duration = x
     this.patronLimits()
@@ -1060,6 +1029,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.address = this.playerAddress
 
     this.isEdit = false
+    this.isModified = false
   }
 
   limitsGameType = ['SLOT', 'TABLE', 'ONLINE', 'IGAMING']
@@ -2257,6 +2227,7 @@ export class PlayerDetailsComponent implements OnInit {
       async e => {
         this.getPlayerDetails()
         this.isEdit = false
+        this.isModified = false
         this.notification.success('Success', `${e.message}`)
       },
       error => {

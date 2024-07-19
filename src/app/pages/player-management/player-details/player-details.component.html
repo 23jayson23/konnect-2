@@ -199,7 +199,11 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updatePlayerDetails()">
+                              <a *ngIf="permission.hasAccessTo('personal_info', 'E')" 
+                              [disabled]="!isModified"
+                              nz-button nzType="link"
+                              class="text-dark active-text"
+                              (click)="updatePlayerDetails()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('personal_info', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetDetailsDefault()">
@@ -220,7 +224,7 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <nz-form-item class="mt-2">
-                              <input *ngIf="isEdit" nz-input [(ngModel)]="firstName" nzSize="large"/>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="firstName" (ngModelChange)="isModified = prevData.firstName != firstName" nzSize="large"/>
                             </nz-form-item>
                             <span *ngIf="!isEdit" class="text-dark">{{playerFName}}</span>
                           </div>
@@ -232,7 +236,7 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <nz-form-item class="mt-2">
-                              <input *ngIf="isEdit" nz-input [(ngModel)]="lastName" nzSize="large"/>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="lastName" (ngModelChange)="isModified = prevData.lastName != lastName" nzSize="large"/>
                             </nz-form-item>
                             <span *ngIf="!isEdit" class="text-dark">{{playerLName}}</span>
                           </div>
@@ -244,7 +248,7 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <nz-form-item class="mt-2">
-                              <input *ngIf="isEdit" nz-input [(ngModel)]="address" nzSize="large"/>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="address" (ngModelChange)="isModified = prevData.address1 != address" nzSize="large"/>
                             </nz-form-item>
                             <span *ngIf="!isEdit" class="text-dark">{{playerAddress}}</span>
                           </div>
@@ -262,7 +266,7 @@
                               </a>
                               <nz-dropdown-menu #menu="nzDropdownMenu" [(ngModel)]="newPlayerStatus" >
                                 <ul nz-menu nzSelectable *ngFor="let item of statusOptions">
-                                  <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="changeStat(item.code)">{{item.desc}}</li>
+                                  <li [nzValue]="item.code" [nzLabel]="item.desc" nz-menu-item (click)="changeStat(item.code);isModified = prevData.status != item.code">{{item.desc}}</li>
                                 </ul>
                               </nz-dropdown-menu>
                             </div>
@@ -281,7 +285,7 @@
                           </div>
                           <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <nz-form-item class="mt-2">
-                              <input *ngIf="isEdit" nz-input [(ngModel)]="email" nzSize="large"/>
+                              <input *ngIf="isEdit" nz-input [(ngModel)]="email" (ngModelChange)="isModified = prevData.email != email"nzSize="large"/>
                             </nz-form-item>
                             <span *ngIf="!isEdit" class="text-dark">{{playerEmail}}</span>
                           </div>
@@ -297,8 +301,9 @@
                                 <input
                                   *ngIf="isEdit"
                                   maxlength="14"
+                                  (ngModelChange)="isModified = prevData.mobileNumber != mobile"
                                   (keyup)="misc.reformstring($event, '', form.controls['mobile'])"
-                                  (keydown)="misc.numbersOnly($event)"
+                                  (keydown)="misc.numbersOnly($event);ChangeNumber = true"
                                   nz-input
                                   nzSize="large"
                                   [(ngModel)]="mobile"

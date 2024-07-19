@@ -1683,7 +1683,6 @@ export class SettingsComponent implements OnInit {
     this.getAllowIncreaseLimit()
     this.getAllowDecreaseLimit()
     this.getLimitChangeRestriction()
-
     this.isEdit = false
   }
   getLimitChangeRestriction() {
