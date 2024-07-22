@@ -1764,6 +1764,18 @@ export class SettingsComponent implements OnInit {
           return this.notification.error('Error', err.error.message)
         },
       )
+    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.limitChangeRestriction = false
+      return this.settings.updateLimitChangeRestriction('0').subscribe(
+        async (data: any) => {
+          return this.getLimitChangeRestriction()
+        },
+        err => {
+          this.hasError = true
+          this.limitChangeRestriction = false
+          return this.notification.error('Error', err.error.message)
+        },
+      )
     }
   }
   updateLimitChangeEffectivity() {

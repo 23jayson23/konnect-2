@@ -2319,6 +2319,7 @@ export class PlayerDetailsComponent implements OnInit {
             },
             error => {
               this.playerModified = false
+              this.isEdit = false
               return this.notification.error('Error', error.error.message)
             },
           )
@@ -2628,7 +2629,6 @@ export class PlayerDetailsComponent implements OnInit {
         weeklyMaxAmount: '0.00',
         monthlyMaxAmount: '0.00',
       }
-      this.isEdit = false
       this.isDelete = false
       this.getPlayerLimits()
     })
