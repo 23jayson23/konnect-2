@@ -199,11 +199,15 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E')" 
-                              [disabled]="!isModified"
+                              <a *ngIf="permission.hasAccessTo('personal_info', 'E') && isModified" 
                               nz-button nzType="link"
                               class="text-dark active-text"
                               (click)="updatePlayerDetails()">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a *ngIf="permission.hasAccessTo('personal_info', 'E') && !isModified" 
+                              nz-button nzType="link"
+                              class="text-gray-7 gray-out">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('personal_info', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetDetailsDefault()">
@@ -323,7 +327,10 @@
                           </div>
                           <div class="row item">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); getPlayerLimits(); resetValues()">
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && !playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-gray-7 gray-out">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); resetValues()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault();resetValues();getGlobalLimits();getPlayerLimits()">
@@ -348,7 +355,7 @@
                                 nzSize="large"
                                 [nzDisabled]="userLimits || !isEdit"
                                 [ngModel]="userLimits"
-                                (ngModelChange)="userLimits = !userLimits"
+                                (ngModelChange)="userLimits = !userLimits;playerModified = prevLimit.Enabled != userLimits"
                                 [ngModelOptions]="{standalone: true}">
                               </nz-switch>
                               <span class="ml-2 text-dark text-capitalize">{{userLimits ? 'Enabled' : 'Disabled'}}</span>
@@ -369,7 +376,7 @@
                                     </button>
                                     <nz-dropdown-menu #menuDuration="nzDropdownMenu">
                                       <ul nz-menu nzSelectable>
-                                        <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day)" [nzLabel]="day" nz-menu-item>{{day}}</li>
+                                        <li *ngFor="let day of UserDayLimits" [nzValue]="day" (click)="SetDataValue(day);playerModified = prevLimit.Duration != Duration;selfLimitOnly = true" [nzLabel]="day" nz-menu-item>{{day}}</li>
                                       </ul>
                                     </nz-dropdown-menu>
                                   </div>
@@ -410,6 +417,7 @@
                               [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
+                              (ngModelChange)="playerModified = limitsClean[data.gameType].dailyMaxAmount != limitsEdit[data.gameType].dailyMaxAmount"
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
@@ -421,6 +429,7 @@
                               [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
+                              (ngModelChange)="playerModified = limitsClean[data.gameType].weeklyMaxAmount != limitsEdit[data.gameType].weeklyMaxAmount"
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
@@ -432,6 +441,7 @@
                               [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
+                              (ngModelChange)="playerModified = limitsClean[data.gameType].monthlyMaxAmount != limitsEdit[data.gameType].monthlyMaxAmount"
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
@@ -442,7 +452,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-danger"
-                                (click)="checkInList(data)"
+                                (click)="checkInList(data);playerModified = true"
                               >
                                 <i class="icon fe fe-trash-2"></i>
                               </a>
@@ -510,7 +520,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-danger"
-                                (click)="cancelNewLimit(); isAdd = false"
+                                (click)="cancelNewLimit(); isAdd = false;playerModified = false"
                               >
                                 <i class="icon fe fe-trash-2"></i>
                               </a>
@@ -518,7 +528,7 @@
                                 nz-button
                                 nzType="link"
                                 class="text-success"
-                                (click)="addToList()"
+                                (click)="addToList();playerModified = true"
                               >
                               <i class="icon fe fe-check-circle"></i>
                               </a>
@@ -531,7 +541,8 @@
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.dailyMaxAmount"
-                              (keydown)="misc.numbersWithDecimal($event)"
+                              (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
+                              (ngModelChange)="playerModified = aggregateClean.dailyMaxAmount != aggregateEdit.dailyMaxAmount"
                               nz-input
                               placeholder="0"
                               nzSize="medium"
@@ -543,7 +554,8 @@
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.weeklyMaxAmount"
-                              (keydown)="misc.numbersWithDecimal($event)"
+                              (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
+                              (ngModelChange)="playerModified = aggregateClean.weeklyMaxAmount != aggregateEdit.weeklyMaxAmount"
                               nz-input
                               placeholder="0"
                               nzSize="medium"
@@ -555,7 +567,8 @@
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="aggregateEdit.monthlyMaxAmount"
-                              (keydown)="misc.numbersWithDecimal($event)"
+                              (ngModelChange)="playerModified = aggregateClean.monthlyMaxAmount != aggregateEdit.monthlyMaxAmount"
+                              (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
                               nz-input
                               placeholder="0"
                               nzSize="medium"
@@ -585,7 +598,10 @@
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updatePatronExclusion()">
+                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E') && patronModified" nz-button nzType="link" class="text-dark active-text" (click)="updatePatronExclusion()">
+                                <span style="font-weight: 400">Save Changes</span>
+                              </a>
+                              <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E') && !patronModified" nz-button nzType="link" class="text-gray-7 gray-out">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('patron_exclusion', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; resetSwitches()">
@@ -612,7 +628,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="bannedPatron"
-                              (ngModelChange)="bannedPatron = !bannedPatron"
+                              (ngModelChange)="bannedPatron = !bannedPatron; patronModified = prevPatron.patronExclusion != bannedPatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
@@ -631,7 +647,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="sePatron"
-                              (ngModelChange)="sePatron = !sePatron; exclusionSwitch(sePatron)"
+                              (ngModelChange)="sePatron = !sePatron; exclusionSwitch(sePatron); patronModified = prevPatron.patronExclusion != sePatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{sePatron ? 'Enabled' : 'Disabled'}}</span>
@@ -653,7 +669,7 @@
                               </button>
                               <nz-dropdown-menu #menu="nzDropdownMenu">
                                 <ul nz-menu nzSelectable>
-                                  <li *ngFor="let day of dayLimits" [nzValue]="day" (click)="selfExcludeDays(day)" [nzLabel]="day" nz-menu-item>{{day}}</li>
+                                  <li *ngFor="let day of dayLimits" [nzValue]="day" (click)="selfExcludeDays(day); patronModified = prevPatron.numberOfDays != seDayLimit" [nzLabel]="day" nz-menu-item>{{day}}</li>
                                 </ul>
                               </nz-dropdown-menu>
                             </div>
