@@ -1064,6 +1064,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.aggregateEdit.monthlyMaxAmount = this.aggregateClean.monthlyMaxAmount
     this.globalLimits = []
     this.isEdit = false
+    this.playerModified = false
     this.isAdd = false
     this.cancelList()
   }
@@ -2635,6 +2636,7 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   resetSwitches() {
+    this.patronModified = false
     this.bannedPatron = this.bannedPatronHolder
     this.sePatron = this.sePatronHolder
     this.seDayLimit = this.seDayLimitHolder
@@ -2649,9 +2651,11 @@ export class PlayerDetailsComponent implements OnInit {
       async e => {
         this.getPlayerDetails()
         this.isEdit = false
+        this.patronModified = false
         this.notification.success('Success', `${e.message}`)
       },
       error => {
+        this.patronModified = false
         this.bannedPatron = this.bannedPatronHolder
         this.notification.error('Error', `${error.error.message}`)
       },
@@ -2693,6 +2697,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerDetails()
         this.getPatronSelfExclusion()
         this.isEdit = false
+        this.patronModified = false
         this.updatePatronStatus()
       },
       error => {

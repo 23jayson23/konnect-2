@@ -319,7 +319,7 @@
                         </div>
                       </div>
                     </nz-tab>
-                    <nz-tab *ngIf="permission.hasAccessTo('patron_limits', 'R')" (nzClick)="clickPersonalTab('2')" nzTitle="Limits">
+                    <nz-tab *ngIf="permission.hasAccessTo('patron_limits', 'R')" (nzClick)="clickPersonalTab('2'); playerModified = false" nzTitle="Limits">
                       <div id="patron_info" >
                         <div class="row item py-0">
                           <div class="col-md-12 col-lg-8">
@@ -330,15 +330,15 @@
                               <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && !playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-gray-7 gray-out">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); resetValues()">
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); resetValues(); playerModified = false">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault();resetValues();getGlobalLimits();getPlayerLimits()">
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault();resetValues();getGlobalLimits();getPlayerLimits();">
                                 <span style="font-weight: 400">Cancel</span>
                               </a>
                             </nz-space>
                             <nz-space *ngIf="!isEdit">
-                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getPlayerLimits();getGlobalLimits()">
+                              <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; getPlayerLimits();getGlobalLimits();playerModified = false">
                                 <span style="font-weight: 400">Edit</span>
                                 <i nz-icon nzType="edit" nzTheme="outline"></i>
                               </a>
@@ -628,7 +628,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="bannedPatron"
-                              (ngModelChange)="bannedPatron = !bannedPatron; patronModified = prevPatron.patronExclusion != bannedPatron"
+                              (ngModelChange)="bannedPatron = !bannedPatron; patronModified = bannedPatronHolder != bannedPatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
