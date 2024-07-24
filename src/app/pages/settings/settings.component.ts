@@ -358,7 +358,6 @@ export class SettingsComponent implements OnInit {
         this.getSameDaySettings()
         this.getAllowIncreaseLimit()
         this.getAllowDecreaseLimit()
-        this.getLimitChangeRestriction()
         break
     }
   }
@@ -1687,16 +1686,11 @@ export class SettingsComponent implements OnInit {
     return this.settings.getLimitChangeRestriction().subscribe(
       async (data: any) => {
         this.LimitDays = data.data
-        let currentDate = new Date().getTime()
-        let dateApi = new Date(this.LimitDays).getTime()
-        let DiffTime = currentDate - dateApi
-        let DiffDay = Math.round(DiffTime / (1000 * 3600 * 24))
-
-        this.EnterDays = DiffDay.toString().replace('-', ' ')
+        this.EnterDays = this.LimitDays
         if (this.sDayAllowIncrease == 'true' && this.sDayAllowDecrease == 'true') {
-          this.limitChangeRestriction = false
+          return (this.limitChangeRestriction = false)
         } else {
-          this.limitChangeRestriction = true
+          return (this.limitChangeRestriction = true)
         }
       },
       error => {
@@ -1708,41 +1702,40 @@ export class SettingsComponent implements OnInit {
     return this.settings.getAllowDecreaseLimit().subscribe(
       async data => {
         this.sDayAllowDecrease = data.data
-        this.getLimitChangeRestriction()
+        return this.getLimitChangeRestriction()
       },
       error => {
-        this.notification.error('Error', error.error)
+        return this.notification.error('Error', error.error)
       },
     )
   }
   getAllowIncreaseLimit() {
     return this.settings.getAllowIncreaseLimit().subscribe(
       async (data: any) => {
-        this.sDayAllowIncrease = data.data
-        this.getAllowDecreaseLimit()
+        return (this.sDayAllowIncrease = data.data)
       },
-      error => [this.notification.error('Error', error.error.message)],
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
     )
   }
   getLimitChangeEffectivity() {
     return this.settings.getLimitChangeEffectivity().subscribe(
       async data => {
-        this.limitChangeEffectivity = data.data
-        this.getSameDaySettings()
+        return (this.limitChangeEffectivity = data.data)
       },
       error => {
-        this.notification.error('Error', error.error.message)
+        return this.notification.error('Error', error.error.message)
       },
     )
   }
   getSameDaySettings() {
     return this.settings.getSameDaySettings().subscribe(
       async sameDay => {
-        this.sDaySettings = sameDay.data === 'true' ? true : false
-        this.getAllowIncreaseLimit()
+        return (this.sDaySettings = sameDay.data === 'true' ? true : false)
       },
       error => {
-        this.notification.error('Error', error.error.message)
+        return this.notification.error('Error', error.error.message)
       },
     )
   }
@@ -1752,7 +1745,7 @@ export class SettingsComponent implements OnInit {
       this.sDaySettings = false
       return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
         async (data: any) => {
-          this.getLimitChangeRestriction()
+          // this.getLimitChangeRestriction()
           // return this.notification.success('Success',data.message)
         },
         err => {
@@ -1824,9 +1817,9 @@ export class SettingsComponent implements OnInit {
   updateAllowDecreaseLimit() {
     return this.settings.updateAllowDecreaseLimit(this.sDayAllowDecrease).subscribe(
       async (data: any) => {
-        !this.hasError ? this.notification.success('Success', 'Update Decrease Limit') : ''
+        !this.hasError ? this.notification.success('Success', 'Update Allow Decrease Limit') : ''
         this.getAllowDecreaseLimit()
-        this.updateLimitChangeRestriction()
+        return this.updateLimitChangeRestriction()
       },
       err => {
         this.hasError = true
@@ -1879,5 +1872,13 @@ export class SettingsComponent implements OnInit {
   }
   getAllowDecreaseData(params: NzRadioGroupComponent) {
     this.sDayAllowDecrease = params
+  }
+  resetRG() {
+    this.getLimitChangeRestriction()
+    this.getSameDaySettings()
+    this.getAllowIncreaseLimit()
+    this.getAllowDecreaseLimit()
+    this.getLimitChangeRestriction()
+    this.isEdit = false
   }
 }
