@@ -48,6 +48,8 @@ export class SettingsComponent implements OnInit {
   ipEdit: any
   limitChangeEffectivity: any
   LimitDays: any
+  DateNow: any
+  DateRestriction: any
   EnterDays: any
   sDayAllowIncrease: any
   sDayAllowDecrease: any
@@ -1689,24 +1691,13 @@ export class SettingsComponent implements OnInit {
     return this.settings.getLimitChangeRestriction().subscribe(
       async (data: any) => {
         this.LimitDays = data.data
-        // this.sDaySettings
-        //   ? (this.limitChangeRestriction = false)
-        //   : (this.limitChangeRestriction = true)
-        let limitDataArr = []
-        limitDataArr = this.LimitDays.split(' ')
-        if (limitDataArr[4] <= '0' && limitDataArr[6] <= '0' && limitDataArr[8] <= '0') {
-          this.EnterDays = 0
-          this.limitChangeRestriction = false
-        } else if (limitDataArr[4] == '0' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
-          this.EnterDays = 1
-          this.limitChangeRestriction = true
-        } else if (limitDataArr[4] == '1' && limitDataArr[6] <= '23' && limitDataArr[8] <= '59') {
-          this.EnterDays = 2
-          this.limitChangeRestriction = true
-        } else {
-          this.EnterDays = parseInt(limitDataArr[4]) + 1
-          this.limitChangeRestriction = true
-        }
+        let currentDate = new Date().getTime()
+        let dateApi = new Date(this.LimitDays).getTime()
+        let DiffTime = currentDate - dateApi
+        let DiffDay = Math.round(DiffTime / (1000 * 3600 * 24))
+
+        this.EnterDays = DiffDay.toString().replace('-', ' ')
+        this.limitChangeRestriction = true
       },
       error => {
         return this.notification.error('Error', error.error.message)
