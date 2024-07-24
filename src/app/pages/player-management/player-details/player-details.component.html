@@ -410,10 +410,11 @@
                         </thead>
                         <tbody>
                           <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
-                            <td style="width: 10rem">{{data.gameType}}</td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="width: 10rem;">{{data.gameType}}</td>
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
@@ -421,11 +422,12 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                             </td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
@@ -433,11 +435,12 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.weeklyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.weeklyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{(data.weeklyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                             </td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
                               (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                               nz-input
@@ -445,7 +448,7 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{data.gameTypeId == '2' ? (data.monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'0.0-0':'en-US') : (data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                              <span class="text-dark" *ngIf="!isEdit">{{(data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                             </td>
                             <td *ngIf="isEdit">
                               <a
@@ -537,9 +540,10 @@
                           <tr *ngIf="Aggregation[0].gameType && Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
                             <td style="border-top:solid 1px #505050;">{{Aggregation[0].gameType}}</td>
                             <td
-                              style="min-width: 10rem; border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem; border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="aggregateEdit.dailyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
                               (ngModelChange)="playerModified = aggregateClean.dailyMaxAmount != aggregateEdit.dailyMaxAmount"
@@ -547,12 +551,13 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
+                              <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td
-                              style="min-width: 10rem;border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem;border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="aggregateEdit.weeklyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
                               (ngModelChange)="playerModified = aggregateClean.weeklyMaxAmount != aggregateEdit.weeklyMaxAmount"
@@ -560,12 +565,13 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].weeklyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
+                              <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].weeklyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td
-                              style="min-width: 10rem;border-top:solid 1px #505050;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                              style="min-width: 10rem;border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
+                              class="text-right"
                               [(ngModel)]="aggregateEdit.monthlyMaxAmount"
                               (ngModelChange)="playerModified = aggregateClean.monthlyMaxAmount != aggregateEdit.monthlyMaxAmount"
                               (keydown)="misc.numbersWithDecimal($event);hasAggre = true"
@@ -573,7 +579,7 @@
                               placeholder="0"
                               nzSize="medium"
                               style="max-width: 10rem"/>
-                              <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
+                              <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
                             <td *ngIf="isEdit" style="border-top:solid 1px #505050;">
                               <a
