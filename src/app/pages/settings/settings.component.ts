@@ -354,7 +354,11 @@ export class SettingsComponent implements OnInit {
         this.getExclusion()
         break
       case 13:
-        this.getResponsibleGaming()
+        this.getLimitChangeEffectivity()
+        this.getSameDaySettings()
+        this.getAllowIncreaseLimit()
+        this.getAllowDecreaseLimit()
+        this.getLimitChangeRestriction()
         break
     }
   }
@@ -1679,14 +1683,6 @@ export class SettingsComponent implements OnInit {
   }
   errorMessage = 'If hours is set to zero (0), the change is effective immediately.'
   hasError = false
-  getResponsibleGaming() {
-    this.getLimitChangeEffectivity()
-    this.getSameDaySettings()
-    this.getAllowIncreaseLimit()
-    this.getAllowDecreaseLimit()
-    this.getLimitChangeRestriction()
-    this.isEdit = false
-  }
   getLimitChangeRestriction() {
     return this.settings.getLimitChangeRestriction().subscribe(
       async (data: any) => {
@@ -1697,7 +1693,11 @@ export class SettingsComponent implements OnInit {
         let DiffDay = Math.round(DiffTime / (1000 * 3600 * 24))
 
         this.EnterDays = DiffDay.toString().replace('-', ' ')
-        this.limitChangeRestriction = true
+        if (this.sDayAllowIncrease == 'true' && this.sDayAllowDecrease == 'true') {
+          this.limitChangeRestriction = false
+        } else {
+          this.limitChangeRestriction = true
+        }
       },
       error => {
         return this.notification.error('Error', error.error.message)
@@ -1708,6 +1708,7 @@ export class SettingsComponent implements OnInit {
     return this.settings.getAllowDecreaseLimit().subscribe(
       async data => {
         this.sDayAllowDecrease = data.data
+        this.getLimitChangeRestriction()
       },
       error => {
         this.notification.error('Error', error.error)
@@ -1718,6 +1719,7 @@ export class SettingsComponent implements OnInit {
     return this.settings.getAllowIncreaseLimit().subscribe(
       async (data: any) => {
         this.sDayAllowIncrease = data.data
+        this.getAllowDecreaseLimit()
       },
       error => [this.notification.error('Error', error.error.message)],
     )
@@ -1726,6 +1728,7 @@ export class SettingsComponent implements OnInit {
     return this.settings.getLimitChangeEffectivity().subscribe(
       async data => {
         this.limitChangeEffectivity = data.data
+        this.getSameDaySettings()
       },
       error => {
         this.notification.error('Error', error.error.message)
@@ -1736,6 +1739,7 @@ export class SettingsComponent implements OnInit {
     return this.settings.getSameDaySettings().subscribe(
       async sameDay => {
         this.sDaySettings = sameDay.data === 'true' ? true : false
+        this.getAllowIncreaseLimit()
       },
       error => {
         this.notification.error('Error', error.error.message)
@@ -1755,6 +1759,8 @@ export class SettingsComponent implements OnInit {
           return this.notification.error('Error', err.error.message)
         },
       )
+    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.getLimitChangeRestriction()
     }
   }
   updateLimitChangeEffectivity() {
@@ -1781,7 +1787,7 @@ export class SettingsComponent implements OnInit {
         return this.getLimitChangeRestriction()
       },
       err => {
-        this.hasError = true
+        this.isEdit = false
         this.limitChangeRestriction = false
         return this.notification.error('Error', err.error.message)
       },
@@ -1846,17 +1852,10 @@ export class SettingsComponent implements OnInit {
     if (this.limitChangeEffectivity < 0 || this.limitChangeEffectivity > 24) {
       this.isEdit = false
       this.hasError = true
-      this.getResponsibleGaming()
+      this.getLimitChangeEffectivity()
       return this.notification.error('Error', 'Value must be from 0 to 24 for hours.')
-    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
-      this.getResponsibleGaming()
-      this.hasError = true
-      return this.notification.error(
-        'Error',
-        'Should only allow the Limit change restriction to enabled when one of the same day settings is set to “NO”',
-      )
     } else if (this.EnterDays < 1 || this.EnterDays > 31) {
-      this.getResponsibleGaming()
+      this.getLimitChangeEffectivity()
       this.isEdit = false
       this.hasError = true
       return this.notification.error('Error', 'Value must be from 1 to 31 for days.')

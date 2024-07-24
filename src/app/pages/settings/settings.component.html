@@ -495,7 +495,7 @@
                       <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAllRg();">
                         <span style="font-weight: 400">Save Changes</span>
                       </a>
-                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getResponsibleGaming();isEdit = false">
+                      <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="getLimitChangeEffectivity();isEdit = false">
                         <span style="font-weight: 400">Cancel</span>
                       </a>
                     </nz-space>
