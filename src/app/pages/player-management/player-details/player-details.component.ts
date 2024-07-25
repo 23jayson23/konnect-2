@@ -86,6 +86,7 @@ export class PlayerDetailsComponent implements OnInit {
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
   listType: any = 'grid'
+  newPatron = false
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
   sePatronHolder: boolean = false
@@ -2718,6 +2719,7 @@ export class PlayerDetailsComponent implements OnInit {
     }
     return this.playerService.getPatronSelfExclusion(data).subscribe(
       async e => {
+        this.newPatron = false
         this.getPrevPatron(e)
         this.sePatron = e.data[0].patronExclusion
         this.sePatronHolder = e.data[0].patronExclusion
@@ -2725,6 +2727,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.seDayLimitHolder = e.data[0].numberOfDays
       },
       error => {
+        this.newPatron = true
         this.notification.error('Error', `${error.error.message}`)
       },
     )

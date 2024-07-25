@@ -634,7 +634,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="bannedPatron"
-                              (ngModelChange)="bannedPatron = !bannedPatron; patronModified = bannedPatronHolder != bannedPatron"
+                              (ngModelChange)="bannedPatron = !bannedPatron; newPatron ? patronModified = true : patronModified = bannedPatronHolder != bannedPatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{bannedPatron ? 'Enabled' : 'Disabled'}}</span>
@@ -653,7 +653,7 @@
                               [disabled]="!isEdit"
                               nzSize="large"
                               [ngModel]="sePatron"
-                              (ngModelChange)="sePatron = !sePatron; exclusionSwitch(sePatron); patronModified = prevPatron.patronExclusion != sePatron"
+                              (ngModelChange)="sePatron = !sePatron; exclusionSwitch(sePatron); newPatron ? patronModified = true : patronModified = prevPatron.patronExclusion != sePatron"
                               [ngModelOptions]="{standalone: true}">
                             </nz-switch>
                             <span class="ml-2 text-dark text-capitalize">{{sePatron ? 'Enabled' : 'Disabled'}}</span>
@@ -675,7 +675,7 @@
                               </button>
                               <nz-dropdown-menu #menu="nzDropdownMenu">
                                 <ul nz-menu nzSelectable>
-                                  <li *ngFor="let day of dayLimits" [nzValue]="day" (click)="selfExcludeDays(day); patronModified = prevPatron.numberOfDays != seDayLimit" [nzLabel]="day" nz-menu-item>{{day}}</li>
+                                  <li *ngFor="let day of dayLimits" [nzValue]="day" (click)="selfExcludeDays(day); newPatron ? patronModified = true : patronModified = prevPatron.numberOfDays != seDayLimit" [nzLabel]="day" nz-menu-item>{{day}}</li>
                                 </ul>
                               </nz-dropdown-menu>
                             </div>
