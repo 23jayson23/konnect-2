@@ -1743,15 +1743,6 @@ export class SettingsComponent implements OnInit {
   changeSameDay() {
     if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
       this.sDaySettings = false
-      return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
-        async (data: any) => {
-          // this.getLimitChangeRestriction()
-          // return this.notification.success('Success',data.message)
-        },
-        err => {
-          return this.notification.error('Error', err.error.message)
-        },
-      )
     } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
       this.getLimitChangeRestriction()
     }
@@ -1797,6 +1788,8 @@ export class SettingsComponent implements OnInit {
       err => {
         this.hasError = true
         this.isEdit = false
+        this.getSameDaySettings()
+        this.updateLimitChangeRestriction()
         return this.notification.error('Error', err.error.message)
       },
     )
