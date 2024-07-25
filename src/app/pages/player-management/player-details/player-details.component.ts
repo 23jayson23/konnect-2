@@ -2356,7 +2356,6 @@ export class PlayerDetailsComponent implements OnInit {
       let aggregate = this.globalLimits.filter(limit => {
         return limit.gameTypeId == '3'
       })
-      console.log(this.limits.length < 0)
       if (
         (this.Duration === '0' && parseFloat(this.aggregateEdit.dailyMaxAmount) === 0) ||
         (this.Duration === '0' && parseFloat(this.aggregateEdit.weeklyMaxAmount) === 0) ||
@@ -2845,9 +2844,11 @@ export class PlayerDetailsComponent implements OnInit {
     this.isSignatureVisible = true
   }
   Terms() {
-    this.S3ImageFront = this.TERMS[0].imageURL
-    this.ImageTitle = 'Terms'
-    this.isAgreementVisible = true
+    var a = document.createElement('a')
+    a.href = this.TERMS[0].imageURL
+    a.target = '_blank'
+    a.style.verticalAlign = 'sub'
+    a.click()
   }
   closeModal() {
     this.S3ImageFront = ''
