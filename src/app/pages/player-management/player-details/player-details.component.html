@@ -471,7 +471,7 @@
                             </td>
                           </tr>
                           <tr *ngIf="isAdd">
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <nz-select
                                 *ngIf="isEdit"
                                 style="max-width: 10rem"
@@ -488,7 +488,7 @@
                                 ></nz-option>
                               </nz-select>
                             </td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="newLimit.dailyMaxAmount"
@@ -496,9 +496,9 @@
                               nz-input
                               placeholder="0"
                               nzSize="medium"
-                              style="max-width: 10rem"/>
+                              style="max-width: 10rem;text-align: right;"/>
                             </td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="newLimit.weeklyMaxAmount"
@@ -506,9 +506,9 @@
                               nz-input
                               placeholder="0"
                               nzSize="medium"
-                              style="max-width: 10rem"/>
+                              style="max-width: 10rem;text-align: right;"/>
                             </td>
-                            <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               [(ngModel)]="newLimit.monthlyMaxAmount"
@@ -516,7 +516,7 @@
                               nz-input
                               placeholder="0"
                               nzSize="medium"
-                              style="max-width: 10rem"/>
+                              style="max-width: 10rem;text-align: right;"/>
                             </td>
                             <td>
                               <a
