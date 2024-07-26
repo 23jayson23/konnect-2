@@ -1744,7 +1744,6 @@ export class SettingsComponent implements OnInit {
     if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
       this.sDaySettings = false
     } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
-      this.limitChangeRestriction = false
       this.getLimitChangeRestriction()
     }
   }
