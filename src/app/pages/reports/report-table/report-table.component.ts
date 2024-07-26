@@ -1597,6 +1597,18 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.newDaily - b.newDaily,
     },
     {
+      title: 'Previous Player Weekly Limit',
+      dataIndex: 'prevWeekly',
+      class: 'text-center',
+      sortFn: (a, b) => a.prevWeekly - b.prevWeekly,
+    },
+    {
+      title: 'New Player Weekly Limit',
+      dataIndex: 'newWeekly',
+      class: 'text-center',
+      sortFn: (a, b) => a.newWeekly - b.newWeekly,
+    },
+    {
       title: 'Previous Player Monthly Limit',
       dataIndex: 'prevMonthly',
       class: 'text-center',
@@ -5057,6 +5069,8 @@ export class ReportTableComponent implements OnInit {
               v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
               v.prevDaily = this.misc.transformCurrency(v.prevDaily)
               v.newDaily = this.misc.transformCurrency(v.newDaily)
+              v.prevWeekly = this.misc.transformCurrency(v.prevWeekly)
+              v.newWeekly = this.misc.transformCurrency(v.newWeekly)
               v.prevMonthly = this.misc.transformCurrency(v.prevMonthly)
               v.newMonthly = this.misc.transformCurrency(v.newMonthly)
               return v

@@ -1919,6 +1919,8 @@ export class ReportEffects {
             v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
             v.prevDaily = this.currencyPipe.transform(v.prevDaily, 'USD', 'symbol', '1.2-2')
             v.newDaily = this.currencyPipe.transform(v.newDaily, 'USD', 'symbol', '1.2-2')
+            v.prevWeekly = this.currencyPipe.transform(v.prevWeekly, 'USD', 'symbol', '1.2-2')
+            v.newWeekly = this.currencyPipe.transform(v.newWeekly, 'USD', 'symbol', '1.2-2')
             v.prevMonthly = this.currencyPipe.transform(v.prevMonthly, 'USD', 'symbol', '1.2-2')
             v.newMonthly = this.currencyPipe.transform(v.newMonthly, 'USD', 'symbol', '1.2-2')
             return v
