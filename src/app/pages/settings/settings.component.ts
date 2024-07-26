@@ -1744,17 +1744,17 @@ export class SettingsComponent implements OnInit {
     if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
       this.sDaySettings = false
     } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.limitChangeRestriction = false
       this.getLimitChangeRestriction()
     }
   }
   updateLimitChangeEffectivity() {
     return this.settings.updateLimitChangeEffectivity(this.limitChangeEffectivity).subscribe(
       async (data: any) => {
-        this.getLimitChangeEffectivity()
         !this.hasError
           ? this.notification.success('Success', 'Update Limit Change Effectivity')
           : ''
-        return this.updateSameDaySettings()
+        return this.getLimitChangeEffectivity()
       },
       err => {
         return this.notification.error('Error', err.error.message)
@@ -1809,9 +1809,8 @@ export class SettingsComponent implements OnInit {
   updateAllowDecreaseLimit() {
     return this.settings.updateAllowDecreaseLimit(this.sDayAllowDecrease).subscribe(
       async (data: any) => {
-        this.getAllowDecreaseLimit()
         !this.hasError ? this.notification.success('Success', 'Update Allow Decrease Limit') : ''
-        return this.updateLimitChangeRestriction()
+        return this.getAllowDecreaseLimit()
       },
       err => {
         this.hasError = true
@@ -1844,6 +1843,13 @@ export class SettingsComponent implements OnInit {
       this.isEdit = false
       this.hasError = true
       return this.notification.error('Error', 'Value must be from 1 to 31 for days.')
+    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+      this.isEdit = false
+      this.notification.error(
+        'Error',
+        'Should only allow the Limit change restriction to enabled when one of the same day settings is set to “NO”',
+      )
+      return this.resetRG()
     } else if (
       this.sDayAllowDecrease === 'false' &&
       this.sDayAllowIncrease === 'false' &&
@@ -1857,6 +1863,10 @@ export class SettingsComponent implements OnInit {
       )
     } else {
       this.updateLimitChangeEffectivity()
+      this.updateSameDaySettings()
+      return setTimeout(() => {
+        this.updateLimitChangeRestriction()
+      }, 100)
     }
   }
   getAllowIncreaseData(params: NzRadioGroupComponent) {
