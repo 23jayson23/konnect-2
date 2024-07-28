@@ -536,7 +536,7 @@
                     [disabled]="!isEdit"
                     nzSize="large"
                     [ngModel]="sDaySettings"
-                    (ngModelChange)="sDaySettings = !sDaySettings"
+                    (ngModelChange)="sDaySettings = !sDaySettings;"
                     [ngModelOptions]="{standalone: true}">
                   </nz-switch>
                   <span class="ml-2 text-dark text-capitalize">{{sDaySettings ? 'Enabled' : 'Disabled'}}</span>

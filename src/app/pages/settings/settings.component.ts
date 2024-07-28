@@ -1693,6 +1693,18 @@ export class SettingsComponent implements OnInit {
           this.sDaySettings == true
         ) {
           return (this.limitChangeRestriction = false)
+        } else if (
+          this.sDayAllowIncrease === 'true' &&
+          this.sDayAllowDecrease === 'true' &&
+          this.sDaySettings == false
+        ) {
+          return (this.limitChangeRestriction = true)
+        } else if (
+          this.sDayAllowIncrease === 'false' &&
+          this.sDayAllowDecrease === 'false' &&
+          this.sDaySettings == false
+        ) {
+          return (this.limitChangeRestriction = true)
         } else {
           return (this.limitChangeRestriction = true)
         }
@@ -1749,6 +1761,7 @@ export class SettingsComponent implements OnInit {
       this.sDaySettings = false
       return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
         async (data: any) => {
+          this.getLimitChangeRestriction()
           return this.getSameDaySettings()
         },
         err => {
@@ -1757,7 +1770,11 @@ export class SettingsComponent implements OnInit {
           return this.notification.error('Error', err.error.message)
         },
       )
-    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+    } else if (
+      this.sDayAllowDecrease === 'true' &&
+      this.sDayAllowIncrease === 'true' &&
+      this.sDaySettings == true
+    ) {
       this.getLimitChangeRestriction()
     }
   }
@@ -1794,9 +1811,8 @@ export class SettingsComponent implements OnInit {
   updateSameDaySettings() {
     return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
       async (data: any) => {
-        this.getSameDaySettings()
         !this.hasError ? this.notification.success('Success', 'Update SameDay Settings') : ''
-        return this.updateAllowIncreaseLimit()
+        return this.getSameDaySettings()
       },
       err => {
         this.hasError = true
@@ -1879,9 +1895,19 @@ export class SettingsComponent implements OnInit {
         'Error',
         'Cannot set the Same Day Settings to YES since both sub setting are set to NO.',
       )
+    } else if (this.limitChangeRestriction == false && this.sDaySettings == false) {
+      this.isEdit = false
+      this.resetRG()
+      return this.notification.error(
+        'Error',
+        'You cannot "NO" the Limit Change Retriction and Same Day Settings',
+      )
     } else {
       this.updateLimitChangeEffectivity()
-      this.sDaySettings ? this.updateSameDaySettings() : ''
+      this.updateSameDaySettings()
+      setTimeout(() => {
+        this.sDaySettings ? this.updateAllowIncreaseLimit() : ''
+      }, 500)
       return setTimeout(() => {
         this.limitChangeRestriction ? this.updateLimitChangeRestriction() : ''
       }, 100)
