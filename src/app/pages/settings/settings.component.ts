@@ -1687,7 +1687,11 @@ export class SettingsComponent implements OnInit {
       async (data: any) => {
         this.LimitDays = data.data
         this.EnterDays = this.LimitDays
-        if (this.sDayAllowIncrease == 'true' && this.sDayAllowDecrease == 'true') {
+        if (
+          this.sDayAllowIncrease === 'true' &&
+          this.sDayAllowDecrease === 'true' &&
+          this.sDaySettings == true
+        ) {
           return (this.limitChangeRestriction = false)
         } else {
           return (this.limitChangeRestriction = true)
@@ -1743,6 +1747,16 @@ export class SettingsComponent implements OnInit {
   changeSameDay() {
     if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
       this.sDaySettings = false
+      return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
+        async (data: any) => {
+          return this.getSameDaySettings()
+        },
+        err => {
+          this.hasError = true
+          this.isEdit = false
+          return this.notification.error('Error', err.error.message)
+        },
+      )
     } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
       this.getLimitChangeRestriction()
     }
@@ -1842,7 +1856,12 @@ export class SettingsComponent implements OnInit {
       this.isEdit = false
       this.hasError = true
       return this.notification.error('Error', 'Value must be from 1 to 31 for days.')
-    } else if (this.sDayAllowDecrease === 'true' && this.sDayAllowIncrease === 'true') {
+    } else if (
+      this.sDayAllowDecrease === 'true' &&
+      this.sDayAllowIncrease === 'true' &&
+      this.limitChangeRestriction == true &&
+      this.sDaySettings == true
+    ) {
       this.isEdit = false
       this.notification.error(
         'Error',
@@ -1862,9 +1881,9 @@ export class SettingsComponent implements OnInit {
       )
     } else {
       this.updateLimitChangeEffectivity()
-      this.updateSameDaySettings()
+      this.sDaySettings ? this.updateSameDaySettings() : ''
       return setTimeout(() => {
-        this.updateLimitChangeRestriction()
+        this.limitChangeRestriction ? this.updateLimitChangeRestriction() : ''
       }, 100)
     }
   }
