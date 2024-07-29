@@ -403,14 +403,14 @@
                         [nzTemplateMode]="sortTable.data.length == 0">
                         <thead>
                           <tr>
-                            <th style="padding: 8px !important" *ngFor="let column of PlayerLimitsTitle" [class]="column.class">
+                            <th style="padding: 8px !important;text-align: right;" *ngFor="let column of PlayerLimitsTitle" [class]="column.class">
                               {{column.title}}
                             </th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
-                            <td style="width: 10rem;">{{data.gameType}}</td>
+                            <td style="width: 10rem; text-align: right;">{{data.gameType}}</td>
                             <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
@@ -471,7 +471,7 @@
                             </td>
                           </tr>
                           <tr *ngIf="isAdd">
-                            <td style="min-width: 10rem;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <nz-select
                                 *ngIf="isEdit"
                                 style="max-width: 10rem"
@@ -538,7 +538,7 @@
                             </td>
                           </tr>
                           <tr *ngIf="Aggregation[0].gameType && Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
-                            <td style="border-top:solid 1px #505050;">{{Aggregation[0].gameType}}</td>
+                            <td style="border-top:solid 1px #505050; text-align: right;">{{Aggregation[0].gameType}}</td>
                             <td
                               style="min-width: 10rem; border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
