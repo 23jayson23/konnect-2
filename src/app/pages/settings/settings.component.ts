@@ -1898,10 +1898,7 @@ export class SettingsComponent implements OnInit {
     } else if (this.limitChangeRestriction == false && this.sDaySettings == false) {
       this.isEdit = false
       this.resetRG()
-      return this.notification.error(
-        'Error',
-        'You cannot "NO" the Limit Change Retriction and Same Day Settings',
-      )
+      return this.notification.error('Error', 'Settings Not Allowed')
     } else {
       this.updateLimitChangeEffectivity()
       this.updateSameDaySettings()
