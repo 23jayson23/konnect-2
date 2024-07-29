@@ -450,6 +450,22 @@
                               style="max-width: 10rem"/>
                               <span class="text-dark" *ngIf="!isEdit">{{(data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                             </td>
+                            <td *ngIf="!isEdit">
+                              <a
+                                nz-button
+                                nzType="link"
+                                class="text-danger">
+                                <i></i>
+                              </a>
+                              <a
+                                nz-button
+                                nzType="link"
+                                class="text-success"
+                                (click)="isAdd = true"
+                              >
+                                <i></i>
+                              </a>
+                            </td>
                             <td *ngIf="isEdit">
                               <a
                                 nz-button
@@ -580,6 +596,16 @@
                               nzSize="medium"
                               style="max-width: 10rem"/>
                               <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
+                            </td>
+                            <td *ngIf="!isEdit" style="border-top:solid 1px #505050;">
+                              <a
+                                *ngIf="sortTable.data.length == 0"
+                                nz-button
+                                nzType="link"
+                                class="text-success"
+                              >
+                                <i></i>
+                              </a>
                             </td>
                             <td *ngIf="isEdit" style="border-top:solid 1px #505050;">
                               <a
