@@ -55,6 +55,7 @@ export class SettingsComponent implements OnInit {
   sDayAllowDecrease: any
   limitChangeRestriction: boolean = false
   sDaySettings: boolean = false
+  infoMessage = ''
   enableIP = false
   enableSelfIP = false
   enableGeo = false
@@ -1759,23 +1760,21 @@ export class SettingsComponent implements OnInit {
   changeSameDay() {
     if (this.sDayAllowDecrease === 'false' && this.sDayAllowIncrease === 'false') {
       this.sDaySettings = false
-      return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
-        async (data: any) => {
-          this.getLimitChangeRestriction()
-          return this.getSameDaySettings()
-        },
-        err => {
-          this.hasError = true
-          this.isEdit = false
-          return this.notification.error('Error', err.error.message)
-        },
-      )
     } else if (
       this.sDayAllowDecrease === 'true' &&
       this.sDayAllowIncrease === 'true' &&
       this.sDaySettings == true
     ) {
       this.getLimitChangeRestriction()
+    } else if (
+      (this.sDayAllowIncrease === 'true' &&
+        this.sDayAllowDecrease === 'false' &&
+        this.sDaySettings == true) ||
+      (this.sDayAllowIncrease === 'false' &&
+        this.sDayAllowDecrease === 'true' &&
+        this.sDaySettings == true)
+    ) {
+      this.limitChangeRestriction = true
     }
   }
   updateLimitChangeEffectivity() {
@@ -1811,6 +1810,7 @@ export class SettingsComponent implements OnInit {
   updateSameDaySettings() {
     return this.settings.updateSameDaySettings(this.sDaySettings.toString()).subscribe(
       async (data: any) => {
+        this.getLimitChangeRestriction()
         !this.hasError ? this.notification.success('Success', 'Update SameDay Settings') : ''
         return this.getSameDaySettings()
       },
@@ -1900,6 +1900,7 @@ export class SettingsComponent implements OnInit {
       this.resetRG()
       return this.notification.error('Error', 'Settings Not Allowed')
     } else {
+      this.infoMessage = ''
       this.updateLimitChangeEffectivity()
       this.updateSameDaySettings()
       setTimeout(() => {
@@ -1922,6 +1923,25 @@ export class SettingsComponent implements OnInit {
     this.getAllowIncreaseLimit()
     this.getAllowDecreaseLimit()
     this.getLimitChangeRestriction()
+    this.infoMessage = ''
     this.isEdit = false
+  }
+  forceChange() {
+    if (
+      (this.limitChangeRestriction == false &&
+        this.sDaySettings == true &&
+        this.sDayAllowDecrease === 'true' &&
+        this.sDayAllowIncrease === 'false') ||
+      (this.limitChangeRestriction == false &&
+        this.sDaySettings == true &&
+        this.sDayAllowDecrease === 'false' &&
+        this.sDayAllowIncrease === 'true')
+    ) {
+      this.infoMessage = 'Limit change restriction must be enabled for No same day settings options'
+    } else if (this.limitChangeRestriction) {
+      this.infoMessage = ''
+    } else {
+      this.infoMessage = ''
+    }
   }
 }
