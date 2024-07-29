@@ -452,16 +452,17 @@
                             </td>
                             <td *ngIf="!isEdit">
                               <a
+                                [disabled]="true"
                                 nz-button
                                 nzType="link"
                                 class="text-danger">
                                 <i></i>
                               </a>
                               <a
+                                [disabled]="true"
                                 nz-button
                                 nzType="link"
                                 class="text-success"
-                                (click)="isAdd = true"
                               >
                                 <i></i>
                               </a>
@@ -599,6 +600,7 @@
                             </td>
                             <td *ngIf="!isEdit" style="border-top:solid 1px #505050;">
                               <a
+                                [disabled]="true"
                                 *ngIf="sortTable.data.length == 0"
                                 nz-button
                                 nzType="link"
