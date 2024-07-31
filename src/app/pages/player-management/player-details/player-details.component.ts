@@ -2801,10 +2801,10 @@ export class PlayerDetailsComponent implements OnInit {
     ]
     this.kycDocuments.map((x, y) => {
       if (this.infoData[y].playerDocType == x.playerDocType) {
-        ;(x.sizeImage = this.infoData[y].contentLength),
+        ;(x.sizeImage = this.computeFileSize(this.infoData[y].imageURL)),
           (x.status = 'active'),
           (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
-          (x.daysUploaded = this.infoData[y].daysUploaded)
+          (x.daysUploaded = this.infoData[y].uploadDate)
       }
       return x
     })
@@ -2831,27 +2831,34 @@ export class PlayerDetailsComponent implements OnInit {
   }
   IDCapture() {
     this.ImageTitle = 'ID Capture'
-    this.S3ImageBack = this.BACKID[0].imageURL
-    this.S3ImageFront = this.FRONTID[0].imageURL
+    this.S3ImageBack = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
+    this.S3ImageFront = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
     this.isidCaptureVisible = true
   }
   SelfiePhoto() {
-    this.S3ImageFront = this.SELFIE[0].imageURL
+    this.S3ImageFront = this.convertToBase64(this.SELFIE[0].imageURL, this.SELFIE[0].mimeType)
     this.ImageTitle = 'Selfie'
-    this.mimeType = this.SELFIE[0].mimeType
     this.isSelfieVisible = true
   }
   Signature() {
-    this.S3ImageFront = this.SIGNATURE[0].imageURL
+    this.S3ImageFront = this.convertToBase64(this.SIGNATURE[0].imageURL, this.SIGNATURE[0].mimeType)
     this.ImageTitle = 'Signature'
     this.isSignatureVisible = true
   }
+  sanitizeURL: any
   Terms() {
-    var a = document.createElement('a')
-    a.href = this.TERMS[0].imageURL
-    a.target = '_blank'
-    a.style.verticalAlign = 'sub'
-    a.click()
+    // var viewLink = document.createElement("a")
+    // viewLink.href = this.S3ImageFront
+    // viewLink.target = "_blank"
+    // viewLink.click()
+    // this.isAgreementVisible = true
+    var base64 = this.TERMS[0].imageURL
+
+    const blob = this.base64toBlob(base64, 'application/pdf')
+    const url = URL.createObjectURL(blob)
+
+    const pdfwindow = window.open('')
+    pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
   }
   closeModal() {
     this.S3ImageFront = ''
@@ -2874,5 +2881,30 @@ export class PlayerDetailsComponent implements OnInit {
       document.head.appendChild(style)
       document.getElementById('printPDF').click()
     }, 500)
+  }
+  convertToBase64(data: any, mimeType: any) {
+    const file = `data:${mimeType};base64,${data}`
+    return file
+  }
+  computeFileSize(base64: any) {
+    const binaryString = base64
+
+    const bytes = new Uint8Array(binaryString.length)
+    for (let i = 0; i < binaryString.length; i++) {
+      bytes[i] = binaryString.charCodeAt(i)
+    }
+    const sizeInBytes = bytes.length
+    const sizeInKB = sizeInBytes / 1024
+    return sizeInKB.toFixed(2)
+  }
+  base64toBlob(base64, type = 'application/octet-stream') {
+    const binstr = atob(base64)
+    const len = binstr.length
+
+    const arr = new Uint8Array(len)
+    for (let i = 0; i < len; i++) {
+      arr[i] = binstr.charCodeAt(i)
+    }
+    return new Blob([arr], { type: type })
   }
 }
