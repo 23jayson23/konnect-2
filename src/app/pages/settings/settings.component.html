@@ -490,7 +490,7 @@
                   <div class="col-md-12 col-lg-6">
                     <span class="text-gray-7 text-uppercase text-bold">Limit Change Effectivity</span>
                   </div>
-                  <div class="col-md-12 col-lg-4">
+                  <div class="col-md-12 col-lg-4" *ngIf="config.getConfig().program != 'ardent-bmm'">
                     <nz-space *ngIf="isEdit">
                       <a *ngIf="permission.hasAccessTo('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAllRg(); isEdit = false">
                         <span style="font-weight: 400">Save Changes</span>
