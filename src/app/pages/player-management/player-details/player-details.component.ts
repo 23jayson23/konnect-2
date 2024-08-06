@@ -339,7 +339,7 @@ export class PlayerDetailsComponent implements OnInit {
       sizeImage: '0',
       docStatus: 'Not Uploaded',
       status: 'pending',
-      daysUploaded: '0',
+      daysUploaded: '',
     },
     {
       modalId: '2',
@@ -349,7 +349,7 @@ export class PlayerDetailsComponent implements OnInit {
       sizeImage: '0',
       docStatus: 'Not Uploaded',
       status: 'pending',
-      daysUploaded: '0',
+      daysUploaded: '',
     },
     {
       modalId: '3',
@@ -359,7 +359,7 @@ export class PlayerDetailsComponent implements OnInit {
       sizeImage: '0',
       docStatus: 'Not Uploaded',
       status: 'pending',
-      daysUploaded: '0',
+      daysUploaded: '',
     },
     {
       modalId: '4',
@@ -369,7 +369,7 @@ export class PlayerDetailsComponent implements OnInit {
       sizeImage: '0',
       docStatus: 'Not Uploaded',
       status: 'pending',
-      daysUploaded: '0',
+      daysUploaded: '',
     },
     // {
     //   modalId: '',
@@ -2801,7 +2801,11 @@ export class PlayerDetailsComponent implements OnInit {
     ]
     this.kycDocuments.map((x, y) => {
       if (this.infoData[y].playerDocType == x.playerDocType) {
-        ;(x.sizeImage = this.computeFileSize(this.infoData[y].imageURL)),
+        let awsS3 = this.infoData[y].imageURL.split('/')
+        ;(x.sizeImage =
+          awsS3[0] === 'https:'
+            ? this.convertKb(parseInt(this.infoData[y].contentLength))
+            : this.computeFileSize(this.infoData[y].imageURL)),
           (x.status = 'active'),
           (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
           (x.daysUploaded = this.infoData[y].uploadDate)
@@ -2831,34 +2835,65 @@ export class PlayerDetailsComponent implements OnInit {
   }
   IDCapture() {
     this.ImageTitle = 'ID Capture'
-    this.S3ImageBack = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
-    this.S3ImageFront = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
-    this.isidCaptureVisible = true
+    let awsS3 = []
+    awsS3 = this.FRONTID[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3ImageFront = this.FRONTID[0].imageURL
+      this.S3ImageBack = this.BACKID[0].imageURL
+      this.isidCaptureVisible = true
+    } else {
+      this.S3ImageBack = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
+      this.S3ImageFront = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
+      this.isidCaptureVisible = true
+    }
   }
   SelfiePhoto() {
-    this.S3ImageFront = this.convertToBase64(this.SELFIE[0].imageURL, this.SELFIE[0].mimeType)
+    let awsS3 = []
+    awsS3 = this.SELFIE[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3ImageFront = this.SELFIE[0].imageURL
+      this.isSelfieVisible = true
+    } else {
+      this.S3ImageFront = this.convertToBase64(this.SELFIE[0].imageURL, this.SELFIE[0].mimeType)
+      this.isSelfieVisible = true
+    }
     this.ImageTitle = 'Selfie'
-    this.isSelfieVisible = true
   }
   Signature() {
-    this.S3ImageFront = this.convertToBase64(this.SIGNATURE[0].imageURL, this.SIGNATURE[0].mimeType)
+    let awsS3 = []
+    awsS3 = this.SIGNATURE[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3ImageFront = this.SIGNATURE[0].imageURL
+      this.isSignatureVisible = true
+    } else {
+      this.S3ImageFront = this.convertToBase64(
+        this.SIGNATURE[0].imageURL,
+        this.SIGNATURE[0].mimeType,
+      )
+      this.isSignatureVisible = true
+    }
     this.ImageTitle = 'Signature'
-    this.isSignatureVisible = true
   }
   sanitizeURL: any
   Terms() {
-    // var viewLink = document.createElement("a")
-    // viewLink.href = this.S3ImageFront
-    // viewLink.target = "_blank"
-    // viewLink.click()
-    // this.isAgreementVisible = true
-    var base64 = this.TERMS[0].imageURL
+    let awsS3 = []
+    awsS3 = this.TERMS[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      var viewLink = document.createElement('a')
+      viewLink.href = this.S3ImageFront
+      viewLink.target = '_blank'
+      viewLink.click()
+      this.isAgreementVisible = true
+    } else {
+      var base64 = this.TERMS[0].imageURL
 
-    const blob = this.base64toBlob(base64, 'application/pdf')
-    const url = URL.createObjectURL(blob)
+      const blob = this.base64toBlob(base64, 'application/pdf')
+      const url = URL.createObjectURL(blob)
 
-    const pdfwindow = window.open('')
-    pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
+      const pdfwindow = window.open('')
+      pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
+      this.isAgreementVisible = true
+    }
   }
   closeModal() {
     this.S3ImageFront = ''
@@ -2885,6 +2920,10 @@ export class PlayerDetailsComponent implements OnInit {
   convertToBase64(data: any, mimeType: any) {
     const file = `data:${mimeType};base64,${data}`
     return file
+  }
+  convertKb(bytes: any) {
+    let KB = bytes / 1024
+    return KB.toFixed(2)
   }
   computeFileSize(base64: any) {
     const binaryString = base64
