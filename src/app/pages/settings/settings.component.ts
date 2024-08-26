@@ -1135,7 +1135,6 @@ export class SettingsComponent implements OnInit {
       .updateCheckPayment(this.checkpayment_stat)
       .subscribe(async (event: any) => {
         this.notification.success('Success', event.message)
-        // console.log(this.notification)
         this.getCurrentCheckPayment()
       })
   }
@@ -2004,13 +2003,11 @@ export class SettingsComponent implements OnInit {
         //   console.log(a,b)
         //   return this.kycDocumentsAPI[b].playerDocTypeCode == a.playerDocType
         // })
-        // console.log(terms)
         let newData = this.kycDocuments.map((x, y) => {
           x.playerDocType = this.kycDocumentsAPI[y].playerDocTypeCode
           x.isRequired = this.kycDocumentsAPI[y].isRequired
           return x
         })
-        console.log(newData)
         // this.filterApi = [
         //   id_front[0],
         //   id_back[0],
