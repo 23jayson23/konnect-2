@@ -26,6 +26,7 @@ export class SettingsComponent implements OnInit {
   seDayLimit: string = '30'
   rgHourLimit: string = '30'
   rgDayLimit: string = '30'
+  kycToggle: boolean = false
   isEdit: boolean = false
   approval: boolean = false
   approval_num = '2'
@@ -179,7 +180,51 @@ export class SettingsComponent implements OnInit {
       class: 'text-gray-7 text-uppercase text-bold',
     },
   ]
-
+  kycDocuments: any = [
+    {
+      name: 'Signed Terms and Agreement',
+      playerDocType: 'TERMS',
+      icon: '../assets/icons/icon-note-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+    {
+      name: 'Player Signature',
+      playerDocType: 'SIGNATURE',
+      icon: '../assets/icons/icon-signature-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+    {
+      name: 'Selfie Photo',
+      playerDocType: 'SELFIE',
+      icon: '../assets/icons/icon-smile-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+    {
+      name: 'ID Capture Back',
+      playerDocType: 'ID_BACK',
+      icon: '../assets/icons/icon-id-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+    {
+      name: 'ID Capture Front',
+      playerDocType: 'ID_FRONT',
+      icon: '../assets/icons/icon-id-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+    {
+      name: 'Dynamic Knowledge Based Authentication',
+      playerDocType: 'OOW',
+      icon: '../assets/icons/icon-oow.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+    },
+  ]
+  kycDocumentsAPI: any = []
   filtered_ReportingTimeColumn: any = []
 
   message = ''
@@ -298,6 +343,8 @@ export class SettingsComponent implements OnInit {
       tabToSelect = 12
     } else if (this.permission.hasAccessTo('responsible_gaming', 'R')) {
       tabToSelect = 13
+    } else if (this.permission.hasAccessTo('responsible_gaming', 'R')) {
+      tabToSelect = 14
     }
     this.clickTab(tabToSelect)
     // this.setCurrentPosition()
@@ -359,6 +406,9 @@ export class SettingsComponent implements OnInit {
         this.getSameDaySettings()
         this.getAllowIncreaseLimit()
         this.getAllowDecreaseLimit()
+        break
+      case 14:
+        this.getKYCDocuments()
         break
     }
   }
@@ -1085,7 +1135,6 @@ export class SettingsComponent implements OnInit {
       .updateCheckPayment(this.checkpayment_stat)
       .subscribe(async (event: any) => {
         this.notification.success('Success', event.message)
-        // console.log(this.notification)
         this.getCurrentCheckPayment()
       })
   }
@@ -1943,5 +1992,60 @@ export class SettingsComponent implements OnInit {
     } else {
       this.infoMessage = ''
     }
+  }
+  filterApi: any = []
+  getKYCDocuments() {
+    return this.settings.getKYCDocuments().subscribe(
+      async (data: any) => {
+        this.kycDocumentsAPI = data.data
+        // console.log(this.kycDocumentsAPI)
+        // let terms = this.kycDocuments.forEach((a,b)=>{
+        //   console.log(a,b)
+        //   return this.kycDocumentsAPI[b].playerDocTypeCode == a.playerDocType
+        // })
+        let newData = this.kycDocuments.map((x, y) => {
+          x.playerDocType = this.kycDocumentsAPI[y].playerDocTypeCode
+          x.isRequired = this.kycDocumentsAPI[y].isRequired
+          return x
+        })
+        // this.filterApi = [
+        //   id_front[0],
+        //   id_back[0],
+        //   selfie[0],
+        //   signature[0],
+        //   terms[0],
+        //   oow[0],
+        // ]
+        // console.log(this.filterApi)
+        // this.kyc.map((x,y)=>{
+        //   if(this.kycDocuments[y].playerDocType == x.playerDocTypeCode){
+
+        //   }
+        //   return x
+        // })
+        // console.log(this.filterApi)
+      },
+      err => {
+        console.log(err)
+      },
+    )
+  }
+  statusKYC
+  changeStatsKYC(doctype: any, status: any) {
+    let data = {
+      playerDocTypeCode: doctype,
+      isRequired: status ? 'Y' : 'N',
+    }
+    return this.settings.updateKYC(data).subscribe(
+      async (data: any) => {
+        setTimeout(() => {
+          this.getKYCDocuments()
+          this.notification.success('Success', data.message)
+        }, 500)
+      },
+      err => {
+        this.notification.error('Error', err.error.message)
+      },
+    )
   }
 }

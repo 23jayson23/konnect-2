@@ -199,4 +199,13 @@ export class settingsService {
       settingValue: params,
     })
   }
+  getKYCDocuments(): Observable<any> {
+    return this.http.get(`general/GetAllKYCDocType`)
+  }
+  updateKYC(params: any): Observable<any> {
+    return this.http.put(`general/UpdateKYCDocType`, {
+      playerDocTypeCode: params.playerDocTypeCode,
+      isRequired: params.isRequired,
+    })
+  }
 }
