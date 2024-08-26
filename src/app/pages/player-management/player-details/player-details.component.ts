@@ -333,7 +333,7 @@ export class PlayerDetailsComponent implements OnInit {
   kycDocuments: any = [
     {
       modalId: '1',
-      name: 'ID Capture',
+      name: 'ID Capture Front',
       playerDocType: 'ID_FRONT',
       icon: '../assets/icons/icon-id-green.svg',
       sizeImage: '0',
@@ -343,6 +343,16 @@ export class PlayerDetailsComponent implements OnInit {
     },
     {
       modalId: '2',
+      name: 'ID Capture Back',
+      playerDocType: 'ID_BACK',
+      icon: '../assets/icons/icon-id-green.svg',
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      status: 'pending',
+      daysUploaded: '',
+    },
+    {
+      modalId: '3',
       name: 'Selfie Photo',
       playerDocType: 'SELFIE',
       icon: '../assets/icons/icon-smile-green.svg',
@@ -352,7 +362,7 @@ export class PlayerDetailsComponent implements OnInit {
       daysUploaded: '',
     },
     {
-      modalId: '3',
+      modalId: '4',
       name: 'Player Signature',
       playerDocType: 'SIGNATURE',
       icon: '../assets/icons/icon-signature-green.svg',
@@ -362,7 +372,7 @@ export class PlayerDetailsComponent implements OnInit {
       daysUploaded: '',
     },
     {
-      modalId: '4',
+      modalId: '5',
       name: 'Signed Terms and Agreement',
       playerDocType: 'TERMS',
       icon: '../assets/icons/icon-note-green.svg',
@@ -371,12 +381,16 @@ export class PlayerDetailsComponent implements OnInit {
       status: 'pending',
       daysUploaded: '',
     },
-    // {
-    //   modalId: '',
-    //   name: 'Signed Policy Agreement',
-    //   playerDocType:'ID_FRONT',
-    //   icon: '../assets/icons/icon-note-green.svg'
-    // },
+    {
+      modalId: '6',
+      name: 'Dynamic Knowledge Based Authentication',
+      playerDocType: 'OOW',
+      icon: '../assets/icons/icon-oow.svg',
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      status: 'pending',
+      daysUploaded: '',
+    },
   ]
   KYCDocument = []
   filteredStatementList = []
@@ -749,6 +763,8 @@ export class PlayerDetailsComponent implements OnInit {
   ]
   form: FormGroup
   isidCaptureVisible: boolean
+  isFront = false
+  isBack = false
   isSelfieVisible: boolean
   isSignatureVisible: boolean
   isAgreementVisible: boolean
@@ -2764,26 +2780,40 @@ export class PlayerDetailsComponent implements OnInit {
   sizeImage: any
   S3Image: any
   SIGNATURE: any
-  S3ImageFront: any
   S3ImageBack: any
   ImageTitle: any
   mimeType: any
   SELFIE: any
+  TERMS: any
   No_image: boolean = false
   No_image_Back: boolean = false
-  TERMS: any
-
+  oow: any
+  newKYCDocuments = []
   getS3ImageById() {
     return this.playerService.getS3Image(this.id).subscribe(
       async data => {
         this.base64Image = data.data
+        // let kyc = this.kycChecker(this.base64Image.playerDocType)
+        this.base64Image.map((x, y) => {
+          let check = this.kycChecker(x.playerDocType)
+          let awsS3 = x.imageURL.split('/')
+          ;(x.status = check.docStatus),
+            (x.modalId = check.modalId),
+            (x.icon = check.icon),
+            (x.name = check.name),
+            (x.sizeImage =
+              awsS3[0] === 'https:'
+                ? this.convertKb(parseInt(x.contentLength))
+                : this.computeFileSize(x.imageURL))
+        })
         this.FRONTID = this.base64Image.filter(x => x.playerDocType === 'ID_FRONT')
         this.BACKID = this.base64Image.filter(x => x.playerDocType === 'ID_BACK')
         this.SELFIE = this.base64Image.filter(x => x.playerDocType === 'SELFIE')
         this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
         this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
-        this.FRONTBACK = this.FRONTID.concat(this.BACKID)
-        this.getImageInfo()
+        this.oow = this.base64Image.filter(x => x.playerDocType === 'OOW')
+        // this.FRONTBACK = this.FRONTID.concat(this.BACKID)
+        // this.getImageInfo()
       },
       err => {
         this.notification.error('Error', err.error.message)
@@ -2792,69 +2822,112 @@ export class PlayerDetailsComponent implements OnInit {
   }
   infoData: any = []
 
-  getImageInfo() {
-    this.infoData = [
-      this.FRONTBACK.length === 0 ? {} : this.FRONTBACK[0] || this.FRONTBACK[1],
-      this.SELFIE.length === 0 ? {} : this.SELFIE[0],
-      this.SIGNATURE.length === 0 ? {} : this.SIGNATURE[0],
-      this.TERMS.length === 0 ? {} : this.TERMS[0],
-    ]
-    this.kycDocuments.map((x, y) => {
-      if (this.infoData[y].playerDocType == x.playerDocType) {
-        let awsS3 = this.infoData[y].imageURL.split('/')
-        ;(x.sizeImage =
-          awsS3[0] === 'https:'
-            ? this.convertKb(parseInt(this.infoData[y].contentLength))
-            : this.computeFileSize(this.infoData[y].imageURL)),
-          (x.status = 'active'),
-          (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
-          (x.daysUploaded = this.infoData[y].uploadDate)
-      }
-      return x
-    })
-  }
+  // getImageInfo() {
+  //   this.infoData = [
+  //     this.FRONTID.length === 0 ? {} : this.FRONTID[0],
+  //     this.BACKID.length === 0 ? {} : this.BACKID[0],
+  //     this.SELFIE.length === 0 ? {} : this.SELFIE[0],
+  //     this.SIGNATURE.length === 0 ? {} : this.SIGNATURE[0],
+  //     this.TERMS.length === 0 ? {} : this.TERMS[0],
+  //   ]
+  //   this.kycDocuments.map((x, y) => {
+  //     if (this.infoData[y].playerDocType == x.playerDocType) {
+  //       let awsS3 = this.infoData[y].imageURL.split('/')
+  //       ;(x.sizeImage =
+  //         awsS3[0] === 'https:'
+  //           ? this.convertKb(parseInt(this.infoData[y].contentLength))
+  //           : this.computeFileSize(this.infoData[y].imageURL)),
+  //         (x.status = 'active'),
+  //         (x.docStatus = this.infoData[y].docStatus.toLowerCase()),
+  //         (x.daysUploaded = this.infoData[y].uploadDate)
+  //     }
+  //     return x
+  //   })
+  // }
 
   showModal(modalId: string) {
     switch (modalId) {
       case '1':
-        this.IDCapture()
+        this.IDCaptureFront()
         break
-
       case '2':
+        this.IDCaptureBack()
+        break
+      case '3':
         this.SelfiePhoto()
         break
-
-      case '3':
+      case '4':
         this.Signature()
         break
-
-      case '4':
+      case '5':
         this.Terms()
+        break
+      case '6':
+        this.OOW()
         break
     }
   }
-  IDCapture() {
+  // IDCapture() {
+  //   this.ImageTitle = 'ID Capture'
+  //   let awsS3 = []
+  //   awsS3 = this.FRONTID[0].imageURL.split('/')
+  //   if (awsS3[0] === 'https:') {
+  //     this.S3Image = this.FRONTID[0].imageURL
+  //     this.S3ImageBack = this.BACKID[0].imageURL
+  //     this.isidCaptureVisible = true
+  //   } else {
+  //     this.S3ImageBack = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
+  //     this.S3Image = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
+  //     this.isidCaptureVisible = true
+  //   }
+  // }
+  IDCaptureFront() {
+    this.isFront = true
     this.ImageTitle = 'ID Capture'
     let awsS3 = []
     awsS3 = this.FRONTID[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
-      this.S3ImageFront = this.FRONTID[0].imageURL
-      this.S3ImageBack = this.BACKID[0].imageURL
+      this.S3Image = this.FRONTID[0].imageURL
       this.isidCaptureVisible = true
     } else {
-      this.S3ImageBack = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
-      this.S3ImageFront = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
+      this.S3Image = this.convertToBase64(this.FRONTID[0].imageURL, this.FRONTID[0].mimeType)
       this.isidCaptureVisible = true
     }
   }
+  IDCaptureBack() {
+    this.isBack = true
+    this.ImageTitle = 'ID Capture'
+    let awsS3 = []
+    awsS3 = this.BACKID[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3Image = this.BACKID[0].imageURL
+      this.isidCaptureVisible = true
+    } else {
+      this.S3Image = this.convertToBase64(this.BACKID[0].imageURL, this.BACKID[0].mimeType)
+      this.isidCaptureVisible = true
+    }
+  }
+  OOW() {
+    this.ImageTitle = 'OOW'
+    let awsS3 = []
+    awsS3 = this.oow[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3Image = this.oow[0].imageURL
+      this.isidCaptureVisible = true
+    } else {
+      this.S3Image = this.convertToBase64(this.oow[0].imageURL, this.oow[0].mimeType)
+      this.isidCaptureVisible = true
+    }
+  }
+
   SelfiePhoto() {
     let awsS3 = []
     awsS3 = this.SELFIE[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
-      this.S3ImageFront = this.SELFIE[0].imageURL
+      this.S3Image = this.SELFIE[0].imageURL
       this.isSelfieVisible = true
     } else {
-      this.S3ImageFront = this.convertToBase64(this.SELFIE[0].imageURL, this.SELFIE[0].mimeType)
+      this.S3Image = this.convertToBase64(this.SELFIE[0].imageURL, this.SELFIE[0].mimeType)
       this.isSelfieVisible = true
     }
     this.ImageTitle = 'Selfie'
@@ -2863,13 +2936,10 @@ export class PlayerDetailsComponent implements OnInit {
     let awsS3 = []
     awsS3 = this.SIGNATURE[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
-      this.S3ImageFront = this.SIGNATURE[0].imageURL
+      this.S3Image = this.SIGNATURE[0].imageURL
       this.isSignatureVisible = true
     } else {
-      this.S3ImageFront = this.convertToBase64(
-        this.SIGNATURE[0].imageURL,
-        this.SIGNATURE[0].mimeType,
-      )
+      this.S3Image = this.convertToBase64(this.SIGNATURE[0].imageURL, this.SIGNATURE[0].mimeType)
       this.isSignatureVisible = true
     }
     this.ImageTitle = 'Signature'
@@ -2880,7 +2950,7 @@ export class PlayerDetailsComponent implements OnInit {
     awsS3 = this.TERMS[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
       var viewLink = document.createElement('a')
-      viewLink.href = this.S3ImageFront
+      viewLink.href = this.S3Image
       viewLink.target = '_blank'
       viewLink.click()
       this.isAgreementVisible = true
@@ -2896,9 +2966,9 @@ export class PlayerDetailsComponent implements OnInit {
     }
   }
   closeModal() {
-    this.S3ImageFront = ''
-    this.S3ImageBack = ''
     this.S3Image = ''
+    this.S3ImageBack = ''
+    // this.S3Image = ''
     this.ImageTitle = ''
     this.isidCaptureVisible = false
     this.isSelfieVisible = false
@@ -2945,5 +3015,14 @@ export class PlayerDetailsComponent implements OnInit {
       arr[i] = binstr.charCodeAt(i)
     }
     return new Blob([arr], { type: type })
+  }
+  kycChecker(doctypeCode: any) {
+    for (let x = 0; x <= this.kycDocuments.length; x++) {
+      if (this.kycDocuments[x].playerDocType == doctypeCode) {
+        return this.kycDocuments[x]
+      } else {
+        console.log('end')
+      }
+    }
   }
 }

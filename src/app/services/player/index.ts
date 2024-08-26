@@ -270,7 +270,7 @@ export class playerService {
     return this.http.get(`patron/CheckPatronSelfLimit/${params}`)
   }
   getS3Image(id) {
-    return this.http.get(`patron/GetS3ImageDetailsById/${id}`)
+    return this.http.get(`patron/GetS3ImageDetailsById/${id}/Y`)
   }
   getPlayersSearch(payload?): Observable<any> {
     let options = payload.data.options

@@ -894,6 +894,42 @@
           </nz-tabset>
         </div>
       </nz-tab>
+      <nz-tab nzTitle="KYC Documents" (nzClick)="clickTab(14)" >
+        <div class="inner-tab">
+          <div class="col-xl-12 text-right" *ngIf="permission.hasAccessTo('KYC_Documents','E')">
+            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+              <div class="button-inner">
+                <i nz-icon class="font-size-14" nzType="plus"></i>
+                Add KYC Documents
+              </div>
+            </button>
+          </div>
+          <div class="kyc" *ngFor="let x of kycDocuments">
+            <div class="kyc_Container">
+              <div class="base-Container">
+                <div>
+                  <img src={{x.icon}}>
+                </div>
+                <div class="Detail-Status">
+                  <p style="font-size: 18px;">{{x.name}}</p>
+                  <p style="font-size: 16px;">Status: <span class="badge-status">{{x.docStatus}}</span></p>                 
+                </div>
+              </div>
+              <div class="toggle-container">
+                <p style="font-size: 18px;">{{x.isRequired === 'Y' || statusKYC ? 'ON' : 'OFF'}}</p>
+                <div class="TOGGLE-CONTAIN">
+                  <nz-switch
+                      nzSize="large"
+                      [ngModel]="x.isRequired === 'Y' ? true : false"
+                      (ngModelChange)="kycToggle = !kycToggle; changeStatsKYC(x.playerDocType,$event)"
+                      [ngModelOptions]="{standalone: true}">
+                  </nz-switch>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nz-tab>
     </nz-tabset>
   </div>
 </div>

@@ -720,7 +720,7 @@
                     <nz-tab *ngIf="permission.hasAccessTo('kyc_documents', 'R')" (nzClick)="clickPersonalTab('4')" nzTitle="KYC Documents">
                       <div class="list KYC">
                         <div class="list gap-2">
-                          <ng-container *ngFor="let r of kycDocuments">
+                          <ng-container *ngFor="let r of base64Image">
                             <div class="row-item p-3">
                               <button nz-button (click)="showModal(r.modalId)">
                                 <div class="d-flex align-items-center justify-content-center">
@@ -741,7 +741,7 @@
                                 <div class="d-flex align-items-center justify-content-center p-3">
                                   <div class="text-right">
                                     <span>{{r.sizeImage}}KB</span><br>
-                                    <span>{{r.daysUploaded}}</span>
+                                    <span>{{r.uploadDate}}</span>
                                   </div>
                                 </div>
                               </button>
@@ -751,17 +751,17 @@
                       </div>
                       <!--ID CAPTURE MODAL-->
                       <nz-modal
-                      nzWidth="816px"
+                      nzWidth="416px"
                       [(nzVisible)]="isidCaptureVisible"
                       (nzOnCancel)="closeModal()">
                       <div nzModalContent>            
                         <div class="text-center"
                         style="font-size: 24px; font-weight: 700;">
-                          ID Capture
+                          {{this.isFront ? 'ID Capture Front' : 'ID Capture Back'}}
                         </div>
-                        <div class="image-container-IDCapture" >
+                        <div class="image-container-IDCapture">
                           <div class="img-container">
-                            <div class="title">Front</div>
+                            <!-- <div class="title">Front</div> -->
                             <div class="image-contain">
                               <div *ngIf="No_image">
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="50" height="50" viewBox="0 0 256 256" xml:space="preserve">
@@ -773,10 +773,10 @@
                                   </g>
                                 </svg>
                               </div>
-                              <img *ngIf="!No_image" src={{S3ImageFront}}>
+                              <img *ngIf="!No_image" src={{S3Image}}>
                             </div>
                           </div>
-                          <div class="img-container">
+                          <!-- <div class="img-container">
                             <div class="title">Back</div>
                             <div class="image-contain">
                               <div *ngIf="No_image_Back">
@@ -791,7 +791,7 @@
                               </div>
                               <img *ngIf="!No_image_Back" src={{S3ImageBack}}>
                             </div>
-                          </div>
+                          </div> -->
                         </div>
                       </div>
                       <ng-container *nzModalFooter>
@@ -822,7 +822,7 @@
                                     </g>
                                   </svg>
                                 </div>
-                                <img *ngIf="!No_image" src={{S3ImageFront}}>
+                                <img *ngIf="!No_image" src={{S3Image}}>
                               </div>
                             </div>
                           </div>
@@ -861,7 +861,7 @@
                                     </defs>
                                 </svg>
                                 </div>
-                                <img *ngIf="!No_image" src={{S3ImageFront}}>
+                                <img *ngIf="!No_image" src={{S3Image}}>
                               </div>
                             </div>
                           </div>
@@ -900,7 +900,7 @@
                                     </defs>
                                 </svg>
                                 </div>
-                                <!-- <pdf-viewer [src]="S3ImageFront"
+                                <!-- <pdf-viewer [src]="S3Image"
                                   [render-text]="true"
                                   [original-size]="false"
                                   [fit-to-page]="true"
@@ -909,7 +909,7 @@
                                   style="width: 550px; height: 500px"
                                   ></pdf-viewer> -->
                                 <!-- <iframe [src]="" width="auto" height="auto"></iframe> -->
-                                <!-- <img *ngIf="!No_image" src={{S3ImageFront}}> -->
+                                <!-- <img *ngIf="!No_image" src={{S3Image}}> -->
                               </div>
                             </div>
                           </div>
@@ -2015,7 +2015,7 @@
 hidden
 id="reportpdf"
 ImageTitle="{{ImageTitle}}"
-imageURL = "{{S3ImageFront}}"
+imageURL = "{{S3Image}}"
 imageBack="{{S3ImageBack}}"
 [version_number]="version"
 >

@@ -217,3 +217,62 @@ agm-map {
     display: none;
   }
 }
+.kyc {
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+}
+.kyc_Container {
+  margin-top: 20px;
+  width: 99%;
+  height: auto;
+  padding: 18px 30px;
+  border-radius: 12px;
+  background-color: #f8f8f8;
+  border: solid 1px #b8b8b8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  img {
+    margin-top: 10px;
+    height: 30px;
+  }
+  .base-Container {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+  }
+  .toggle-container {
+    text-align: right;
+    padding: 10px;
+  }
+}
+.kyc .badge-status {
+  border-radius: 50px;
+  max-width: 130px;
+  color: $light;
+  text-align: center;
+  background-color: $success;
+  min-width: 70px;
+  padding: 10px 20px;
+
+  &.ant-select {
+    max-width: 120px;
+  }
+
+  &.active {
+    background-color: $success;
+  }
+  &.offered {
+    background-color: $primary;
+  }
+  &.inactive,
+  &.declined,
+  &.rejected,
+  &.refused {
+    background-color: $danger;
+  }
+  &.for {
+    background-color: $warning;
+  }
+}
