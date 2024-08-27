@@ -52,6 +52,10 @@ export class ConfigService {
       reportDescription: 'System Alteration Report/Log',
     },
     {
+      reportName: 'DataAlterationLog_REPORT_TIME',
+      reportDescription: 'Data Alteration Log Report',
+    },
+    {
       reportName: 'ExceptionReport/Log_REPORT_TIME',
       reportDescription: 'Exception Report/Log',
     },
@@ -130,6 +134,10 @@ export class ConfigService {
     {
       reportName: 'CashierDetailedReports_REPORT_TIME',
       reportDescription: 'Cashier Detail Reports',
+    },
+    {
+      reportName: 'PlayerStatusChange_REPORT_TIME',
+      reportDescription: 'PlayerS Status Change Report',
     },
     {
       reportName: 'LimitActivity_REPORT_TIME',
