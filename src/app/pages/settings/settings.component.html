@@ -894,7 +894,7 @@
           </nz-tabset>
         </div>
       </nz-tab>
-      <nz-tab nzTitle="KYC Documents" (nzClick)="clickTab(14)" >
+      <nz-tab nzTitle="KYC Documents" (nzClick)="clickTab(14)" *ngIf="permission.hasAccessTo('KYC_Documents','R')">
         <div class="inner-tab">
           <div class="col-xl-12 text-right" *ngIf="permission.hasAccessTo('KYC_Documents','E')">
             <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
@@ -912,7 +912,7 @@
                 </div>
                 <div class="Detail-Status">
                   <p style="font-size: 18px;">{{x.name}}</p>
-                  <p style="font-size: 16px;">Status: <span class="badge-status">{{x.docStatus}}</span></p>                 
+                  <p style="font-size: 16px;">Status: <span class="badge-status" [style.background-color]="statColors[x.status]">{{x.docStatus}}</span></p>                 
                 </div>
               </div>
               <div class="toggle-container">

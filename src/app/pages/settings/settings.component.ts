@@ -108,6 +108,7 @@ export class SettingsComponent implements OnInit {
   }
   origAuthSettings = {}
   perimeters = []
+  statColors: any = []
   perimeterShapes = []
   authSettings = {
     LoginType: '',
@@ -187,6 +188,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-note-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
     {
       name: 'Player Signature',
@@ -194,6 +196,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-signature-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
     {
       name: 'Selfie Photo',
@@ -201,6 +204,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-smile-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
     {
       name: 'ID Capture Back',
@@ -208,6 +212,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-id-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
     {
       name: 'ID Capture Front',
@@ -215,6 +220,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-id-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
     {
       name: 'Dynamic Knowledge Based Authentication',
@@ -222,6 +228,7 @@ export class SettingsComponent implements OnInit {
       icon: '../assets/icons/icon-oow.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
+      status: 'pending',
     },
   ]
   kycDocumentsAPI: any = []
@@ -349,6 +356,9 @@ export class SettingsComponent implements OnInit {
     this.clickTab(tabToSelect)
     // this.setCurrentPosition()
     this.metadata = this.config.getMetadataConfig()
+    this.metadata.dashboard.doughnut.labels.map((l, i) => {
+      this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
+    })
     this.card_tier_opt =
       this.metadata.client == 'emerald'
         ? ['Emerald', 'Sapphire', 'Ruby', 'Jade', 'Jade+']
