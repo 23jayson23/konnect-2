@@ -1733,17 +1733,17 @@ export class ReportTableComponent implements OnInit {
     },
     {
       title: 'Total WAT Out (Device)',
-      dataIndex: 'wat_in_device',
+      dataIndex: 'wat_out_device',
       className: 'amount',
       class: 'text-center',
-      sortFn: (a, b) => a.wat_in_device - b.wat_in_device,
+      sortFn: (a, b) => a.wat_out_device - b.wat_out_device,
     },
     {
       title: 'Total WAT Out (System)',
-      dataIndex: 'wat_in_system',
+      dataIndex: 'wat_out_system',
       className: 'amount',
       class: 'text-center',
-      sortFn: (a, b) => a.wat_in_system - b.wat_in_system,
+      sortFn: (a, b) => a.wat_out_system - b.wat_out_system,
     },
     {
       title: 'Variance',
@@ -4448,8 +4448,8 @@ export class ReportTableComponent implements OnInit {
             this.JsonTable = data.data.map(v => {
               // if data retrieved is object, return to 0
               v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
-              v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
-              v.wat_in_system = typeof v.wat_in_system !== 'object' ? v.wat_in_system : 0
+              v.wat_out_device = typeof v.wat_out_device !== 'object' ? v.wat_out_device : 0
+              v.wat_out_system = typeof v.wat_out_system !== 'object' ? v.wat_out_system : 0
               v.variance = typeof v.variance !== 'object' ? v.variance : 0
               v.variancePctg = typeof v.variancePctg !== 'object' ? v.variancePctg : 0
               v.total_wat_in_out_device =
@@ -4460,8 +4460,8 @@ export class ReportTableComponent implements OnInit {
               v.total_variancePctg =
                 typeof v.total_variancePctg !== 'object' ? v.total_variancePctg : 0
 
-              v.wat_in_device = this.misc.transformCurrency(v.wat_in_device)
-              v.wat_in_system = this.misc.transformCurrency(v.wat_in_system)
+              v.wat_out_device = this.misc.transformCurrency(v.wat_out_device)
+              v.wat_out_system = this.misc.transformCurrency(v.wat_out_system)
               v.variance = this.misc.transformCurrency(v.variance)
               v.variancePctg = this.misc.transformPercent(v.variancePctg)
               v.total_wat_in_out_device = this.misc.transformCurrency(v.total_wat_in_out_device)

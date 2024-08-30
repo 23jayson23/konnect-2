@@ -2096,8 +2096,8 @@
             <tbody>
               <tr *ngFor="let data of sortTable.data">
                 <td>{{ data.deviceID }}</td>
-                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.wat_in_device }}</td>
-                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.wat_in_system }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.wat_out_device }}</td>
+                <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.wat_out_system }}</td>
                 <td [class.text-danger]="data.amount<0" [class.text-success]="data.amount>0">{{ data.variance }}</td>
                 <td>{{ data.variancePctg }}</td>
               </tr>
