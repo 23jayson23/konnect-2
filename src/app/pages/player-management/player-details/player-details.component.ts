@@ -2745,7 +2745,11 @@ export class PlayerDetailsComponent implements OnInit {
       },
       error => {
         this.newPatron = true
-        this.notification.error('Error', `${error.error.message}`)
+        if (error.error.message == 'No data found.') {
+          this.sePatron = false
+        } else {
+          this.notification.error('Error', `${error.error.message}`)
+        }
       },
     )
   }
@@ -2817,7 +2821,11 @@ export class PlayerDetailsComponent implements OnInit {
         // this.getImageInfo()
       },
       err => {
-        this.notification.error('Error', err.error.message)
+        if (err.error.message == 'No data returned!') {
+          this.No_image = false
+        } else {
+          this.notification.error('Error', err.error.message)
+        }
       },
     )
   }
