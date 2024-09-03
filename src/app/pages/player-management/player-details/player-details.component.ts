@@ -768,6 +768,7 @@ export class PlayerDetailsComponent implements OnInit {
   isSelfieVisible: boolean
   isSignatureVisible: boolean
   isAgreementVisible: boolean
+  isAuthenticationVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -2913,10 +2914,10 @@ export class PlayerDetailsComponent implements OnInit {
     awsS3 = this.oow[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
       this.S3Image = this.oow[0].imageURL
-      this.isidCaptureVisible = true
+      this.isAuthenticationVisible = true
     } else {
       this.S3Image = this.convertToBase64(this.oow[0].imageURL, this.oow[0].mimeType)
-      this.isidCaptureVisible = true
+      this.isAuthenticationVisible = true
     }
   }
 
@@ -2974,6 +2975,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.isSelfieVisible = false
     this.isSignatureVisible = false
     this.isAgreementVisible = false
+    this.isAuthenticationVisible = false
   }
   formattedDate: any
   downloadImages(title: any) {
