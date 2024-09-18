@@ -555,7 +555,7 @@
                               </a>
                             </td>
                           </tr>
-                          <tr *ngIf="Aggregation[0].gameType && Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
+                          <!-- <tr *ngIf="Aggregation[0].gameType && Aggregation.length > 0" class="text-gray-7 text-uppercase text-bold">
                             <td style="border-top:solid 1px #505050; text-align: right;">{{Aggregation[0].gameType}}</td>
                             <td
                               style="min-width: 10rem; border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
@@ -572,7 +572,7 @@
                               <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
                             </td>
 
-                            <!-- <td
+                            <td
                               style="min-width: 10rem;border-top:solid 1px #505050;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
@@ -599,7 +599,7 @@
                               nzSize="medium"
                               style="max-width: 10rem"/>
                               <span class="text-dark text-right" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount.replace('$', '') | currency:'USD':'symbol':'1.2-2'}}</span>
-                            </td> -->
+                            </td> 
                             <td *ngIf="!isEdit" style="border-top:solid 1px #505050;">
                               <a
                                 [disabled]="true"
@@ -622,7 +622,7 @@
                                 <i class="icon fe fe-plus-circle"></i>
                               </a>
                             </td>
-                          </tr>
+                          </tr> -->
                         </tbody>
                        </nz-table>
                       </div>
