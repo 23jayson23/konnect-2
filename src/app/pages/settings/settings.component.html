@@ -658,7 +658,7 @@
                 [nzPageSizeOptions] = "[10, 20, 50, 100]">
                 <thead>
                   <tr>
-                    <th style="padding: 8px !important" *ngFor="let column of GlobalLimitsTitle" [class]="column.class">
+                    <th style=" padding: 8px !important; text-align: center;" *ngFor="let column of GlobalLimitsTitle" >
                       {{column.title}}
                     </th>
                   </tr>
@@ -666,7 +666,7 @@
                 <tbody>
                   <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
                     <td style="width: 10rem">{{data.gameType}}</td>
-                    <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                    <td style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       class="text-right"
@@ -679,7 +679,7 @@
                       <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                       <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? data.utcCreateDate : data.utcUpdateDate}} </span>
                     </td>
-                    <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                    <!-- <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       class="text-right"
@@ -702,7 +702,7 @@
                       nzSize="medium"
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{(data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
-                    </td>
+                    </td> -->
                     <!-- <td *ngIf="isEdit">
                       <a
                         nz-button
@@ -785,7 +785,7 @@
                   <tr class="text-gray-7 text-uppercase text-bold">
                     <td>{{Aggregation[0].gameType}}</td>
                     <td
-                      style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       class="text-right"
@@ -797,7 +797,7 @@
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
                     </td>
-                    <td
+                    <!-- <td
                       style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
@@ -822,7 +822,7 @@
                       nzSize="medium"
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
-                    </td>
+                    </td> -->
                   </tr>
                 </tbody>
                </nz-table>
