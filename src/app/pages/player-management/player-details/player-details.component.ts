@@ -406,14 +406,14 @@ export class PlayerDetailsComponent implements OnInit {
       title: 'Daily',
       class: 'text-gray-7 text-uppercase text-bold',
     },
-    {
-      title: 'Weekly',
-      class: 'text-gray-7 text-uppercase text-bold',
-    },
-    {
-      title: 'Monthly',
-      class: 'text-gray-7 text-uppercase text-bold',
-    },
+    // {
+    //   title: 'Weekly',
+    //   class: 'text-gray-7 text-uppercase text-bold',
+    // },
+    // {
+    //   title: 'Monthly',
+    //   class: 'text-gray-7 text-uppercase text-bold',
+    // },
   ]
   Aggregation = [
     {
