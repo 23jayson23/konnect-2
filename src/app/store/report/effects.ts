@@ -38,6 +38,7 @@ export class ReportEffects {
   reportAuditTrail: [] = []
   reportCME: [] = []
   reportCTR: [] = []
+  reportEDTR: [] = []
   reportLimitActivity: [] = []
   reportPatronInfo: [] = []
   reportTransactionSession: [] = []
@@ -1996,6 +1997,40 @@ export class ReportEffects {
           this.reportCashierSummaryReport = []
           this.reportCashierSummaryReport['ReportCashierSummary'] = res
           return new act.ReportCashierSummarySuccess(this.reportCashierSummaryReport)
+        }),
+      )
+    }),
+  )
+  @Effect()
+  getExceededDailyTransferReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_EXCEEDED_DAILY_TRANSFER),
+    map((action: act.ReportExceededDailyTransfer) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getExceededDailyTransferReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+            v.attemptedTransfer = this.currencyPipe.transform(
+              v.attemptedTransfer,
+              'USD',
+              'symbol',
+              '1.2-2',
+            )
+            v.reason = typeof v.reason !== 'object' ? v.reason : ''
+            return v
+          })
+          this.reportEDTR = []
+          this.reportEDTR['ReportExceededDailyTransfer'] = res
+          return new act.ReportExceededDailyTransferSuccess(this.reportEDTR)
         }),
       )
     }),

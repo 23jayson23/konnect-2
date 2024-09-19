@@ -521,6 +521,24 @@ export class reportService {
       },
     })
   }
+
+  getExceededDailyTransferReport(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/ExceededDailyTransferReport`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
   returnCheck(data?): Observable<any> {
     return this.http.postv2(`Dashboard/cancel/pending/payment`, data)
   }

@@ -95,6 +95,7 @@ export class ReportTableComponent implements OnInit {
   filtered_PSCR: any = []
   filtered_patronInfo: any = []
   filtered_transactionSession: any = []
+  filtered_ExceededDailyTransfer: any = []
   overallusedata: any = []
   newJsonTable: any = []
 
@@ -2016,6 +2017,50 @@ export class ReportTableComponent implements OnInit {
       sortDirections: [null],
     },
   ]
+  ExceededDailyTransferReport = [
+    {
+      title: 'Payer ID',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Machine ID',
+      dataIndex: 'deviceID',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceID.localeCompare(b.deviceID),
+    },
+    {
+      title: 'Date and Time Stamp',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Amount of Attempted Transfer',
+      dataIndex: 'attemptedTransfer',
+      class: 'text-center',
+      sortFn: (a, b) => a.attemptedTransfer.localeCompare(b.attemptedTransfer),
+    },
+    {
+      title: 'Reason',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   playerStatusChangeReportData = []
@@ -2047,6 +2092,7 @@ export class ReportTableComponent implements OnInit {
   CSRNewData = []
   CSROverallData = []
   newDataSummaryReport = []
+  EDTRData = []
   setDateData: boolean = false
   setTab: any
   today = new Date()
@@ -2180,6 +2226,9 @@ export class ReportTableComponent implements OnInit {
       this.setDateData ? this.getPatronInfoReport() : ''
       this.report_fields = this.patronInfo
       this.pageSize = 100
+    } else if (tab == '27') {
+      this.setDateData ? this.getExceededDailyTransferReport() : ''
+      this.report_fields = this.ExceededDailyTransferReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -3180,6 +3229,32 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.Audit_Trail_Report = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_Audit_Trail_Report = this.Audit_Trail_Report
+        }
+      }, 250)
+    })
+  }
+  getExceededDailyTransferReport() {
+    this.setOptions()
+    console.log('')
+    this.store.dispatch(
+      new ReportActions.ReportExceededDailyTransfer({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    console.log('sds')
+    this.store.pipe(select(Reducers.getExceededDailyTransferReport)).subscribe(state => {
+      const dataList = state.ReportExceededDailyTransfer
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.EDTRData = dataHolder.slice(0, dataHolder.length - 1)
+          this.filtered_ExceededDailyTransfer = this.EDTRData
         }
       }, 250)
     })
@@ -5209,6 +5284,57 @@ export class ReportTableComponent implements OnInit {
             })
             this.JsonTable.forEach(element => {
               this.JsonData += this.patronInfo.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
+    } else if (this.tabSelected === '27') {
+      this.report
+        .getExceededDailyTransferReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              // if data retrieved is object, return to 0
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.attemptedTransfer = this.misc.transformCurrency(v.attemptedTransfer)
+              v.reason = typeof v.reason !== 'object' ? v.reason : ''
+              return v
+            })
+            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = true
+            this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+
+            this.JsonFields = this.CashierTransactionReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CashierTransactionReport.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'

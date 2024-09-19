@@ -124,6 +124,12 @@ export const REPORT_TRANSACTION_SESSION = 'Get ReportTransactionSession'
 export const REPORT_TRANSACTION_SESSION_SUCCESSFUL = 'Get ReportTransactionSession Successful'
 export const REPORT_TRANSACTION_SESSION_UNSUCCESSFUL = 'Get ReportTransactionSession Unsuccessful'
 
+export const REPORT_EXCEEDED_DAILY_TRANSFER = 'Get ReportExceededDailyTransfer'
+export const REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL =
+  'Get ReportExceededDailyTransfer Successful'
+export const REPORT_EXCEEDED_DAILY_TRANSFER_UNSUCCESSFUL =
+  'Get ReportExceededDailyTransfer Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -516,6 +522,20 @@ export class ReportCashierSummaryUnSuccess implements Action {
   constructor() {}
 }
 
+// Exceeded Daily Transfer Report
+export class ReportExceededDailyTransfer implements Action {
+  readonly type = REPORT_EXCEEDED_DAILY_TRANSFER
+  constructor(public payload: any) {}
+}
+export class ReportExceededDailyTransferSuccess implements Action {
+  readonly type = REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportExceededDailyTransferUnSuccess implements Action {
+  readonly type = REPORT_EXCEEDED_DAILY_TRANSFER_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -606,4 +626,7 @@ export type Actions =
   | ReportFailedTransactions
   | ReportFailedTransactionsSuccess
   | ReportFailedTransactionsUnSuccess
+  | ReportExceededDailyTransfer
+  | ReportExceededDailyTransferSuccess
+  | ReportExceededDailyTransferUnSuccess
   | Reset

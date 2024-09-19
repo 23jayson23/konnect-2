@@ -167,3 +167,7 @@ export const getPatronNotifHistory = createSelector(
   getPlayerState,
   fromPlayer.getPatronNotifHistory,
 )
+export const getExceededDailyTransferReport = createSelector(
+  getReportState,
+  fromReport.getExceededDailyTransferReport,
+)

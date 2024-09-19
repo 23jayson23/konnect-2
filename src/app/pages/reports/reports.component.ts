@@ -152,6 +152,11 @@ export class ReportsComponent implements OnInit {
       key: '26',
       code: 'psr',
     },
+    {
+      name: 'Exceeded Daily Transfer Report',
+      key: '27',
+      code: 'exceeded_daily_transfer_report',
+    },
   ]
   keyword: any
   constructor(
