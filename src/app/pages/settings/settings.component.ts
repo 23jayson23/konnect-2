@@ -1741,6 +1741,8 @@ export class SettingsComponent implements OnInit {
     return hiddenReportName.includes(reportName)
   }
   errorMessage = 'If hours is set to zero (0), the change is effective immediately.'
+  disclaimerMessage =
+    'A "1 day" period is equivalent to 24 hours since the patron last modified their limit settings.'
   hasError = false
   getLimitChangeRestriction() {
     return this.settings.getLimitChangeRestriction().subscribe(

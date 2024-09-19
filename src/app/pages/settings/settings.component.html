@@ -606,6 +606,9 @@
                     <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} nzSize="large" style="width: 75px!important;" />
                     <span class="text-gray-7 ">days</span>
                   </div>
+                  <div class="col-lg-7" style="margin-left: 30px;">
+                    {{disclaimerMessage}}
+                  </div>
                   <div *ngIf="isEdit">
                     <input [disabled]="edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} [(ngModel)]="EnterDays" nzSize="large" style="width: 75px!important;" />
                     <span class="text-gray-7 ">days</span>
