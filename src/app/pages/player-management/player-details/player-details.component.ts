@@ -877,12 +877,13 @@ export class PlayerDetailsComponent implements OnInit {
           this.getPrevLimits(this.playerLimits['data'][0])
           this.Duration = this.playerLimits['data'][0].limitDuration
           this.userLimits = this.playerLimits['data'][0].limitEnabled
-          let playerAggre = this.playerLimits['data'].filter(x => x.gameType === 'AGGREGATE')
-          if (playerAggre[0].gameType == 'AGGREGATE') {
-            this.patronLimits()
-          } else {
-            return this.notification.error('Error', 'This Player has No Aggregate')
-          }
+          this.patronLimits()
+          // let playerAggre = this.playerLimits['data'].filter(x => x.gameType === 'AGGREGATE')
+          // if (playerAggre[0].gameType == 'AGGREGATE') {
+
+          // } else {
+          //   return this.notification.error('Error', 'This Player has No Aggregate')
+          // }
         }
       }, 25)
     })
@@ -976,15 +977,15 @@ export class PlayerDetailsComponent implements OnInit {
         gameType: limit.gameType,
         gameTypeId: limit.gameTypeId,
         dailyMaxAmount: limit.dailyMaxAmount,
-        weeklyMaxAmount: limit.weeklyMaxAmount,
-        monthlyMaxAmount: limit.monthlyMaxAmount,
+        weeklyMaxAmount: '0',
+        monthlyMaxAmount: '0',
         limitDuration: this.Duration,
         limitEnabled: this.userLimits,
       }
       this.limitsClean[limit.gameType] = {
         dailyMaxAmount: limit.dailyMaxAmount,
-        weeklyMaxAmount: limit.weeklyMaxAmount,
-        monthlyMaxAmount: limit.monthlyMaxAmount,
+        weeklyMaxAmount: '0',
+        monthlyMaxAmount: '0',
         limitDuration: this.Duration,
         limitEnabled: this.userLimits,
       }
@@ -1020,37 +1021,37 @@ export class PlayerDetailsComponent implements OnInit {
     //     }
     //   : {}
 
-    this.Aggregation = []
-    this.Aggregation = data.filter(limit => limit.gameTypeId == '3')
-    this.Aggregation.map(limit => {
-      limit.dailyMaxAmount = this.currencyPipe
-        .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-        .replace(',', '')
-      limit.weeklyMaxAmount = this.currencyPipe
-        .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-        .replace(',', '')
-      limit.monthlyMaxAmount = this.currencyPipe
-        .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
-        .replace(',', '')
+    // this.Aggregation = []
+    // this.Aggregation = data.filter(limit => limit.gameTypeId == '3')
+    // this.Aggregation.map(limit => {
+    //   limit.dailyMaxAmount = this.currencyPipe
+    //     .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+    //     .replace(',', '')
+    //   limit.weeklyMaxAmount = this.currencyPipe
+    //     .transform(limit.weeklyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+    //     .replace(',', '')
+    //   limit.monthlyMaxAmount = this.currencyPipe
+    //     .transform(limit.monthlyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
+    //     .replace(',', '')
 
-      this.aggregateEdit = {
-        playerId: this.id,
-        dailyMaxAmount: limit.dailyMaxAmount,
-        weeklyMaxAmount: limit.weeklyMaxAmount,
-        monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: this.Duration,
-        limitEnabled: this.userLimits,
-      }
-      this.aggregateClean = {
-        playerId: this.id,
-        dailyMaxAmount: limit.dailyMaxAmount,
-        weeklyMaxAmount: limit.weeklyMaxAmount,
-        monthlyMaxAmount: limit.monthlyMaxAmount,
-        limitDuration: this.Duration,
-        limitEnabled: this.userLimits,
-      }
-      return limit
-    })
+    //   this.aggregateEdit = {
+    //     playerId: this.id,
+    //     dailyMaxAmount: limit.dailyMaxAmount,
+    //     weeklyMaxAmount: limit.weeklyMaxAmount,
+    //     monthlyMaxAmount: limit.monthlyMaxAmount,
+    //     limitDuration: this.Duration,
+    //     limitEnabled: this.userLimits,
+    //   }
+    //   this.aggregateClean = {
+    //     playerId: this.id,
+    //     dailyMaxAmount: limit.dailyMaxAmount,
+    //     weeklyMaxAmount: limit.weeklyMaxAmount,
+    //     monthlyMaxAmount: limit.monthlyMaxAmount,
+    //     limitDuration: this.Duration,
+    //     limitEnabled: this.userLimits,
+    //   }
+    //   return limit
+    // })
   }
   resetDetailsDefault() {
     this.firstName = this.playerFName
@@ -2277,12 +2278,11 @@ export class PlayerDetailsComponent implements OnInit {
         )
       })
       if (
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
-          0 ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
-          0 ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
-          0
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) === 0
+        // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
+        //   0 ||
+        // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
+        //   0
       ) {
         this.playerModified = false
         this.notification.error(
@@ -2293,40 +2293,42 @@ export class PlayerDetailsComponent implements OnInit {
         this.updatePlayerLimits()
       } else if (
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
-        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ==
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) &&
-        parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ==
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount)
+        // parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ==
+        //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) &&
+        // parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ==
+        //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
         this.playerModified = false
         this.limitGameTypeCounter++
         this.updatePlayerLimits()
       } else if (
         parseFloat(aggregate[0].dailyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ||
-        parseFloat(aggregate[0].weeklyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
-        parseFloat(aggregate[0].monthlyMaxAmount) <
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount)
+        // parseFloat(aggregate[0].weeklyMaxAmount) <
+        //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+        // parseFloat(aggregate[0].monthlyMaxAmount) <
+        //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
       ) {
         this.playerModified = false
         this.notification.error(
           this.limitsType[this.limitGameTypeCounter],
           'Individual limit must be equal or lower than the global limit.',
         )
-      } else if (
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
-      ) {
-        this.playerModified = false
-        return this.notification.error(
-          'Error',
-          'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
-        )
-      } else {
+      }
+      // else if (
+      //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
+      //     parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+      //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
+      //     parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      // ) {
+      //   this.playerModified = false
+      //   return this.notification.error(
+      //     'Error',
+      //     'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
+      //   )
+      // }
+      else {
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
