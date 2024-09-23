@@ -161,7 +161,7 @@ export class ConfigService {
     },
     {
       reportName: 'ExceededDailyTransfer_REPORT_TIME',
-      reportDescription: 'ExceededDailyTransfer',
+      reportDescription: 'Exceeded Daily Transfer Report',
     },
   ]
 
