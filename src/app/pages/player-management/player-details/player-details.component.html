@@ -425,7 +425,7 @@
                               <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
                             </td>
                             <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
-                              <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? data.utcCreateDate : data.utcUpdateDate}} </span>
+                              <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? '' : data.utcUpdateDate}} </span>
                             </td>
                             <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                             </td>
