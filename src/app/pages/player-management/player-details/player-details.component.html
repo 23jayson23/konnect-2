@@ -330,7 +330,7 @@
                               <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && !playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-gray-7 gray-out">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); resetValues(); playerModified = false">
+                              <a *ngIf="permission.hasAccessTo('patron_limits', 'E') && playerModified" [disabled]="globalLimits.length == 0" nz-button nzType="link" class="text-dark active-text" (click)="updatePlayerLimits(); resetValues(); playerModified = false">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
                               <a *ngIf="permission.hasAccessTo('patron_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault();resetValues();getGlobalLimits();getPlayerLimits();">
@@ -423,9 +423,13 @@
                               nzSize="medium"
                               style="max-width: 10rem"/>
                               <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                            </td>
+                            <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? data.utcCreateDate : data.utcUpdateDate}} </span>
                             </td>
                             <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                            </td>
+                            <!-- <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                               <input
                               *ngIf="isEdit"
                               class="text-right"
@@ -486,7 +490,7 @@
                               >
                                 <i class="icon fe fe-plus-circle"></i>
                               </a>
-                            </td>
+                            </td> -->
                           </tr>
                           <tr *ngIf="isAdd">
                             <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">

@@ -629,7 +629,7 @@
                   <div class="row item">
                     <div class="col-md-12 col-lg-4">
                       <nz-space *ngIf="isEdit">
-                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="addNewLimit(); getLimits(); resetValues()">
+                        <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits(); getLimits(); resetValues()">
                           <span style="font-weight: 400">Save Changes</span>
                         </a>
                         <a *ngIf="permission.hasAccessTo('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault(); resetValues()">
@@ -658,15 +658,15 @@
                 [nzPageSizeOptions] = "[10, 20, 50, 100]">
                 <thead>
                   <tr>
-                    <th style=" padding: 8px !important; text-align: center;" *ngFor="let column of GlobalLimitsTitle" >
+                    <th style=" padding: 8px !important; text-align: right;" *ngFor="let column of GlobalLimitsTitle" >
                       {{column.title}}
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
-                    <td style="width: 10rem">{{data.gameType}}</td>
-                    <td style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                    <td style="width: 10rem;text-align: right;">{{data.gameType}}</td>
+                    <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <input
                       *ngIf="isEdit"
                       class="text-right"
@@ -677,6 +677,8 @@
                       nzSize="medium"
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                    </td>
+                    <td style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
                       <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? data.utcCreateDate : data.utcUpdateDate}} </span>
                     </td>
                     <!-- <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">

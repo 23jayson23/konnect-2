@@ -166,11 +166,11 @@ export class SettingsComponent implements OnInit {
   GlobalLimitsTitle = [
     {
       title: 'GameType',
-      class: 'text-gray-7 text-uppercase text-bold',
+      class: 'text-gray-7 text-uppercase text-bold text-right',
     },
     {
       title: 'Daily',
-      class: 'text-gray-7 text-uppercase text-bold',
+      class: 'text-gray-7 text-uppercase text-bold text-right',
     },
     // {
     //   title: ' ',
@@ -1338,74 +1338,74 @@ export class SettingsComponent implements OnInit {
             gameType: limit.gameType,
             gameTypeId: limit.gameTypeId,
             dailyMaxAmount: limit.dailyMaxAmount,
-            weeklyMaxAmount: limit.weeklyMaxAmount,
-            monthlyMaxAmount: limit.monthlyMaxAmount,
+            weeklyMaxAmount: '0',
+            monthlyMaxAmount: '0',
           }
           this.limitsClean[limit.gameType] = {
             dailyMaxAmount: limit.dailyMaxAmount,
-            weeklyMaxAmount: limit.weeklyMaxAmount,
-            monthlyMaxAmount: limit.monthlyMaxAmount,
+            weeklyMaxAmount: '0',
+            monthlyMaxAmount: '0',
           }
           this.limitsType.push(limit.gameType)
 
           return limit
         })
 
-        this.limitsEdit['TABLE'] = this.limitsEdit['TABLE']
-          ? {
-              ...this.limitsEdit['TABLE'],
-              dailyMaxAmount: this.currencyPipe
-                .transform(this.limitsEdit['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-              weeklyMaxAmount: this.currencyPipe
-                .transform(this.limitsEdit['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-              monthlyMaxAmount: this.currencyPipe
-                .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-            }
-          : {}
-        this.limitsClean['TABLE'] = this.limitsClean['TABLE']
-          ? {
-              ...this.limitsClean['TABLE'],
-              dailyMaxAmount: this.currencyPipe
-                .transform(this.limitsClean['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-              weeklyMaxAmount: this.currencyPipe
-                .transform(this.limitsClean['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-              monthlyMaxAmount: this.currencyPipe
-                .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
-                .replace(',', ''),
-            }
-          : {}
+        // this.limitsEdit['TABLE'] = this.limitsEdit['TABLE']
+        //   ? {
+        //       ...this.limitsEdit['TABLE'],
+        //       dailyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsEdit['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //       weeklyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsEdit['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //       monthlyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsEdit['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //     }
+        //   : {}
+        // this.limitsClean['TABLE'] = this.limitsClean['TABLE']
+        //   ? {
+        //       ...this.limitsClean['TABLE'],
+        //       dailyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsClean['TABLE'].dailyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //       weeklyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsClean['TABLE'].weeklyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //       monthlyMaxAmount: this.currencyPipe
+        //         .transform(this.limitsClean['TABLE'].monthlyMaxAmount, 'USD', '', '0.0-0')
+        //         .replace(',', ''),
+        //     }
+        //   : {}
 
-        this.Aggregation = []
-        this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
-        this.Aggregation.map(limit => {
-          limit.dailyMaxAmount = this.currencyPipe
-            .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
-            .replace(',', '')
-          limit.weeklyMaxAmount = this.currencyPipe
-            .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
-            .replace(',', '')
-          limit.monthlyMaxAmount = this.currencyPipe
-            .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
-            .replace(',', '')
+        // this.Aggregation = []
+        // this.Aggregation = data.data.filter(limit => limit.gameTypeId == '3')
+        // this.Aggregation.map(limit => {
+        //   limit.dailyMaxAmount = this.currencyPipe
+        //     .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
+        //     .replace(',', '')
+        //   limit.weeklyMaxAmount = this.currencyPipe
+        //     .transform(limit.weeklyMaxAmount, 'USD', '', '1.2-2')
+        //     .replace(',', '')
+        //   limit.monthlyMaxAmount = this.currencyPipe
+        //     .transform(limit.monthlyMaxAmount, 'USD', '', '1.2-2')
+        //     .replace(',', '')
 
-          this.aggregateEdit = {
-            dailyMaxAmount: limit.dailyMaxAmount,
-            weeklyMaxAmount: limit.weeklyMaxAmount,
-            monthlyMaxAmount: limit.monthlyMaxAmount,
-          }
-          this.aggregateClean = {
-            dailyMaxAmount: limit.dailyMaxAmount,
-            weeklyMaxAmount: limit.weeklyMaxAmount,
-            monthlyMaxAmount: limit.monthlyMaxAmount,
-          }
+        //   this.aggregateEdit = {
+        //     dailyMaxAmount: limit.dailyMaxAmount,
+        //     weeklyMaxAmount: limit.weeklyMaxAmount,
+        //     monthlyMaxAmount: limit.monthlyMaxAmount,
+        //   }
+        //   this.aggregateClean = {
+        //     dailyMaxAmount: limit.dailyMaxAmount,
+        //     weeklyMaxAmount: limit.weeklyMaxAmount,
+        //     monthlyMaxAmount: limit.monthlyMaxAmount,
+        //   }
 
-          return limit
-        })
+        //   return limit
+        // })
       },
       error => {
         return this.notification.error('Error', error.error.message)
@@ -1440,10 +1440,11 @@ export class SettingsComponent implements OnInit {
       if (
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
           0 ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
-          0 ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
-          0
+        this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount === ''
+        // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
+        //   0 ||
+        // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
+        //   0
       ) {
         this.notification.error(
           this.limitsType[this.limitGameTypeCounter],
@@ -1463,18 +1464,20 @@ export class SettingsComponent implements OnInit {
       ) {
         this.limitGameTypeCounter++
         return this.updateLimits()
-      } else if (
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
-      ) {
-        this.isEdit = false
-        return this.notification.error(
-          'Error',
-          'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
-        )
-      } else {
+      }
+      // else if (
+      //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) >
+      //     parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ||
+      //   parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) >
+      //     parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount)
+      // ) {
+      //   this.isEdit = false
+      //   return this.notification.error(
+      //     'Error',
+      //     'Monthly must be equal or more than weekly. Weekly must be equal or more than daily.',
+      //   )
+      // }
+      else {
         return this.settings
           .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
@@ -1665,7 +1668,8 @@ export class SettingsComponent implements OnInit {
       )
     } else {
       this.cancelList()
-      this.updateAggregate()
+      // this.updateAggregate()
+      this.updateLimits()
       this.newLimitsList = []
       this.newLimitCounter = 0
     }

@@ -159,6 +159,10 @@ export class ConfigService {
       reportName: 'PatronInfoSessionReport_REPORT_TIME',
       reportDescription: 'Player Session Report',
     },
+    {
+      reportName: 'ExceededDailyTransfer_REPORT_TIME',
+      reportDescription: 'ExceededDailyTransfer',
+    },
   ]
 
   constructor(private http: HttpClient) {}
