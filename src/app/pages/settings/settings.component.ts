@@ -1438,7 +1438,9 @@ export class SettingsComponent implements OnInit {
   updateLimits() {
     if (this.limitGameTypeCounter < this.limitsType.length) {
       if (
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) === 0
+        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
+          0 ||
+        this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount === ''
         // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
         //   0 ||
         // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
