@@ -5333,7 +5333,6 @@ export class ReportTableComponent implements OnInit {
             this.JsonFields = this.ExceededDailyTransferReport.map(a => {
               return a.title
             })
-            console.log(this.JsonTable)
             this.JsonTable.forEach(element => {
               this.JsonData += this.ExceededDailyTransferReport.map(a => {
                 return element[a.dataIndex]
