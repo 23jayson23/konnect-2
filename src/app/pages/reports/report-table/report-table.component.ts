@@ -5329,7 +5329,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-
+            this.footerpadding = this.AuditTrailReport.length - 1
             this.JsonFields = this.ExceededDailyTransferReport.map(a => {
               return a.title
             })
