@@ -2113,7 +2113,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (F)'
+        ? ' (G)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -5329,7 +5329,7 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-            this.footerpadding = this.AuditTrailReport.length - 1
+            this.footerpadding = this.ExceededDailyTransferReport.length - 1
             this.JsonFields = this.ExceededDailyTransferReport.map(a => {
               return a.title
             })

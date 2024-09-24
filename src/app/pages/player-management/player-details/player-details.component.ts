@@ -819,7 +819,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (F)'
+        ? ' (G)'
         : this.config.getVersion()
     }`
   }
