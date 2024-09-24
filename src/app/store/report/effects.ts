@@ -2016,7 +2016,7 @@ export class ReportEffects {
             v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
             v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
             v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-            v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+            v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
             v.transactionDateTime =
               typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
             v.attemptedTransfer = this.currencyPipe.transform(
