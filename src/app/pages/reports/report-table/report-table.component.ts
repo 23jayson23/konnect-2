@@ -2038,7 +2038,7 @@ export class ReportTableComponent implements OnInit {
     },
     {
       title: 'Machine ID',
-      dataIndex: 'deviceID',
+      dataIndex: 'deviceId',
       class: 'text-center',
       sortFn: (a, b) => a.deviceID.localeCompare(b.deviceID),
     },
@@ -3235,7 +3235,6 @@ export class ReportTableComponent implements OnInit {
   }
   getExceededDailyTransferReport() {
     this.setOptions()
-    console.log('')
     this.store.dispatch(
       new ReportActions.ReportExceededDailyTransfer({
         limit: this.pageSize,
@@ -3245,16 +3244,17 @@ export class ReportTableComponent implements OnInit {
         sortType: this.sortOrder,
       }),
     )
-    console.log('sds')
     this.store.pipe(select(Reducers.getExceededDailyTransferReport)).subscribe(state => {
       const dataList = state.ReportExceededDailyTransfer
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
       setTimeout(() => {
         if (dataList) {
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
           this.EDTRData = dataHolder.slice(0, dataHolder.length - 1)
-          this.filtered_ExceededDailyTransfer = this.EDTRData
+          this.filtered_ExceededDailyTransfer = dataHolder
         }
       }, 250)
     })
@@ -5315,26 +5315,27 @@ export class ReportTableComponent implements OnInit {
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
               v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
-              v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
+              v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
               v.transactionDateTime =
                 typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
               v.attemptedTransfer = this.misc.transformCurrency(v.attemptedTransfer)
               v.reason = typeof v.reason !== 'object' ? v.reason : ''
               return v
             })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
-            this.padding = 10
+            this.has_gt = false
+            // this.padding = 10
 
             this.loadingJson = false
             this.downloading = false
 
-            this.JsonFields = this.CashierTransactionReport.map(a => {
+            this.JsonFields = this.ExceededDailyTransferReport.map(a => {
               return a.title
             })
+            console.log(this.JsonTable)
             this.JsonTable.forEach(element => {
-              this.JsonData += this.CashierTransactionReport.map(a => {
+              this.JsonData += this.ExceededDailyTransferReport.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
@@ -5822,5 +5823,6 @@ export class ReportTableComponent implements OnInit {
     this.filtered_patronInfo = []
     this.filtered_CashierTransaction = []
     this.filtered_SystemErrors = []
+    this.filtered_ExceededDailyTransfer = []
   }
 }
