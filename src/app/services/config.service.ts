@@ -73,11 +73,11 @@ export class ConfigService {
     },
     {
       reportName: 'PlayerAccountDetails_REPORT_TIME',
-      reportDescription: 'hidden',
+      reportDescription: '-1',
     },
     {
       reportName: 'PlayerAccountSummary_REPORT_TIME',
-      reportDescription: 'hidden',
+      reportDescription: '-1',
     },
     {
       reportName: 'WatSummaryReportByGamingArea_REPORT_TIME',
@@ -149,11 +149,11 @@ export class ConfigService {
     },
     {
       reportName: 'PlayerSession_REPORT_TIME',
-      reportDescription: 'hidden',
+      reportDescription: '-1',
     },
     {
       reportName: 'TransactionSession_REPORT_TIME',
-      reportDescription: 'hidden',
+      reportDescription: '-1',
     },
     {
       reportName: 'PatronInfoSessionReport_REPORT_TIME',

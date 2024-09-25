@@ -1241,7 +1241,6 @@ export class SettingsComponent implements OnInit {
   approvalUpdate(e) {
     this.approval = e
   }
-
   getReportingTime() {
     return this.settings.getReportTime().subscribe(async (data: any) => {
       data.data.map(report => {
@@ -1249,7 +1248,7 @@ export class SettingsComponent implements OnInit {
         let filt = list.filter(l => {
           return l.reportName == report.reportName
         })
-        report.reportLabel = filt[0].reportDescription
+        report.reportLabel = filt[0] ? filt[0].reportDescription : '-1'
       })
       this.filtered_ReportingTimeColumn = data.data.sort((a, b) =>
         a.reportLabel.localeCompare(b.reportLabel),

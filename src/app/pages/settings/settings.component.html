@@ -162,13 +162,15 @@
                 </thead>
                 <tbody>
                   <tr [ngClass]="{'hidden-column': isHiddenReport(data.reportName)}" *ngFor="let data of sortTable.data">
-                    <td>{{ data.reportLabel }}</td>
-                    <td>
-                      <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group checkmark w-100 d-flex justify-content-around">
-                        <label [disabled]="permission.hasAccessTo('reporting_time','E')" nz-radio nzValue="GamingDay">Gaming Day</label>
-                        <label [disabled]="permission.hasAccessTo('reporting_time','E')" nz-radio nzValue="CalendarDay">Calendar Day</label>
-                      </nz-radio-group>
-                    </td>
+                    <ng-container *ngIf="data.reportLabel != '-1'">
+                      <td>{{ data.reportLabel }}</td>
+                      <td>
+                        <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group checkmark w-100 d-flex justify-content-around">
+                          <label [disabled]="permission.hasAccessTo('reporting_time','E')" nz-radio nzValue="GamingDay">Gaming Day</label>
+                          <label [disabled]="permission.hasAccessTo('reporting_time','E')" nz-radio nzValue="CalendarDay">Calendar Day</label>
+                        </nz-radio-group>
+                      </td>
+                    </ng-container>
                   </tr>
                 </tbody>
               </nz-table>
