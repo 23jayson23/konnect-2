@@ -819,7 +819,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (G)'
+        ? ' (H)'
         : this.config.getVersion()
     }`
   }
@@ -959,6 +959,12 @@ export class PlayerDetailsComponent implements OnInit {
     this.limits.map(limit => {
       this.limitsEdit[limit.gameType]['limitDuration'] = x
       this.limitsClean[limit.gameType]['limitDuration'] = x
+    })
+  }
+  userLimitsBtn(x) {
+    this.limits.map(limit => {
+      this.limitsEdit[limit.gameType]['limitEnabled'] = x
+      this.limitsClean[limit.gameType]['limitEnabled'] = x
     })
   }
   globalLimits = []

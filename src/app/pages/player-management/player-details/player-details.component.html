@@ -356,6 +356,7 @@
                                 [nzDisabled]="userLimits || !isEdit"
                                 [ngModel]="userLimits"
                                 (ngModelChange)="userLimits = !userLimits;playerModified = prevLimit.Enabled != userLimits"
+                                (click)="userLimitsBtn(userLimits)"
                                 [ngModelOptions]="{standalone: true}">
                               </nz-switch>
                               <span class="ml-2 text-dark text-capitalize">{{userLimits ? 'Enabled' : 'Disabled'}}</span>
