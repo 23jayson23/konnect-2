@@ -2019,7 +2019,7 @@ export class ReportTableComponent implements OnInit {
   ]
   ExceededDailyTransferReport = [
     {
-      title: 'Payer ID',
+      title: 'Player ID',
       dataIndex: 'playerCardNumber',
       class: 'text-center',
       sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
