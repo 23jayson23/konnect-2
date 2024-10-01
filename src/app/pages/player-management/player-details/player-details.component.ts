@@ -133,6 +133,14 @@ export class PlayerDetailsComponent implements OnInit {
   kycDocumentTitle: any
   version: any
   errorMessage: string
+  public InternalAdjustmentModal = false
+  public InternalAdjustmentConfirmationModal = false
+
+  editInternalAdjustmentForm: any = {
+    Amount: '',
+    PaymentType: '',
+    Reason: '',
+  }
   limitDelete = {
     gameType: '',
   }
@@ -328,6 +336,12 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'Notifications',
       code: 'patron_notif',
       key: '10',
+    },
+    {
+      icon: 'icon-player-info',
+      name: 'Internal Adjustment',
+      code: 'player_activity',
+      key: '11',
     },
   ]
   kycDocuments: any = [
@@ -1471,8 +1485,52 @@ export class PlayerDetailsComponent implements OnInit {
         this.setOptions()
         this.getPlayerNotes(1)
         break
+      case '11':
+        this.InternalAdjustmentModal = true
+        break
     }
   }
+  editInternalAdjustment(): void {
+    // this.editInternalAdjustmentForm = {}
+    // if (internalData) {
+    //   //Sample data value
+    //   this.editInternalAdjustmentForm.Amount = internalData.amount
+    //   this.editInternalAdjustmentForm.PaymentType = internalData.PaymentType
+    //   this.editInternalAdjustmentForm.Reason = internalData.Reason
+    // }
+    this.InternalAdjustmentModal = true
+  }
+
+  submitInternalAdjustment(): void {
+    // const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9]*[a-zA-Z0-9]$/
+
+    // if (!alphanumericRegex.test(this.editInternalAdjustmentForm.Amount)) {
+    //   this.invalidFormatError = true
+    //   return
+    // }
+    this.InternalAdjustmentModal = false
+    this.addInternalAdjustmentConfirmation()
+  }
+
+  cancelInternalAdjustment(): void {
+    this.InternalAdjustmentModal = false
+  }
+
+  addInternalAdjustmentConfirmation(): void {
+    this.InternalAdjustmentConfirmationModal = true
+  }
+
+  proceedInternalConfirmation(): void {
+    this.InternalAdjustmentConfirmationModal = false
+  }
+
+  cancelInternalAdjustmentConfirmation(): void {
+    this.InternalAdjustmentConfirmationModal = false
+  }
+
+  amount = 'No Data'
+  paymentType = 'No Data'
+  reason = 'No Data'
 
   clickPersonalTab(key): void {
     this.isEdit = false
