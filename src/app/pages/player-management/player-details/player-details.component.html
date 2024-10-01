@@ -1577,10 +1577,153 @@
             </div>
           </div>
         </div>
+        <div *ngIf="tab.key == '11' "></div>
       </nz-tab>
     </nz-tabset>
   </div>
 </div>
+
+<!--Internal Adjustment Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ InternalAdjustmentModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="cancelInternalAdjustment()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Internal Adjustment
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internal">
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Amount:</div>
+          <div  nz-col nzSpan="8" nzOffset="6">
+            <input
+            type="text"
+            nz-input
+            nzSize="Small"
+            placeholder="Amount"
+          />
+            <div class="text-danger mt-2">
+              {{rMessage}}
+            </div>  
+          </div> 
+        </div> 
+
+        <nz-divider></nz-divider>
+        
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Payment Type:</div>
+          <div  nz-col nzSpan="8" nzOffset="6">
+            <nz-select 
+            nzPlaceHolder="Select Payment Type"
+            nzSize="Small"
+            >
+              <nz-option nzValue="Cash" nzLabel="Cash"></nz-option>
+              <nz-option nzValue="Digital-Wallet" nzLabel="Digital-Wallet"></nz-option>
+            </nz-select>
+            <div class="text-danger mt-2">
+              {{rMessage}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Reason:</div>
+          <div nz-col nzSpan="8" nzOffset="6">
+            <input
+                type="text"
+                nz-input
+                nzSize="Small"
+                placeholder="Reason"
+            />
+            <div class="text-danger mt-2">
+              {{rMessage}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mb-5" *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();  ">
+      Cancel
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      
+      (click)="submitInternalAdjustment()"
+    >
+      Submit
+    </button>
+  </div>
+</nz-modal>
+
+<!--Internal Adjustment Confirmation Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ InternalAdjustmentConfirmationModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Confirmation
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internalconfirmation">
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+           {{amount}}
+          </div>
+        </div> 
+
+        <nz-divider></nz-divider>
+        
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Payment Type:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+           {{paymentType}}
+          </div>
+        </div>
+
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Reason:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+           {{reason}}
+          </div>
+        </div>
+
+        <nz-divider></nz-divider>
+       
+      </div>
+    </div>
+    <div class="color-g text-center">Are you sure you want to proceed?</div>
+  </div>
+  <div class="text-center mb-5" *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustmentConfirmation(); clickTab ('2'); clickPersonalTab('1')">
+      Cancel
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="submitInternalAdjustment()"
+    >
+      Submit
+    </button>
+  </div>
+</nz-modal>
 
 <nz-modal nzWidth="700" nzVisible="{{markerAdjModal}}"
   (nzOnCancel)="addAdLineCancel()" nzTitle="{{ addAdLineForm.RequestId ? 'Edit' : 'Add' }} Marker Line Adjustment">
