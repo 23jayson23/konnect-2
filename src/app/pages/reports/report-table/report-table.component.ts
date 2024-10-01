@@ -2061,6 +2061,68 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.reason.localeCompare(b.reason),
     },
   ]
+  CashierAdjustmentReport = [
+    {
+      title: 'Property ID',
+      dataIndex: 'Property ID',
+      class: 'text-center',
+      sortFn: (a, b) => a.PropertyID.localeCompare(b.PropertyID),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'Property Name',
+      class: 'text-center',
+      sortFn: (a, b) => a.PropertyName.localeCompare(b.PropertyName),
+    },
+    {
+      title: 'Player ID',
+      dataIndex: 'playerId',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerId.localeCompare(b.playerId),
+    },
+    {
+      title: "Patron's First Name",
+      dataIndex: 'deviceId',
+      class: 'text-center',
+      sortFn: (a, b) => a.deviceID.localeCompare(b.deviceID),
+    },
+    {
+      title: "Patron's Last Name",
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Processed by',
+      dataIndex: 'attemptedTransfer',
+      class: 'text-center',
+      sortFn: (a, b) => a.attemptedTransfer.localeCompare(b.attemptedTransfer),
+    },
+    {
+      title: 'Transaction ID',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+    {
+      title: 'Date and Time Issued',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+    {
+      title: 'Reason',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   playerStatusChangeReportData = []
@@ -2227,6 +2289,9 @@ export class ReportTableComponent implements OnInit {
       this.report_fields = this.patronInfo
       this.pageSize = 100
     } else if (tab == '27') {
+      this.setDateData ? this.getExceededDailyTransferReport() : ''
+      this.report_fields = this.ExceededDailyTransferReport
+    } else if (tab == '28') {
       this.setDateData ? this.getExceededDailyTransferReport() : ''
       this.report_fields = this.ExceededDailyTransferReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
