@@ -159,8 +159,8 @@ export class ReportsComponent implements OnInit {
     },
     {
       name: 'Cashier Adjustment Report',
-      key: '27',
-      code: 'exceeded_daily_transfer_report',
+      key: '28',
+      code: 'CAR',
     },
   ]
   keyword: any

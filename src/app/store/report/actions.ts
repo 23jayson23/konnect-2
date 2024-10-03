@@ -124,6 +124,10 @@ export const REPORT_TRANSACTION_SESSION = 'Get ReportTransactionSession'
 export const REPORT_TRANSACTION_SESSION_SUCCESSFUL = 'Get ReportTransactionSession Successful'
 export const REPORT_TRANSACTION_SESSION_UNSUCCESSFUL = 'Get ReportTransactionSession Unsuccessful'
 
+export const REPORT_CASHIER_ADJUSTMENT = 'Get ReportCashierAdjustment'
+export const REPORT_CASHIER_ADJUSTMENT_SUCCESSFUL = 'Get ReportCashierAdjustment Successful'
+export const REPORT_CASHIER_ADJUSTMENT_UNSUCCESSFUL = 'Get ReportCashierAdjustment Unsuccessful'
+
 export const REPORT_EXCEEDED_DAILY_TRANSFER = 'Get ReportExceededDailyTransfer'
 export const REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL =
   'Get ReportExceededDailyTransfer Successful'
@@ -536,6 +540,20 @@ export class ReportExceededDailyTransferUnSuccess implements Action {
   constructor() {}
 }
 
+// Cashier Adjustment Report
+export class ReportCashierAdjustment implements Action {
+  readonly type = REPORT_CASHIER_ADJUSTMENT
+  constructor(public payload: any) {}
+}
+export class ReportCashierAdjustmentSuccess implements Action {
+  readonly type = REPORT_CASHIER_ADJUSTMENT_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportCashierAdjustmentUnSuccess implements Action {
+  readonly type = REPORT_CASHIER_ADJUSTMENT_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -629,4 +647,7 @@ export type Actions =
   | ReportExceededDailyTransfer
   | ReportExceededDailyTransferSuccess
   | ReportExceededDailyTransferUnSuccess
+  | ReportCashierAdjustment
+  | ReportCashierAdjustmentSuccess
+  | ReportCashierAdjustmentUnSuccess
   | Reset

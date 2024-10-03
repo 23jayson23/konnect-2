@@ -3333,14 +3333,14 @@
     </div>
 
     <!--  CASHIER ADJUSTMENT REPORT -->
-    <div *ngIf="tabSelected=='28' && permission.hasAccessTo('cashier_adjustment_report','R')">
+    <div *ngIf="tabSelected=='28' && permission.hasAccessTo('CAR','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">
             <div class="d-flex col-md-9 col-xl-10">
               <button nz-button nzType="link" routerLink="/reports" class="btn-back"><i nz-icon
                 nzType="arrow-left" nzTheme="outline"></i></button>
-              <div class="page-title fw-500 text-dark"> Exceeded Daily Transfer Report</div>
+              <div class="page-title fw-500 text-dark"> Cashier Adjustment Report</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
               <button *ngIf="!setDateData" nz-button [disabled]="!setDateData" nz-dropdown nzSize="large" nzType="primary" class="export-btn">
@@ -3368,10 +3368,10 @@
               </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
-                  <li nz-menu-item (click)="JsonToCSV('Exceeded Daily Transfer Report')">
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Adjustment Report')">
                     <a><i nz-icon nzType="file"></i> CSV</a>
                   </li>
-                  <li nz-menu-item (click)="JsonToCSV('Exceed Daily Transfer Report',true)" *ngIf="hasPdf">
+                  <li nz-menu-item (click)="JsonToCSV('Cashier Adjustment Report',true)" *ngIf="hasPdf">
                     <a><i nz-icon nzType="file"></i> PDF</a>
                   </li>
                 </ul>
@@ -3388,7 +3388,7 @@
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getExceededDailyTransferReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getCashierAdjustmentReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
                     </div>
                     <div class="col-xl-3">
                       <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
@@ -3407,7 +3407,7 @@
           #sortTable
           class="table overflow-auto" 
           nzShowSizeChanger
-          [nzData]="filtered_ExceededDailyTransfer"
+          [nzData]="filtered_CashierAdjustmentReport"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
           [nzTotal]="pageTotal"
@@ -3417,7 +3417,7 @@
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
-                <ng-container *ngFor="let column of ExceededDailyTransferReport">
+                <ng-container *ngFor="let column of CashierAdjustmentReport">
                   <th
                     [nzSortFn]="true"
                     [class]="column.class"
@@ -3429,12 +3429,16 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of sortTable.data">
+                <td>{{ data.propertyId }}</td>
+                <td>{{ data.propertyName }}</td>
                 <td>{{ data.playerCardNumber }}</td>
                 <td>{{ data.firstName }}</td>
                 <td>{{ data.lastName }}</td>
-                <td>{{ data.deviceId }}</td>
+                <td>{{ data.processedBy }}</td>
+                <td>{{ data.paymentType }}</td>
+                <td>{{ data.transactionId}}</td>
                 <td>{{ data.transactionDateTime }}</td>
-                <td>{{ data.attemptedTransfer}}</td>
+                <td>{{ data.amount}}</td>
                 <td>{{ data.reason}}</td>
               </tr>
               <!-- <tr *ngIf="sortTable.data.length > 0">
