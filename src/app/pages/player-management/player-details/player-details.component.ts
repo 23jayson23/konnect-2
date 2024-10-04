@@ -80,6 +80,10 @@ export class PlayerDetailsComponent implements OnInit {
   limitDateByDaily: string = 'daily'
   limitDateByWeekly: string = 'weekly'
   limitDateByMonthly: string = 'monthly'
+  patron_paymentType: any
+  patron_amount: string
+  patron_approved: string
+  patron_reason: string
   selfLimit: any
   hasAggre = false
   userLimits: boolean
@@ -136,11 +140,6 @@ export class PlayerDetailsComponent implements OnInit {
   public InternalAdjustmentModal = false
   public InternalAdjustmentConfirmationModal = false
 
-  editInternalAdjustmentForm: any = {
-    Amount: '',
-    PaymentType: '',
-    Reason: '',
-  }
   limitDelete = {
     gameType: '',
   }
@@ -276,6 +275,33 @@ export class PlayerDetailsComponent implements OnInit {
   selectedValue = 'offered'
   tabContentDeac = false
   tabsWithPermissions = []
+  patron_PaymentType = [
+    {
+      value: 'Cash',
+      label: 'Cash',
+      isEnabled: '',
+    },
+    {
+      value: 'Check',
+      label: 'Check',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+  ]
   tabs = [
     {
       icon: 'icon-marker-info',
@@ -1486,7 +1512,8 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerNotes(1)
         break
       case '11':
-        this.InternalAdjustmentModal = true
+        this.getPaymentTypes()
+
         break
     }
   }
@@ -1500,19 +1527,33 @@ export class PlayerDetailsComponent implements OnInit {
     // }
     this.InternalAdjustmentModal = true
   }
-
+  editInternalAdjustmentForm = false
+  patron_amountError = false
+  patron_paymentTypeError = false
+  patron_reasonError = false
+  patron_approverError = false
   submitInternalAdjustment(): void {
-    // const alphanumericRegex = /^[a-zA-Z0-9][a-zA-Z0-9]*[a-zA-Z0-9]$/
-
-    // if (!alphanumericRegex.test(this.editInternalAdjustmentForm.Amount)) {
-    //   this.invalidFormatError = true
-    //   return
-    // }
-    this.InternalAdjustmentModal = false
-    this.addInternalAdjustmentConfirmation()
+    !this.patron_amount ? (this.patron_amountError = true) : (this.patron_amountError = false)
+    !this.patron_paymentType
+      ? (this.patron_paymentTypeError = true)
+      : (this.patron_paymentTypeError = false)
+    !this.patron_reason ? (this.patron_reasonError = true) : (this.patron_reasonError = false)
+    !this.patron_approved ? (this.patron_approverError = true) : (this.patron_approverError = false)
+    if (
+      this.patron_amount &&
+      this.patron_paymentType &&
+      this.patron_reason &&
+      this.patron_approved
+    ) {
+      this.InternalAdjustmentModal = false
+      this.addInternalAdjustmentConfirmation()
+    }
   }
-
-  cancelInternalAdjustment(): void {
+  cancelInternalAdjustment() {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
     this.InternalAdjustmentModal = false
   }
 
@@ -1525,6 +1566,10 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   cancelInternalAdjustmentConfirmation(): void {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
     this.InternalAdjustmentConfirmationModal = false
   }
 
@@ -3106,5 +3151,57 @@ export class PlayerDetailsComponent implements OnInit {
         console.log('end')
       }
     }
+  }
+  newPatron_Payment: any[]
+  getPaymentTypes() {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
+    return this.settings.getPaymentType().subscribe(
+      async (data: any) => {
+        console.log(data)
+        this.newPatron_Payment = this.patron_PaymentType.map((x, i) => {
+          x.value = this.misc.capitalizeFirstLetter(
+            data.data[i].paymentType.split('_')[0].toLowerCase(),
+          )
+          x.label = this.misc.capitalizeFirstLetter(
+            data.data[i].paymentType.split('_')[0].toLowerCase(),
+          )
+          x.isEnabled = data.data[i].isEnabled
+          return x
+        })
+        this.newPatron_Payment = this.newPatron_Payment.filter(y => {
+          console.log()
+          return y.isEnabled === 'true' ? y : ''
+        })
+        this.InternalAdjustmentModal = true
+      },
+      err => {
+        console.log(err)
+      },
+    )
+  }
+  getPatronPaymentType(e?) {
+    this.patron_paymentType = e
+  }
+  updatePatronInteralAdjustment() {
+    let params = {
+      playerId: this.currentid,
+      paymentType: this.patron_paymentType,
+      amount: parseInt(this.patron_amount),
+      approver: this.patron_approved,
+      reason: this.patron_reason,
+    }
+    return this.playerService.patronInternalAdjustment(params).subscribe(
+      async data => {
+        this.InternalAdjustmentConfirmationModal = false
+        return this.notification.success('Succes', data.message)
+      },
+      error => {
+        this.InternalAdjustmentConfirmationModal = false
+        return this.notification.error('Error', error.error.message)
+      },
+    )
   }
 }

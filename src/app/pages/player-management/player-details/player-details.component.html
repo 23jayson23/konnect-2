@@ -1599,16 +1599,20 @@
     <div class="font-size-16 text-dark">
       <div class="container-internal">
         <div class="row-internal" nz-row>
-          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Amount:</div>
-          <div  nz-col nzSpan="8" nzOffset="6">
+          <div class="text-gray-7" nz-col nzSpan="8">Amount:</div>
+          <div  nz-col nzSpan="8" nzOffset="3">
             <input
+            style="width: 350px;"
             type="text"
             nz-input
             nzSize="Small"
             placeholder="Amount"
+            (keydown)="misc.numbersOnly($event)"
+            (click)="patron_amountError = false"
+            [(ngModel)]="patron_amount"
           />
-            <div class="text-danger mt-2">
-              <!-- {{rMessage}} -->
+            <div class="text-danger mt-2" *ngIf="patron_amountError">
+              {{'Please input correct details.'}}
             </div>  
           </div> 
         </div> 
@@ -1616,52 +1620,75 @@
         <nz-divider></nz-divider>
         
         <div class="row-internal" nz-row>
-          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Payment Type:</div>
-          <div  nz-col nzSpan="8" nzOffset="6">
+          <div class="text-gray-7" nz-col nzSpan="8">Payment Type:</div>
+          <div  nz-col nzSpan="8" nzOffset="3">
             <nz-select 
+            style="width: 350px;"
             nzPlaceHolder="Select Payment Type"
             nzSize="Small"
+            (click)="patron_paymentTypeError = false"
+            (ngModelChange)="getPatronPaymentType($event)"
+            [ngModel]="patron_PaymentType"
             >
-              <nz-option nzValue="Cash" nzLabel="Cash"></nz-option>
-              <nz-option nzValue="Digital-Wallet" nzLabel="Digital-Wallet"></nz-option>
+              <nz-option *ngFor="let x of newPatron_Payment" [nzValue]="x.value" [nzLabel]="x.label"></nz-option>
             </nz-select>
-            <div class="text-danger mt-2">
-              <!-- {{rMessage}} -->
+            <div class="text-danger mt-2" *ngIf="patron_paymentTypeError">
+              {{'Please input correct details.'}}
             </div>  
           </div>
         </div>
         <nz-divider></nz-divider>
 
         <div class="row-internal" nz-row>
-          <div class="text-gray-7 ml-2" nz-col nzSpan="8">Reason:</div>
-          <div nz-col nzSpan="8" nzOffset="6">
-            <input
+          <div class="text-gray-7" nz-col nzSpan="8">Reason:</div>
+          <div nz-col nzSpan="12" nzOffset="3">
+            <!-- <input
+                style="width: 300px; height: 100px;"
                 type="text"
                 nz-input
-                nzSize="Small"
+                nzSize="small"
                 placeholder="Reason"
-            />
-            <div class="text-danger mt-2">
-              <!-- {{rMessage}} -->
+            /> -->
+            <textarea (click)="patron_reasonError = false" [(ngModel)]="patron_reason" rows="8" cols="110" nz-input placeholder="Message Body" style="width: auto; padding: 10px;"></textarea>
+            <div class="text-danger mt-2" *ngIf="patron_reasonError">
+              {{'Please input correct details.'}}
             </div>  
           </div>
         </div>
         <nz-divider></nz-divider>
+        
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7" nz-col nzSpan="8">Approver:</div>
+          <div nz-col nzSpan="8" nzOffset="3">
+            <input
+                [(ngModel)]="this.patron_approved"
+                style="width: 350px;"
+                type="text"
+                nz-input
+                nzSize="Small"
+                (click)="patron_approverError = false"
+                placeholder="Approver"
+            />
+            <div class="text-danger mt-2" *ngIf="patron_approverError">
+              {{'Please input correct details.'}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+        <div class="text-center" *nzModalFooter>
+          <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();">
+            Cancel
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="submitInternalAdjustment()"
+          >
+            Submit
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="text-center mb-5" *nzModalFooter>
-    <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();  ">
-      Cancel
-    </button>
-    <button
-      nz-button
-      nzType="primary"
-      
-      (click)="submitInternalAdjustment()"
-    >
-      Submit
-    </button>
   </div>
 </nz-modal>
 
@@ -1683,33 +1710,38 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
           <div class="text-left" nz-col nzSpan="9" nzOffset="8">
-           {{amount}}
+             {{patron_amount | currency:'USD':'symbol':'1.2-2'}}
           </div>
         </div> 
-
         <nz-divider></nz-divider>
         
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Payment Type:</div>
-          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
-           {{paymentType}}
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_paymentType}}
           </div>
         </div>
-
         <nz-divider></nz-divider>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Reason:</div>
-          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
-           {{reason}}
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_reason}}
           </div>
         </div>
+        <nz-divider></nz-divider>
 
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Approver:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_approved}}
+          </div>
+        </div>
         <nz-divider></nz-divider>
        
       </div>
     </div>
-    <div class="color-g text-center">Are you sure you want to proceed?</div>
+    <div class="color-g text-center">Are you sure you want to Proceed?</div>
   </div>
   <div class="text-center mb-5" *nzModalFooter>
     <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustmentConfirmation(); clickTab ('2'); clickPersonalTab('1')">
@@ -1718,7 +1750,7 @@
     <button
       nz-button
       nzType="primary"
-      (click)="submitInternalAdjustment()"
+      (click)="updatePatronInteralAdjustment()"
     >
       Submit
     </button>
