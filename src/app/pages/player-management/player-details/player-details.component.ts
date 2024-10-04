@@ -366,8 +366,14 @@ export class PlayerDetailsComponent implements OnInit {
     {
       icon: 'icon-player-info',
       name: 'Internal Adjustment',
-      code: 'player_activity',
+      code: 'internal_adjustment',
       key: '11',
+    },
+    {
+      icon: 'icon-player-info',
+      name: 'Player Activity',
+      code: 'player_activity_history',
+      key: '12',
     },
   ]
   kycDocuments: any = [
@@ -1513,7 +1519,6 @@ export class PlayerDetailsComponent implements OnInit {
         break
       case '11':
         this.getPaymentTypes()
-
         break
     }
   }
