@@ -116,6 +116,10 @@ export class PlayerDetailsComponent implements OnInit {
   has_card_tier: boolean = false
   notifdate: any = []
   filterMarkerline: any = []
+  dateRange: any = [Date, Date]
+  dateRangeCheck: any = false
+  keyword = ''
+  filter_PlayerActivity = []
   Notes: any = ''
   Status: any = ''
   Reason: any = ''
@@ -370,10 +374,42 @@ export class PlayerDetailsComponent implements OnInit {
       key: '11',
     },
     {
-      icon: 'icon-player-info',
+      icon: 'icon-activity',
       name: 'Player Activity',
       code: 'player_activity_history',
       key: '12',
+    },
+  ]
+  PlayerActivityHistory = [
+    {
+      title: 'Time Stamp',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'fundingDestination',
+      class: 'text-center',
+      sortFn: (a, b) => a.fundingDestination.localeCompare(b.fundingDestination),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
+      title: 'Proccessed by',
+      dataIndex: 'processedBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.processedBy.localeCompare(b.processedBy),
+    },
+    {
+      title: 'Action',
+      dataIndex: 'TIME_STAMP',
+      class: 'text-center',
+      sortFn: (a, b) => a.TIME_STAMP.localeCompare(b.TIME_STAMP),
     },
   ]
   kycDocuments: any = [
@@ -1519,6 +1555,9 @@ export class PlayerDetailsComponent implements OnInit {
         break
       case '11':
         this.getPaymentTypes()
+        break
+      case '12':
+        this.getPlayerActivity()
         break
     }
   }
@@ -3206,6 +3245,31 @@ export class PlayerDetailsComponent implements OnInit {
       error => {
         this.InternalAdjustmentConfirmationModal = false
         return this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+  resetDatabyTable() {
+    console.log('')
+  }
+  checkRange() {
+    console.log('')
+  }
+  showError() {
+    console.log('')
+  }
+  getPlayerActivity() {
+    console.log('getPlayerActivity')
+    let data = {
+      playerId: this.currentid,
+    }
+    return this.report.getPlayerActivityHistory(data).subscribe(
+      async data => {
+        console.log(data.data[0])
+        let dataHolder = data.data
+        this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
+      },
+      error => {
+        console.log(error)
       },
     )
   }

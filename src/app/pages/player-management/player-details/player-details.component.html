@@ -1581,91 +1581,112 @@
         <div *ngIf="tab.key == '12' && permission.hasAccessTo('player_activity_history','R')">
           <div class="card">
             <div class="card-body">
-              <div class="row mb-2">
-                <div class="col-md-7">
-                  <div class="font-size-18 fw-500 text-dark mb-3">Notifications</div>
+              <div class="row align-items-center mb-3">
+                <div class="d-flex col-md-9 col-xl-10">
+                  <div class="page-title fw-500 text-dark">Player Activity</div>
+                </div>
+                <div class="col-md-3 col-xl-2 text-right">
+                  <button *ngIf="!setDateData" nz-button [disabled]="!setDateData" nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                    <div class="button-inner">
+                      Export
+                      <!-- <i nz-icon nzType="export"></i> -->
+                      <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </button>
+                  <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                    [nzDropdownMenu]="menu">
+                    <div class="button-inner">
+                      Export
+                      <!-- <i nz-icon nzType="export"></i> -->
+                      <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </button>
+                  <nz-dropdown-menu #menu="nzDropdownMenu">
+                    <ul nz-menu>
+                      <li nz-menu-item (click)="JsonToCSV('Audit Trail Report')">
+                        <a><i nz-icon nzType="file"></i> CSV</a>
+                      </li>
+                      <li nz-menu-item (click)="JsonToCSV('Audit Trail Report',true)" *ngIf="hasPdf">
+                        <a><i nz-icon nzType="file"></i> PDF</a>
+                      </li>
+                    </ul>
+                  </nz-dropdown-menu>
                 </div>
               </div>
-              <!-- <div *ngIf="notes.length==0">
-                No notifications available
-              </div> -->
-              <nz-tabset class="tab-left notification tab-dark player-details-tab" [nzTabBarExtraContent]="extraTemplate" nzTabPosition="left">
-                <ng-template #extraTemplate id="extraTemplate">
-                  <nz-form-item>
-                    <!-- <div class="d-flex">
-                      <div> -->
-                        <nz-input-group class="left-tab-input" nzSuffixIcon="search">
-                          <input nz-input [ngModelOptions]="{standalone: true}" placeholder="Search Notification" [(ngModel)]="notesFilter" (keyup.enter)="search = true;getPlayerNotes(1)" (focus)="notifSearchActive = true" nzSize="large"/>
-                        </nz-input-group>
-                      <!-- </div>
-                      <div class="px-2">
-                        <button class="sort-btn" nz-button nzSize="large" nzType="default"><img src="assets/icons/icon-sort-down.svg"/></button>
-                      </div>
-                    </div> -->
-                  </nz-form-item>
-                  <nz-form-item *ngIf="notifSearchActive == true">
-                    <nz-radio-group class="radio-group w-100" [(ngModel)]="notifType" (ngModelChange)="search = true;getPlayerNotes(1)">
-                      <label nz-radio nzValue="">All</label>
-                      <label nz-radio nzValue="EMAIL">Email</label>
-                      <label nz-radio nzValue="SMS">Sms</label>
-                    </nz-radio-group>
-                  </nz-form-item>
-                  <nz-form-item *ngIf="notifSearchActive == true">
-                    <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="notifdate" (ngModelChange)="search = true;getPlayerNotes(1)">
-                    </nz-range-picker>
-                  </nz-form-item>
-                </ng-template>
-                <nz-tab *ngFor="let note of filterNotes; index as i" [nzTitle]="noteTemplate"
-                  (nzClick)="clickNote(i);getPatronNotifHistory(note.LOG_ID)">
-                  <ng-template #noteTemplate>
-                    <div class="note-preview">
-                      <div>
-                        <span class="subject font-weight-bold">{{note.Subject}}</span> <br>
-                        <span class="text-gray-7 font-size-12">{{note.NotificationType}}</span>
-                      </div>
-                      <div>
-                        <span class="font-size-10 text-gray-7">{{note.SentDate | date: 'yyyy-MM-dd hh:mm a'}} </span>
-                      </div>
-                    </div>
-                  </ng-template>
-                  <div class="note">
-                    <div>
-                      <div class="note-title">
-                        <div>
-                          <span class="subject font-weight-bold">{{note.Subject}}</span>
-                          <br>
-                          <span class="font-size-12 text-gray-7"><b>To:</b> {{note.Receiver}}</span>
-                          <br>
-                          <span class="font-size-12 text-gray-7">{{note.SentDate  | date: 'yyyy-MM-dd hh:mm a' }}</span>
+
+              <div class="row justify-content-between mb-3">
+                <div class="col-xl-7">
+                  <div class="row">
+                    <div class="col-xl-12 col-md-6 col row">
+                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 10px;"
+                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                        (nzOnCalendarChange)="onCalendarChange($event)"
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
+                        <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getAuditTrailReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
                         </div>
-                        <div class="text-right">
-                          <button nz-button nzType="primary" (click)="patronHistory(note.LOG_ID)">Event History</button>
-                          <br>
-                          <div class="status text-uppercase">
-                            <div class="marker active"><span class="text-gray-7">Delivered</span></div>
-                          </div>
-                          <p class="text-uppercase">
-                            Opens <span class="text-dark">  {{note.Open}}</span> Clicks <span class="text-dark">  {{note.Clicks}}</span>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="note-body">
-                      <div class="note-header" *ngIf="note.NotificationType=='EMAIL'">
-                        <img class="email-logo" src="/assets/images/logo/email-logo.webp"/>
-                      </div>
-                      <div class="note-content" [innerHTML]="note.Content">
-                      </div>
-                    </div>
-                    <div class="note-footer" *ngIf="note.NotificationType=='EMAIL'">
-                      © {{metadata.title}} {{currentYear}}
-                    </div>
+                        <div class="col-xl-3">
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
+                        </div> 
+                    </div> 
+                    <!-- <div class="col-xl-5 pr-0">
+                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                        [(ngModel)]="filterBy" nzSize="large">
+                        <nz-option *ngFor="let item of WATSummaryOverall" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                      </nz-select>
+                    </div>  -->
                   </div>
-                  </nz-tab>
-              </nz-tabset>
-              <div class="list-pagination" *ngIf="notes.length>0">
-                <nz-pagination [nzPageIndex]="pageIndex" nzShowSizeChanger [nzPageSizeOptions] = "[10, 20, 50, 100]" (nzPageIndexChange)="notifPagination($event)" (nzPageSizeChange)="notifSize($event)" [nzTotal]="pageTotal"></nz-pagination>
+                </div>
               </div>
+
+              <nz-table
+              #sortTable
+              class="table overflow-auto" 
+              nzShowSizeChanger
+              [nzData]="filter_PlayerActivity"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <ng-container *ngFor="let column of PlayerActivityHistory">
+                      <th
+                        [nzSortFn]="true"
+                        [class]="column.class"
+                        [nzColumnKey]="column.dataIndex"
+                        [class]="column.class"
+                      >{{ column.title }}</th>
+                    </ng-container>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data">
+                    <td class="text-center">{{ data.transactionDateTime }}</td>
+                    <td class="text-center">{{ data.fundingDestination }}</td>
+                    <td class="text-center">{{ data.adjustments }}</td>
+                    <td class="text-center">{{ data.processedBy }}</td>
+                    <td class="text-center">
+                      <a nz-button nzType="link" class="text-secondary">
+                        <i nz-icon nzType="eye" nzTheme="outline"></i>
+                      </a>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </nz-table>
+              
             </div>
           </div>
         </div>
