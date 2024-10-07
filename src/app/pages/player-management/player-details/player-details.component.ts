@@ -90,6 +90,13 @@ export class PlayerDetailsComponent implements OnInit {
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
   listType: any = 'grid'
+  timeStamp:string
+  internalTransactionId:string
+  transactType:string
+  fundSource:string
+  fundDestination:string
+  amount:string
+  processBy:string
   newPatron = false
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
@@ -369,15 +376,15 @@ export class PlayerDetailsComponent implements OnInit {
       key: '10',
     },
     {
-      icon: 'icon-player-info',
-      name: 'Internal Adjustment',
-      code: 'internal_adjustment',
-      key: '11',
-    },
-    {
       icon: 'icon-activity',
       name: 'Player Activity',
       code: 'player_activity_history',
+      key: '11',
+    },
+    {
+      icon: 'icon-player-info',
+      name: 'Internal Adjustment',
+      code: 'internal_adjustment',
       key: '12',
     },
   ]
@@ -1555,10 +1562,10 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerNotes(1)
         break
       case '11':
-        this.getPaymentTypes()
+        this.getPlayerActivity()
         break
       case '12':
-        this.getPlayerActivity()
+        this.getPaymentTypes()
         break
     }
   }
@@ -1617,10 +1624,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_approved = ''
     this.InternalAdjustmentConfirmationModal = false
   }
-
-  amount = 'No Data'
-  paymentType = 'No Data'
-  reason = 'No Data'
 
   clickPersonalTab(key): void {
     this.isEdit = false
@@ -3205,7 +3208,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_approved = ''
     return this.settings.getPaymentType().subscribe(
       async (data: any) => {
-        console.log(data)
         this.newPatron_Payment = this.patron_PaymentType.map((x, i) => {
           x.value = this.misc.capitalizeFirstLetter(
             data.data[i].paymentType.split('_')[0].toLowerCase(),
@@ -3239,9 +3241,10 @@ export class PlayerDetailsComponent implements OnInit {
       reason: this.patron_reason,
     }
     return this.playerService.patronInternalAdjustment(params).subscribe(
-      async data => {
+      async (res:any) => {
         this.InternalAdjustmentConfirmationModal = false
-        return this.notification.success('Succes', data.message)
+        this.getPDFReceipt(res.data.referenceId)
+        return this.notification.success('Succes', res.data.message)
       },
       error => {
         this.InternalAdjustmentConfirmationModal = false
@@ -3259,13 +3262,11 @@ export class PlayerDetailsComponent implements OnInit {
     console.log('')
   }
   getPlayerActivity() {
-    console.log('getPlayerActivity')
     let data = {
       playerId: this.currentid,
     }
     return this.report.getPlayerActivityHistory(data).subscribe(
       async data => {
-        console.log(data.data[0])
         let dataHolder = data.data
         this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
       },
@@ -3274,14 +3275,37 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
+  getPDFReceipt(id:any){
+    return this.playerService.getPDFReceipt(id).subscribe(async(data)=>{
+      console.log(data)
+    },error =>{
+      console.log(error)
+      return this.notification.error('Error',error.error.message)
+    })
+  }
 
-  isPHistoryVisible(): void {
+  isPHistoryVisible(data?): void {
+    console.log(data.internalTransactionId)
+    this.internalTransactionId = data.internalTransactionId
+    this.timeStamp = data.transactionDateTime
+    this.transactType = data.transactionType
+    this.fundSource = data.fundingSource
+    this.fundDestination = data.fundingDestination
+    this.amount = data.adjustments
+    this.processBy = data.processedBy
     this.PlayerActivityHistoryModal = true
   }
   CancelPHistory(): void {
+    this.timeStamp = ''
+    this.transactType = ''
+    this.fundSource = ''
+    this.fundDestination = ''
+    this.amount = ''
+    this.processBy = ''
     this.PlayerActivityHistoryModal = false
   }
   viewReceipt(): void {
+    this.getPDFReceipt(this.internalTransactionId)
     this.PlayerActivityHistoryModal = false
   }
 }

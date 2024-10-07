@@ -296,4 +296,8 @@ export class playerService {
       REASON: params.reason,
     })
   }
+  getPDFReceipt(id):Observable<any> {
+    console.log(id)
+    return this.http.get(`patron/GetPDFReceiptByRefId/${id}`)
+  }
 }

@@ -1577,8 +1577,7 @@
             </div>
           </div>
         </div>
-        <div *ngIf="tab.key == '11' && permission.hasAccessTo('internal_adjustment','R')"></div>
-        <div *ngIf="tab.key == '12' && permission.hasAccessTo('player_activity_history','R')">
+        <div *ngIf="tab.key == '11' && permission.hasAccessTo('player_activity_history','R')">
           <div class="card">
             <div class="card-body">
               <div class="row align-items-center mb-3">
@@ -1678,7 +1677,7 @@
                     <td class="text-center">{{ data.adjustments }}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
-                      <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible()">
+                      <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible(data)">
                         <i nz-icon nzType="eye" nzTheme="outline"></i>
                       </a>
                     </td>
@@ -1690,6 +1689,7 @@
             </div>
           </div>
         </div>
+        <div *ngIf="tab.key == '12' && permission.hasAccessTo('internal_adjustment','R')"></div>
       </nz-tab>
     </nz-tabset>
   </div>
@@ -1700,7 +1700,7 @@
   nzWidth="800"
   nzVisible="{{ PlayerActivityHistoryModal }}"
   class="fw-600 text-center"
-  (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
+  (nzOnCancel)="CancelPHistory()"
 >
   <div nzModalContent>
 
@@ -1713,7 +1713,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Time Stamp:</div>
           <div class="text-left" nz-col nzSpan="9" nzOffset="8">
-             {{amount}}
+             {{timeStamp}}
           </div>
         </div> 
         <nz-divider></nz-divider>
@@ -1721,7 +1721,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction Type:</div>
           <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{amount}}
+           {{transactType}}
           </div>
         </div>
         <nz-divider></nz-divider>
@@ -1729,7 +1729,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Source:</div>
           <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{patron_reason}}
+           {{fundSource}}
           </div>
         </div>
         <nz-divider></nz-divider>
@@ -1737,7 +1737,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Destination:</div>
           <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{patron_reason}}
+           {{fundDestination}}
           </div>
         </div>
         <nz-divider></nz-divider>
@@ -1745,15 +1745,15 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
           <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{patron_reason}}
+           {{amount | currency:'USD':'symbol':'1.2-2'}}
           </div>
         </div>
         <nz-divider></nz-divider>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Processed By:</div>
-          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{patron_approved}}
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+           {{processBy}}
           </div>
         </div>
         <nz-divider></nz-divider>
@@ -1769,7 +1769,7 @@
     <button
       nz-button
       nzType="primary"
-      (click)="UpdatePHistory();"
+      (click)="viewReceipt();"
     >
       View Receipt
     </button>
