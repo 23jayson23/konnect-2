@@ -109,6 +109,7 @@ export class PlayerDetailsComponent implements OnInit {
   public notifSearchActive = false
   public markerAdjModal = false
   public eventHistoryModal = false
+  public PlayerActivityHistoryModal = false
   noteTitle: any = ''
   noteDesc: any = ''
   notesFilter: any = ''
@@ -3272,5 +3273,15 @@ export class PlayerDetailsComponent implements OnInit {
         console.log(error)
       },
     )
+  }
+
+  isPHistoryVisible(): void {
+    this.PlayerActivityHistoryModal = true
+  }
+  CancelPHistory(): void {
+    this.PlayerActivityHistoryModal = false
+  }
+  viewReceipt(): void {
+    this.PlayerActivityHistoryModal = false
   }
 }
