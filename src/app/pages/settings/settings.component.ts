@@ -2100,6 +2100,7 @@ export class SettingsComponent implements OnInit {
     return this.settings.updatePaymentType(data).subscribe(
       async res => {
         this.getPaymentType()
+        return this.notification.success('Success', res.message)
       },
       error => {
         console.log(error)
