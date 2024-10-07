@@ -1678,7 +1678,7 @@
                     <td class="text-center">{{ data.adjustments }}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
-                      <a nz-button nzType="link" class="text-secondary">
+                      <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible()">
                         <i nz-icon nzType="eye" nzTheme="outline"></i>
                       </a>
                     </td>
@@ -1694,6 +1694,87 @@
     </nz-tabset>
   </div>
 </div>
+
+<!--Player Activity History Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ PlayerActivityHistoryModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Player Activity History
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internalconfirmation">
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Time Stamp:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+             {{amount}}
+          </div>
+        </div> 
+        <nz-divider></nz-divider>
+        
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction Type:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{amount}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Source:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_reason}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Destination:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_reason}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_reason}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Processed By:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_approved}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+       
+      </div>
+    </div>
+    <!-- <div class="color-g text-center">Are you sure you want to Proceed?</div> -->
+  </div>
+  <div class="text-center mb-5" *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="CancelPHistory();">
+      Cancel
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="UpdatePHistory();"
+    >
+      View Receipt
+    </button>
+  </div>
+</nz-modal>
 
 <!--Internal Adjustment Modal-->
 <nz-modal
