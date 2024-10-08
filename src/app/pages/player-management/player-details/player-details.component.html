@@ -1800,7 +1800,7 @@
             nz-input
             nzSize="Small"
             placeholder="Amount"
-            (keydown)="misc.numbersOnly($event)"
+            (keydown)="misc.numbersWithDecimal($event)"
             (click)="patron_amountError = false"
             [(ngModel)]="patron_amount"
           />
