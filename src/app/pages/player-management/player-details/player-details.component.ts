@@ -3219,7 +3219,6 @@ export class PlayerDetailsComponent implements OnInit {
           return x
         })
         this.newPatron_Payment = this.newPatron_Payment.filter(y => {
-          console.log()
           return y.isEnabled === 'true' ? y : ''
         })
         this.InternalAdjustmentModal = true
@@ -3276,16 +3275,17 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
   getPDFReceipt(id:any){
-    return this.playerService.getPDFReceipt(id).subscribe(async(data)=>{
-      console.log(data)
+    return this.playerService.getPDFReceipt(id).subscribe(async(res)=>{
+      const hiddenElement = document.createElement('a')
+      hiddenElement.href = res.data[0].imageURL
+      hiddenElement.target = '_blank'
+      hiddenElement.click()
     },error =>{
-      console.log(error)
       return this.notification.error('Error',error.error.message)
     })
   }
 
   isPHistoryVisible(data?): void {
-    console.log(data.internalTransactionId)
     this.internalTransactionId = data.internalTransactionId
     this.timeStamp = data.transactionDateTime
     this.transactType = data.transactionType
