@@ -90,13 +90,13 @@ export class PlayerDetailsComponent implements OnInit {
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
   listType: any = 'grid'
-  timeStamp:string
-  internalTransactionId:string
-  transactType:string
-  fundSource:string
-  fundDestination:string
-  amount:string
-  processBy:string
+  timeStamp: string
+  internalTransactionId: string
+  transactType: string
+  fundSource: string
+  fundDestination: string
+  amount: string
+  processBy: string
   newPatron = false
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
@@ -909,7 +909,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (H)'
+        ? ' (I)'
         : this.config.getVersion()
     }`
   }
@@ -3240,7 +3240,7 @@ export class PlayerDetailsComponent implements OnInit {
       reason: this.patron_reason,
     }
     return this.playerService.patronInternalAdjustment(params).subscribe(
-      async (res:any) => {
+      async (res: any) => {
         this.InternalAdjustmentConfirmationModal = false
         this.getPDFReceipt(res.data.referenceId)
         return this.notification.success('Succes', res.data.message)
@@ -3274,15 +3274,18 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
-  getPDFReceipt(id:any){
-    return this.playerService.getPDFReceipt(id).subscribe(async(res)=>{
-      const hiddenElement = document.createElement('a')
-      hiddenElement.href = res.data[0].imageURL
-      hiddenElement.target = '_blank'
-      hiddenElement.click()
-    },error =>{
-      return this.notification.error('Error',error.error.message)
-    })
+  getPDFReceipt(id: any) {
+    return this.playerService.getPDFReceipt(id).subscribe(
+      async res => {
+        const hiddenElement = document.createElement('a')
+        hiddenElement.href = res.data[0].imageURL
+        hiddenElement.target = '_blank'
+        hiddenElement.click()
+      },
+      error => {
+        return this.notification.error('Error', error.error.message)
+      },
+    )
   }
 
   isPHistoryVisible(data?): void {

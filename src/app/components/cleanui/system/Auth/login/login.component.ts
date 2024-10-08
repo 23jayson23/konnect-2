@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
   metadata
   version = `${this.config.getProgramVersion()}${
     this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-      ? ' (H)'
+      ? ' (I)'
       : this.config.getVersion()
   }`
   interval: any
