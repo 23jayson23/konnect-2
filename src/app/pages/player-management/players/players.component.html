@@ -5,7 +5,7 @@
         <div class="page-title fw-500 text-dark">Players</div>
       </div>
       <div class="col-md-5 col-xl-4 text-right">
-        <!-- <button *ngIf="permission.hasAccessTo('player_list','E')" nz-button nzSize="large" nzType="primary" class="export-btn mr-2 btn-outline" (click)="upload()">
+        <button *ngIf="permission.hasAccessTo('player_list','E')" nz-button nzSize="large" nzType="primary" class="export-btn mr-2 btn-outline" (click)="upload()">
           <div class="button-inner">
             Upload
             <svg style="margin-left: 10px" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -28,7 +28,7 @@
               </defs>
             </svg>
           </div>
-        </button> -->
+        </button>
         <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn" [nzDropdownMenu]="menu">
           <div class="button-inner">
             Export
