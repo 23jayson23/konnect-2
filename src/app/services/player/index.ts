@@ -285,4 +285,19 @@ export class playerService {
       },
     })
   }
+  patronInternalAdjustment(params): Observable<any> {
+    return this.http.post('Patron/InternalAdjustments', {
+      TRANSACTION_PLAYER_ID: params.playerId,
+      TRANSACTION_TYPE: 'CASHIER_ADJUSTMENT',
+      PAYMENT_TYPE: params.paymentType,
+      TRANSACTION_PROVIDER_CODE: params.paymentType,
+      TRANSACTION_AMOUNT: params.amount,
+      APPROVED_BY: params.approver,
+      REASON: params.reason,
+    })
+  }
+  getPDFReceipt(id):Observable<any> {
+    console.log(id)
+    return this.http.get(`patron/GetPDFReceiptByRefId/${id}`)
+  }
 }

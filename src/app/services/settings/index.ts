@@ -208,4 +208,10 @@ export class settingsService {
       isRequired: params.isRequired,
     })
   }
+  getPaymentType(): Observable<any> {
+    return this.http.get(`general/GetAllPaymentTypes`)
+  }
+  updatePaymentType(params): Observable<any> {
+    return this.http.put(`general/UpdatePaymentType`, params)
+  }
 }

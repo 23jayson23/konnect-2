@@ -37,6 +37,8 @@ export class SettingsComponent implements OnInit {
   timezone: any
   all_overlays = []
   current_overlays = []
+  getPaymentTypeArray = []
+  getpaymentPayload: any[] = []
   timezoneList = []
   ipAddress = []
   filteredIpAddress = []
@@ -354,6 +356,8 @@ export class SettingsComponent implements OnInit {
       tabToSelect = 13
     } else if (this.permission.hasAccessTo('responsible_gaming', 'R')) {
       tabToSelect = 14
+    } else if (this.permission.hasAccessTo('transaction', 'R')) {
+      tabToSelect = 15
     }
     this.clickTab(tabToSelect)
     // this.setCurrentPosition()
@@ -421,6 +425,9 @@ export class SettingsComponent implements OnInit {
         break
       case 14:
         this.getKYCDocuments()
+        break
+      case 15:
+        this.getPaymentType()
         break
     }
   }
@@ -2062,6 +2069,42 @@ export class SettingsComponent implements OnInit {
       },
       err => {
         this.notification.error('Error', err.error.message)
+      },
+    )
+  }
+
+  getPaymentType() {
+    return this.settings.getPaymentType().subscribe(async res => {
+      this.getPaymentTypeArray = res.data.map(x => {
+        x.label = this.misc.capitalizeFirstLetter(x.paymentType.split('_')[0].toLowerCase())
+        x.isEnabled = x.isEnabled === 'true' ? true : false
+        x.paymentType = x.paymentType
+        console.log(x.label)
+        return x
+      })
+    })
+  }
+
+  getPaymentValue(x: any, y: any) {
+    let arrayData = [y]
+    arrayData.map(data => {
+      data.isEnabled = x.toString()
+      this.getpaymentPayload.push(data)
+      return data
+    })
+  }
+  updatePaymentType() {
+    let data = this.getpaymentPayload.filter((item, index) => {
+      return this.getpaymentPayload.indexOf(item) === index
+    })
+    return this.settings.updatePaymentType(data).subscribe(
+      async res => {
+        this.getPaymentType()
+        return this.notification.success('Success', res.message)
+      },
+      error => {
+        console.log(error)
+        return this.notification.error('Error', error.error.message)
       },
     )
   }

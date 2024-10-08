@@ -171,3 +171,7 @@ export const getExceededDailyTransferReport = createSelector(
   getReportState,
   fromReport.getExceededDailyTransferReport,
 )
+export const getCashierAdjustmentReport = createSelector(
+  getReportState,
+  fromReport.getCashierAdjustmentReport,
+)

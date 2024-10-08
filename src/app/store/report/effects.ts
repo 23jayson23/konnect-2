@@ -39,6 +39,7 @@ export class ReportEffects {
   reportCME: [] = []
   reportCTR: [] = []
   reportEDTR: [] = []
+  reportCAR: [] = []
   reportLimitActivity: [] = []
   reportPatronInfo: [] = []
   reportTransactionSession: [] = []
@@ -2031,6 +2032,41 @@ export class ReportEffects {
           this.reportEDTR = []
           this.reportEDTR['ReportExceededDailyTransfer'] = res
           return new act.ReportExceededDailyTransferSuccess(this.reportEDTR)
+        }),
+      )
+    }),
+  )
+
+  @Effect()
+  getCashierAdjustmentReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_CASHIER_ADJUSTMENT),
+    map((action: act.ReportCashierAdjustment) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getCashierAdjustmentReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+            v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.paymentType = typeof v.paymentType !== 'object' ? v.paymentType : ''
+            v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
+            v.approvedBy = typeof v.approvedBy !== 'object' ? v.approvedBy : ''
+            v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+            v.transactionDateTime =
+              typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+            v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
+            v.reason = typeof v.reason !== 'object' ? v.reason : ''
+            return v
+          })
+          this.reportCAR = []
+          this.reportCAR['ReportCashierAdjustment'] = res
+          return new act.ReportCashierAdjustmentSuccess(this.reportCAR)
         }),
       )
     }),

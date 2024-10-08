@@ -163,6 +163,10 @@ export class ConfigService {
       reportName: 'ExceededDailyTransfer_REPORT_TIME',
       reportDescription: 'Exceeded Daily Transfer Report',
     },
+    {
+      reportName: 'CashierAdjustment_REPORT_TIME',
+      reportDescription: 'Cashier Adjustment Report',
+    },
   ]
 
   constructor(private http: HttpClient) {}

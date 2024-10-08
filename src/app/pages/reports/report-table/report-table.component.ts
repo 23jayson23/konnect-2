@@ -96,6 +96,7 @@ export class ReportTableComponent implements OnInit {
   filtered_patronInfo: any = []
   filtered_transactionSession: any = []
   filtered_ExceededDailyTransfer: any = []
+  filtered_CashierAdjustmentReport: any = []
   overallusedata: any = []
   newJsonTable: any = []
 
@@ -2061,6 +2062,74 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.reason.localeCompare(b.reason),
     },
   ]
+  CashierAdjustmentReport = [
+    {
+      title: 'Property ID',
+      dataIndex: 'propertyId',
+      class: 'text-center',
+      sortFn: (a, b) => a.PropertyID.localeCompare(b.PropertyID),
+    },
+    {
+      title: 'Property Name',
+      dataIndex: 'propertyName',
+      class: 'text-center',
+      sortFn: (a, b) => a.propertyName.localeCompare(b.propertyName),
+    },
+    {
+      title: 'Player ID',
+      dataIndex: 'playerCardNumber',
+      class: 'text-center',
+      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
+    },
+    {
+      title: "Patron's First Name",
+      dataIndex: 'firstName',
+      class: 'text-center',
+      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    },
+    {
+      title: "Patron's Last Name",
+      dataIndex: 'lastName',
+      class: 'text-center',
+      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    },
+    {
+      title: 'Processed by',
+      dataIndex: 'processedBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.processedBy.localeCompare(b.processedBy),
+    },
+    {
+      title: 'Payment Type',
+      dataIndex: 'paymentType',
+      class: 'text-center',
+      sortFn: (a, b) => a.paymentType.localeCompare(b.paymentType),
+    },
+    {
+      title: 'Transaction ID',
+      dataIndex: 'transactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionId.localeCompare(b.transactionId),
+    },
+    {
+      title: 'Date and Time Issued',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'amount',
+      class: 'text-center',
+      sortFn: (a, b) => a.amount.localeCompare(b.amount),
+    },
+    {
+      title: 'Reason',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+  ]
 
   wageringBalanceSummaryOverallData = []
   playerStatusChangeReportData = []
@@ -2229,6 +2298,9 @@ export class ReportTableComponent implements OnInit {
     } else if (tab == '27') {
       this.setDateData ? this.getExceededDailyTransferReport() : ''
       this.report_fields = this.ExceededDailyTransferReport
+    } else if (tab == '28') {
+      this.setDateData ? this.getCashierAdjustmentReport() : ''
+      this.report_fields = this.CashierAdjustmentReport
     } else if (this.multipleTabs.indexOf(tab) != -1) {
       this.clickTab(tab, this.currentTab)
     }
@@ -3255,6 +3327,31 @@ export class ReportTableComponent implements OnInit {
           let tmpData = dataHolder
           this.EDTRData = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_ExceededDailyTransfer = dataHolder
+        }
+      }, 250)
+    })
+  }
+  getCashierAdjustmentReport() {
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.ReportCashierAdjustment({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
+    )
+    this.store.pipe(select(Reducers.getCashierAdjustmentReport)).subscribe(state => {
+      const dataList = state.ReportCashierAdjustment
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
+      setTimeout(() => {
+        if (dataList) {
+          this.pageTotal = dataList.total
+          let dataHolder = dataList.data
+          let tmpData = dataHolder
+          this.filtered_CashierAdjustmentReport = dataHolder
         }
       }, 250)
     })
@@ -5346,6 +5443,61 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
+    } else if (this.tabSelected === '28') {
+      this.report
+        .getCashierAdjustmentReport({
+          payload: {
+            limit: this.pageTotal,
+            page: 1,
+            options: this.options,
+            sortColumn: this.sortField,
+            sortType: this.sortOrder,
+          },
+        })
+        .subscribe(
+          async (data: any) => {
+            this.report_total = data.total
+            let tmpData = data.data
+            this.JsonTable = data.data.map(v => {
+              v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
+              v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
+              v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+              v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+              v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+              v.paymentType = typeof v.paymentType !== 'object' ? v.paymentType : ''
+              v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
+              v.approvedBy = typeof v.approvedBy !== 'object' ? v.approvedBy : ''
+              v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+              v.transactionDateTime =
+                typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
+              v.amount = this.misc.transformCurrency(v.amount)
+              v.reason = typeof v.reason !== 'object' ? v.reason : ''
+              return v
+            })
+            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            // if has grand total return true
+            this.has_gt = false
+            // this.padding = 10
+
+            this.loadingJson = false
+            this.downloading = false
+            this.footerpadding = this.CashierAdjustmentReport.length - 1
+            this.JsonFields = this.CashierAdjustmentReport.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.CashierAdjustmentReport.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          },
+          err => {
+            this.notification.warning('Download Failed', `Please try again.`)
+            this.downloading = false
+          },
+        )
     } else {
       this.loadingJson = false
       this.downloading = false
@@ -5823,5 +5975,6 @@ export class ReportTableComponent implements OnInit {
     this.filtered_CashierTransaction = []
     this.filtered_SystemErrors = []
     this.filtered_ExceededDailyTransfer = []
+    this.filtered_CashierAdjustmentReport = []
   }
 }

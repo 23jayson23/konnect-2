@@ -1577,10 +1577,378 @@
             </div>
           </div>
         </div>
+        <div *ngIf="tab.key == '11' && permission.hasAccessTo('player_activity_history','R')">
+          <div class="card">
+            <div class="card-body">
+              <!-- <div class="row align-items-center mb-3">
+                <div class="d-flex col-md-9 col-xl-10">
+                  <div class="page-title fw-500 text-dark">Player Activity</div>
+                </div>
+                <div class="col-md-3 col-xl-2 text-right">
+                  <button *ngIf="!setDateData" nz-button [disabled]="!setDateData" nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                    <div class="button-inner">
+                      Export
+                      <i nz-icon nzType="export"></i>
+                      <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </button>
+                  <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+                    [nzDropdownMenu]="menu">
+                    <div class="button-inner">
+                      Export
+                      <i nz-icon nzType="export"></i>
+                      <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </button>
+                  <nz-dropdown-menu #menu="nzDropdownMenu">
+                    <ul nz-menu>
+                      <li nz-menu-item (click)="JsonToCSV('Audit Trail Report')">
+                        <a><i nz-icon nzType="file"></i> CSV</a>
+                      </li>
+                      <li nz-menu-item (click)="JsonToCSV('Audit Trail Report',true)" *ngIf="hasPdf">
+                        <a><i nz-icon nzType="file"></i> PDF</a>
+                      </li>
+                    </ul>
+                  </nz-dropdown-menu>
+                </div>
+              </div> -->
+
+              <div class="row justify-content-between mb-3">
+                <div class="col-xl-7">
+                  <div class="row">
+                    <!-- <div class="col-xl-12 col-md-6 col row">
+                      <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 10px;"
+                        [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                        (nzOnCalendarChange)="onCalendarChange($event)"
+                        (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
+                        <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                          <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getAuditTrailReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
+                        </div>
+                        <div class="col-xl-3">
+                          <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
+                        </div> 
+                    </div>  -->
+                    <!-- <div class="col-xl-5 pr-0">
+                      <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+                        [(ngModel)]="filterBy" nzSize="large">
+                        <nz-option *ngFor="let item of WATSummaryOverall" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                      </nz-select>
+                    </div>  -->
+                  </div>
+                </div>
+              </div>
+
+              <nz-table
+              #sortTable
+              class="table overflow-auto" 
+              nzShowSizeChanger
+              [nzData]="filter_PlayerActivity"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <ng-container *ngFor="let column of PlayerActivityHistory">
+                      <th
+                        [nzSortFn]="true"
+                        [class]="column.class"
+                        [nzColumnKey]="column.dataIndex"
+                        [class]="column.class"
+                      >{{ column.title }}</th>
+                    </ng-container>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data">
+                    <td class="text-center">{{ data.transactionDateTime }}</td>
+                    <td class="text-center">{{ data.transactionType }}</td>
+                    <td class="text-center">{{ data.adjustments | currency:'USD':'symbol':'1.2-2'}}</td>
+                    <td class="text-center">{{ data.processedBy }}</td>
+                    <td class="text-center">
+                      <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible(data)">
+                        <i nz-icon nzType="eye" nzTheme="outline"></i>
+                      </a>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </nz-table>
+              
+            </div>
+          </div>
+        </div>
+        <div *ngIf="tab.key == '12' && permission.hasAccessTo('internal_adjustment','R')"></div>
       </nz-tab>
     </nz-tabset>
   </div>
 </div>
+
+<!--Player Activity History Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ PlayerActivityHistoryModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="CancelPHistory()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Player Activity History
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internalconfirmation">
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Time Stamp:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+             {{timeStamp}}
+          </div>
+        </div> 
+        <nz-divider></nz-divider>
+        
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction Type:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{transactType}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Source:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{fundSource}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Destination:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{fundDestination}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{amount | currency:'USD':'symbol':'1.2-2'}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Processed By:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+           {{processBy}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+       
+      </div>
+    </div>
+    <!-- <div class="color-g text-center">Are you sure you want to Proceed?</div> -->
+  </div>
+  <div class="text-center mb-5" *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="CancelPHistory();">
+      Cancel
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="viewReceipt();"
+    >
+      View Receipt
+    </button>
+  </div>
+</nz-modal>
+
+<!--Internal Adjustment Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ InternalAdjustmentModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="cancelInternalAdjustment()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Internal Adjustment
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internal">
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7" nz-col nzSpan="8">Amount:</div>
+          <div  nz-col nzSpan="8" nzOffset="3">
+            <input
+            style="width: 350px;"
+            type="text"
+            nz-input
+            nzSize="Small"
+            placeholder="Amount"
+            (keydown)="misc.numbersOnly($event)"
+            (click)="patron_amountError = false"
+            [(ngModel)]="patron_amount"
+          />
+            <div class="text-danger mt-2" *ngIf="patron_amountError">
+              {{'Please input correct details.'}}
+            </div>  
+          </div> 
+        </div> 
+
+        <nz-divider></nz-divider>
+        
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7" nz-col nzSpan="8">Payment Type:</div>
+          <div  nz-col nzSpan="8" nzOffset="3">
+            <nz-select 
+            style="width: 350px;"
+            nzPlaceHolder="Select Payment Type"
+            nzSize="Small"
+            (click)="patron_paymentTypeError = false"
+            (ngModelChange)="getPatronPaymentType($event)"
+            [ngModel]="patron_PaymentType"
+            >
+              <nz-option *ngFor="let x of newPatron_Payment" [nzValue]="x.value" [nzLabel]="x.label"></nz-option>
+            </nz-select>
+            <div class="text-danger mt-2" *ngIf="patron_paymentTypeError">
+              {{'Please input correct details.'}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7" nz-col nzSpan="8">Reason:</div>
+          <div nz-col nzSpan="12" nzOffset="3">
+            <!-- <input
+                style="width: 300px; height: 100px;"
+                type="text"
+                nz-input
+                nzSize="small"
+                placeholder="Reason"
+            /> -->
+            <textarea (click)="patron_reasonError = false" [(ngModel)]="patron_reason" rows="8" cols="110" nz-input placeholder="Message Body" style="width: auto; padding: 10px;"></textarea>
+            <div class="text-danger mt-2" *ngIf="patron_reasonError">
+              {{'Please input correct details.'}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+        
+        <div class="row-internal" nz-row>
+          <div class="text-gray-7" nz-col nzSpan="8">Approver:</div>
+          <div nz-col nzSpan="8" nzOffset="3">
+            <input
+                [(ngModel)]="this.patron_approved"
+                style="width: 350px;"
+                type="text"
+                nz-input
+                nzSize="Small"
+                (click)="patron_approverError = false"
+                placeholder="Approver"
+            />
+            <div class="text-danger mt-2" *ngIf="patron_approverError">
+              {{'Please input correct details.'}}
+            </div>  
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+        <div class="text-center" *nzModalFooter>
+          <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();">
+            Cancel
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            (click)="submitInternalAdjustment()"
+          >
+            Submit
+          </button>
+        </div>
+        </div>
+      </div>
+    </div>
+</nz-modal>
+
+<!--Internal Adjustment Confirmation Modal-->
+<nz-modal
+  nzWidth="800"
+  nzVisible="{{ InternalAdjustmentConfirmationModal }}"
+  class="fw-600 text-center"
+  (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
+>
+  <div nzModalContent>
+
+    <div style="font-size: 24px; font-weight: 700; text-align: center;">
+      Confirmation
+    </div>
+    
+    <div class="font-size-16 text-dark">
+      <div class="container-internalconfirmation">
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
+          <div class="text-left" nz-col nzSpan="9" nzOffset="8">
+             {{patron_amount | currency:'USD':'symbol':'1.2-2'}}
+          </div>
+        </div> 
+        <nz-divider></nz-divider>
+        
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Payment Type:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_paymentType}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Reason:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_reason}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Approver:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patron_approved}}
+          </div>
+        </div>
+        <nz-divider></nz-divider>
+       
+      </div>
+    </div>
+    <div class="color-g text-center">Are you sure you want to Proceed?</div>
+  </div>
+  <div class="text-center mb-5" *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustmentConfirmation(); clickTab ('2'); clickPersonalTab('1')">
+      Cancel
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="updatePatronInteralAdjustment()"
+    >
+      Submit
+    </button>
+  </div>
+</nz-modal>
 
 <nz-modal nzWidth="700" nzVisible="{{markerAdjModal}}"
   (nzOnCancel)="addAdLineCancel()" nzTitle="{{ addAdLineForm.RequestId ? 'Edit' : 'Add' }} Marker Line Adjustment">

@@ -80,12 +80,23 @@ export class PlayerDetailsComponent implements OnInit {
   limitDateByDaily: string = 'daily'
   limitDateByWeekly: string = 'weekly'
   limitDateByMonthly: string = 'monthly'
+  patron_paymentType: any
+  patron_amount: string
+  patron_approved: string
+  patron_reason: string
   selfLimit: any
   hasAggre = false
   userLimits: boolean
   seDayLimitHolder: string = '30'
   seDayLimit: string = '30'
   listType: any = 'grid'
+  timeStamp:string
+  internalTransactionId:string
+  transactType:string
+  fundSource:string
+  fundDestination:string
+  amount:string
+  processBy:string
   newPatron = false
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
@@ -105,6 +116,7 @@ export class PlayerDetailsComponent implements OnInit {
   public notifSearchActive = false
   public markerAdjModal = false
   public eventHistoryModal = false
+  public PlayerActivityHistoryModal = false
   noteTitle: any = ''
   noteDesc: any = ''
   notesFilter: any = ''
@@ -112,6 +124,10 @@ export class PlayerDetailsComponent implements OnInit {
   has_card_tier: boolean = false
   notifdate: any = []
   filterMarkerline: any = []
+  dateRange: any = [Date, Date]
+  dateRangeCheck: any = false
+  keyword = ''
+  filter_PlayerActivity = []
   Notes: any = ''
   Status: any = ''
   Reason: any = ''
@@ -133,6 +149,9 @@ export class PlayerDetailsComponent implements OnInit {
   kycDocumentTitle: any
   version: any
   errorMessage: string
+  public InternalAdjustmentModal = false
+  public InternalAdjustmentConfirmationModal = false
+
   limitDelete = {
     gameType: '',
   }
@@ -268,6 +287,33 @@ export class PlayerDetailsComponent implements OnInit {
   selectedValue = 'offered'
   tabContentDeac = false
   tabsWithPermissions = []
+  patron_PaymentType = [
+    {
+      value: 'Cash',
+      label: 'Cash',
+      isEnabled: '',
+    },
+    {
+      value: 'Check',
+      label: 'Check',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+    {
+      value: 'Koin',
+      label: 'Koin',
+      isEnabled: '',
+    },
+  ]
   tabs = [
     {
       icon: 'icon-marker-info',
@@ -328,6 +374,50 @@ export class PlayerDetailsComponent implements OnInit {
       name: 'Notifications',
       code: 'patron_notif',
       key: '10',
+    },
+    {
+      icon: 'icon-activity',
+      name: 'Player Activity',
+      code: 'player_activity_history',
+      key: '11',
+    },
+    {
+      icon: 'icon-player-info',
+      name: 'Internal Adjustment',
+      code: 'internal_adjustment',
+      key: '12',
+    },
+  ]
+  PlayerActivityHistory = [
+    {
+      title: 'Time Stamp',
+      dataIndex: 'transactionDateTime',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionDateTime.localeCompare(b.transactionDateTime),
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'fundingDestination',
+      class: 'text-center',
+      sortFn: (a, b) => a.fundingDestination.localeCompare(b.fundingDestination),
+    },
+    {
+      title: 'Amount',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
+      title: 'Proccessed by',
+      dataIndex: 'processedBy',
+      class: 'text-center',
+      sortFn: (a, b) => a.processedBy.localeCompare(b.processedBy),
+    },
+    {
+      title: 'Action',
+      dataIndex: 'TIME_STAMP',
+      class: 'text-center',
+      sortFn: (a, b) => a.TIME_STAMP.localeCompare(b.TIME_STAMP),
     },
   ]
   kycDocuments: any = [
@@ -1471,7 +1561,68 @@ export class PlayerDetailsComponent implements OnInit {
         this.setOptions()
         this.getPlayerNotes(1)
         break
+      case '11':
+        this.getPlayerActivity()
+        break
+      case '12':
+        this.getPaymentTypes()
+        break
     }
+  }
+  editInternalAdjustment(): void {
+    // this.editInternalAdjustmentForm = {}
+    // if (internalData) {
+    //   //Sample data value
+    //   this.editInternalAdjustmentForm.Amount = internalData.amount
+    //   this.editInternalAdjustmentForm.PaymentType = internalData.PaymentType
+    //   this.editInternalAdjustmentForm.Reason = internalData.Reason
+    // }
+    this.InternalAdjustmentModal = true
+  }
+  editInternalAdjustmentForm = false
+  patron_amountError = false
+  patron_paymentTypeError = false
+  patron_reasonError = false
+  patron_approverError = false
+  submitInternalAdjustment(): void {
+    !this.patron_amount ? (this.patron_amountError = true) : (this.patron_amountError = false)
+    !this.patron_paymentType
+      ? (this.patron_paymentTypeError = true)
+      : (this.patron_paymentTypeError = false)
+    !this.patron_reason ? (this.patron_reasonError = true) : (this.patron_reasonError = false)
+    !this.patron_approved ? (this.patron_approverError = true) : (this.patron_approverError = false)
+    if (
+      this.patron_amount &&
+      this.patron_paymentType &&
+      this.patron_reason &&
+      this.patron_approved
+    ) {
+      this.InternalAdjustmentModal = false
+      this.addInternalAdjustmentConfirmation()
+    }
+  }
+  cancelInternalAdjustment() {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
+    this.InternalAdjustmentModal = false
+  }
+
+  addInternalAdjustmentConfirmation(): void {
+    this.InternalAdjustmentConfirmationModal = true
+  }
+
+  proceedInternalConfirmation(): void {
+    this.InternalAdjustmentConfirmationModal = false
+  }
+
+  cancelInternalAdjustmentConfirmation(): void {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
+    this.InternalAdjustmentConfirmationModal = false
   }
 
   clickPersonalTab(key): void {
@@ -3048,5 +3199,113 @@ export class PlayerDetailsComponent implements OnInit {
         console.log('end')
       }
     }
+  }
+  newPatron_Payment: any[]
+  getPaymentTypes() {
+    this.patron_amount = ''
+    this.patron_paymentType = ''
+    this.patron_reason = ''
+    this.patron_approved = ''
+    return this.settings.getPaymentType().subscribe(
+      async (data: any) => {
+        this.newPatron_Payment = this.patron_PaymentType.map((x, i) => {
+          x.value = this.misc.capitalizeFirstLetter(
+            data.data[i].paymentType.split('_')[0].toLowerCase(),
+          )
+          x.label = this.misc.capitalizeFirstLetter(
+            data.data[i].paymentType.split('_')[0].toLowerCase(),
+          )
+          x.isEnabled = data.data[i].isEnabled
+          return x
+        })
+        this.newPatron_Payment = this.newPatron_Payment.filter(y => {
+          return y.isEnabled === 'true' ? y : ''
+        })
+        this.InternalAdjustmentModal = true
+      },
+      err => {
+        console.log(err)
+      },
+    )
+  }
+  getPatronPaymentType(e?) {
+    this.patron_paymentType = e
+  }
+  updatePatronInteralAdjustment() {
+    let params = {
+      playerId: this.currentid,
+      paymentType: this.patron_paymentType,
+      amount: parseInt(this.patron_amount),
+      approver: this.patron_approved,
+      reason: this.patron_reason,
+    }
+    return this.playerService.patronInternalAdjustment(params).subscribe(
+      async (res:any) => {
+        this.InternalAdjustmentConfirmationModal = false
+        this.getPDFReceipt(res.data.referenceId)
+        return this.notification.success('Succes', res.data.message)
+      },
+      error => {
+        this.InternalAdjustmentConfirmationModal = false
+        return this.notification.error('Error', error.error.message)
+      },
+    )
+  }
+  resetDatabyTable() {
+    console.log('')
+  }
+  checkRange() {
+    console.log('')
+  }
+  showError() {
+    console.log('')
+  }
+  getPlayerActivity() {
+    let data = {
+      playerId: this.currentid,
+    }
+    return this.report.getPlayerActivityHistory(data).subscribe(
+      async data => {
+        let dataHolder = data.data
+        this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
+      },
+      error => {
+        console.log(error)
+      },
+    )
+  }
+  getPDFReceipt(id:any){
+    return this.playerService.getPDFReceipt(id).subscribe(async(res)=>{
+      const hiddenElement = document.createElement('a')
+      hiddenElement.href = res.data[0].imageURL
+      hiddenElement.target = '_blank'
+      hiddenElement.click()
+    },error =>{
+      return this.notification.error('Error',error.error.message)
+    })
+  }
+
+  isPHistoryVisible(data?): void {
+    this.internalTransactionId = data.internalTransactionId
+    this.timeStamp = data.transactionDateTime
+    this.transactType = data.transactionType
+    this.fundSource = data.fundingSource
+    this.fundDestination = data.fundingDestination
+    this.amount = data.adjustments
+    this.processBy = data.processedBy
+    this.PlayerActivityHistoryModal = true
+  }
+  CancelPHistory(): void {
+    this.timeStamp = ''
+    this.transactType = ''
+    this.fundSource = ''
+    this.fundDestination = ''
+    this.amount = ''
+    this.processBy = ''
+    this.PlayerActivityHistoryModal = false
+  }
+  viewReceipt(): void {
+    this.getPDFReceipt(this.internalTransactionId)
+    this.PlayerActivityHistoryModal = false
   }
 }

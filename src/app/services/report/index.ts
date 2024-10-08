@@ -545,4 +545,39 @@ export class reportService {
   processCheck(id, data?): Observable<any> {
     return this.http.postv2(`Dashboard/PostPendingCheckPayment/${id}`, data)
   }
+  getCashierAdjustmentReport(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/CashierAdjustmentReport`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
+  getPlayerActivityHistory(data?): Observable<any> {
+    console.log(data)
+    let date = new Date()
+    // let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    return this.http.getv2(`Patron/PlayerActivityHistory/${data.playerId}`, {
+      params: {
+        filter: '',
+        value: '',
+        startdate: '',
+        enddate: '',
+        page: '1',
+        limit: '10',
+        sortColumn: '',
+        sortType: 'DESC',
+      },
+    })
+  }
 }
