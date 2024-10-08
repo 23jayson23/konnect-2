@@ -1603,7 +1603,7 @@ export class PlayerDetailsComponent implements OnInit {
   }
   cancelInternalAdjustment() {
     this.patron_amount = ''
-    this.patron_paymentType = ''
+    this.patron_PaymentType = []
     this.patron_reason = ''
     this.patron_approved = ''
     this.InternalAdjustmentModal = false
@@ -1619,7 +1619,7 @@ export class PlayerDetailsComponent implements OnInit {
 
   cancelInternalAdjustmentConfirmation(): void {
     this.patron_amount = ''
-    this.patron_paymentType = ''
+    this.patron_PaymentType = []
     this.patron_reason = ''
     this.patron_approved = ''
     this.InternalAdjustmentConfirmationModal = false
