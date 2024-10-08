@@ -3124,19 +3124,19 @@ export class PlayerDetailsComponent implements OnInit {
     awsS3 = this.TERMS[0].imageURL.split('/')
     if (awsS3[0] === 'https:') {
       var viewLink = document.createElement('a')
-      viewLink.href = this.S3Image
+      viewLink.href = this.TERMS[0].imageURL
       viewLink.target = '_blank'
       viewLink.click()
-      this.isAgreementVisible = true
+      // this.isAgreementVisible = true
     } else {
       var base64 = this.TERMS[0].imageURL
 
       const blob = this.base64toBlob(base64, 'application/pdf')
       const url = URL.createObjectURL(blob)
-
+      console.log(blob)
       const pdfwindow = window.open('')
       pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
-      this.isAgreementVisible = true
+      // this.isAgreementVisible = true
     }
   }
   closeModal() {
@@ -3277,10 +3277,22 @@ export class PlayerDetailsComponent implements OnInit {
   getPDFReceipt(id: any) {
     return this.playerService.getPDFReceipt(id).subscribe(
       async res => {
-        const hiddenElement = document.createElement('a')
-        hiddenElement.href = res.data[0].imageURL
-        hiddenElement.target = '_blank'
-        hiddenElement.click()
+        let dataslice = res.data[0].imageURL.split('/')
+
+        if (dataslice === 'https:') {
+          const hiddenElement = document.createElement('a')
+          hiddenElement.href = res.data[0].imageURL
+          hiddenElement.target = '_blank'
+          hiddenElement.click()
+        } else {
+          var base64 = res.data[0].imageURL
+          const blob = this.base64toBlob(base64, 'application/pdf')
+          const url = URL.createObjectURL(blob)
+          const pdfwindow = window.open('')
+          pdfwindow.document.write(
+            "<iframe width = '100%' height= '100%' src='" + url + "' </iframe>",
+          )
+        }
       },
       error => {
         return this.notification.error('Error', error.error.message)
