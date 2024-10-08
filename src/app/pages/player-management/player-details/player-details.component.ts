@@ -3279,7 +3279,7 @@ export class PlayerDetailsComponent implements OnInit {
       async res => {
         let dataslice = res.data[0].imageURL.split('/')
 
-        if (dataslice === 'https:') {
+        if (dataslice[0] === 'https:') {
           const hiddenElement = document.createElement('a')
           hiddenElement.href = res.data[0].imageURL
           hiddenElement.target = '_blank'
