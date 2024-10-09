@@ -13,6 +13,7 @@ import { ConfigService } from 'src/app/services/config.service'
 import { MiscFunctions } from 'src/app/misc'
 import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
 import { reportService } from 'src/app/services/report'
+import { title } from 'process'
 
 interface DataItem {
   playercardnumber: string
@@ -80,6 +81,32 @@ export class PlayersComponent implements OnInit {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
     // })
   }
+  listOfColumnFilter = [
+    {
+      title: 'Player ID',
+      dataIndex: 'ACCOUNT_NUMBER',
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+    },
+    {
+      title: 'Enrollment Date',
+      dataIndex: 'ENROLLMENT_DATE',
+    },
+    {
+      title: 'Last Updated By',
+      dataIndex: 'LAST_UPDATED_BY',
+    },
+    {
+      title: 'Status',
+      dataIndex: 'STATUS',
+    },
+  ]
   listOfColumn = [
     {
       title: 'Player ID',
@@ -154,8 +181,10 @@ export class PlayersComponent implements OnInit {
       start = moment(date[0]).format(date_format)
       end = moment(date[1]).format(date_format)
     }
+    let filters = this.keyword.length > 0 ? this.keyword : []
+    let filterby = filters.join('|').replace(/currency/gi, '')
     this.options = {
-      filter: '',
+      filter: filterby,
       value: this.playerFilter,
       startdate: '',
       enddate: '',
