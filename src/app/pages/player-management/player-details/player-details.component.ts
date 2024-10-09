@@ -1607,6 +1607,10 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_reason = ''
     this.patron_approved = ''
     this.InternalAdjustmentModal = false
+    this.patron_amountError = false
+    this.patron_paymentTypeError = false
+    this.patron_reasonError = false
+    this.patron_approverError = false
   }
 
   addInternalAdjustmentConfirmation(): void {
