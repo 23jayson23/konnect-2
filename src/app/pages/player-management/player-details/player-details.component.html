@@ -1875,6 +1875,12 @@
           <button
             nz-button
             nzType="primary"
+            [disabled]="
+                    !patron_amount ||
+                    !patron_PaymentType ||
+                    !patron_reason || 
+                    !patron_approved
+                  "
             (click)="submitInternalAdjustment()"
           >
             Submit
