@@ -57,7 +57,7 @@
     </div>
 
     <div class="row">
-      <!-- <div class="col-xl-3">
+      <div class="col-xl-3">
         <nz-select
           style="width: '100%'"
           [nzMaxTagCount]="2"
@@ -66,9 +66,9 @@
           [(ngModel)]="keyword"
           nzSize="large"
         >
-          <nz-option *ngFor="let item of listOfColumn" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+          <nz-option *ngFor="let item of listOfColumnFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
         </nz-select>
-      </div> -->
+      </div>
       <div class="col-xl-3">
         <nz-form-item>
           <nz-input-group nzPrefixIcon="search">
@@ -177,7 +177,7 @@
   <ng-container *nzModalFooter>
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">No</button>
-      <button class="ant-btn ant-btn-primary" (click)="yes()">Yes</button>
+      <button class="ant-btn ant-btn-primary" (click)="insertbanned();">Yes</button>
     </div>
   </ng-container>
 </nz-modal>

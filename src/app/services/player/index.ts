@@ -296,8 +296,11 @@ export class playerService {
       REASON: params.reason,
     })
   }
-  getPDFReceipt(id):Observable<any> {
-    console.log(id)
+  getPDFReceipt(id): Observable<any> {
     return this.http.get(`patron/GetPDFReceiptByRefId/${id}`)
+  }
+
+  insertbulkBanned(params): Observable<any> {
+    return this.http.post('Patron/InsertBannedPlayer', params)
   }
 }

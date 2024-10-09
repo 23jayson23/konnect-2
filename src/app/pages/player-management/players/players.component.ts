@@ -13,6 +13,7 @@ import { ConfigService } from 'src/app/services/config.service'
 import { MiscFunctions } from 'src/app/misc'
 import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
 import { reportService } from 'src/app/services/report'
+import { title } from 'process'
 
 interface DataItem {
   playercardnumber: string
@@ -80,6 +81,32 @@ export class PlayersComponent implements OnInit {
     //   if (data.data[0].BUILD) this.version = 'v' + data.data[0].BUILD
     // })
   }
+  listOfColumnFilter = [
+    {
+      title: 'Player ID',
+      dataIndex: 'ACCOUNT_NUMBER',
+    },
+    {
+      title: 'First Name',
+      dataIndex: 'FIRST_NAME',
+    },
+    {
+      title: 'Last Name',
+      dataIndex: 'LAST_NAME',
+    },
+    {
+      title: 'Enrollment Date',
+      dataIndex: 'ENROLLMENT_DATE',
+    },
+    {
+      title: 'Last Updated By',
+      dataIndex: 'LAST_UPDATED_BY',
+    },
+    {
+      title: 'Status',
+      dataIndex: 'STATUS',
+    },
+  ]
   listOfColumn = [
     {
       title: 'Player ID',
@@ -154,8 +181,10 @@ export class PlayersComponent implements OnInit {
       start = moment(date[0]).format(date_format)
       end = moment(date[1]).format(date_format)
     }
+    let filters = this.keyword.length > 0 ? this.keyword : []
+    let filterby = filters.join('|').replace(/currency/gi, '')
     this.options = {
-      filter: '',
+      filter: filterby,
       value: this.playerFilter,
       startdate: '',
       enddate: '',
@@ -423,7 +452,35 @@ export class PlayersComponent implements OnInit {
       },
     )
   }
-
+  insertbanned() {
+    let data = this.dataFromCSV.filter(a => !a.existing)
+    let list = data.map(l => {
+      return {
+        playerId: l.playerId,
+        firstName: l.firstName,
+        lastName: l.lastName,
+        dob: l.dob,
+        status: l.status = l.status
+          .split('')[0]
+          .toUpperCase()
+          .toString(),
+      }
+    })
+    this.fileName = ''
+    return this.playerService.insertbulkBanned(list).subscribe(
+      async upload => {
+        this.getPlayerList()
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.success('Success', `${upload.message}`)
+      },
+      error => {
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
   handleCancel(): void {
     this.isVisible = false
     this.isTableVisible = false
@@ -435,7 +492,6 @@ export class PlayersComponent implements OnInit {
   handleChange({ file, fileList }: NzUploadChangeParam): void {
     const status = file.status
     if (status !== 'uploading') {
-      console.log(file, fileList)
     }
     if (status === 'done') {
       this.msg.success(`${file.name} file uploaded successfully.`)
