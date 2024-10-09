@@ -423,7 +423,35 @@ export class PlayersComponent implements OnInit {
       },
     )
   }
-
+  insertbanned() {
+    let data = this.dataFromCSV.filter(a => !a.existing)
+    let list = data.map(l => {
+      return {
+        playerId: l.playerId,
+        firstName: l.firstName,
+        lastName: l.lastName,
+        dob: l.dob,
+        status: l.status = l.status
+          .split('')[0]
+          .toUpperCase()
+          .toString(),
+      }
+    })
+    this.fileName = ''
+    return this.playerService.insertbulkBanned(list).subscribe(
+      async upload => {
+        this.getPlayerList()
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.success('Success', `${upload.message}`)
+      },
+      error => {
+        this.isTableVisible = false
+        this.isConfirmationVisible = false
+        this.notification.error('Error', `${error.error.message}`)
+      },
+    )
+  }
   handleCancel(): void {
     this.isVisible = false
     this.isTableVisible = false
@@ -435,7 +463,6 @@ export class PlayersComponent implements OnInit {
   handleChange({ file, fileList }: NzUploadChangeParam): void {
     const status = file.status
     if (status !== 'uploading') {
-      console.log(file, fileList)
     }
     if (status === 'done') {
       this.msg.success(`${file.name} file uploaded successfully.`)
