@@ -1801,7 +1801,7 @@
             nzSize="Small"
             placeholder="Amount"
             [maxlength]="7"
-            (keydown)="misc.numbersWithDecimal($event)"
+            (keydown)="misc.numbersOnly($event)"
             (click)="patron_amountError = false"
             [(ngModel)]="patron_amount"
           />

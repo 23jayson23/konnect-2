@@ -1599,6 +1599,7 @@ export class PlayerDetailsComponent implements OnInit {
     ) {
       this.InternalAdjustmentModal = false
       this.addInternalAdjustmentConfirmation()
+      this.patron_PaymentType = []
     }
   }
   cancelInternalAdjustment() {
