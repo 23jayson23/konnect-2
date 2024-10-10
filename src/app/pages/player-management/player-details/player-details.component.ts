@@ -3310,7 +3310,7 @@ export class PlayerDetailsComponent implements OnInit {
   isPHistoryVisible(data?): void {
     this.internalTransactionId = data.internalTransactionId
     this.timeStamp = data.transactionDateTime
-    this.transactType = data.transactionType
+    this.transactType = data.transactionTypeDesc
     this.fundSource = data.fundingSource
     this.fundDestination = data.fundingDestination
     this.amount = data.adjustments
