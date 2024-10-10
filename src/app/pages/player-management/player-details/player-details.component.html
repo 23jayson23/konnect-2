@@ -1674,7 +1674,7 @@
                   <tr *ngFor="let data of sortTable.data">
                     <td class="text-center">{{ data.transactionDateTime }}</td>
                     <td class="text-center">{{ data.transactionType }}</td>
-                    <td class="text-center">{{ (data.transactionType === 'CMS_WITHDRAWAL' ? data.withdrawalsToFundingSource : data.transactionType === 'CMS_DEPOSIT'  ? data.depositToGamingActivity : data.adjustment) | currency:'USD':'symbol':'1.2-2'}}</td>
+                    <td class="text-center">{{ (data.transactionType === 'CMS_WITHDRAWAL' ? data.withdrawalsToFundingSource : data.transactionType === 'CMS_DEPOSIT'  ? data.depositToGamingActivity : data.adjustments) | currency:'USD':'symbol':'1.2-2'}}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
                       <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible(data)">
@@ -1820,9 +1820,10 @@
             style="width: 350px;"
             nzPlaceHolder="Select Payment Type"
             nzSize="Small"
+            nzAllowClear
             (click)="patron_paymentTypeError = false"
             (ngModelChange)="getPatronPaymentType($event)"
-            [ngModel]="patron_PaymentType"
+            [ngModel]="patronSelectedValue"
             >
               <nz-option *ngFor="let x of newPatron_Payment" [nzValue]="x.value" [nzLabel]="x.label"></nz-option>
             </nz-select>

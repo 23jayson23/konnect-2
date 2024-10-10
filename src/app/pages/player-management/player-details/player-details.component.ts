@@ -285,6 +285,7 @@ export class PlayerDetailsComponent implements OnInit {
   markerInfoFee: any
   markerLimitStatus: any
   selectedValue = 'offered'
+  patronSelectedValue: any
   tabContentDeac = false
   tabsWithPermissions = []
   patron_PaymentType = [
@@ -1599,13 +1600,12 @@ export class PlayerDetailsComponent implements OnInit {
     ) {
       this.InternalAdjustmentModal = false
       this.addInternalAdjustmentConfirmation()
-      this.patron_PaymentType = []
     }
   }
   cancelInternalAdjustment() {
     this.patron_amount = ''
-    this.patron_PaymentType = []
     this.patron_reason = ''
+    this.patronSelectedValue = []
     this.patron_approved = ''
     this.InternalAdjustmentModal = false
     this.patron_amountError = false
@@ -3239,7 +3239,7 @@ export class PlayerDetailsComponent implements OnInit {
   updatePatronInteralAdjustment() {
     let params = {
       playerId: this.currentid,
-      paymentType: this.patron_paymentType,
+      paymentType: this.patron_paymentType === 'Koinpay' ? 'Koin' : this.patron_paymentType,
       amount: parseInt(this.patron_amount),
       approver: this.patron_approved,
       reason: this.patron_reason,
@@ -3248,9 +3248,11 @@ export class PlayerDetailsComponent implements OnInit {
       async (res: any) => {
         this.InternalAdjustmentConfirmationModal = false
         this.getPDFReceipt(res.data.referenceId)
+        this.patronSelectedValue = []
         return this.notification.success('Succes', res.data.message)
       },
       error => {
+        this.patronSelectedValue = []
         this.InternalAdjustmentConfirmationModal = false
         return this.notification.error('Error', error.error.message)
       },
