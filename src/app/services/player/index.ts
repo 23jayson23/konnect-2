@@ -301,6 +301,7 @@ export class playerService {
   }
 
   insertbulkBanned(params): Observable<any> {
-    return this.http.post('Patron/InsertBannedPlayer', params)
+    let dataList = params.filter(x => x.playerId != '')
+    return this.http.post('Patron/InsertBannedPlayer', dataList)
   }
 }
