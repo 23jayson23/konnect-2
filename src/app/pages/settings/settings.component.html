@@ -946,17 +946,17 @@
               <div class="">
                 <div *ngFor="let x of getPaymentTypeArray" class="text-gray-7 col-xl-5 p-3 d-flex flex-column align-items-start justify-content-center">
                   <label nz-checkbox 
-                   [ngModel]="x.isEnabled"
+                   [(ngModel)]="x.isEnabled"
                    [nzValue]="x.isEnabled"
                    [disabled]="!edit"
-                   (ngModelChange)="getPaymentValue($event,x)"
+                   (ngModelChange)="getPaymentValue($event,x); checkDisabled()"
                    >{{x.label}}</label>
                    <br>
                    <nz-divider></nz-divider>
                 </div> 
                 
                 <div class="btn-group" *ngIf="edit && permission.hasAccessTo('payment_Type','E')">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updatePaymentType();edit=false">Save</button>
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updatePaymentType();edit=false" [disabled]="transactDisabled">Save</button>
                   <button nz-button nzSize="large" (click)="getPaymentType();edit=false">Cancel</button>
                 </div>
                 <div class="btn-group" *ngIf="!edit && permission.hasAccessTo('payment_Type','E')">

@@ -2079,7 +2079,6 @@ export class SettingsComponent implements OnInit {
         x.label = this.misc.capitalizeFirstLetter(x.paymentType.split('_')[0].toLowerCase())
         x.isEnabled = x.isEnabled === 'true' ? true : false
         x.paymentType = x.paymentType
-        console.log(x.label)
         return x
       })
     })
@@ -2088,10 +2087,18 @@ export class SettingsComponent implements OnInit {
   getPaymentValue(x: any, y: any) {
     let arrayData = [y]
     arrayData.map(data => {
-      data.isEnabled = x.toString()
+      data.isEnabled = x
       this.getpaymentPayload.push(data)
       return data
     })
+  }
+  transactDisabled = false
+  checkDisabled() {
+    let disb = this.getPaymentTypeArray.filter(box => {
+      return box.isEnabled == false
+    })
+
+    this.transactDisabled = disb && disb.length == this.getPaymentTypeArray.length
   }
   updatePaymentType() {
     let data = this.getpaymentPayload.filter((item, index) => {
@@ -2103,7 +2110,6 @@ export class SettingsComponent implements OnInit {
         return this.notification.success('Success', res.message)
       },
       error => {
-        console.log(error)
         return this.notification.error('Error', error.error.message)
       },
     )
