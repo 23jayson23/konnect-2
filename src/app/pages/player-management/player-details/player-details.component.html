@@ -1674,7 +1674,7 @@
                   <tr *ngFor="let data of sortTable.data">
                     <td class="text-center">{{ data.transactionDateTime }}</td>
                     <td class="text-center">{{ data.transactionType }}</td>
-                    <td class="text-center">{{ data.adjustments | currency:'USD':'symbol':'1.2-2'}}</td>
+                    <td class="text-center">{{ (data.transactionType === 'CMS_WITHDRAWAL' ? data.withdrawalsToFundingSource : data.transactionType === 'CMS_DEPOSIT'  ? data.depositToGamingActivity : data.adjustment) | currency:'USD':'symbol':'1.2-2'}}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
                       <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible(data)">
