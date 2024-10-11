@@ -2379,11 +2379,14 @@ export class ReportTableComponent implements OnInit {
       let filters =
         this.filterBy.length > 0
           ? this.filterBy
-          : ['accountId', 'firstName', 'lastName'] || [
+          : [
               'cashierId',
               'cashierName',
               'totalDebit',
               'totalCredit',
+              'accountId',
+              'firstName',
+              'lastName',
             ]
       let filterby = filters
         .join('|')

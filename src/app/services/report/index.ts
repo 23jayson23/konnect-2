@@ -563,20 +563,19 @@ export class reportService {
     })
   }
   getPlayerActivityHistory(data?): Observable<any> {
-    console.log(data)
     let date = new Date()
-    // let options = data.payload.options
+    let options = data.payload.options
     let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
-    return this.http.getv2(`Patron/PlayerActivityHistory/${data.playerId}`, {
+    return this.http.getv2(`Patron/PlayerActivityHistory/${options.PatronId}`, {
       params: {
-        filter: '',
+        filter: options ? options.filter : '',
         value: '',
-        startdate: '',
-        enddate: '',
-        page: '1',
-        limit: '10',
+        startdate: '2024-10-11',
+        enddate: '2024-10-11',
+        page: data.payload.page,
+        limit: data.payload.limit,
         sortColumn: '',
-        sortType: 'DESC',
+        sortType: data.payload.sortType,
       },
     })
   }

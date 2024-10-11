@@ -8,6 +8,7 @@ import { ActivatedRoute } from '@angular/router'
 
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
+import * as ReportActions from 'src/app/store/report/actions'
 import { playerService } from 'src/app/services/player'
 import Fuse from 'fuse.js'
 import * as moment from 'moment-timezone'
@@ -126,7 +127,7 @@ export class PlayerDetailsComponent implements OnInit {
   filterMarkerline: any = []
   dateRange: any = [Date, Date]
   dateRangeCheck: any = false
-  keyword = ''
+  keyword: any = ''
   filter_PlayerActivity = []
   Notes: any = ''
   Status: any = ''
@@ -2179,23 +2180,46 @@ export class PlayerDetailsComponent implements OnInit {
   pageTotal = 0
   pageIndex = 1
   options: any
-  setOptions() {
-    let date = this.notifdate
-    let date_format = 'YYYY-MM-DD'
-    const start = date[0] ? moment(date[0]).format(date_format) : ''
-    const end = date[1] ? moment(date[1]).format(date_format) : ''
+  // setOptions() {
+  //   let date = this.notifdate
+  //   let date_format = 'YYYY-MM-DD'
+  //   const start = date[0] ? moment(date[0]).format(date_format) : ''
+  //   const end = date[1] ? moment(date[1]).format(date_format) : ''
 
-    if (this.search == true) this.pageIndex = 1
-    this.search = false
+  //   if (this.search == true) this.pageIndex = 1
+  //   this.search = false
+  //   let filters = ['Subject', 'Content', 'NotificationType', 'Receiver', 'SentDate']
+  //   let filterby = filters.join('|')
+  //   this.options = {
+  //     PatronId: this.id,
+  //     filter: filterby,
+  //     value: this.notesFilter,
+  //     startdate: start,
+  //     enddate: end, //,
+  //     NotificationType: this.notifType,
+  //   }
+  // }
+  setOptions() {
+    let start = '',
+      end = ''
+    let date = this.dateRange
+    let date_format = 'YYYY-MM-DD'
+
+    start = this.misc.defaultReportStartDate
+    end = this.misc.defaultReportEndDate
+
+    if (date[0] && date[1]) {
+      start = moment(date[0]).format(date_format)
+      end = moment(date[1]).format(date_format)
+    }
     let filters = ['Subject', 'Content', 'NotificationType', 'Receiver', 'SentDate']
     let filterby = filters.join('|')
     this.options = {
       PatronId: this.id,
-      filter: filterby,
-      value: this.notesFilter,
-      startdate: start,
-      enddate: end, //,
-      NotificationType: this.notifType,
+      filter: '',
+      value: '',
+      startdate: '',
+      enddate: '',
     }
   }
   getPlayerNotes(type?) {
@@ -2930,6 +2954,37 @@ export class PlayerDetailsComponent implements OnInit {
         ? 'The individual self-exclusion day limit should be equal or greater than the property self-exclusion setting.'
         : ''
   }
+  sortField: any
+  sortOrder: any
+  sortFieldSettle: any
+  sortOrderSettle: any
+  currentSort = {
+    key: null,
+    value: null,
+  }
+  onQueryParamsChange(params: NzTableQueryParams): void {
+    const { pageSize, pageIndex, sort, filter } = params
+    const currentSort = sort.find(item => item.value !== null)
+    if (currentSort) this.currentSort = currentSort
+    const sortField = this.currentSort.key
+    const sortOrder = this.currentSort.value
+    this.sortField =
+      sortField && sortField != 'propertyId' && sortField != 'propertyName' ? sortField : ''
+    if (sortField != 'propertyId' && sortField != 'propertyName') {
+      if (sortOrder == 'descend') {
+        this.sortOrder = 'DESC'
+      } else if (sortOrder == 'ascend') {
+        this.sortOrder = 'ASC'
+      } else {
+        this.sortOrder = 'DESC'
+      }
+    }
+    this.pageSize = pageSize
+
+    this.pageIndex = pageIndex
+    this.getPlayerActivity()
+    // this.changeTab(this.tabSelected)
+  }
 
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
@@ -3240,7 +3295,7 @@ export class PlayerDetailsComponent implements OnInit {
     let params = {
       playerId: this.currentid,
       paymentType: this.patron_paymentType === 'Koinpay' ? 'Koin' : this.patron_paymentType,
-      amount: parseInt(this.patron_amount),
+      amount: parseFloat(this.patron_amount),
       approver: this.patron_approved,
       reason: this.patron_reason,
     }
@@ -3268,18 +3323,39 @@ export class PlayerDetailsComponent implements OnInit {
     console.log('')
   }
   getPlayerActivity() {
-    let data = {
-      playerId: this.currentid,
-    }
-    return this.report.getPlayerActivityHistory(data).subscribe(
-      async data => {
-        let dataHolder = data.data
-        this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
-      },
-      error => {
-        console.log(error)
-      },
+    // let data = {
+    //   playerId: this.currentid,
+    // }
+    // return this.report.getPlayerActivityHistory(data).subscribe(
+    //   async data => {
+    //     let dataHolder = data.data
+    //     this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
+    //   },
+    //   error => {
+    //     console.log(error)
+    //   },
+    // )
+    this.setOptions()
+    this.store.dispatch(
+      new ReportActions.PlayerActivityHistory({
+        limit: this.pageSize,
+        page: this.pageIndex,
+        options: this.options,
+        sortColumn: this.sortField,
+        sortType: this.sortOrder,
+      }),
     )
+    this.store.pipe(select(Reducers.getPlayerActivityHistory)).subscribe(state => {
+      setTimeout(() => {
+        let dataHolder = state.playerActivityHistory.data
+        // this.filteredPlayerList = state.PlayerList.data
+        this.filter_PlayerActivity = dataHolder.slice(0, dataHolder.length - 1)
+        this.pageTotal = state.playerActivityHistory.total
+      }, 25)
+      // setTimeout(() => {
+      //   this.filterPlayer()
+      // }, 25)
+    })
   }
   getPDFReceipt(id: any) {
     return this.playerService.getPDFReceipt(id).subscribe(
