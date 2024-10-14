@@ -2182,7 +2182,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (J)'
+        ? ' (K)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2379,11 +2379,14 @@ export class ReportTableComponent implements OnInit {
       let filters =
         this.filterBy.length > 0
           ? this.filterBy
-          : ['accountId', 'firstName', 'lastName'] || [
+          : [
               'cashierId',
               'cashierName',
               'totalDebit',
               'totalCredit',
+              'accountId',
+              'firstName',
+              'lastName',
             ]
       let filterby = filters
         .join('|')

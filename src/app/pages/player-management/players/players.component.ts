@@ -74,7 +74,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (J)'
+        ? ' (K)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -473,6 +473,7 @@ export class PlayersComponent implements OnInit {
         this.isTableVisible = false
         this.isConfirmationVisible = false
         this.notification.success('Success', `${upload.message}`)
+        return this.yes()
       },
       error => {
         this.isTableVisible = false

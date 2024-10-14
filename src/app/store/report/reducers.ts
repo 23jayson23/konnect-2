@@ -36,6 +36,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_PATRON_INFO:
     case act.REPORT_EXCEEDED_DAILY_TRANSFER:
     case act.REPORT_CASHIER_ADJUSTMENT:
+    case act.PLAYER_ACTIVITY_HISTORY:
       return {
         ...state,
         loading: true,
@@ -69,6 +70,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_PATRON_INFO_SUCCESSFUL:
     case act.REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL:
     case act.REPORT_CASHIER_ADJUSTMENT_SUCCESSFUL:
+    case act.PLAYER_ACTIVITY_HISTORY_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -104,6 +106,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.REPORT_PATRON_INFO_UNSUCCESSFUL:
     case act.REPORT_EXCEEDED_DAILY_TRANSFER_UNSUCCESSFUL:
     case act.REPORT_CASHIER_ADJUSTMENT_UNSUCCESSFUL:
+    case act.PLAYER_ACTIVITY_HISTORY_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -144,3 +147,4 @@ export const getPatronInfoReport = (state: any) => state
 export const getTransactionSessionReport = (state: any) => state
 export const getExceededDailyTransferReport = (state: any) => state
 export const getCashierAdjustmentReport = (state: any) => state
+export const getPlayerActivityHistory = (state: any) => state

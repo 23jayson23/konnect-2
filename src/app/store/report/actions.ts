@@ -128,6 +128,10 @@ export const REPORT_CASHIER_ADJUSTMENT = 'Get ReportCashierAdjustment'
 export const REPORT_CASHIER_ADJUSTMENT_SUCCESSFUL = 'Get ReportCashierAdjustment Successful'
 export const REPORT_CASHIER_ADJUSTMENT_UNSUCCESSFUL = 'Get ReportCashierAdjustment Unsuccessful'
 
+export const PLAYER_ACTIVITY_HISTORY = 'Get PlayerActivityHistory'
+export const PLAYER_ACTIVITY_HISTORY_SUCCESSFUL = 'Get PlayerActivityHistory Successful'
+export const PLAYER_ACTIVITY_HISTORY_UNSUCCESSFUL = 'Get PlayerActivityHistory Unsuccessful'
+
 export const REPORT_EXCEEDED_DAILY_TRANSFER = 'Get ReportExceededDailyTransfer'
 export const REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL =
   'Get ReportExceededDailyTransfer Successful'
@@ -554,6 +558,19 @@ export class ReportCashierAdjustmentUnSuccess implements Action {
   constructor() {}
 }
 
+export class PlayerActivityHistory implements Action {
+  readonly type = PLAYER_ACTIVITY_HISTORY
+  constructor(public payload: any) {}
+}
+export class PlayerActivityHistorySuccess implements Action {
+  readonly type = PLAYER_ACTIVITY_HISTORY_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class PlayerActivityHistoryUnSuccess implements Action {
+  readonly type = PLAYER_ACTIVITY_HISTORY_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -650,4 +667,7 @@ export type Actions =
   | ReportCashierAdjustment
   | ReportCashierAdjustmentSuccess
   | ReportCashierAdjustmentUnSuccess
+  | PlayerActivityHistory
+  | PlayerActivityHistorySuccess
+  | PlayerActivityHistoryUnSuccess
   | Reset
