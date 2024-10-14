@@ -92,6 +92,9 @@ export class PlayerDetailsComponent implements OnInit {
   seDayLimit: string = '30'
   listType: any = 'grid'
   timeStamp: string
+  patronStatus: string
+  reason: string
+  playerApproved: string
   internalTransactionId: string
   transactType: string
   fundSource: string
@@ -411,16 +414,10 @@ export class PlayerDetailsComponent implements OnInit {
       sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
     },
     {
-      title: 'Gaming Device ID',
-      dataIndex: 'adjustments',
+      title: 'Transaction Status',
+      dataIndex: 'transactionStatus',
       class: 'text-center',
-      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
-    },
-    {
-      title: 'Gaming Device ID',
-      dataIndex: 'adjustments',
-      class: 'text-center',
-      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+      sortFn: (a, b) => a.transactionStatus.localeCompare(b.transactionStatus),
     },
     {
       title: 'Proccessed by',
@@ -3322,6 +3319,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_paymentType = e
   }
   updatePatronInteralAdjustment() {
+    this.InternalAdjustmentConfirmationModal = false
     let params = {
       playerId: this.currentid,
       paymentType: this.patron_paymentType === 'Koinpay' ? 'Koin' : this.patron_paymentType,
@@ -3331,7 +3329,6 @@ export class PlayerDetailsComponent implements OnInit {
     }
     return this.playerService.patronInternalAdjustment(params).subscribe(
       async (res: any) => {
-        this.InternalAdjustmentConfirmationModal = false
         this.getPDFReceipt(res.data.referenceId)
         this.patronSelectedValue = []
         return this.notification.success('Succes', res.data.message)
@@ -3408,22 +3405,30 @@ export class PlayerDetailsComponent implements OnInit {
         }
       },
       error => {
-        return this.notification.error('Error', error.error.message)
+        // return this.notification.error('Error', error.error.message)
+        console.log(error.error.message)
       },
     )
   }
 
   isPHistoryVisible(data?): void {
-    this.internalTransactionId = data.internalTransactionId
+    this.internalTransactionId = data.transactionId
     this.timeStamp = data.transactionDateTime
     this.transactType = data.transactionTypeDesc
     this.fundSource = data.fundingSource
     this.fundDestination = data.fundingDestination
     this.amount = data.adjustments
     this.processBy = data.processedBy
+    this.patronStatus = data.transactionStatus
+    this.reason = data.reason
+    this.playerApproved = data.approvedBy
     this.PlayerActivityHistoryModal = true
   }
   CancelPHistory(): void {
+    this.internalTransactionId = ''
+    this.patronStatus = ''
+    this.reason = ''
+    this.playerApproved = ''
     this.timeStamp = ''
     this.transactType = ''
     this.fundSource = ''

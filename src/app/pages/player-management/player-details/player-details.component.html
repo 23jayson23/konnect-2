@@ -1644,6 +1644,7 @@
                     <td class="text-center">{{ data.transactionDateTime }}</td>
                     <td class="text-center">{{ data.transactionTypeDesc }}</td>
                     <td class="text-center">{{ (data.transactionType === 'CMS_WITHDRAWAL' ? data.withdrawalsToFundingSource : data.transactionType === 'CMS_DEPOSIT'  ? data.depositToGamingActivity : data.adjustments) | currency:'USD':'symbol':'1.2-2'}}</td>
+                    <td class="text-center">{{ data.transactionStatus }}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
                       <a nz-button nzType="link" class="text-secondary" (click)="isPHistoryVisible(data)">
@@ -1685,7 +1686,7 @@
              {{timeStamp}}
           </div>
         </div> 
-        <nz-divider></nz-divider>
+        <hr>
         
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction Type:</div>
@@ -1693,7 +1694,23 @@
            {{transactType}}
           </div>
         </div>
-        <nz-divider></nz-divider>
+        <hr>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction ID:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{internalTransactionId}}
+          </div>
+        </div>
+        <hr>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction Status:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{patronStatus}}
+          </div>
+        </div>
+        <hr>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Source:</div>
@@ -1701,7 +1718,7 @@
            {{fundSource}}
           </div>
         </div>
-        <nz-divider></nz-divider>
+        <hr>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Destination:</div>
@@ -1709,7 +1726,7 @@
            {{fundDestination}}
           </div>
         </div>
-        <nz-divider></nz-divider>
+        <hr>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
@@ -1717,7 +1734,23 @@
            {{amount | currency:'USD':'symbol':'1.2-2'}}
           </div>
         </div>
-        <nz-divider></nz-divider>
+        <hr>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Reason:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{reason}}
+          </div>
+        </div>
+        <hr>
+
+        <div class="row-internalconfirmation" nz-row>
+          <div class="text-gray-7 ml-2" nz-col nzSpan="6">Approver:</div>
+          <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
+           {{playerApproved}}
+          </div>
+        </div>
+        <hr>
 
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Processed By:</div>
@@ -1725,7 +1758,7 @@
            {{processBy}}
           </div>
         </div>
-        <nz-divider></nz-divider>
+        <hr>
        
       </div>
     </div>
@@ -1736,6 +1769,7 @@
       Cancel
     </button>
     <button
+      [disabled]="patronStatus === 'Successful' ? false : true"
       nz-button
       nzType="primary"
       (click)="viewReceipt();"
@@ -1830,6 +1864,7 @@
                 type="text"
                 nz-input
                 nzSize="Small"
+                (keydown)="misc.lettersOnly($event)"
                 (click)="patron_approverError = false"
                 placeholder="Approver"
             />
