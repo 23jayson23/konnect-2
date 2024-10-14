@@ -3212,7 +3212,6 @@ export class PlayerDetailsComponent implements OnInit {
 
       const blob = this.base64toBlob(base64, 'application/pdf')
       const url = URL.createObjectURL(blob)
-      console.log(blob)
       const pdfwindow = window.open('')
       pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
       // this.isAgreementVisible = true
