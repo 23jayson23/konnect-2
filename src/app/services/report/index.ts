@@ -569,12 +569,12 @@ export class reportService {
     return this.http.getv2(`Patron/PlayerActivityHistory/${options.PatronId}`, {
       params: {
         filter: options ? options.filter : '',
-        value: '',
-        startdate: '2024-10-11',
-        enddate: '2024-10-11',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
         page: data.payload.page,
         limit: data.payload.limit,
-        sortColumn: '',
+        sortColumn: data.payload.sortColumn,
         sortType: data.payload.sortType,
       },
     })

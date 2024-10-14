@@ -99,6 +99,7 @@ export class PlayerDetailsComponent implements OnInit {
   amount: string
   processBy: string
   newPatron = false
+  filterBy: [] = []
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
   sePatronHolder: boolean = false
@@ -561,6 +562,20 @@ export class PlayerDetailsComponent implements OnInit {
       defaultSortOrder: '',
       sortFn: (a, b) => a.PS_DUE_DATE.localeCompare(b.PS_DUE_DATE),
       sortDirections: ['ascend', 'descend'],
+    },
+  ]
+  PlayerActivityFilter = [
+    {
+      title: 'Time Stamp',
+      dataIndex: 'transactionDateTime',
+    },
+    {
+      title: 'Transaction Type',
+      dataIndex: 'transactionType',
+    },
+    {
+      title: 'Proceessed By',
+      dataIndex: 'processedBy',
     },
   ]
   playerActivity = [
@@ -1564,6 +1579,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPlayerNotes(1)
         break
       case '11':
+        this.dateRange = []
         this.getPlayerActivity()
         break
       case '12':
@@ -2212,14 +2228,17 @@ export class PlayerDetailsComponent implements OnInit {
       start = moment(date[0]).format(date_format)
       end = moment(date[1]).format(date_format)
     }
-    let filters = ['Subject', 'Content', 'NotificationType', 'Receiver', 'SentDate']
+    let filters =
+      this.filterBy.length > 0
+        ? this.filterBy
+        : ['processedBy', 'transactionType', 'transactionDateTime']
     let filterby = filters.join('|')
     this.options = {
       PatronId: this.id,
-      filter: '',
-      value: '',
-      startdate: '',
-      enddate: '',
+      filter: filterby,
+      value: this.keyword,
+      startdate: start,
+      enddate: end,
     }
   }
   getPlayerNotes(type?) {

@@ -1580,26 +1580,38 @@
         <div *ngIf="tab.key == '11' && permission.hasAccessTo('player_activity_history','R')">
           <div class="card">
             <div class="card-body">
-              <div class="d-flex gap-5">
-                <div>
-                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
-                  [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                  (ngModelChange)="dateRange"></nz-range-picker>
-                </div>
-                <div class="d-flex ml-2 w-full">
-                  <div class="col-xl-10">
-                    <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
+              <div class="row gap-5">
+                <div class=" row col-xl-6">
+                  <div class="col-xl-5">
+                    <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                    [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+                    (ngModelChange)="dateRange == '' ? getPlayerActivity() : ''"></nz-range-picker>
+                  </div>
+                  <div class="col-xl-5 pr-0">
+                    <nz-select style="width:100%" [nzMaxTagCount]="1" nzMode="multiple" nzPlaceHolder="Filter by:"
                     [(ngModel)]="filterBy" nzSize="large">
-                    <nz-option *ngFor="let item of PlayerSessionFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                    <nz-option *ngFor="let item of PlayerActivityFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
                     </nz-select>
                   </div>
-                  <div class="col-xl-10">
-                    <nz-form-item style="width: '100%'" class="table-search">
+                </div>
+                <div class="row ml-2 col-xl-6 w-full">
+                  <div class="col-xl-5">
+                    <nz-form-item style="width: 100%;" class="table-search">
                       <nz-input-group nzPrefixIcon="search">
                         <input nz-input [(ngModel)]="keyword" 
                           [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;" nzSize="large" />
                       </nz-input-group>
                     </nz-form-item>
+                  </div>
+                  <div class="col-xl-5">
+                    <div class="row">
+                      <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-5 pr-0' : 'col-xl-8' " class="text-right w-full">
+                        <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;"  style="width: 100%;" (click)="getPlayerActivity()">Go</button>
+                      </div>
+                      <div class="col-xl-5">
+                        <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" style="width: 100%;" (click)="dateRange = [] ; keyword ='';getPlayerActivity()">Reset</button>
+                      </div> 
+                    </div> 
                   </div>
                 </div>
               </div>
@@ -1620,11 +1632,7 @@
                   <tr>
                     <ng-container *ngFor="let column of PlayerActivityHistory">
                       <th
-                        [nzSortFn]="true"
                         [class]="column.class"
-                        [nzSortDirections]="column.sortDirections"
-                        [nzSortOrder]="column.sortOrder"
-                        [nzSortFn]="column.sortFn"
                         [nzColumnKey]="column.dataIndex"
                         [class]="column.class"
                       >{{ column.title }}</th>
