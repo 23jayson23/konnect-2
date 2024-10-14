@@ -1878,6 +1878,7 @@
             nz-button
             nzType="primary"
             [disabled]="
+                    patron_amount <= 0 ||
                     !patron_amount ||
                     !patron_PaymentType ||
                     !patron_reason || 
