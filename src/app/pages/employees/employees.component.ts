@@ -1252,7 +1252,7 @@ export class EmployeesComponent implements OnInit {
   }
   today = new Date()
   version: any = `${this.config.getProgramVersion()}${
-    this.config.getConfig().program == 'ardent' ? ' (K)' : this.config.getVersion()
+    this.config.getConfig().program == 'ardent' ? ' (L)' : this.config.getVersion()
   }`
   dateHeader: any = ''
 

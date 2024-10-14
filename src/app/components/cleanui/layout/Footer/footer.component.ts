@@ -13,7 +13,7 @@ export class FooterComponent {
 
   version = `${this.config.getProgramVersion()}${
     this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-      ? ' (K)'
+      ? ' (L)'
       : this.config.getVersion()
   }`
   constructor(private config: ConfigService, public misc: MiscFunctions) {
