@@ -2461,6 +2461,9 @@
                 <td>{{ data.firstName }}</td>
                 <td>{{ data.lastName }}</td>
                 <td>{{ data.transactionType }}</td>
+                <td>{{ data.transactionStatus }}</td>
+                <td>{{ data.failedDescription }}</td>
+                <td>{{ data.reason }}</td>
                 <td>{{ data.adjustmentDateTime }}</td>
                 <td>{{ data.transactionDateTime }}</td>
                 <td>{{ data.cashierId }}</td>
@@ -2472,7 +2475,7 @@
                 <td>{{ data.finalTransactionValue }}</td>
               </tr>
               <tr *ngIf="sortTable.data.length > 0">
-                <td colspan="12"><b>Grand Total</b></td>
+                <td colspan="15"><b>Grand Total</b></td>
                 <td>{{grand_total_display.prevTotal_Amount}}</td>
                 <td>{{grand_total_display.adjustedTotal_Amount}}</td>
                 <td>{{grand_total_display.finalTotal_Amount}}</td>

@@ -411,6 +411,18 @@ export class PlayerDetailsComponent implements OnInit {
       sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
     },
     {
+      title: 'Gaming Device ID',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
+      title: 'Gaming Device ID',
+      dataIndex: 'adjustments',
+      class: 'text-center',
+      sortFn: (a, b) => a.adjustments.localeCompare(b.adjustments),
+    },
+    {
       title: 'Proccessed by',
       dataIndex: 'processedBy',
       class: 'text-center',

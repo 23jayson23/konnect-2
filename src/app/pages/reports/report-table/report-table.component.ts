@@ -439,6 +439,24 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.transactionType - b.transactionType,
     },
     {
+      title: 'Transaction Status',
+      dataIndex: 'transactionStatus',
+      class: 'text-center',
+      sortFn: (a, b) => a.transactionStatus.localeCompare(b.transactionStatus),
+    },
+    {
+      title: 'Failed Transaction/Description',
+      dataIndex: 'failedDescription',
+      class: 'text-center',
+      sortFn: (a, b) => a.failedDescription.localeCompare(b.failedDescription),
+    },
+    {
+      title: 'Reason',
+      dataIndex: 'reason',
+      class: 'text-center',
+      sortFn: (a, b) => a.reason.localeCompare(b.reason),
+    },
+    {
       title: 'Adjustment Date',
       dataIndex: 'adjustmentDateTime',
       class: 'text-center',

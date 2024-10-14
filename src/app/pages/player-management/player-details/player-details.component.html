@@ -1609,7 +1609,7 @@
                         <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;"  style="width: 100%;" (click)="getPlayerActivity()">Go</button>
                       </div>
                       <div class="col-xl-5">
-                        <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" style="width: 100%;" (click)="dateRange = [] ; keyword ='';getPlayerActivity()">Reset</button>
+                        <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" style="width: 100%;" (click)="dateRange = [] ; keyword =''; filterBy=[];getPlayerActivity()">Reset</button>
                       </div> 
                     </div> 
                   </div>
