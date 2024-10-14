@@ -2104,7 +2104,13 @@ export class SettingsComponent implements OnInit {
     let data = this.getpaymentPayload.filter((item, index) => {
       return this.getpaymentPayload.indexOf(item) === index
     })
-    return this.settings.updatePaymentType(data).subscribe(
+    let list = data.map(x => {
+      return {
+        paymentType: x.paymentType,
+        isEnabled: x.isEnabled.toString(),
+      }
+    })
+    return this.settings.updatePaymentType(list).subscribe(
       async res => {
         this.getPaymentType()
         return this.notification.success('Success', res.message)
