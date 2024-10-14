@@ -1650,7 +1650,7 @@ export class PlayerDetailsComponent implements OnInit {
 
   cancelInternalAdjustmentConfirmation(): void {
     this.patron_amount = ''
-    this.patron_PaymentType = []
+    this.patronSelectedValue = []
     this.patron_reason = ''
     this.patron_approved = ''
     this.InternalAdjustmentConfirmationModal = false
