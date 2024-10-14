@@ -473,6 +473,7 @@ export class PlayersComponent implements OnInit {
         this.isTableVisible = false
         this.isConfirmationVisible = false
         this.notification.success('Success', `${upload.message}`)
+        return this.yes()
       },
       error => {
         this.isTableVisible = false
