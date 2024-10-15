@@ -92,6 +92,7 @@ export class PlayerDetailsComponent implements OnInit {
   seDayLimit: string = '30'
   listType: any = 'grid'
   timeStamp: string
+  gameID: string
   patronStatus: string
   reason: string
   playerApproved: string
@@ -102,6 +103,7 @@ export class PlayerDetailsComponent implements OnInit {
   amount: string
   processBy: string
   newPatron = false
+  oneTime = false
   filterBy: [] = []
   bannedPatronHolder: boolean = false
   bannedPatron: boolean = false
@@ -935,7 +937,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (L)'
+        ? ' (M)'
         : this.config.getVersion()
     }`
   }
@@ -1624,8 +1626,9 @@ export class PlayerDetailsComponent implements OnInit {
       this.patron_reason &&
       this.patron_approved
     ) {
+      this.oneTime = false
       this.InternalAdjustmentModal = false
-      this.addInternalAdjustmentConfirmation()
+      this.InternalAdjustmentConfirmationModal = true
     }
   }
   cancelInternalAdjustment() {
@@ -1638,10 +1641,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_paymentTypeError = false
     this.patron_reasonError = false
     this.patron_approverError = false
-  }
-
-  addInternalAdjustmentConfirmation(): void {
-    this.InternalAdjustmentConfirmationModal = true
   }
 
   proceedInternalConfirmation(): void {
@@ -3319,6 +3318,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.patron_paymentType = e
   }
   updatePatronInteralAdjustment() {
+    this.oneTime = true
     this.InternalAdjustmentConfirmationModal = false
     let params = {
       playerId: this.currentid,
@@ -3412,7 +3412,8 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   isPHistoryVisible(data?): void {
-    this.internalTransactionId = data.transactionId
+    this.internalTransactionId = data.internalTransactionId
+    this.gameID = data.transactionId
     this.timeStamp = data.transactionDateTime
     this.transactType = data.transactionTypeDesc
     this.fundSource = data.fundingSource
@@ -3427,6 +3428,7 @@ export class PlayerDetailsComponent implements OnInit {
   CancelPHistory(): void {
     this.internalTransactionId = ''
     this.patronStatus = ''
+    this.gameID = ''
     this.reason = ''
     this.playerApproved = ''
     this.timeStamp = ''

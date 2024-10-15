@@ -1699,7 +1699,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Transaction ID:</div>
           <div class="text-left text-capitalize" nz-col nzSpan="9" nzOffset="8">
-           {{internalTransactionId}}
+           {{gameID}}
           </div>
         </div>
         <hr>
@@ -1955,6 +1955,7 @@
     </button>
     <button
       nz-button
+      [disabled]="oneTime"
       nzType="primary"
       (click)="updatePatronInteralAdjustment()"
     >
