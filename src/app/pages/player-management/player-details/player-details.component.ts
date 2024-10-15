@@ -3414,7 +3414,7 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
-
+  viewReceiptDisabled = false
   isPHistoryVisible(data?): void {
     this.internalTransactionId = data.internalTransactionId
     this.gameID = data.transactionId
@@ -3428,6 +3428,11 @@ export class PlayerDetailsComponent implements OnInit {
     this.reason = data.reason
     this.playerApproved = data.approvedBy
     this.PlayerActivityHistoryModal = true
+    if (this.patronStatus === 'Failed' || this.transactType != 'Adjustment') {
+      this.viewReceiptDisabled = true
+    } else {
+      this.viewReceiptDisabled = false
+    }
   }
   CancelPHistory(): void {
     this.internalTransactionId = ''

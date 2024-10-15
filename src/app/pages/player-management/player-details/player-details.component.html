@@ -1769,8 +1769,7 @@
       Cancel
     </button>
     <button
-      [disabled]="patronStatus === 'Successful' ? false : true"
-      [disabled]="transactType != 'Adjustment'"
+      [disabled]="viewReceiptDisabled"
       nz-button
       nzType="primary"
       (click)="viewReceipt();"
