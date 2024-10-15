@@ -3455,7 +3455,7 @@ export class PlayerDetailsComponent implements OnInit {
   showErrorMessage() {
     this.notification.error(
       'Error',
-      'Missing Information: Either Date Range or Filter By should be filled up.',
+      'Missing Information: Either Date Range or Filter By and Search should be filled up.',
     )
   }
 }
