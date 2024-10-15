@@ -588,6 +588,10 @@ export class PlayerDetailsComponent implements OnInit {
       title: 'Proceessed By',
       dataIndex: 'processedBy',
     },
+    {
+      title: 'Transaction Status',
+      dataIndex: 'transactionStatus',
+    },
   ]
   playerActivity = [
     // {
@@ -2239,7 +2243,7 @@ export class PlayerDetailsComponent implements OnInit {
     let filters =
       this.filterBy.length > 0
         ? this.filterBy
-        : ['processedBy', 'transactionType', 'transactionDateTime']
+        : ['processedBy', 'transactionType', 'transactionDateTime', 'transactionStatus']
     let filterby = filters.join('|')
     this.options = {
       PatronId: this.id,

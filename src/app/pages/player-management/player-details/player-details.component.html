@@ -1599,7 +1599,7 @@
                     <nz-form-item style="width: 100%;" class="table-search">
                       <nz-input-group nzPrefixIcon="search">
                         <input nz-input [(ngModel)]="keyword" 
-                          [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;" nzSize="large" />
+                          [ngModelOptions]="{standalone: true}" [disabled]="filterBy.length == 0" placeholder="Search" (keyup.enter)="search = true;" nzSize="large" />
                       </nz-input-group>
                     </nz-form-item>
                   </div>
