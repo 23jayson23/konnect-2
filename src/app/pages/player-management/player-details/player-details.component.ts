@@ -585,12 +585,12 @@ export class PlayerDetailsComponent implements OnInit {
       dataIndex: 'transactionType',
     },
     {
-      title: 'Proceessed By',
-      dataIndex: 'processedBy',
-    },
-    {
       title: 'Transaction Status',
       dataIndex: 'transactionStatus',
+    },
+    {
+      title: 'Proceessed By',
+      dataIndex: 'processedBy',
     },
   ]
   playerActivity = [
@@ -3446,5 +3446,11 @@ export class PlayerDetailsComponent implements OnInit {
   viewReceipt(): void {
     this.getPDFReceipt(this.internalTransactionId)
     this.PlayerActivityHistoryModal = false
+  }
+  showErrorMessage() {
+    this.notification.error(
+      'Error',
+      'Missing Information: Either Date Range or Filter By should be filled up.',
+    )
   }
 }
