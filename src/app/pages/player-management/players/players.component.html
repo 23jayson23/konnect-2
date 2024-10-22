@@ -98,12 +98,22 @@
           <td>{{ data.lastName }}</td>
           <td>{{ data.accountCreationDate }}</td>
           <td>{{data.lastUpdatedBy}}</td>
+          <td>{{data.enrollmentStatus}}</td>
           <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
           <td>
             <nz-space>
               <a nz-button nzType="link" class="text-dark"
                 [routerLink]="['/customer-management/customer-details', data.accountNumber]"><i nz-icon nzType="eye"
                   nzTheme="outline"></i></a>
+                  <nz-divider nzType="vertical"></nz-divider>
+                    <a
+                      nz-button
+                      nzType="link"
+                      [ngClass]="data.enrollmentStatus === 'Enrolled' ? 'text-gray' : 'text-danger'"
+                      (click)="deletePlayer(data)"
+                      [disabled]="data.enrollmentStatus === 'Enrolled'"
+                      ><i nz-icon nzType="delete" nzTheme="outline"></i
+                    ></a>
               <!-- [routerLink]="['/player-management/player-details', data.patronId]" -->
               <!-- <nz-divider nzType="vertical"></nz-divider>
               <a nz-button nzType="link" class="text-danger"><i nz-icon nzType="delete" nzTheme="outline"></i></a> -->
