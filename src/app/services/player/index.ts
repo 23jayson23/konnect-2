@@ -304,4 +304,9 @@ export class playerService {
     let dataList = params.filter(x => x.playerId != '')
     return this.http.post('Patron/InsertBannedPlayer', dataList)
   }
+
+  deleteBannedPlayer(params): Observable<any> {
+    console.log(params)
+    return this.http.delete('Patron/DeleteBannedPlayer', params)
+  }
 }

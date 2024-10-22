@@ -830,6 +830,7 @@ export class PlayerDetailsComponent implements OnInit {
   playerLName: any
   playerEmail: any
   playerCard: any
+  playerEnrollmentStatus: any
 
   limits = []
   limitsType = []
@@ -1035,6 +1036,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.markerId = data.markerId
     this.mobileNumber = data.mobileNumber
     this.playerAddress = data.address1
+    this.playerEnrollmentStatus = data.enrollmentStatus
 
     this.firstName = data.firstName
     this.lastName = data.lastName
@@ -2489,6 +2491,22 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
+
+  deletePlayer() {
+    let data = {
+      firsName: this.firstName,
+      lastName: this.lastName,
+    }
+    return this.playerService.deleteBannedPlayer(data).subscribe(
+      async data => {
+        this.notification.success('Success', `${data.data.message}`)
+      },
+      error => {
+        console.log(error.error.message)
+      },
+    )
+  }
+
   limitGameTypeCounter = 0
   limitGameType = 'TABLE'
   updatePlayerLimits() {

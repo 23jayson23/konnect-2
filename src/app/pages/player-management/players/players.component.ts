@@ -103,6 +103,10 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'LAST_UPDATED_BY',
     },
     {
+      title: 'Enrollment Status',
+      dataIndex: 'ENROLLMENT_STATUS',
+    },
+    {
       title: 'Status',
       dataIndex: 'STATUS',
     },
@@ -153,6 +157,14 @@ export class PlayersComponent implements OnInit {
       sortOrder: null,
       dataIndex: 'lastUpdatedBy',
       sortFn: (a, b) => a.lastUpdatedBy.localeCompare(b.lastUpdatedBy),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 2,
+    },
+    {
+      title: 'Enrollment Status',
+      sortOrder: null,
+      dataIndex: 'enrollmentStatus',
+      sortFn: (a, b) => a.enrollmentStatus.localeCompare(b.enrollmentStatus),
       sortDirections: ['ascend', 'descend', null],
       upload: 2,
     },
@@ -342,6 +354,7 @@ export class PlayersComponent implements OnInit {
           v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
           v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
           v.lastUpdatedBy = typeof v.lastUpdatedBy !== 'object' ? v.lastUpdatedBy : ''
+          v.enrollmentStatus = typeof v.enrollmentStatus !== 'object' ? v.enrollmentStatus : ''
           v.status = v.status.toUpperCase()
           return v
         })
@@ -362,6 +375,8 @@ export class PlayersComponent implements OnInit {
             element.accountCreationDate +
             ',' +
             element.lastUpdatedBy +
+            ',' +
+            element.enrollmentStatus +
             ',' +
             element.status +
             '\n'
@@ -620,5 +635,22 @@ export class PlayersComponent implements OnInit {
     }
 
     return true
+  }
+
+  deletePlayer(params: any) {
+    let data = {
+      firsName: params.firstName,
+      lastName: params.lastName,
+    }
+    return this.playerService.deleteBannedPlayer(data).subscribe(
+      async data => {
+        this.getPlayerList()
+        this.notification.success('Success', `${data.data.message}`)
+      },
+      error => {
+        console.log(error.error.message)
+        return this.getPlayerList()
+      },
+    )
   }
 }
