@@ -1064,10 +1064,22 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.gameType.localeCompare(b.gameType),
     },
     {
-      title: 'Transaction ID',
+      title: 'Transaction ID (Konnect)',
       dataIndex: 'transactionId',
       class: 'text-center',
       sortFn: (a, b) => a.transactionId.localeCompare(b.transactionId),
+    },
+    {
+      title: 'Transaction ID (Payment Source)',
+      dataIndex: 'walletTransactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.walletTransactionId.localeCompare(b.walletTransactionId),
+    },
+    {
+      title: 'Transaction ID (Gaming Activity)',
+      dataIndex: 'cmsTransactionId',
+      class: 'text-center',
+      sortFn: (a, b) => a.cmsTransactionId.localeCompare(b.cmsTransactionId),
     },
     {
       title: 'Transaction Date/Time',
@@ -4296,6 +4308,10 @@ export class ReportTableComponent implements OnInit {
                 v.fundingDestination =
                   typeof v.fundingDestination !== 'object' ? v.fundingDestination : ''
                 v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
+                v.walletTransactionId =
+                  typeof v.walletTransactionId !== 'object' ? v.walletTransactionId : ''
+                v.cmsTransactionId =
+                  typeof v.cmsTransactionId !== 'object' ? v.cmsTransactionId : ''
                 v.playerCardNumber =
                   typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
                 v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
