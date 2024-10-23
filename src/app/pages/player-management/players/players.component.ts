@@ -436,7 +436,6 @@ export class PlayersComponent implements OnInit {
     this.isTableVisible = true
     let error = this.dataFromCSV.filter(x => !x.firstName || !x.lastName)
     if (error.length > 0) {
-      this.notification.error('Error', 'Required First Name or Last Name')
       this.errorValidation = true
     } else {
       this.errorValidation = false

@@ -167,6 +167,9 @@
         </ng-container>
       </tbody>
     </nz-table>
+    <div *ngIf="errorValidation" >
+      <p class="text-danger text-center">Warning: Player’s First and Last Name is required for upload. Please correct your file and try again.</p>
+    </div>
   </div>
   <ng-container *nzModalFooter>
     <div style="text-align: center;">
