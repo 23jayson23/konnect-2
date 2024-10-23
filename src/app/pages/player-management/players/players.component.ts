@@ -450,7 +450,11 @@ export class PlayersComponent implements OnInit {
   yes() {
     let data = this.dataFromCSV.filter(a => a.existing)
     let list = data.map(l => {
-      return { playerId: l.playerId }
+      return {
+        playerId: l.playerId,
+        firstName: l.firstName,
+        lastName: l.lastName,
+      }
     })
     this.fileName = ''
     return this.playerService.bulkBanned({ list }).subscribe(
@@ -489,13 +493,13 @@ export class PlayersComponent implements OnInit {
         this.getPlayerList()
         this.isTableVisible = false
         this.isConfirmationVisible = false
-        this.notification.success('Success', `${upload.message}`)
+        // this.notification.success('Success', `${upload.message}`)
         return this.yes()
       },
       error => {
         this.isTableVisible = false
         this.isConfirmationVisible = false
-        this.notification.error('Error', `${error.error.message}`)
+        // this.notification.error('Error', `${error.error.message}`)
         return this.yes()
       },
     )
@@ -574,7 +578,9 @@ export class PlayersComponent implements OnInit {
   }
 
   checkPatronExisting() {
-    let list = this.csvData
+    let list = this.csvData.filter(x => {
+      return x.firstName != '' || x.lastName != '' || x.dob != '' || x.status != '' || x.existing
+    })
     return this.playerService.getPatronExisting({ list }).subscribe(
       async existing => {
         this.dataFromCSV = existing.data.map((e, index) => {
