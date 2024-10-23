@@ -74,7 +74,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (P)'
+        ? ' (Q)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -476,9 +476,11 @@ export class PlayersComponent implements OnInit {
         lastName: l.lastName,
         dob: l.dob,
         status: l.status = l.status
-          .split('')[0]
-          .toUpperCase()
-          .toString(),
+          ? l.status
+              .split('')[0]
+              .toUpperCase()
+              .toString()
+          : '',
       }
     })
     this.fileName = ''
@@ -494,6 +496,7 @@ export class PlayersComponent implements OnInit {
         this.isTableVisible = false
         this.isConfirmationVisible = false
         this.notification.error('Error', `${error.error.message}`)
+        return this.yes()
       },
     )
   }
