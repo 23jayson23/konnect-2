@@ -171,7 +171,7 @@
   <ng-container *nzModalFooter>
     <div style="text-align: center;">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()">Upload</button>
+      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="errorValidation">Upload</button>
     </div>
   </ng-container>
 </nz-modal>
