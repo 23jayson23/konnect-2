@@ -454,12 +454,19 @@ export class PlayersComponent implements OnInit {
     }
   }
   yes() {
-    let data = this.dataFromCSV.filter(a => a.existing)
-    let list = data.map(l => {
+    // let data = this.dataFromCSV.filter(a => a.existing)
+    let list = this.dataFromCSV.map(l => {
       return {
         playerId: l.playerId,
         firstName: l.firstName,
         lastName: l.lastName,
+        dob: l.dob,
+        status: l.status = l.status
+          ? l.status
+              .split('')[0]
+              .toUpperCase()
+              .toString()
+          : '',
       }
     })
     this.fileName = ''
