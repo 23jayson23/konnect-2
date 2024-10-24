@@ -2212,7 +2212,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (Q)'
+        ? ' (R)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2319,7 +2319,7 @@ export class ReportTableComponent implements OnInit {
       this.setDateData ? this.getLimitActivityReport() : ''
       this.report_fields = this.LimitActivityReport
     } else if (tab == '25') {
-      this.getPlayerStatusChangeReport()
+      this.setDateData ? this.getPlayerStatusChangeReport() : ''
       this.report_fields = this.playerStatusChange
     } else if (tab == '26') {
       this.setDateData ? this.getPatronInfoReport() : ''
@@ -6012,6 +6012,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_CashierTransaction = []
     this.filtered_SystemErrors = []
     this.filtered_ExceededDailyTransfer = []
+    this.filtered_PSCR = []
     this.filtered_CashierAdjustmentReport = []
   }
 }
