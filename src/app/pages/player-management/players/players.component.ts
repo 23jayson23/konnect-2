@@ -33,6 +33,7 @@ export class PlayersComponent implements OnInit {
   optionsFilter: any
   isVisible = false
   isTableVisible = false
+  isDeleteConfirm = false
   isConfirmationVisible = false
   constructor(
     private modal: NzModalService,
@@ -658,19 +659,28 @@ export class PlayersComponent implements OnInit {
 
     return true
   }
-
-  deletePlayer(params: any) {
+  deleteFname
+  deleteLname
+  isDeleteConfirmModal(params: any) {
+    this.isDeleteConfirm = true
+    this.deleteFname = params.firstName
+    this.deleteLname = params.lastName
+  }
+  deletePlayer() {
     let data = {
-      firstName: params.firstName,
-      lastName: params.lastName,
+      firstName: this.deleteFname,
+      lastName: this.deleteLname,
     }
     return this.playerService.deleteBannedPlayer(data).subscribe(
       async data => {
         this.getPlayerList()
-        this.notification.success('Success', `${data.data.message}`)
+        this.isDeleteConfirm = false
+        this.notification.success('Success', `Player has been successfully removed from the list.`)
       },
       error => {
+        this.isDeleteConfirm = false
         console.log(error.error.message)
+        this.notification.error('Error', error.error.message)
         return this.getPlayerList()
       },
     )

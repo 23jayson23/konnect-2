@@ -110,7 +110,7 @@
               <a nz-button
               nzType="link"
               class="text-danger"
-              (click)="deletePlayer(data)"
+              (click)="isDeleteConfirmModal(data)"
               [disabled]="data.enrollmentStatus === 'Enrolled'"
               ><i nz-icon nzType="delete" nzTheme="outline"></i
             ></a>
@@ -188,6 +188,17 @@
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">No</button>
       <button class="ant-btn ant-btn-primary" (click)="yes();">Yes</button>
+    </div>
+  </ng-container>
+</nz-modal>
+<nz-modal [(nzVisible)]="isDeleteConfirm" nzCloseIcon="">
+  <div nzModalContent class="text-center font-size-20">
+    <p class="mb-0">Are you sure you want to remove this player from the list?</p>
+  </div>
+  <ng-container *nzModalFooter>
+    <div class="text-center">
+      <button class="ant-btn" (click)="isDeleteConfirm = false">Cancel</button>
+      <button class="ant-btn ant-btn-primary" (click)="deletePlayer();">Yes</button>
     </div>
   </ng-container>
 </nz-modal>
