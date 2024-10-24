@@ -75,7 +75,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (R)'
+        ? ' (S)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
