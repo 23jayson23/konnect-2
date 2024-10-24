@@ -304,8 +304,7 @@ export class playerService {
     return this.http.post('Patron/InsertBannedPlayer', params)
   }
 
-  deleteBannedPlayer(params): Observable<any> {
-    console.log(params)
-    return this.http.delete('Patron/DeleteBannedPlayer', params)
+  deleteBannedPlayer(data): Observable<any> {
+    return this.http.delete('Patron/DeleteBannedPlayer', { body: data })
   }
 }

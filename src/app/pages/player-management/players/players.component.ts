@@ -661,7 +661,7 @@ export class PlayersComponent implements OnInit {
 
   deletePlayer(params: any) {
     let data = {
-      firsName: params.firstName,
+      firstName: params.firstName,
       lastName: params.lastName,
     }
     return this.playerService.deleteBannedPlayer(data).subscribe(
