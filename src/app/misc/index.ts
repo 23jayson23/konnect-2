@@ -213,8 +213,7 @@ export class MiscFunctions {
 
     if (currenctVal == '') return false
 
-    let rxDatePattern = /^(\d{1,2})(\/|-)(\d{1,2})(\/|-)(\d{2})$/
-
+    let rxDatePattern = /^(\d{4})(\/|-)(\d{1,2})(\/|-)(\d{1,2})/
     let dateArray = currenctVal.match(rxDatePattern)
     if (dateArray == null) return false
 

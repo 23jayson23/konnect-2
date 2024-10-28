@@ -35,6 +35,8 @@ export class PlayersComponent implements OnInit {
   isTableVisible = false
   isDeleteConfirm = false
   errorValidation = false
+  playerOnlyError = false
+  alreadyExist = false
   errorDOB = false
   isConfirmationVisible = false
   constructor(
@@ -438,7 +440,7 @@ export class PlayersComponent implements OnInit {
     this.isTableVisible = true
     let error = this.dataFromCSV.filter(x => !x.firstName || !x.lastName)
     let errordob = this.dataFromCSV.filter(x => !this.misc.formatDate(x.dob))
-    console.log(errordob.length > 0)
+
     if (errordob.length > 0) {
       this.errorDOB = true
     } else {
@@ -450,13 +452,17 @@ export class PlayersComponent implements OnInit {
       this.errorValidation = false
     }
   }
-
+  isConfirmExist = false
   uploadCSV(): void {
     for (let i = 0; i < this.dataFromCSV.length; i++) {
       if (!this.dataFromCSV[i].existing) {
         this.isConfirmationVisible = true
         return
-      } else {
+      }
+      else if(this.dataFromCSV[i].isAlreadyBanned && this.dataFromCSV[i].existing){
+        this.isConfirmExist = true
+        return
+      }else {
         this.yes()
         return
       }
@@ -611,6 +617,7 @@ export class PlayersComponent implements OnInit {
           e.dob = list[index].dob
           e.status = list[index].status
           e.existing = e.existing == 'true' ? true : false
+          e.isAlreadyBanned = e.isAlreadyBanned == 'true' ? true : false
           return e
         })
         this.dataFromCSV.sort((a, b) => (a.existing ? 1 : -1))

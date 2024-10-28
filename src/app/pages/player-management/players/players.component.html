@@ -157,7 +157,7 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let data of sortTable.data">
-          <tr style="font-size: 12px;" [ngClass]="{'highlighted': !data.existing}">
+          <tr style="font-size: 12px;" [ngClass]="{'highlighted': !data.existing,'highlightedduplicate': data.isAlreadyBanned && data.existing}">
             <td>{{ data.playerId }}</td>
             <td>{{ data.firstName }}</td>
             <td>{{ data.lastName }}</td>
@@ -171,13 +171,13 @@
       <p class="text-danger text-center">Warning: Player’s First and Last Name is required for upload. Please correct your file and try again.</p>
     </div>
     <div *ngIf="errorDOB" >
-      <p class="text-danger text-center">A date of birth format is invalid on one or more players.<br>Please enter a date in the format YY-MM-DD and try again.</p>
+      <p class="text-danger text-center">A date of birth format is invalid on one or more players.<br>Please enter a date in the format YYYY-MM-DD and try again.</p>
     </div>
   </div>
   <ng-container *nzModalFooter>
     <div style="text-align: center;">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="(errorValidation) || (errorDOB)">Upload</button>
+      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="(errorValidation) || (errorDOB) || (playerOnlyError)">Upload</button>
     </div>
   </ng-container>
 </nz-modal>
@@ -191,6 +191,16 @@
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">No</button>
       <button class="ant-btn ant-btn-primary" (click)="yes();">Yes</button>
+    </div>
+  </ng-container>
+</nz-modal>
+<nz-modal [(nzVisible)]="isConfirmExist" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
+  <div nzModalContent class="text-center font-size-20">
+    <p class="mb-0">Player already <strong class="text-primary">exist</strong> . Current status is Banned</p>
+  </div>
+  <ng-container *nzModalFooter>
+    <div class="text-center">
+      <button class="ant-btn" (click)="isConfirmExist = false">Close</button>
     </div>
   </ng-container>
 </nz-modal>
