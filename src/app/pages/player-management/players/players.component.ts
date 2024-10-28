@@ -34,6 +34,8 @@ export class PlayersComponent implements OnInit {
   isVisible = false
   isTableVisible = false
   isDeleteConfirm = false
+  errorValidation = false
+  errorDOB = false
   isConfirmationVisible = false
   constructor(
     private modal: NzModalService,
@@ -430,12 +432,18 @@ export class PlayersComponent implements OnInit {
       }, 500)
     }
   }
-  errorValidation = false
   submitCSV(): void {
     this.pageUploadTotal = this.csvData.length
     this.isVisible = false
     this.isTableVisible = true
     let error = this.dataFromCSV.filter(x => !x.firstName || !x.lastName)
+    let errordob = this.dataFromCSV.filter(x => !this.misc.formatDate(x.dob))
+    console.log(errordob.length > 0)
+    if (errordob.length > 0) {
+      this.errorDOB = true
+    } else {
+      this.errorDOB = false
+    }
     if (error.length > 0) {
       this.errorValidation = true
     } else {

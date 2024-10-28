@@ -170,11 +170,14 @@
     <div *ngIf="errorValidation" >
       <p class="text-danger text-center">Warning: Player’s First and Last Name is required for upload. Please correct your file and try again.</p>
     </div>
+    <div *ngIf="errorDOB" >
+      <p class="text-danger text-center">A date of birth format is invalid on one or more players.<br>Please enter a date in the format YY-MM-DD and try again.</p>
+    </div>
   </div>
   <ng-container *nzModalFooter>
     <div style="text-align: center;">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="errorValidation">Upload</button>
+      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="(errorValidation) || (errorDOB)">Upload</button>
     </div>
   </ng-container>
 </nz-modal>

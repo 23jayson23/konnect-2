@@ -207,4 +207,27 @@ export class MiscFunctions {
   capitalizeFirstLetter(string) {
     return string.charAt(0).toUpperCase() + string.slice(1)
   }
+
+  formatDate(date: any) {
+    let currenctVal = date
+
+    if (currenctVal == '') return false
+
+    let rxDatePattern = /^(\d{1,2})(\/|-)(\d{1,2})(\/|-)(\d{2})$/
+
+    let dateArray = currenctVal.match(rxDatePattern)
+    if (dateArray == null) return false
+
+    let dtYear = dateArray[1]
+    let dtMonth = dateArray[3]
+    let dtDay = dateArray[5]
+
+    if (dtMonth < 1 || dtMonth > 12) return false
+    else if (dtDay < 1 || dtDay > 31) return false
+    else if (dtMonth == 2) {
+      let isleap = dtYear % 4 == 0 && (dtYear % 100 != 0 || dtYear % 400 == 0)
+      if (dtDay > 29 || (dtDay == 29 && !isleap)) return false
+    }
+    return true
+  }
 }
