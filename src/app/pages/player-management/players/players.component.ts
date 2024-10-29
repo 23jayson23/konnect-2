@@ -142,20 +142,20 @@ export class PlayersComponent implements OnInit {
       upload: 1,
     },
     {
+      title: 'Date Of Birth',
+      sortOrder: null,
+      dataIndex: 'dob',
+      sortFn: (a, b) => a.dob.localeCompare(b.dob),
+      sortDirections: ['ascend', 'descend', null],
+      upload: 1,
+    },
+    {
       title: 'Enrollment Date',
       sortOrder: null,
       dataIndex: 'accountCreationDate',
       sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
       sortDirections: ['ascend', 'descend', null],
       upload: 2,
-    },
-    {
-      title: 'Date Of Birth',
-      sortOrder: null,
-      dataIndex: 'dob',
-      sortFn: (a, b) => a.dob.localeCompare(b.dob),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 3,
     },
     {
       title: 'Last Updated By',
@@ -675,15 +675,24 @@ export class PlayersComponent implements OnInit {
   }
   deleteFname
   deleteLname
+  deleteDOB
   isDeleteConfirmModal(params: any) {
     this.isDeleteConfirm = true
     this.deleteFname = params.firstName
     this.deleteLname = params.lastName
+    this.deleteDOB = params.dob
+    let splitData = params.dob.split(' ')
+    let finalData = splitData[0].split('/')
+    let year = finalData[2]
+    let month = finalData[0]
+    let day = finalData[1]
+    this.deleteDOB = year.slice(2) + '-' + month + '-' + day
   }
   deletePlayer() {
     let data = {
       firstName: this.deleteFname,
       lastName: this.deleteLname,
+      dob: this.deleteDOB,
     }
     return this.playerService.deleteBannedPlayer(data).subscribe(
       async data => {

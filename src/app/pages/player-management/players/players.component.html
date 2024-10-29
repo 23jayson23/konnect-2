@@ -96,6 +96,7 @@
           <td>{{ data.accountNumber }}</td>
           <td>{{ data.firstName }}</td>
           <td>{{ data.lastName }}</td>
+          <td>{{ data.dob }}</td>
           <td>{{ data.accountCreationDate }}</td>
           <td>{{data.lastUpdatedBy}}</td>
           <td>{{data.enrollmentStatus}}</td>
@@ -184,8 +185,7 @@
 
 <nz-modal [(nzVisible)]="isConfirmationVisible" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
   <div nzModalContent class="text-center font-size-20">
-    <p class="mb-0">The highlighted players are <strong class="text-danger">NOT</strong> in the system. Are you sure you want to
-      upload them?</p>
+    <p class="mb-0">The players highlighted in green are already in the system. Are you sure you want to upload the other players?</p>
   </div>
   <ng-container *nzModalFooter>
     <div class="text-center">
