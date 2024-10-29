@@ -46,7 +46,7 @@ export class ActivityHistoryComponent implements OnInit {
   filteredTable: any = []
   version: any = `${this.config.getProgramVersion()}${
     this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-      ? ' (T)'
+      ? ' (V)'
       : this.config.getVersion()
   }`
   report_title: any = ''
@@ -136,7 +136,7 @@ export class ActivityHistoryComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (U)'
+        ? ' (V)'
         : this.config.getVersion()
     }`
     return

@@ -79,7 +79,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (U)'
+        ? ' (V)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -458,11 +458,10 @@ export class PlayersComponent implements OnInit {
       if (!this.dataFromCSV[i].existing) {
         this.isConfirmationVisible = true
         return
-      }
-      else if(this.dataFromCSV[i].isAlreadyBanned && this.dataFromCSV[i].existing){
+      } else if (this.dataFromCSV[i].isAlreadyBanned && this.dataFromCSV[i].existing) {
         this.isConfirmExist = true
         return
-      }else {
+      } else {
         this.yes()
         return
       }
