@@ -5335,7 +5335,7 @@ export class ReportTableComponent implements OnInit {
             })
             this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
-            this.has_gt = true
+            this.has_gt = false
             this.padding = 10
 
             this.loadingJson = false
@@ -5671,7 +5671,7 @@ export class ReportTableComponent implements OnInit {
       } else if (this.tabSelected === '14' && this.currentTab === 3) {
         csvStr +=
           'Grand Total,' +
-          ','+
+          ',' +
           this.grand_total.gt_deposits +
           ',' +
           this.grand_total.gt_cin +
