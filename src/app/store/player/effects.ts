@@ -61,6 +61,7 @@ export class PlayertEffects {
         map(res => {
           res.data = res.data.map(v => {
             v.status = v.status.toLowerCase()
+            v.dob = v.dob.split(' ')[0]
             return v
           })
           this.playerList = []
@@ -124,7 +125,7 @@ export class PlayertEffects {
       )
     }),
   )
-  
+
   @Effect()
   getPlayerFeeInfo: Observable<any> = this.actions.pipe(
     ofType(act.PLAYER_FEE_INFO),

@@ -358,6 +358,7 @@ export class PlayersComponent implements OnInit {
           v.accountNumber = typeof v.accountNumber !== 'object' ? v.accountNumber : ''
           v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
           v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+          v.dob = v.dob.split(' ')[0]
           v.lastUpdatedBy = typeof v.lastUpdatedBy !== 'object' ? v.lastUpdatedBy : ''
           v.enrollmentStatus = typeof v.enrollmentStatus !== 'object' ? v.enrollmentStatus : ''
           v.status = v.status.toUpperCase()
@@ -376,6 +377,8 @@ export class PlayersComponent implements OnInit {
             element.firstName +
             ',' +
             element.lastName +
+            ',' +
+            element.dob +
             ',' +
             element.accountCreationDate +
             ',' +
@@ -457,9 +460,6 @@ export class PlayersComponent implements OnInit {
     for (let i = 0; i < this.dataFromCSV.length; i++) {
       if (!this.dataFromCSV[i].existing) {
         this.isConfirmationVisible = true
-        return
-      } else if (this.dataFromCSV[i].isAlreadyBanned && this.dataFromCSV[i].existing) {
-        this.isConfirmExist = true
         return
       } else {
         this.yes()
