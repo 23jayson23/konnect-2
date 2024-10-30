@@ -605,6 +605,13 @@ export class PlayersComponent implements OnInit {
   }
 
   checkPatronExisting() {
+    this.csvData = this.csvData.map(a => {
+      a.firstName = a.firstName != undefined || '' ? a.firstName : ''
+      a.lastName = a.lastName != undefined || '' ? a.lastName : ''
+      a.status = a.status != undefined || '' ? a.status : ''
+      a.dob = a.dob != undefined || '' ? a.dob : ''
+      return a
+    })
     let list = this.csvData.filter(x => {
       return x.firstName != '' || x.lastName != '' || x.dob != '' || x.status != '' || x.existing
     })
@@ -637,7 +644,8 @@ export class PlayersComponent implements OnInit {
         list[x].playerId == obj.playerId &&
         list[x].firstName == obj.firstName &&
         list[x].lastName == obj.lastName &&
-        list[x].dob == obj.dob
+        list[x].dob == obj.dob &&
+        list[x].status == obj.status
       ) {
         exist = true
       }
