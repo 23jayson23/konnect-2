@@ -32,6 +32,11 @@ export class ConfigService {
       code: 'LNW',
       version: 'V1',
     },
+    {
+      program: 'kgi-gli',
+      code: 'KGI',
+      version: 'V1',
+    },
   ]
 
   reportList = [
