@@ -131,15 +131,18 @@ const s3 = {
     "kgi-gli": {
         url: {
             dev: 'kontrol-kgi-gli-dev.koinpayments.io',
-            qa: 'kontrol-lnw-sds-cert.koinpayments.com'
+            qa: 'kontrol-kgi-gli-qa.koinpayments.io',
+            cert: 'kontrol-kgi-gli-cert.koinpayments.io',
         },
         dist_id: {
             dev:'E3I48L80BL7XMB',
-            qa: 'E1CZFMSJ85VCM6'
+            qa: 'E2TPEZS0JQMFKI',
+            cert:'E3L3X75K3IJVEN'
         },
         api: {
-            dev:"https://kontrol-kscv3-konami-qa.koinpayments.io/kontrol",
-            qa: 'https://kontrolapi-lnw-sds-cert.koinpayments.com/kontrol',
+            dev:'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
+            qa: 'https://kontrol-kscv3-konami-gli-qa.koinpayments.io/kontrol',
+            cert: 'https://kontrol-kscv3-konami-gli-qa.koinpayments.io/kontrol',
         }[env],
         encryption: {
             ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
