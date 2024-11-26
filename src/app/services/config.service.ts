@@ -34,8 +34,8 @@ export class ConfigService {
     },
     {
       program: 'kgi-gli',
-      code: 'KGI',
-      version: 'V1',
+      code: 'SYNKROSV2',
+      version: 'V2',
     },
   ]
 
