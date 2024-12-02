@@ -495,6 +495,16 @@ export class PlayerDetailsComponent implements OnInit {
       status: 'pending',
       daysUploaded: '',
     },
+    {
+      modalId: '7',
+      name: 'Cashless Wager Agreement',
+      playerDocType: 'AGREEMENT',
+      icon: '../assets/icons/icon-note-green.svg',
+      sizeImage: '0',
+      docStatus: 'Not Uploaded',
+      status: 'pending',
+      daysUploaded: '',
+    },
   ]
   KYCDocument = []
   filteredStatementList = []
@@ -892,6 +902,7 @@ export class PlayerDetailsComponent implements OnInit {
   isSignatureVisible: boolean
   isAgreementVisible: boolean
   isAuthenticationVisible: boolean
+  isCWAVisible: boolean
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
@@ -3067,6 +3078,7 @@ export class PlayerDetailsComponent implements OnInit {
   No_image: boolean = false
   No_image_Back: boolean = false
   oow: any
+  cwaagreement: any
   newKYCDocuments = []
   getS3ImageById() {
     return this.playerService.getS3Image(this.id).subscribe(
@@ -3091,6 +3103,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
         this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
         this.oow = this.base64Image.filter(x => x.playerDocType === 'OOW')
+        this.cwaagreement = this.base64Image.filter(x => x.playerDocType === 'AGREEMENT')
         // this.FRONTBACK = this.FRONTID.concat(this.BACKID)
         // this.getImageInfo()
       },
@@ -3148,6 +3161,9 @@ export class PlayerDetailsComponent implements OnInit {
       case '6':
         this.OOW()
         break
+      case '7':
+        this.CWAAgreement()
+        break
     }
   }
   // IDCapture() {
@@ -3200,6 +3216,22 @@ export class PlayerDetailsComponent implements OnInit {
     } else {
       this.S3Image = this.convertToBase64(this.oow[0].imageURL, this.oow[0].mimeType)
       this.isAuthenticationVisible = true
+    }
+  }
+
+  CWAAgreement() {
+    this.ImageTitle = 'AGREEMENT'
+    let awsS3 = []
+    awsS3 = this.cwaagreement[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      this.S3Image = this.cwaagreement[0].imageURL
+      this.isCWAVisible = true
+    } else {
+      this.S3Image = this.convertToBase64(
+        this.cwaagreement[0].imageURL,
+        this.cwaagreement[0].mimeType,
+      )
+      this.isCWAVisible = true
     }
   }
 
@@ -3257,6 +3289,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.isSignatureVisible = false
     this.isAgreementVisible = false
     this.isAuthenticationVisible = false
+    this.isCWAVisible = false
   }
   formattedDate: any
   downloadImages(title: any) {
