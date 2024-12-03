@@ -3473,7 +3473,12 @@ export class PlayerDetailsComponent implements OnInit {
     this.transactType = data.transactionTypeDesc
     this.fundSource = data.fundingSource
     this.fundDestination = data.fundingDestination
-    this.amount = data.adjustments
+    this.amount =
+      data.transactionType === 'CMS_WITHDRAWAL'
+        ? data.withdrawalsToFundingSource
+        : data.transactionType === 'CMS_DEPOSIT'
+        ? data.depositToGamingActivity
+        : data.adjustments
     this.processBy = data.processedBy
     this.patronStatus = data.transactionStatus
     this.reason = data.reason
