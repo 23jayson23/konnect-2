@@ -990,37 +990,6 @@
                         </div>
                       </ng-container>
                       </nz-modal>
-                       <!--CWA AGREEMENT-->
-                       <nz-modal
-                       nzWidth="620"
-                       [(nzVisible)]="isCWAVisible"
-                       (nzOnCancel)="closeModal()">
-                       <div nzModalContent>            
-                         <div class="text-center"
-                         style="font-size: 24px; font-weight: 700;">
-                         Cashless Wagering Agreement
-                         </div>
-                         <div class="image-container-AGREEMENT">
-                           <pdf-viewer 
-                                  class="mt-4"
-                                  [src]="S3Image"
-                                  [render-text]="true"
-                                  [original-size]="false"
-                                  [fit-to-page]="true"
-                                  [external-link-target]="'blank'"
-                                  type="application/pdf"
-                                  style="width: 550px; height: 500px"
-                                  ></pdf-viewer>
-                                <!-- <iframe [src]="" width="auto" height="auto"></iframe>
-                                <img *ngIf="!No_image" src={{S3Image}}> -->
-                         </div>
-                       </div>
-                       <ng-container *nzModalFooter>
-                         <div class="text-center">
-                           <!-- <button class="ant-btn ant-btn-primary" nz-button (click)="downloadImages(ImageTitle);" [disabled]="No_image">Download</button> -->
-                         </div>
-                       </ng-container>
-                       </nz-modal>
                     </nz-tab>
                   </nz-tabset>
                 </div>

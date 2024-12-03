@@ -3068,8 +3068,7 @@ export class PlayerDetailsComponent implements OnInit {
   FRONTBACK: any
   allNewData: any = []
   sizeImage: any
-  // S3Image: any
-  S3Image: SafeResourceUrl
+  S3Image: any
   SIGNATURE: any
   S3ImageBack: any
   ImageTitle: any
@@ -3079,7 +3078,6 @@ export class PlayerDetailsComponent implements OnInit {
   No_image: boolean = false
   No_image_Back: boolean = false
   oow: any
-  // cwa: any
   AGREEMENT: any
   newKYCDocuments = []
   getS3ImageById() {
@@ -3220,20 +3218,6 @@ export class PlayerDetailsComponent implements OnInit {
       this.isAuthenticationVisible = true
     }
   }
-
-  // CWA() {
-  //   this.ImageTitle = 'AGREEMENT'
-  //   let awsS3 = []
-  //   awsS3 = this.cwa[0].imageURL.split('/')
-  //   if (awsS3[0] === 'https:') {
-  //     this.S3Image = this.Sanitizer.bypassSecurityTrustResourceUrl(this.cwa[0].imageURL)
-  //     this.isCWAVisible = true
-  //   } else {
-  //     this.S3Image = this.convertToBase64(this.cwa[0].imageURL, this.cwa[0].mimeType)
-  //     this.isCWAVisible = true
-  //   }
-  // }
-
   SelfiePhoto() {
     let awsS3 = []
     awsS3 = this.SELFIE[0].imageURL.split('/')
