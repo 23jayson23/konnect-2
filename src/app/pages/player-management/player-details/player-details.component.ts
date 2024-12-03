@@ -3068,8 +3068,8 @@ export class PlayerDetailsComponent implements OnInit {
   FRONTBACK: any
   allNewData: any = []
   sizeImage: any
-  S3Image: any
-  // S3Image: SafeResourceUrl
+  // S3Image: any
+  S3Image: SafeResourceUrl
   SIGNATURE: any
   S3ImageBack: any
   ImageTitle: any
