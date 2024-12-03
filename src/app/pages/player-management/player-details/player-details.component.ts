@@ -3079,7 +3079,8 @@ export class PlayerDetailsComponent implements OnInit {
   No_image: boolean = false
   No_image_Back: boolean = false
   oow: any
-  cwa: any
+  // cwa: any
+  AGREEMENT: any
   newKYCDocuments = []
   getS3ImageById() {
     return this.playerService.getS3Image(this.id).subscribe(
@@ -3104,7 +3105,7 @@ export class PlayerDetailsComponent implements OnInit {
         this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
         this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
         this.oow = this.base64Image.filter(x => x.playerDocType === 'OOW')
-        this.cwa = this.base64Image.filter(x => x.playerDocType === 'AGREEMENT')
+        this.AGREEMENT = this.base64Image.filter(x => x.playerDocType === 'AGREEMENT')
         // this.FRONTBACK = this.FRONTID.concat(this.BACKID)
         // this.getImageInfo()
       },
@@ -3220,18 +3221,18 @@ export class PlayerDetailsComponent implements OnInit {
     }
   }
 
-  CWA() {
-    this.ImageTitle = 'AGREEMENT'
-    let awsS3 = []
-    awsS3 = this.cwa[0].imageURL.split('/')
-    if (awsS3[0] === 'https:') {
-      this.S3Image = this.Sanitizer.bypassSecurityTrustResourceUrl(this.cwa[0].imageURL)
-      this.isCWAVisible = true
-    } else {
-      this.S3Image = this.convertToBase64(this.cwa[0].imageURL, this.cwa[0].mimeType)
-      this.isCWAVisible = true
-    }
-  }
+  // CWA() {
+  //   this.ImageTitle = 'AGREEMENT'
+  //   let awsS3 = []
+  //   awsS3 = this.cwa[0].imageURL.split('/')
+  //   if (awsS3[0] === 'https:') {
+  //     this.S3Image = this.Sanitizer.bypassSecurityTrustResourceUrl(this.cwa[0].imageURL)
+  //     this.isCWAVisible = true
+  //   } else {
+  //     this.S3Image = this.convertToBase64(this.cwa[0].imageURL, this.cwa[0].mimeType)
+  //     this.isCWAVisible = true
+  //   }
+  // }
 
   SelfiePhoto() {
     let awsS3 = []
@@ -3269,6 +3270,25 @@ export class PlayerDetailsComponent implements OnInit {
       // this.isAgreementVisible = true
     } else {
       var base64 = this.TERMS[0].imageURL
+
+      const blob = this.base64toBlob(base64, 'application/pdf')
+      const url = URL.createObjectURL(blob)
+      const pdfwindow = window.open('')
+      pdfwindow.document.write("<iframe width = '100%' height= '100%' src='" + url + "' </iframe>")
+      // this.isAgreementVisible = true
+    }
+  }
+  CWA() {
+    let awsS3 = []
+    awsS3 = this.AGREEMENT[0].imageURL.split('/')
+    if (awsS3[0] === 'https:') {
+      var viewLink = document.createElement('a')
+      viewLink.href = this.AGREEMENT[0].imageURL
+      viewLink.target = '_blank'
+      viewLink.click()
+      // this.isAgreementVisible = true
+    } else {
+      var base64 = this.AGREEMENT[0].imageURL
 
       const blob = this.base64toBlob(base64, 'application/pdf')
       const url = URL.createObjectURL(blob)
