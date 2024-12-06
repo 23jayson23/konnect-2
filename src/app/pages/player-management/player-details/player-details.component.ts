@@ -3284,6 +3284,8 @@ export class PlayerDetailsComponent implements OnInit {
   closeModal() {
     this.S3Image = ''
     this.S3ImageBack = ''
+    this.isFront = false
+    this.isBack = false
     // this.S3Image = ''
     this.ImageTitle = ''
     this.isidCaptureVisible = false
