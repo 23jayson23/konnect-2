@@ -132,12 +132,12 @@ const s3 = {
         url: {
             dev: 'kontrol-kgi-gli-dev.koinpayments.io',
             qa: 'kontrol-kgi-gli-qa.koinpayments.io',
-            cert: 'kontrol-kgi-gli-cert.koinpayments.io',
+            cert: 'kontrol-kgi-gli-cert.koinpayments.com',
         },
         dist_id: {
             dev:'E3I48L80BL7XMB',
             qa: 'E2TPEZS0JQMFKI',
-            cert:'E3L3X75K3IJVEN'
+            cert:'E26DOGE92MDW77'
         },
         api: {
             dev:'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
