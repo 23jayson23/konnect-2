@@ -142,7 +142,7 @@ const s3 = {
         api: {
             dev:'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
             qa: 'https://kontrol-kscv3-konami-qa.koinpayments.io/kontrol',
-            cert: 'https://kontrol-kscv3-konami-gli-qa.koinpayments.io/kontrol',
+            cert: 'https://kontrol-kscv3-konami-gli-cert.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
