@@ -132,17 +132,17 @@ const s3 = {
         url: {
             dev: 'kontrol-kgi-gli-dev.koinpayments.io',
             qa: 'kontrol-kgi-gli-qa.koinpayments.io',
-            cert: 'kontrol-kgi-gli-cert.koinpayments.com',
+            uat:'kontrol-kgi-gli-cert.koinpayments.com',
         },
         dist_id: {
             dev:'E3I48L80BL7XMB',
             qa: 'E2TPEZS0JQMFKI',
-            cert:'E26DOGE92MDW77'
+            uat:'E26DOGE92MDW77'
         },
         api: {
             dev:'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
             qa: 'https://kontrol-kscv3-konami-qa.koinpayments.io/kontrol',
-            cert: 'https://kontrol-kscv3-konami-gli-cert.koinpayments.com/kontrol',
+            uat: 'https://kontrol-kscv3-konami-gli-cert.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
@@ -171,7 +171,7 @@ const actions = {
     dev: `yarn run:web`,
     serve: `ng serve --configuration ${env}`,
     build: `ng build -c=${env}`,
-    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=xentra`,
+    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=koin`,
     invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=xentra`,
 }
 
