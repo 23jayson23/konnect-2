@@ -756,7 +756,18 @@
               <div class="page-title fw-500 text-dark">System Alteration Report/Log</div>
             </div>
             <div class="col-md-3 col-xl-2 text-right">
-              <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
+              <button *ngIf="!setDateData" nz-button [disabled]="!setDateData" nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+                <div class="button-inner">
+                  Export
+                  <!-- <i nz-icon nzType="export"></i> -->
+                  <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+              <button *ngIf="setDateData" nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
                 [nzDropdownMenu]="menu">
                 <div class="button-inner">
                   Export
@@ -767,7 +778,7 @@
                     <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
-                  </button>
+              </button>
               <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu>
                   <li nz-menu-item (click)="JsonToCSV('System Alteration Report/Log')">
@@ -784,35 +795,18 @@
           <div class="row justify-content-between mb-3">
             <div class="col-xl-7">
               <div class="row">
-                <div class="col-xs-12 col-md-6 col">
-                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large"
+                <div class="col-xl-12 col-md-6 col row">
+                  <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" nzSize="large" style="margin-left: 20px;"
+                    (nzOnCalendarChange)="onCalendarChange($event)"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? getReportSA() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? resetDatabyTable() : '';checkRange($event)"></nz-range-picker>
+                    <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getReportSA() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
+                    </div>
+                    <div class="col-xl-3">
+                      <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ; filterBy=[];dateRange=[];keyword='';resetDatabyTable(); setDateData = false">Reset</button>
+                    </div>  
                 </div> 
-                <!-- <div class="col-xl-5 pr-0">
-                  <nz-select style="width: '100%'" [nzMaxTagCount]="2" nzMode="multiple" nzPlaceHolder="Filter by:"
-                    [(ngModel)]="filterBy" nzSize="large">
-                    <nz-option *ngFor="let item of SA" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
-                  </nz-select>
-                </div>  -->
-              </div>
-            </div>
-            <div class="col-xl-5">
-              <div class="row">
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-6' : 'col-xl-8' " class="pr-0">
-                  <!-- <nz-form-item class="table-search">
-                    <nz-input-group nzPrefixIcon="search">
-                      <input nz-input [(ngModel)]="keyword" 
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" (keyup.enter)="search = true;getReportSA()" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item> -->
-                </div>
-                <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                  <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true;getReportSA();"  >Go</button>
-                </div>
-                <div class="col-xl-3">
-                  <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="filterBy=[];dateRange=[];keyword='';getReportSA();">Reset</button>
-                </div>  
               </div>
             </div>
           </div>
@@ -836,7 +830,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of sortTable.data">
-                <td>{{ data.systemAlterationType }}</td>
+                <!-- <td>{{ data.systemAlterationType }}</td> -->
                 <td>{{ data.systemAlterationLog }}</td>
                 <td [innerHTML]="data.dataValueBeforeAlteration"></td>
                 <td [innerHTML]="data.dataValueAfterAlteration"></td>
@@ -2217,8 +2211,8 @@
                 <td [class.text-danger]="false" [class.text-success]="false">{{ data.failedTransAmount }}</td>
                 <td>{{ data.failedTransDesc }}</td>
                 <td>{{ data.failedTransReason }}</td>
-                <td>{{ data.attemptCount }}</td>
-                <td>{{ data.SMIB_ID }}</td>
+                <!-- <td>{{ data.attemptCount }}</td>
+                <td>{{ data.SMIB_ID }}</td> -->
               </tr>
               <tr *ngIf="sortTable.data.length > 0">
                 <td colspan="7"><b>Failed Transaction Total Amount</b></td>
@@ -3459,12 +3453,11 @@
                 <td>{{ data.amount}}</td>
                 <td>{{ data.reason}}</td>
               </tr>
-              <!-- <tr *ngIf="sortTable.data.length > 0">
-                <td colspan="12"><b>Grand Total</b></td>
-                <td>{{grand_total_display.prevTotal_Amount}}</td>
-                <td>{{grand_total_display.adjustedTotal_Amount}}</td>
-                <td>{{grand_total_display.finalTotal_Amount}}</td>
-              </tr> -->
+              <tr *ngIf="sortTable.data.length > 0">
+                <td colspan="9"><b>Grand Total</b></td>
+                <td>{{grand_total_display.amount | currency}}</td>
+                <td></td>
+              </tr>
             </tbody>
           </nz-table>
         </div>

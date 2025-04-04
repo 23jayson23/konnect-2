@@ -43,134 +43,167 @@ export class ConfigService {
     {
       reportName: 'UserAccessLogs_REPORT_TIME',
       reportDescription: 'User Access Logs',
+      reportId: '12',
     },
     {
       reportName: 'CashierSummaryReports_REPORT_TIME',
       reportDescription: 'Cashier Summary Report',
+      reportId: '23',
     },
     {
       reportName: 'LiabilityReports_REPORT_TIME',
       reportDescription: 'Liability Report',
+      reportId: '15',
     },
     {
       reportName: 'SystemAlterationLog_REPORT_TIME',
       reportDescription: 'System Alteration Report/Log',
+      reportId: '8',
     },
     {
       reportName: 'DataAlterationLog_REPORT_TIME',
       reportDescription: 'Data Alteration Log Report',
+      reportId: '-1',
     },
     {
       reportName: 'ExceptionReport/Log_REPORT_TIME',
       reportDescription: 'Exception Report/Log',
+      reportId: '13',
     },
     {
       reportName: 'WageringBalanceSummaryPerAccount_REPORT_TIME',
       reportDescription: 'Wagering Balance Summary Report (Per Account)',
+      reportId: '3',
     },
     {
       reportName: 'WageringDetailedReportPerAccount_REPORT_TIME',
       reportDescription: 'Wagering Balance Detailed Report (Per Account)',
+      reportId: '2',
     },
     {
       reportName: 'WageringBalanceSummaryOverall_REPORT_TIME',
       reportDescription: 'Wagering Balance Summary Report (Overall)',
+      reportId: '1',
     },
     {
       reportName: 'PlayerAccountDetails_REPORT_TIME',
       reportDescription: '-1',
+      reportId: '-1',
     },
     {
       reportName: 'PlayerAccountSummary_REPORT_TIME',
       reportDescription: '-1',
+      reportId: '-1',
     },
     {
       reportName: 'WatSummaryReportByGamingArea_REPORT_TIME',
       reportDescription: 'Wagering Account Transfer Summary Report (Gaming Area)',
+      reportId: '10',
     },
     {
       reportName: 'WatSummaryReportOverall_REPORT_TIME',
       reportDescription: 'Wagering Account Transfer Summary Report (Overall)',
+      reportId: '11',
     },
     {
       reportName: 'WatDetailReport_REPORT_TIME',
       reportDescription: 'Wagering Account Transfer Detail Report (Gaming Area)',
+      reportId: '9',
     },
     {
       reportName: 'LiabilityReportSummary_REPORT_TIME',
       reportDescription: 'Liability Report (Old report)',
+      reportId: '-1',
     },
     {
       reportName: 'ActivityReport_REPORT_TIME',
       reportDescription: 'Player Activity Report',
+      reportId: '14',
     },
     {
       reportName: 'ActivityReportSummary_REPORT_TIME',
       reportDescription: 'Patron / Player Account Summary Report',
+      reportId: '4',
     },
     {
       reportName: 'WAT_In_Recon_REPORT_TIME',
       reportDescription: 'WAT-In Recon Report',
+      reportId: '16',
     },
     {
       reportName: 'WAT_Out_Recon_REPORT_TIME',
       reportDescription: 'WAT-Out Recon Report',
+      reportId: '17',
     },
     {
       reportName: 'SystemErrorAndException_REPORT_TIME',
       reportDescription: 'System Errors and Exception',
+      reportId: '19',
     },
     {
       reportName: 'FailedTransaction_REPORT_TIME',
       reportDescription: 'Failed Transactions Report',
+      reportId: '18',
     },
     {
       reportName: 'AuditTrail_REPORT_TIME',
       reportDescription: 'Audit Trail Report',
+      reportId: '20',
     },
     {
       reportName: 'CashlessMonthEndRecon_REPORT_TIME',
       reportDescription: 'Cashless Month End Recon Report',
+      reportId: '21',
     },
     {
       reportName: 'CashierTransaction_REPORT_TIME',
       reportDescription: 'Cashier Transaction Report',
+      reportId: '22',
     },
     {
       reportName: 'CashierDetailedReports_REPORT_TIME',
       reportDescription: 'Cashier Detail Reports',
+      reportId: '7',
     },
     {
       reportName: 'PlayerStatusChange_REPORT_TIME',
-      reportDescription: 'PlayerS Status Change Report',
+      reportDescription: 'Player Status Change Report',
+      reportId: '25',
     },
     {
       reportName: 'LimitActivity_REPORT_TIME',
       reportDescription: 'Limit Activity Report',
+      reportId: '24',
     },
     {
       reportName: 'DetailedPlayerActivity_REPORT_TIME',
       reportDescription: 'Patron / Player Account Detailed Report',
+      reportId: '5',
     },
     {
       reportName: 'PlayerSession_REPORT_TIME',
       reportDescription: '-1',
+      reportId: '-1',
     },
     {
       reportName: 'TransactionSession_REPORT_TIME',
       reportDescription: '-1',
+      reportId: '-1',
     },
     {
       reportName: 'PatronInfoSessionReport_REPORT_TIME',
       reportDescription: 'Player Session Report',
+      reportId: '26',
     },
     {
       reportName: 'ExceededDailyTransfer_REPORT_TIME',
       reportDescription: 'Exceeded Daily Transfer Report',
+      reportId: '27',
     },
     {
       reportName: 'CashierAdjustment_REPORT_TIME',
       reportDescription: 'Cashier Adjustment Report',
+      reportId: '28',
     },
   ]
 

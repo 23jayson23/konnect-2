@@ -12,7 +12,7 @@ import * as ReportActions from 'src/app/store/report/actions'
 import { playerService } from 'src/app/services/player'
 import Fuse from 'fuse.js'
 import * as moment from 'moment-timezone'
-import session from 'store'
+//import session from 'store'
 import { MiscFunctions } from 'src/app/misc/index'
 import { DatePipe, CurrencyPipe, DecimalPipe } from '@angular/common'
 import { Permission } from 'src/app/services/permission'
@@ -953,7 +953,7 @@ export class PlayerDetailsComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (W)'
+        ? ' (AO)'
         : this.config.getVersion()
     }`
   }
@@ -1121,18 +1121,16 @@ export class PlayerDetailsComponent implements OnInit {
         playerId: this.id,
         gameType: limit.gameType,
         gameTypeId: limit.gameTypeId,
-        dailyMaxAmount: limit.dailyMaxAmount,
+        dailyMaxAmount: limit.dailyMaxAmount.replace(/\$/g, ''),
         weeklyMaxAmount: '0',
         monthlyMaxAmount: '0',
-        limitDuration: this.Duration,
-        limitEnabled: this.userLimits,
+        limitEnabled: !!this.userLimits,
       }
       this.limitsClean[limit.gameType] = {
         dailyMaxAmount: limit.dailyMaxAmount,
         weeklyMaxAmount: '0',
         monthlyMaxAmount: '0',
-        limitDuration: this.Duration,
-        limitEnabled: this.userLimits,
+        limitEnabled: !!this.userLimits,
       }
       this.limitsType.push(limit.gameType)
       return limit
@@ -1648,6 +1646,7 @@ export class PlayerDetailsComponent implements OnInit {
       this.InternalAdjustmentConfirmationModal = true
     }
   }
+
   cancelInternalAdjustment() {
     this.patron_amount = ''
     this.patron_reason = ''
@@ -1681,7 +1680,7 @@ export class PlayerDetailsComponent implements OnInit {
         break
       case '2':
         this.getPlayerLimits()
-        this.getCheckPatronLimits()
+        // this.getCheckPatronLimits()
         break
       case '3':
         this.getPatronSelfExclusion()
@@ -2518,6 +2517,8 @@ export class PlayerDetailsComponent implements OnInit {
     )
   }
 
+  tempInputValue: string = ''
+
   limitGameTypeCounter = 0
   limitGameType = 'TABLE'
   updatePlayerLimits() {
@@ -2543,6 +2544,25 @@ export class PlayerDetailsComponent implements OnInit {
         )
         this.limitGameTypeCounter++
         this.updatePlayerLimits()
+      } else if (
+        !this.limitsClean[this.limitsType[this.limitGameTypeCounter]].limitEnabled !=
+        this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].limitEnabled
+      ) {
+        return this.playerService
+          .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
+          .subscribe(
+            async data => {
+              this.playerModified = false
+              this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
+              this.limitGameTypeCounter++
+              this.updatePlayerLimits()
+            },
+            error => {
+              this.playerModified = false
+              this.isEdit = false
+              return this.notification.error('Error', error.error.message)
+            },
+          )
       } else if (
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
         parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount)
@@ -2621,7 +2641,6 @@ export class PlayerDetailsComponent implements OnInit {
     this.aggregateEdit = {
       ...this.Aggregation[0],
       ...this.aggregateEdit,
-      limitDuration: this.Duration,
       limitEnabled: this.userLimits,
     }
     if (this.globalLimits) {
@@ -2921,6 +2940,7 @@ export class PlayerDetailsComponent implements OnInit {
     return this.playerService.updatePatronStatus(data).subscribe(
       async e => {
         this.getPlayerDetails()
+        this.getPatronSelfExclusion()
         this.isEdit = false
         this.patronModified = false
         this.notification.success('Success', `${e.message}`)
@@ -2956,6 +2976,21 @@ export class PlayerDetailsComponent implements OnInit {
     }
   }
 
+  updatePatronCondition() {
+    if (
+      (this.playerStatus === 'ACTIVE' && this.bannedPatron && this.sePatron) ||
+      (this.playerStatus === 'ACTIVE' && this.bannedPatron && !this.sePatron) ||
+      (this.playerStatus === 'BANNED' && !this.bannedPatron && !this.sePatron)
+    ) {
+      this.isEdit = false
+      this.patronModified = false
+      this.updatePatronStatus()
+    } else {
+      this.isEdit = false
+      this.patronModified = false
+      this.updatePatronExclusion()
+    }
+  }
   updatePatronExclusion() {
     let data = {
       playerId: this.id,
@@ -2969,7 +3004,8 @@ export class PlayerDetailsComponent implements OnInit {
         this.getPatronSelfExclusion()
         this.isEdit = false
         this.patronModified = false
-        this.updatePatronStatus()
+        // this.bannedPatron ? this.updatePatronStatus() : ''
+        // !this.bannedPatron ? this.getPatronSelfExclusion() : ''
       },
       error => {
         this.sePatron = this.sePatronHolder
@@ -3382,7 +3418,7 @@ export class PlayerDetailsComponent implements OnInit {
     let params = {
       playerId: this.currentid,
       paymentType: this.patron_paymentType === 'Koinpay' ? 'Koin' : this.patron_paymentType,
-      amount: parseFloat(this.patron_amount),
+      amount: parseFloat(this.patron_amount.replace(/\$/g, '')),
       approver: this.patron_approved,
       reason: this.patron_reason,
     }
@@ -3399,6 +3435,98 @@ export class PlayerDetailsComponent implements OnInit {
       },
     )
   }
+  /**
+   * Formats the input value dynamically as the user types
+   */
+
+  handlePatronAmount(event: Event, eventType: 'input' | 'blur' | 'focus'): void {
+    const inputElement = event.target as HTMLInputElement
+
+    if (eventType === 'focus') {
+      // Remove formatting for easier editing
+      if (this.patron_amount && this.patron_amount !== '$0.00') {
+        this.tempInputValue = this.patron_amount.replace(/[$]/g, '') // Remove dollar sign
+        inputElement.value = this.tempInputValue // Show raw value in the input
+      } else {
+        this.tempInputValue = ''
+        inputElement.value = '' // Clear field on focus if empty
+      }
+      return
+    }
+
+    if (eventType === 'input') {
+      // Allow decimals while typing, restrict to numeric characters and a single decimal point
+      let input = inputElement.value.replace(/[^0-9.]/g, '') // Allow numbers and a single decimal point
+
+      // Prevent multiple decimal points
+      const parts = input.split('.')
+      if (parts.length > 2) {
+        input = `${parts[0]}.${parts.slice(1).join('')}` // Keep only one decimal point
+      }
+
+      // Update the input field as the user types without formatting
+      this.tempInputValue = input // Store the unformatted value temporarily
+      inputElement.value = input // Reflect the raw value in the input field
+      return
+    }
+
+    if (eventType === 'blur') {
+      // Format the value on blur
+      let value = this.tempInputValue.replace(/[^0-9.]/g, '') // Remove any non-numeric characters
+
+      if (!value || isNaN(parseFloat(value))) {
+        this.patron_amount = '$0.00' // Default to $0.00 if input is invalid or empty
+      } else {
+        const [wholePart, decimalPart = ''] = value.split('.')
+        const formattedDecimal = decimalPart.substring(0, 2).padEnd(2, '0') // Restrict to two digits and pad if needed
+        this.patron_amount = `$${wholePart || '0'}.${formattedDecimal}`
+      }
+
+      // Update the input field with the formatted value
+      inputElement.value = this.patron_amount
+    }
+  }
+
+  handleDailyMaxAmount(event: Event, eventType: string, gameType: string): void {
+    const inputElement = event.target as HTMLInputElement
+
+    switch (eventType) {
+      case 'focus':
+        // Remove formatting on focus to allow plain number editing
+        inputElement.value =
+          this.limits
+            .find(limit => limit.gameType === gameType)
+            ?.dailyMaxAmount.replace(/[^0-9.]/g, '') || ''
+        break
+
+      case 'input':
+        // Update the temp value on input
+        this.tempInputValue = inputElement.value.replace(/[^0-9.]/g, '')
+        break
+
+      case 'blur':
+        // Apply formatting on blur
+        const value = this.tempInputValue.replace(/[^0-9.]/g, '') // Clean non-numeric characters
+        let formattedValue = '$0.00'
+
+        if (value && !isNaN(parseFloat(value))) {
+          const [wholePart, decimalPart = ''] = value.split('.')
+          const formattedDecimal = decimalPart.substring(0, 2).padEnd(2, '0') // Restrict to two decimals
+          formattedValue = `$${parseInt(wholePart || '0', 10).toLocaleString()}.${formattedDecimal}`
+        }
+
+        // Update the value in `limits` array
+        const limit = this.limits.find(limit => limit.gameType === gameType)
+        if (limit) {
+          limit.dailyMaxAmount = formattedValue // Assign formatted value to the specific limit
+        }
+
+        // Update the input element's display value
+        inputElement.value = formattedValue
+        break
+    }
+  }
+
   resetDatabyTable() {
     console.log('')
   }

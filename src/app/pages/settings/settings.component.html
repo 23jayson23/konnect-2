@@ -676,6 +676,11 @@
                       (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
                       nz-input
                       placeholder="0"
+                      (input)="formatPatronAmount($event)" 
+                      (blur)="onBlurPatronAmount()"
+                      (focus)="onFocusPatronAmount()"
+                      [value]="tempInputValue"
+                      [maxlength]="11"
                       nzSize="medium"
                       style="max-width: 10rem"/>
                       <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>

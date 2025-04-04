@@ -12,8 +12,8 @@ import * as moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
 import { MiscFunctions } from 'src/app/misc'
 import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
-import { reportService } from 'src/app/services/report'
-import { title } from 'process'
+//import { reportService } from 'src/app/services/report'
+//import { title } from 'process'
 
 interface DataItem {
   playercardnumber: string
@@ -79,7 +79,7 @@ export class PlayersComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (W)'
+        ? ' (AO)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {

@@ -1,5 +1,5 @@
-import { Observable } from 'rxjs'
-import { MapLoaderService } from './../../services/map.loader'
+// import { Observable } from 'rxjs'
+// import { MapLoaderService } from './../../services/map.loader'
 import { NzNotificationService, NzRadioGroupComponent } from 'ng-zorro-antd'
 import { settingsService } from './../../services/settings/index'
 import { AfterViewInit, Component, OnInit } from '@angular/core'
@@ -10,7 +10,7 @@ import { Permission } from 'src/app/services/permission/index'
 import { MiscFunctions } from 'src/app/misc/index'
 import { MapsAPILoader } from '@agm/core'
 import { ConfigService } from 'src/app/services/config.service'
-import { parse } from 'path'
+// import { parse } from 'path'
 import { LocalService } from 'src/app/services/local.service'
 import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 import { CurrencyPipe } from '@angular/common'
@@ -189,6 +189,14 @@ export class SettingsComponent implements OnInit {
     {
       name: 'Signed Terms and Agreement',
       playerDocType: 'TERMS',
+      icon: '../assets/icons/icon-note-green.svg',
+      docStatus: 'Not Uploaded',
+      isRequired: '',
+      status: 'pending',
+    },
+    {
+      name: 'CWA Agreement',
+      playerDocType: 'CWA',
       icon: '../assets/icons/icon-note-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
@@ -856,6 +864,10 @@ export class SettingsComponent implements OnInit {
       data.data.map(d => {
         this.authSettings.LoginType == d.lS_LOGIN_TYPE
           ? (this.origAuthSettings[d.lS_CODE] = d.lS_VALUE)
+          : !d.lS_LOGIN_TYPE
+          ? d.lS_LOGIN_TYPE == '' && d.lS_CODE == 'MULTI_SESSION'
+            ? (this.origAuthSettings[d.lS_CODE] = d.lS_VALUE)
+            : ''
           : ''
       })
       this.authSettings.PASSWORD_AL_SML_LETTER = this.origAuthSettings['PASSWORD_AL_SML_LETTER']
@@ -1443,10 +1455,13 @@ export class SettingsComponent implements OnInit {
   limitGameTypeCounter = 0
   updateLimits() {
     if (this.limitGameTypeCounter < this.limitsType.length) {
+      let dma = this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount.replace(
+        /\$/g,
+        '',
+      )
       if (
-        parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ===
-          0 ||
-        this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount === ''
+        parseFloat(dma) === 0 ||
+        dma === ''
         // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ===
         //   0 ||
         // parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ===
@@ -1462,7 +1477,7 @@ export class SettingsComponent implements OnInit {
 
       if (
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) ==
-          parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount) &&
+          parseFloat(dma) &&
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) ==
           parseFloat(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].weeklyMaxAmount) &&
         parseFloat(this.limitsClean[this.limitsType[this.limitGameTypeCounter]].monthlyMaxAmount) ==
@@ -1484,6 +1499,7 @@ export class SettingsComponent implements OnInit {
       //   )
       // }
       else {
+        this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].dailyMaxAmount = dma
         return this.settings
           .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
@@ -1502,6 +1518,81 @@ export class SettingsComponent implements OnInit {
       this.getLimits()
       this.isEdit = false
       this.limitGameTypeCounter = 0
+    }
+  }
+  /**
+   * Formats the input value dynamically as the user types
+   */
+  tempInputValue: string = '' // Temporary variable for holding the user input
+
+  formatPatronAmount(event: Event): void {
+    const inputElement = event.target as HTMLInputElement // Create a variable for input
+    let input = inputElement.value // Create a variable "input" for value passing
+
+    // Remove any non-numeric characters except for the decimal point
+    let formattedInput = input.replace(/[^\d.]/g, '')
+
+    // Insert a period after the 6th digit in the whole part, if applicable
+    if (formattedInput.includes('.')) {
+      let [wholePart, decimalPart] = formattedInput.split('.')
+      if (wholePart.length > 6) {
+        wholePart = `${wholePart.slice(0, 6)}.${wholePart.slice(6)}`
+      }
+      decimalPart = decimalPart.substring(0, 2) // Restrict to 2 decimal digits
+      formattedInput = `${wholePart}.${decimalPart}`
+    } else {
+      if (formattedInput.length > 6) {
+        formattedInput = `${formattedInput.slice(0, 6)}.${formattedInput.slice(6)}`
+      }
+    }
+
+    // Update the tempInputValue dynamically
+    this.tempInputValue = formattedInput ? `$${formattedInput}` : ''
+    inputElement.value = this.tempInputValue // Reflect the formatted value as the user types
+  }
+
+  onBlurPatronAmount(): void {
+    // Apply formatting logic when the input loses focus
+    if (!this.tempInputValue || isNaN(parseFloat(this.tempInputValue.replace(/[^\d.]/g, '')))) {
+      this.aggregateEdit.dailyMaxAmount = '' // Default to $0.00 if input is empty or invalid
+    } else {
+      let formattedInput = this.tempInputValue.replace(/[$,]/g, '') // Remove existing formatting
+
+      // Add missing decimal or zero padding if necessary
+      if (formattedInput.includes('.')) {
+        let parts = formattedInput.split('.')
+        if (parts[1].length === 0) {
+          // No decimal digits typed, add "00"
+          formattedInput += '00'
+        } else if (parts[1].length === 1) {
+          // Only one decimal digit typed, add "0"
+          formattedInput += '0'
+        }
+      } else {
+        // If no decimal point is included, append ".00"
+        formattedInput += '.00'
+      }
+
+      // Insert a period after the 6th digit in the whole part, if applicable
+      let [wholePart, decimalPart] = formattedInput.split('.')
+      if (wholePart.length > 6) {
+        wholePart = `${wholePart.slice(0, 6)}.${wholePart.slice(6)}`
+      }
+
+      // Format the whole part with commas
+      const formattedWholePart = new Intl.NumberFormat('en-US').format(parseInt(wholePart || '0'))
+      this.aggregateEdit.dailyMaxAmount = `$${formattedWholePart}.${decimalPart || '00'}` // Add the dollar sign
+    }
+
+    // Update the input field with the formatted value
+    const inputElement = event.target as HTMLInputElement
+    inputElement.value = this.aggregateEdit.dailyMaxAmount
+  }
+
+  onFocusPatronAmount(): void {
+    // Retain the raw temporary value for user editing
+    if (!this.aggregateEdit.dailyMaxAmount || this.aggregateEdit.dailyMaxAmount === '$0.00') {
+      this.tempInputValue = '' // Clear the temporary input value
     }
   }
 

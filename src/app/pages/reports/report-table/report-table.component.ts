@@ -9,11 +9,11 @@ import * as ReportActions from 'src/app/store/report/actions'
 import * as Reducers from 'src/app/store/reducers'
 import Fuse from 'fuse.js'
 import * as moment from 'moment'
-import { CompassOutline } from '@ant-design/icons-angular/icons'
+//import { CompassOutline } from '@ant-design/icons-angular/icons'
 import { DatePipe, CurrencyPipe } from '@angular/common'
-import session from 'store'
-import { formatDate } from '@angular/common'
-import { differenceInCalendarDays, parseJSON } from 'date-fns'
+//import session from 'store'
+// import { formatDate } from '@angular/common'
+// import { differenceInCalendarDays, parseJSON } from 'date-fns'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
@@ -913,14 +913,14 @@ export class ReportTableComponent implements OnInit {
     },
   ]
   SA = [
+    // {
+    //   title: 'Alteration Log',
+    //   dataIndex: 'systemAlterationType',
+    //   class: 'text-center',
+    //   sortFn: (a, b) => a.systemAlterationType.localeCompare(b.systemAlterationType),
+    // },
     {
-      title: 'Alteration Type',
-      dataIndex: 'systemAlterationType',
-      class: 'text-center',
-      sortFn: (a, b) => a.systemAlterationType.localeCompare(b.systemAlterationType),
-    },
-    {
-      title: 'Log',
+      title: 'Alteration Log',
       dataIndex: 'systemAlterationLog',
       class: 'text-center',
       sortFn: (a, b) => a.systemAlterationLog.localeCompare(b.systemAlterationLog),
@@ -938,13 +938,13 @@ export class ReportTableComponent implements OnInit {
       sortFn: (a, b) => a.dataValueAfterAlteration.localeCompare(b.dataValueAfterAlteration),
     },
     {
-      title: 'Alteration Timestamp',
+      title: 'Timestamp',
       dataIndex: 'logTimeStamp',
       class: 'text-center',
       sortFn: (a, b) => new Date(a.logTimeStamp).getTime() - new Date(b.logTimeStamp).getTime(),
     },
     {
-      title: 'Alteration Owner',
+      title: 'Altered by',
       dataIndex: 'alterationOwner',
       class: 'text-center',
       sortFn: (a, b) => a.alterationOwner.localeCompare(b.alterationOwner),
@@ -1865,18 +1865,18 @@ export class ReportTableComponent implements OnInit {
       class: 'text-center',
       sortFn: (a, b) => a.failedTransReason.localeCompare(b.failedTransReason),
     },
-    {
-      title: 'Attempts',
-      dataIndex: 'attemptCount',
-      class: 'text-center',
-      sortFn: (a, b) => a.attemptCount.localeCompare(b.attemptCount),
-    },
-    {
-      title: 'SMIB ID',
-      dataIndex: 'SMIB_ID',
-      class: 'text-center',
-      sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
-    },
+    // {
+    //   title: 'Attempts',
+    //   dataIndex: 'attemptCount',
+    //   class: 'text-center',
+    //   sortFn: (a, b) => a.attemptCount.localeCompare(b.attemptCount),
+    // },
+    // {
+    //   title: 'SMIB ID',
+    //   dataIndex: 'SMIB_ID',
+    //   class: 'text-center',
+    //   sortFn: (a, b) => a.SMIB_ID.localeCompare(b.SMIB_ID),
+    // },
   ]
   patronInfo = [
     {
@@ -2217,6 +2217,7 @@ export class ReportTableComponent implements OnInit {
     this.activatedRoute.params.subscribe(params => {
       this.changeTab(params.id)
     })
+    this.getReportTime()
 
     this.getVersion()
   }
@@ -2224,7 +2225,7 @@ export class ReportTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (W)'
+        ? ' (AO)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -2289,7 +2290,7 @@ export class ReportTableComponent implements OnInit {
       this.getReportCSD()
       this.report_fields = this.CSD
     } else if (tab === '8') {
-      this.getReportSA()
+      this.setDateData ? this.getReportSA() : ''
       this.report_fields = this.SA
     } else if (tab === '9') {
       this.getReportWATDetail()
@@ -3396,6 +3397,12 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
+          let gtd = 0
+          tmpData.map(td => {
+            gtd += parseFloat(td.amount.replace(/[$,]/g, ''))
+          })
+          this.grand_total = { amount: gtd }
+          this.grand_total_display = this.grand_total
           this.filtered_CashierAdjustmentReport = dataHolder
         }
       }, 250)
@@ -3878,9 +3885,13 @@ export class ReportTableComponent implements OnInit {
               v.systemAlterationLog =
                 typeof v.systemAlterationLog !== 'object' ? v.systemAlterationLog : ''
               v.dataValueBeforeAlteration =
-                typeof v.dataValueBeforeAlteration !== 'object' ? v.dataValueBeforeAlteration : ''
+                typeof v.dataValueBeforeAlteration !== 'object'
+                  ? v.dataValueBeforeAlteration.replace(/\n/g, '')
+                  : ''
               v.dataValueAfterAlteration =
-                typeof v.dataValueAfterAlteration !== 'object' ? v.dataValueAfterAlteration : ''
+                typeof v.dataValueAfterAlteration !== 'object'
+                  ? v.dataValueAfterAlteration.replace(/\n/g, '')
+                  : ''
               v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
               v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
               return v
@@ -3892,9 +3903,17 @@ export class ReportTableComponent implements OnInit {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.SA.map(a => {
-                return element[a.dataIndex]
-              })
+              this.JsonData +=
+                element.systemAlterationLog +
+                ',' +
+                `"${element.dataValueBeforeAlteration}"` +
+                ',' +
+                `"${element.dataValueAfterAlteration}"` +
+                ',' +
+                element.logTimeStamp +
+                ',' +
+                element.alterationOwner +
+                ','
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
@@ -4387,7 +4406,7 @@ export class ReportTableComponent implements OnInit {
               this.JsonFields = this.playerActivityDetailed.map(a => {
                 return a.title
               })
-              this.newJsonTable = this.JsonTable.slice(0, -1)
+              this.newJsonTable = this.JsonTable
               this.newJsonTable.forEach(element => {
                 this.JsonData += this.playerActivityDetailed.map(a => {
                   return element[a.dataIndex]
@@ -4804,7 +4823,7 @@ export class ReportTableComponent implements OnInit {
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
               v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
               v.failedTransReason =
-                typeof v.failedTransReason !== 'object' ? v.failedTransReason : ''
+                typeof v.failedTransReason !== 'object' ? `"${v.failedTransReason}"` : ''
               v.failedTransDesc = typeof v.failedTransDesc !== 'object' ? v.failedTransDesc : ''
               v.attemptCount = typeof v.attemptCount !== 'object' ? v.attemptCount : ''
               v.transactionDateTime =
@@ -4938,6 +4957,7 @@ export class ReportTableComponent implements OnInit {
               v.failedTransAmount =
                 typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
               v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
+              v.reason = typeof v.reason !== 'object' ? `"${v.reason}"` : ''
 
               v.prevTotal_Amount = this.misc.transformCurrency(v.prevTotal_Amount)
               v.adjustedTotal_Amount = this.misc.transformCurrency(v.adjustedTotal_Amount)
@@ -5507,6 +5527,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
+            let gt = { amount: 0 }
             this.JsonTable = data.data.map(v => {
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -5520,13 +5541,14 @@ export class ReportTableComponent implements OnInit {
               v.transactionDateTime =
                 typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
               v.amount = this.misc.transformCurrency(v.amount)
+              gt.amount += parseFloat(v.amount.replace(/[$,]/g, ''))
               v.reason = typeof v.reason !== 'object' ? v.reason : ''
               return v
             })
-            // this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+            this.grand_total = gt
             // if has grand total return true
-            this.has_gt = false
-            // this.padding = 10
+            this.has_gt = true
+            this.padding = 9
 
             this.loadingJson = false
             this.downloading = false
@@ -5540,6 +5562,7 @@ export class ReportTableComponent implements OnInit {
               })
               this.JsonData += '\n'
             })
+            this.newJsonTable = this.JsonTable
             this.printCSV(title, pdf)
           },
           err => {
@@ -5628,16 +5651,31 @@ export class ReportTableComponent implements OnInit {
       }
     })
   }
+  reportTime = ''
+  getReportTime() {
+    let list = this.config.getReportList()
+
+    let filteredList = list.filter(l => {
+      return l.reportId == this.tabSelected
+    })
+
+    this.settingService.getReportTime().subscribe(async (data: any) => {
+      let report = data.data.filter(report => {
+        return filteredList[0].reportName == report.reportName
+      })
+      this.reportTime = report[0].reportTime
+    })
+  }
   period = ''
-  printCSV(title, pdf?) {
+  async printCSV(title, pdf?) {
     this.updateDateTime()
     let date = this.startDateExport == '1970-1-1' ? [] : [this.startDateExport, this.endDateExport]
     let date_format = 'MMMM-DD-YYYY'
     let startBase = date[0] ? moment(date[0]).format(date_format) : ''
     let endBase = date[1] ? moment(date[1]).format(date_format) : ''
-    const { start, end } = this.reportDate.cutOffDate(startBase, endBase)
+    const { start, end } = this.reportDate.cutOffDate(startBase, endBase, this.reportTime)
     const comma = ','
-    let splitDays = this.reportDate.cutOffDate(moment(this.selected_day).format(date_format))
+    // let splitDays = this.reportDate.cutOffDate(moment(this.selected_day).format(date_format))
     this.period =
       date.length == 0
         ? ''
@@ -5648,7 +5686,7 @@ export class ReportTableComponent implements OnInit {
     if (
       (this.tabSelected == '23' && this.currentTab == 2) ||
       this.tabSelected == '21' ||
-      (this.tabSelected == '14' && this.currentTab == 2)
+      (this.tabSelected == '14' && (this.currentTab == 1 || this.currentTab == 2))
     ) {
       this.period = this.period ? 'as of ' + this.period : ''
     }
@@ -5720,7 +5758,7 @@ export class ReportTableComponent implements OnInit {
           '\n\n'
       } else if (this.tabSelected === '18') {
         csvStr +=
-          'Grand Total,' +
+          'Failed Transaction Total Amount,' +
           this.grand_total.grandTotal_Amount +
           '\n' +
           comma.repeat(this.padding - 1) +
@@ -5730,6 +5768,9 @@ export class ReportTableComponent implements OnInit {
       } else if (this.tabSelected === '20') {
         csvStr +=
           'Grand Total,' +
+          ',' +
+          ',' +
+          ',' +
           this.grand_total.prevTotal_Amount +
           ',' +
           this.grand_total.adjustedTotal_Amount +
@@ -5745,6 +5786,9 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.transaction_Total +
           '\n\n'
+      } else if (this.tabSelected === '28') {
+        csvStr += 'Grand Total,' + `$${this.grand_total.amount.toFixed(2)}`
+        '\n\n'
       }
     } else if (this.has_gt && !this.grand_total) {
       csvStr += 'No Data,'
@@ -6027,5 +6071,9 @@ export class ReportTableComponent implements OnInit {
     this.filtered_ExceededDailyTransfer = []
     this.filtered_PSCR = []
     this.filtered_CashierAdjustmentReport = []
+    this.filtered_SA = []
+  }
+  addDollar(params: any) {
+    return `$${params}`
   }
 }

@@ -192,7 +192,7 @@ export class DashboardTableComponent implements OnInit {
   getVersion() {
     this.version = `${this.config.getProgramVersion()}${
       this.config.getConfig().program == 'ardent' || this.config.getConfig().program == 'ardent-bmm'
-        ? ' (W)'
+        ? ' (AO)'
         : this.config.getVersion()
     }`
     // return this.report.releaseVersion().subscribe(async (data: any) => {
@@ -473,6 +473,7 @@ export class DashboardTableComponent implements OnInit {
 
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
+    csvStr += 'Date/Time Period: as of ' + this.doc_gen + '\n'
     csvStr += 'Document Generated: ' + this.doc_gen + '\n'
     csvStr += '\n'
     csvStr += title + '\n\n'
