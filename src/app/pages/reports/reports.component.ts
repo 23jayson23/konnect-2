@@ -162,6 +162,11 @@ export class ReportsComponent implements OnInit {
       key: '28',
       code: 'CAR',
     },
+    {
+      name: 'KOD Customer Activity Report',
+      key: '29',
+      code: 'KODCAR',
+    },
   ]
   keyword: any
   constructor(

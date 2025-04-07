@@ -179,3 +179,7 @@ export const getCashierAdjustmentReport = createSelector(
   getReportState,
   fromReport.getCashierAdjustmentReport,
 )
+export const getKODCustomerActivityReport = createSelector(
+  getReportState,
+  fromReport.getKODCustomerActivityReport,
+)

@@ -210,6 +210,11 @@ export class ConfigService {
       reportDescription: 'Cashier Adjustment Report',
       reportId: '28',
     },
+    {
+      reportName: 'CustomerActivity_REPORT_TIME',
+      reportDescription: 'KOD Customer Activity Report',
+      reportId: '29',
+    },
   ]
 
   constructor(private http: HttpClient) {}

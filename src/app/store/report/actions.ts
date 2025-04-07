@@ -128,6 +128,11 @@ export const REPORT_CASHIER_ADJUSTMENT = 'Get ReportCashierAdjustment'
 export const REPORT_CASHIER_ADJUSTMENT_SUCCESSFUL = 'Get ReportCashierAdjustment Successful'
 export const REPORT_CASHIER_ADJUSTMENT_UNSUCCESSFUL = 'Get ReportCashierAdjustment Unsuccessful'
 
+export const REPORT_KOD_CUSTOMER_ACTIVITY = 'Get ReportKODCustomerActivity'
+export const REPORT_KOD_CUSTOMER_ACTIVITY_SUCCESSFUL = 'Get ReportKODCustomerActivity Successful'
+export const REPORT_KOD_CUSTOMER_ACTIVITY_UNSUCCESSFUL =
+  'Get ReportKODCustomerActivity Unsuccessful'
+
 export const PLAYER_ACTIVITY_HISTORY = 'Get PlayerActivityHistory'
 export const PLAYER_ACTIVITY_HISTORY_SUCCESSFUL = 'Get PlayerActivityHistory Successful'
 export const PLAYER_ACTIVITY_HISTORY_UNSUCCESSFUL = 'Get PlayerActivityHistory Unsuccessful'
@@ -558,6 +563,20 @@ export class ReportCashierAdjustmentUnSuccess implements Action {
   constructor() {}
 }
 
+// KOD Customer Activity Report
+export class ReportKODCustomerActivity implements Action {
+  readonly type = REPORT_KOD_CUSTOMER_ACTIVITY
+  constructor(public payload: any) {}
+}
+export class ReportKODCustomerActivitySuccess implements Action {
+  readonly type = REPORT_KOD_CUSTOMER_ACTIVITY_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class ReportKODCustomerActivityUnSuccess implements Action {
+  readonly type = REPORT_KOD_CUSTOMER_ACTIVITY_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class PlayerActivityHistory implements Action {
   readonly type = PLAYER_ACTIVITY_HISTORY
   constructor(public payload: any) {}
@@ -667,6 +686,9 @@ export type Actions =
   | ReportCashierAdjustment
   | ReportCashierAdjustmentSuccess
   | ReportCashierAdjustmentUnSuccess
+  | ReportKODCustomerActivity
+  | ReportKODCustomerActivitySuccess
+  | ReportKODCustomerActivityUnSuccess
   | PlayerActivityHistory
   | PlayerActivityHistorySuccess
   | PlayerActivityHistoryUnSuccess

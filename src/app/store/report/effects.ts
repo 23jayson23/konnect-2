@@ -40,6 +40,7 @@ export class ReportEffects {
   reportCTR: [] = []
   reportEDTR: [] = []
   reportCAR: [] = []
+  reportKODCAR: [] = []
   playerActivityHistory: [] = []
   reportLimitActivity: [] = []
   reportPatronInfo: [] = []
@@ -2072,6 +2073,41 @@ export class ReportEffects {
       )
     }),
   )
+
+  @Effect()
+  getKODCustomerActivityReport: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_KOD_CUSTOMER_ACTIVITY),
+    map((action: act.ReportKODCustomerActivity) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getKODCustomerActivityReport(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            // if data retrieved is object, return to 0
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.type = typeof v.type !== 'object' ? v.type : ''
+            v.status = typeof v.status !== 'object' ? v.status : ''
+            v.internalTransactionID =
+              typeof v.internalTransactionID !== 'object' ? v.internalTransactionID : ''
+            v.externalTransactionID =
+              typeof v.externalTransactionID !== 'object' ? v.externalTransactionID : ''
+            v.amount = typeof v.amount !== 'object' ? v.amount : ''
+            v.dateCreated = typeof v.dateCreated !== 'object' ? v.dateCreated : ''
+            v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.reportKODCAR = []
+          this.reportKODCAR['ReportKODCustomerActivity'] = res
+          return new act.ReportKODCustomerActivitySuccess(this.reportKODCAR)
+        }),
+      )
+    }),
+  )
+
   @Effect()
   getPlayerActivityHistory: Observable<any> = this.actions.pipe(
     ofType(act.PLAYER_ACTIVITY_HISTORY),
