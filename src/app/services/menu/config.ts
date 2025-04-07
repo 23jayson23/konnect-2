@@ -11,7 +11,7 @@ export const getMenuData: any[] = [
     // roles: ['admin'], // set user roles with access to this route
   },
   {
-    title: 'Report',
+    title: 'Reports',
     key: 'report',
     icon: '/assets/icons/icon-reports.svg',
     url: '/reports',
