@@ -566,7 +566,7 @@ export class reportService {
     let date = new Date()
     let options = data.payload.options
     let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
-    return this.http.getv2(`InternalReport/CashierAdjustmentReport`, {
+    return this.http.getv2(`InternalReport/CustomerActivityReport`, {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',

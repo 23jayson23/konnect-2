@@ -3520,7 +3520,7 @@
                     (nzOnCalendarChange)="onCalendarChange($event)"
                     (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
                     <div [ngClass]="keyword || dateRange.length>0 ? 'col-xl-3 pr-0' : 'col-xl-4' "  class="text-right">
-                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getCashierAdjustmentReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
+                      <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; resetDatabyTable(); dateRangeCheck ? getKODCustomerActivityReport() : showError(); dateRangeCheck ? setDateData = true : '';">Go</button>
                     </div>
                     <div class="col-xl-3">
                       <button nz-button  *ngIf="keyword || dateRange.length>0" nzSize="large" nzType="danger" class="mr-0" (click)="dateRangeCheck = false ;filterBy=[];dateRange=[];keyword='';resetDatabyTable();setDateData = false">Reset</button>
