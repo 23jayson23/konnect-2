@@ -95,10 +95,10 @@
   --kit-border: var(--kit-color-gray-2);
   --kit-default: var(--kit-color-gray-4-rgb);
 
-  --kit-color-primary: var(--kit-color-green);
-  --kit-color-primary-rgb: var(--kit-color-green-rgb);
-  --kit-color-primary-shade: var(--kit-color-green-shade);
-  --kit-color-primary-tint: var(--kit-color-green-tint);
+  --kit-color-primary: var(--kit-color-purple);
+  --kit-color-primary-rgb: var(--kit-color-purple-rgb);
+  --kit-color-primary-shade: var(--kit-color-purple-shade);
+  --kit-color-primary-tint: var(--kit-color-purple-tint);
 
   --kit-color-secondary: var(--kit-color-purple);
 
@@ -138,7 +138,8 @@
   --kit-color-pagebg-content-shade: #d5d7da;
   --kit-color-pagebg-content-tint: #f3f5f9;
 
-  --kit-color-menu-bg: var(--kit-color-white);
+  --kit-color-menu-bg: var(--kit-color-dark);
+  --kit-color-menu-text: var(--kit-color-white);
   --kit-color-menu-icon-default: var(--kit-color-black);
   --kit-color-menu-submenu-icon-active: brightness(0) invert(1);
   --kit-color-menu-submenu-item-active: var(--kit-color-primary);
@@ -170,5 +171,5 @@
   --kit-email-logo-height: 81px;
   --kit-email-logo-width: 115px;
 
-  --menu-toggle-background: #5ae1af;
+  --menu-toggle-background: #543d8a;
 }

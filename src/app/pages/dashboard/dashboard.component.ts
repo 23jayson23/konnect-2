@@ -99,13 +99,13 @@ export class DashboardComponent implements OnInit {
   total = '0'
   graphList: any = {}
   CMSStatus = [
-    { code: 'activeTrans', desc: 'Active', color: '#1BDA7E' },
+    { code: 'activeTrans', desc: 'Active', color: '#543D8A' },
     { code: 'cancelledTrans', desc: 'Cancelled', color: '#EB4E4E' },
     { code: 'pendingTrans', desc: 'Pending', color: '#F4B740' },
   ]
   WalletStatus = [
-    { code: 'KOIN', desc: 'Koin', color: '#1BDA7E' },
-    { code: 'MARKERTRAX', desc: 'MarkerTrax', color: '#1C8A19' },
+    { code: 'KOIN', desc: 'Koin', color: '#543D8A' },
+    { code: 'MARKERTRAX', desc: 'MarkerTrax', color: '#A182ED' },
   ]
   dateBy = [
     { code: 'all', value: 'All' },
@@ -278,7 +278,7 @@ export class DashboardComponent implements OnInit {
               this.graphList.CMS[1].count,
               this.graphList.CMS[2].count,
             ],
-            backgroundColor: ['#1BDA7E', '#EB4E4E', '#F4B740'],
+            backgroundColor: ['#543D8A', '#EB4E4E', '#F4B740'],
             rotation: 90,
             borderWidth: 0,
             hoverOffset: 10,
@@ -397,7 +397,7 @@ export class DashboardComponent implements OnInit {
         datasets: [
           {
             data: this.graphList.Wallet.map(w => w.count),
-            backgroundColor: ['#41BD8F', '#1C8A19'],
+            backgroundColor: ['#543D8A', '#A182ED'],
             rotation: 90,
             borderWidth: 0,
             hoverOffset: 10,

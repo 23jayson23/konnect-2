@@ -174,7 +174,7 @@ export class DashboardTableComponent implements OnInit {
     // Can not select days before today and today
     differenceInCalendarDays(current, this.yesterday) > 0
   status = [
-    { code: 'activeTrans', desc: 'Active', color: '#1BDA7E' },
+    { code: 'activeTrans', desc: 'Active', color: '#543D8A' },
     { code: 'cancelledTrans', desc: 'Cancelled', color: '#EB4E4E' },
     { code: 'pendingTrans', desc: 'Pending', color: '#F4B740' },
   ]
@@ -544,7 +544,7 @@ export class DashboardTableComponent implements OnInit {
           {
             // data: data ? data : [],
             data: this.transactionList,
-            backgroundColor: ['#1BDA7E', '#EB4E4E', '#F4B740'],
+            backgroundColor: ['#543D8A', '#EB4E4E', '#F4B740'],
             rotation: 90,
             borderWidth: 0,
             hoverOffset: 10,

@@ -150,6 +150,25 @@ const s3 = {
             API_KEY: "ACS5PUXBZ3802Y25"
         }
     },
+    "gli": {
+        url: {
+            qa: 'kontrol-gli-qa.koinpayments.com',
+            uat:'kontrol-kgi-gli-cert.koinpayments.com',
+        },
+        dist_id: {
+            qa: 'E19WC805R952X7',
+            uat:'E26DOGE92MDW77'
+        },
+        api: {
+            qa: 'https://kontrol-kscv3-konami-gli-qa.koinpayments.com/kontrol',
+            uat: 'https://kontrol-kscv3-konami-gli-cert.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    },
     
 }
 

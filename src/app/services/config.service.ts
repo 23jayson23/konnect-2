@@ -37,6 +37,11 @@ export class ConfigService {
       code: 'SYNKROSV2',
       version: 'V2',
     },
+    {
+      program: 'gli',
+      code: 'SYNKROSV2',
+      version: 'V2',
+    },
   ]
 
   reportList = [
@@ -231,7 +236,7 @@ export class ConfigService {
   }
 
   getVersion() {
-    return '.01(D)'
+    return ''
   }
 
   getConfig() {
