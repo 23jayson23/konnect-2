@@ -5695,11 +5695,11 @@ export class ReportTableComponent implements OnInit {
 
             this.loadingJson = false
             this.downloading = false
-            this.JsonFields = this.CashierAdjustmentReport.map(a => {
+            this.JsonFields = this.KODCustomerActivityReport.map(a => {
               return a.title
             })
             this.JsonTable.forEach(element => {
-              this.JsonData += this.CashierAdjustmentReport.map(a => {
+              this.JsonData += this.KODCustomerActivityReport.map(a => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
