@@ -3488,7 +3488,7 @@ export class ReportTableComponent implements OnInit {
         if (dataList) {
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
-          this.filtered_CashierAdjustmentReport = dataHolder
+          this.filtered_KODCustomerActivityReport = dataHolder
         }
       }, 250)
     })
