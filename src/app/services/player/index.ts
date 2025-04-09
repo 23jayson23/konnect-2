@@ -255,11 +255,33 @@ export class playerService {
     let param = params.filter ? '?filter=WALLET_ID|' + params.filter : ''
     return this.http.get(`Dashboard/RetrieveWalletTransaction${param}`)
   }
-  getCMSAmount(): Observable<any> {
-    return this.http.get('Dashboard/RetrieveCMSTransactionAmount')
+  getCMSAmount(params): Observable<any> {
+    let cms = this.config.getCMS()
+    return this.http.getv2(`Dashboard/RetrieveCMSTransactionAmount`, {
+      params: {
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}`,
+        startdate: '',
+        enddate: '',
+        page: '',
+        limit: '',
+        sortColumn: '',
+        sortType: '',
+      },
+    })
   }
-  getWalletAmount(): Observable<any> {
-    return this.http.get('Dashboard/RetrieveWalletTransactionAmount')
+  getWalletAmount(params): Observable<any> {
+    let cms = this.config.getCMS()
+    return this.http.getv2(`Dashboard/RetrieveWalletTransactionAmount`, {
+      params: {
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}`,
+        startdate: '',
+        enddate: '',
+        page: '',
+        limit: '',
+        sortColumn: '',
+        sortType: '',
+      },
+    })
   }
   getPatronSelfExclusion(params): Observable<any> {
     return this.http.post('Patron/GetPatronSelfExclusion', {

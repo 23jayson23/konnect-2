@@ -495,7 +495,9 @@ export class DashboardComponent implements OnInit {
     })
   }
   getCMSAmount() {
-    return this.playerService.getCMSAmount().subscribe(async (data: any) => {
+    let cms = this.config.getCMS()
+    let filter = { filter: cms['code'] }
+    return this.playerService.getCMSAmount(filter).subscribe(async (data: any) => {
       let cms = data.data[0]
 
       this.CMSCashInData = {
@@ -510,7 +512,9 @@ export class DashboardComponent implements OnInit {
     })
   }
   getWalletAmount() {
-    return this.playerService.getWalletAmount().subscribe(async (data: any) => {
+    let cms = this.config.getCMS()
+    let filter = { filter: cms['code'] }
+    return this.playerService.getWalletAmount(filter).subscribe(async (data: any) => {
       let wallet = data.data[0]
 
       this.WalletCashInData = {
