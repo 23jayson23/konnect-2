@@ -34,13 +34,13 @@ export class ConfigService {
     },
     {
       program: 'kgi-gli',
-      code: 'SYNKROSV2',
-      version: 'V2',
+      code: 'KONAMI',
+      version: 'V3',
     },
     {
       program: 'gli',
-      code: 'SYNKROSV2',
-      version: 'V2',
+      code: 'KONAMI',
+      version: 'V3',
     },
   ]
 
