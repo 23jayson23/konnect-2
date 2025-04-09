@@ -190,7 +190,7 @@ const actions = {
     dev: `yarn run:web`,
     serve: `ng serve --configuration ${env}`,
     build: `ng build -c=${env}`,
-    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=koin`,
+    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=xentra`,
     invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=xentra`,
 }
 
