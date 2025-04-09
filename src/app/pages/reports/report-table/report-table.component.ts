@@ -5042,7 +5042,7 @@ export class ReportTableComponent implements OnInit {
               v.failedTransAmount =
                 typeof v.failedTransAmount !== 'object' ? v.failedTransAmount : 0
               v.deviceId = typeof v.deviceId !== 'object' ? v.deviceId : ''
-              v.reason = typeof v.reason !== 'object' ? `"${v.reason}"` : ''
+              v.reason = typeof v.reason !== 'object' ? (pdf ? v.reason : `"${v.reason}"`) : ''
 
               v.prevTotal_Amount = this.misc.transformCurrency(v.prevTotal_Amount)
               v.adjustedTotal_Amount = this.misc.transformCurrency(v.adjustedTotal_Amount)
