@@ -100,6 +100,14 @@
                   "with": "src/assets/config/env.uat.json"
                 }
               ]
+            },
+            "rc": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.rc.json"
+                }
+              ]
             }
           }
         },
@@ -124,6 +132,9 @@
             },
             "demo": {
               "browserTarget": "cleanui:build:demo"
+            },
+            "rc": {
+              "browserTarget": "cleanui:build:rc"
             }
           }
         },

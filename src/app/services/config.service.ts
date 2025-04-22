@@ -42,6 +42,11 @@ export class ConfigService {
       code: 'KONAMI',
       version: 'V3',
     },
+    {
+      program: 'golden',
+      code: 'KONAMI',
+      version: 'V3',
+    },
   ]
 
   reportList = [

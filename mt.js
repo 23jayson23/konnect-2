@@ -169,6 +169,22 @@ const s3 = {
             API_KEY: "ACS5PUXBZ3802Y25"
         }
     },
+    "golden": {
+        url: {
+            rc: 'rc-golden-kontrol.koinpayments.com',
+        },
+        dist_id: {
+            rc: 'E2MDZTLRMO8U4X',
+        },
+        api: {
+            rc: 'https://rc-golden-kontrolapi.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
     
 }
 
@@ -190,8 +206,8 @@ const actions = {
     dev: `yarn run:web`,
     serve: `ng serve --configuration ${env}`,
     build: `ng build -c=${env}`,
-    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=xentra`,
-    invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=xentra`,
+    sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=koin`,
+    invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=koin`,
 }
 
 if (typeof actions[action] == "undefined") {
