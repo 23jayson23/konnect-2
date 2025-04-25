@@ -11,41 +11,49 @@ export class ConfigService {
       program: 'ardent',
       code: 'ARDENT',
       version: 'V1',
+      walletId: '',
     },
     {
       program: 'ardent-bmm',
       code: 'ARDENT',
       version: 'V1',
+      walletId: '',
     },
     {
       program: 'konami',
       code: 'SYNKROSV2',
       version: 'v2',
+      walletId: '',
     },
     {
       program: 'acres',
       code: 'ACRESV3',
       version: 'v3',
+      walletId: '',
     },
     {
       program: 'lnw-sds',
       code: 'LNW',
       version: 'V1',
+      walletId: '',
     },
     {
       program: 'kgi-gli',
       code: 'KONAMI',
       version: 'V3',
+      walletId: 'KOIN',
     },
     {
       program: 'gli',
       code: 'KONAMI',
       version: 'V3',
+      walletId: 'KOIN',
     },
     {
       program: 'golden',
       code: 'KONAMI',
       version: 'V3',
+      walletId: 'KOIN',
     },
   ]
 
