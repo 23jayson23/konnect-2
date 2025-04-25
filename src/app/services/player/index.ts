@@ -252,8 +252,12 @@ export class playerService {
     return this.http.get(`Dashboard/RetrieveCMSTransaction${param}`)
   }
   getWalletStatus(params): Observable<any> {
-    let param = params.filter ? '?filter=WALLET_ID|' + params.filter : ''
-    return this.http.get(`Dashboard/RetrieveWalletTransaction${param}`)
+    let cms = this.config.getCMS()
+    return this.http.getv2(`Dashboard/RetrieveWalletTransaction`, {
+      params: {
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+      },
+    })
   }
   getCMSAmount(params): Observable<any> {
     let cms = this.config.getCMS()
@@ -273,7 +277,7 @@ export class playerService {
     let cms = this.config.getCMS()
     return this.http.getv2(`Dashboard/RetrieveWalletTransactionAmount`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
         startdate: '',
         enddate: '',
         page: '',
