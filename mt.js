@@ -175,7 +175,7 @@ const s3 = {
             rc: 'rc-golden-kontrol.koinpayments.com',
         },
         dist_id: {
-            qa: '',
+            qa: 'EKFXGRW7HW71N',
             rc: 'E2MDZTLRMO8U4X',
         },
         api: {
