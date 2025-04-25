@@ -196,7 +196,7 @@ export class SettingsComponent implements OnInit {
     },
     {
       name: 'CWA Agreement',
-      playerDocType: 'CWA',
+      playerDocType: 'AGREEMENT',
       icon: '../assets/icons/icon-note-green.svg',
       docStatus: 'Not Uploaded',
       isRequired: '',
@@ -2113,32 +2113,13 @@ export class SettingsComponent implements OnInit {
     return this.settings.getKYCDocuments().subscribe(
       async (data: any) => {
         this.kycDocumentsAPI = data.data
-        // console.log(this.kycDocumentsAPI)
-        // let terms = this.kycDocuments.forEach((a,b)=>{
-        //   console.log(a,b)
-        //   return this.kycDocumentsAPI[b].playerDocTypeCode == a.playerDocType
-        // })
-        let newData = this.kycDocuments.map((x, y) => {
-          x.playerDocType = this.kycDocumentsAPI[y].playerDocTypeCode
-          x.isRequired = this.kycDocumentsAPI[y].isRequired
+        this.kycDocuments.map(x => {
+          let filtered = this.kycDocumentsAPI.filter(y => {
+            return y.playerDocTypeCode == x.playerDocType
+          })
+          x.isRequired = filtered.length > 0 ? filtered[0].isRequired : 'NO'
           return x
         })
-        // this.filterApi = [
-        //   id_front[0],
-        //   id_back[0],
-        //   selfie[0],
-        //   signature[0],
-        //   terms[0],
-        //   oow[0],
-        // ]
-        // console.log(this.filterApi)
-        // this.kyc.map((x,y)=>{
-        //   if(this.kycDocuments[y].playerDocType == x.playerDocTypeCode){
-
-        //   }
-        //   return x
-        // })
-        // console.log(this.filterApi)
       },
       err => {
         console.log(err)
