@@ -171,7 +171,7 @@ const s3 = {
     },
     "golden": {
         url: {
-            qa: 'qa-golden-kontrol.koinpayments.com',
+            qa: 'qa-synkros401005-kontrol.koinpayments.com',
             rc: 'rc-golden-kontrol.koinpayments.com',
         },
         dist_id: {
@@ -179,7 +179,7 @@ const s3 = {
             rc: 'E2MDZTLRMO8U4X',
         },
         api: {
-            qa: 'https://qa-golden-kontrolapi.koinpayments.com/kontrol',
+            qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
             rc: 'https://rc-golden-kontrolapi.koinpayments.com/kontrol',
         }[env],
         encryption: {
