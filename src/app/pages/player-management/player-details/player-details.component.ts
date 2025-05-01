@@ -3426,7 +3426,7 @@ export class PlayerDetailsComponent implements OnInit {
       async (res: any) => {
         this.getPDFReceipt(res.data.referenceId)
         this.patronSelectedValue = []
-        return this.notification.success('Succes', res.message)
+        return this.notification.success('Success', res.message)
       },
       error => {
         this.patronSelectedValue = []
