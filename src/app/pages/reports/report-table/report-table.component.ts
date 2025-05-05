@@ -6214,6 +6214,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_PSCR = []
     this.filtered_CashierAdjustmentReport = []
     this.filtered_SA = []
+    this.filtered_KODCustomerActivityReport = []
   }
   addDollar(params: any) {
     return `$${params}`
