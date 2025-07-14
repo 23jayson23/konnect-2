@@ -12,6 +12,7 @@ import session from 'store'
 import { Permission } from 'src/app/services/permission/index'
 import { LocalService } from 'src/app/services/local.service'
 import { MiscFunctions } from 'src/app/misc'
+import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
   selector: 'cui-menu-left',
@@ -33,6 +34,7 @@ export class MenuLeftComponent implements OnInit {
   role: String
   logoutConfirmationModal = false
   settingsSelected: boolean = false
+  isMorongo: boolean = false
 
   constructor(
     private menuService: MenuService,
@@ -42,11 +44,13 @@ export class MenuLeftComponent implements OnInit {
     public permission: Permission,
     private localService: LocalService,
     private misc: MiscFunctions,
+    private config: ConfigService,
   ) {}
 
   ngOnInit() {
     // this.permission.idleTimeOut(this.authSettings.SessionTimeout)
     const settings = this.permission.loginSettings()
+    this.isMorongo = this.config.getConfig().program == 'morongo'
     // setTimeout(() => {
     //   if (settings) {
     //     this.permission.idleTimeOut(settings['SESSION_TIMEOUT'])

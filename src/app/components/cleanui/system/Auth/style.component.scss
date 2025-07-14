@@ -66,6 +66,14 @@
     min-height: var(--logo-height);
   }
 
+  .logo-text {
+    margin: 15px 100px 30px;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--kit-color-primary);
+  }
+
   display: flex;
   flex-direction: column;
   justify-content: center;

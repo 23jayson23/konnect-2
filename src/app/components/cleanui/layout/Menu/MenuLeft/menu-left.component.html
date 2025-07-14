@@ -50,6 +50,7 @@
               <div class="logoContainer">
                 <div class="logo">
                   <img
+                    *ngIf="!isMorongo"
                     (click)="redirect()"
                     src="./assets/images/logo/{{isMenuCollapsed && !isMobileView ? 'squared-logo' :  'logo-long' }}.png"
                     class="menu-logo" />
