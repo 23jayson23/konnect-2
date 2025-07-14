@@ -55,6 +55,12 @@ export class ConfigService {
       version: 'V3',
       walletId: 'KOIN',
     },
+    {
+      program: 'morongo',
+      code: 'KONAMI',
+      version: 'V3',
+      walletId: 'KOIN',
+    },
   ]
 
   reportList = [

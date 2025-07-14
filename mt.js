@@ -188,6 +188,22 @@ const s3 = {
             API_KEY: ""
         }
     },
+    "morongo": {
+        url: {
+            rc: 'rc-morongo-kontrol.koinpayments.com',
+        },
+        dist_id: {
+            rc: 'E3L0IYJN7CVFLG',
+        },
+        api: {
+            rc: 'https://rc-morongo-kontrolapi.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    }
     
 }
 
