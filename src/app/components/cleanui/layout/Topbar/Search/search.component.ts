@@ -83,25 +83,22 @@ export class TopbarSearchComponent implements OnInit {
   }
   options: any = ''
   getPlayerList(params) {
-    // this.store.dispatch(new PlayerActions.PlayerList())
-    // this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
-    //   const dataList = state.PlayerList
-    //   setTimeout(() => {
-    //     if (dataList) {
-    //       this.playerList = dataList.data
-    //     }
-    //   }, 250)
-    // })
     params = {
-      ...params,
-      filter: 'cwapatronid|firstname|lastname',
+      value: params.data,
+      data: {
+        options: {
+          startdate: '',
+          enddate: '',
+          filter: 'ACCOUNT_NUMBER|FIRST_NAME|LAST_NAME',
+        },
+        sortColumn: 'accountCreationDate',
+        sortType: 'DESC',
+      },
     }
     return this.playerService.getPlayerList(params).subscribe(res => {
       this.pageTotal = res.total
       res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
       res.data = res.data.map(v => {
-        // v.created = moment(v.created).format('YYYY-MM-DD hh:mm A')
-        // v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
         v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
         return v
       })
@@ -113,32 +110,36 @@ export class TopbarSearchComponent implements OnInit {
     })
   }
 
+  debouncer = setTimeout(() => {}, 300)
   filterPlayer() {
-    this.playerList = []
-    if (this.playerList && this.playerList.length == 0) {
-      this.getPlayerList({ data: this.searchText })
-    }
-    if (this.playerList) {
-      const options = {
-        tokenize: true,
-        fieldNormWeight: 0,
-        threshold: 0.0,
-        location: 0,
-        distance: 300,
-        maxPatternLength: 32,
-        minMatchCharLength: 1,
-        ignoreLocation: true,
-        keys: ['playerCardNumber', 'lastName', 'firstName', 'modified', 'status'],
+    clearTimeout(this.debouncer)
+    this.debouncer = setTimeout(() => {
+      this.playerList = []
+      if (this.playerList && this.playerList.length == 0) {
+        this.getPlayerList({ data: this.searchText })
       }
-      const lists = this.playerList
-      const fuse = new Fuse(lists, options)
+      if (this.playerList) {
+        const options = {
+          tokenize: true,
+          fieldNormWeight: 0,
+          threshold: 0.0,
+          location: 0,
+          distance: 300,
+          maxPatternLength: 32,
+          minMatchCharLength: 1,
+          ignoreLocation: true,
+          keys: ['playerCardNumber', 'lastName', 'firstName', 'modified', 'status'],
+        }
+        const lists = this.playerList
+        const fuse = new Fuse(lists, options)
 
-      this.filteredPlayerList = []
-      this.filteredPlayerList = this.searchText
-        ? fuse.search(this.searchText).map(item => {
-            return item.item
-          })
-        : lists
-    }
+        this.filteredPlayerList = []
+        this.filteredPlayerList = this.searchText
+          ? fuse.search(this.searchText).map(item => {
+              return item.item
+            })
+          : lists
+      }
+    }, 300)
   }
 }
