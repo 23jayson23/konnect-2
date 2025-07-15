@@ -50,7 +50,7 @@ export class AppComponent implements OnInit {
   sesssionTime: any
   cssStyle: any
   settings = {}
-  metadata: any
+  metadata: any = {}
   CSS_STYLE: any
 
   idleState = 'Not started.'
