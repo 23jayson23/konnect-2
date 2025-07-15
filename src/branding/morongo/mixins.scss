@@ -172,4 +172,17 @@
   --kit-email-logo-width: 115px;
 
   --menu-toggle-background: #543d8a;
+
+  .menu {
+    ul.navigation.ant-menu,
+    .menuInner div.logoContainer {
+      background: #211f21;
+    }
+    .title {
+      --kit-color-dark: white;
+    }
+    .item-icon {
+      filter: invert(0.8);
+    }
+  }
 }
