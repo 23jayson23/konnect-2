@@ -182,7 +182,7 @@ export class LoginComponent implements OnInit {
     if (this.email.invalid && this.password.invalid) {
       this.error = {
         show: 'error',
-        message: `${this.settings['USERNAME_LABEL']} and ${this.settings['PASSWORD_LABEL']}. is required. Please try again.`,
+        message: `${this.settings['USERNAME_LABEL']} and ${this.settings['PASSWORD_LABEL']} are required. Please try again.`,
       }
       return
     } else if (this.password.invalid) {
