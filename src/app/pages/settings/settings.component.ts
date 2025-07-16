@@ -15,6 +15,7 @@ import { LocalService } from 'src/app/services/local.service'
 import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 import { CurrencyPipe } from '@angular/common'
 import { ReportDate } from 'src/app/services/date.service'
+import { IAuthSettings, ILoginSettings } from 'src/app/services/settings/interface'
 
 declare const google
 @Component({
@@ -852,40 +853,31 @@ export class SettingsComponent implements OnInit {
   }
 
   getAuthSettings() {
-    this.settings.getLoginType().subscribe(async (data: any) => {
-      data.data.map(d => {
-        if (d['pas_code'] == 'LOGIN') {
-          this.authSettings.LoginType = d.pas_value
-        }
+    this.settings
+      .getLoginType()
+      .toPromise()
+      .then((resp: ILoginSettings) => {
+        resp.data.forEach(d => {
+          if (d['pas_code'] == 'LOGIN') {
+            this.authSettings.LoginType = d.pas_value
+          }
+        })
       })
-    })
+      .catch(() => (this.authSettings.LoginType = this.localService.getJsonValue('login_type')))
 
-    return this.settings.getAuthSettings().subscribe(async (data: any) => {
-      data.data.map(d => {
-        this.authSettings.LoginType == d.lS_LOGIN_TYPE
-          ? (this.origAuthSettings[d.lS_CODE] = d.lS_VALUE)
-          : !d.lS_LOGIN_TYPE
-          ? d.lS_LOGIN_TYPE == '' && d.lS_CODE == 'MULTI_SESSION'
-            ? (this.origAuthSettings[d.lS_CODE] = d.lS_VALUE)
-            : ''
-          : ''
+    this.settings
+      .getAuthSettings()
+      .toPromise()
+      .then((resp: IAuthSettings) => {
+        resp.data.forEach(d => {
+          this.authSettings[d.lS_CODE] = d.lS_VALUE
+          if (this.authSettings.LoginType == d.lS_LOGIN_TYPE)
+            this.authSettings[d.lS_CODE] = d.lS_VALUE
+          if (d.lS_LOGIN_TYPE == '' && d.lS_CODE == 'MULTI_SESSION')
+            this.authSettings.MULTI_SESSION = d.lS_VALUE
+        })
       })
-      this.authSettings.PASSWORD_AL_SML_LETTER = this.origAuthSettings['PASSWORD_AL_SML_LETTER']
-      this.authSettings.PASSWORD_AL_NUMBER = this.origAuthSettings['PASSWORD_AL_NUMBER']
-      this.authSettings.PASSWORD_AL_SPL_CHAR = this.origAuthSettings['PASSWORD_AL_SPL_CHAR']
-      this.authSettings.PASSWORD_AL_CAP_LETTER = this.origAuthSettings['PASSWORD_AL_CAP_LETTER']
-      this.authSettings.PASSWORD_TYPE = this.origAuthSettings['PASSWORD_TYPE']
-      this.authSettings.MAX_ATTEMP = this.origAuthSettings['MAX_ATTEMP']
-      this.authSettings.MULTI_SESSION = this.origAuthSettings['MULTI_SESSION']
-      this.authSettings.SESSION_TIMEOUT = this.origAuthSettings['SESSION_TIMEOUT']
-      this.authSettings.USERNAME_LABEL = this.origAuthSettings['USERNAME_LABEL']
-      this.authSettings.PASSWORD_LABEL = this.origAuthSettings['PASSWORD_LABEL']
-      this.authSettings.USER_LOCK_TIMEOUT = this.origAuthSettings['USER_LOCK_TIMEOUT']
-      this.authSettings.DAYS_LAST_PASSWORD = this.origAuthSettings['DAYS_LAST_PASSWORD']
-      this.authSettings.PASSWORD_MIN_CHAR = this.origAuthSettings['PASSWORD_MIN_CHAR']
-      this.authSettings.PASSWORD_MAX_CHAR = this.origAuthSettings['PASSWORD_MAX_CHAR']
-      this.authSettings.MULTI_SESSION = this.origAuthSettings['MULTI_SESSION']
-    })
+      .catch(() => (this.authSettings = JSON.parse(this.localService.getJsonValue('settings'))))
   }
 
   minMaxError = ''
