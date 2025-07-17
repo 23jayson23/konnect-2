@@ -2,7 +2,8 @@
   <div class="col-12">
     <div class="form-container">
     <div class="card boxContainer d-flex justify-content-center align-items-center p-0">
-      <div class="logo"></div>
+      <div *ngIf="!isMorongo" class="logo"></div>
+      <span *ngIf="isMorongo" class="logo-text">KOD v2.0</span>
         <div class="form">
           <div class="text-center mb-4">
             <div class="text-center">

@@ -8,6 +8,7 @@ import * as UserActions from 'src/app/store/user/actions'
 import * as Reducers from 'src/app/store/reducers'
 import { jwtAuthService } from 'src/app/services/jwt'
 import { NzNotificationService } from 'ng-zorro-antd'
+import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
   selector: 'app-forgot-password-page',
@@ -22,6 +23,7 @@ export class ForgotPasswordPage {
     show: 'success',
     message: '',
   }
+  isMorongo: boolean = false
   constructor(
     private router: Router,
     private store: Store<any>,
@@ -30,6 +32,7 @@ export class ForgotPasswordPage {
     private permission: Permission,
     private jwtAuthService: jwtAuthService,
     private notification: NzNotificationService,
+    private config: ConfigService,
   ) {
     this.form = fb.group({
       email: [
@@ -44,6 +47,7 @@ export class ForgotPasswordPage {
 
   ngOnInit() {
     this.settings = this.permission.loginSettings()
+    this.isMorongo = this.config.getConfig().program == 'morongo'
   }
 
   get email() {

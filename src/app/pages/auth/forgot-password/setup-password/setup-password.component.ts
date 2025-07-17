@@ -10,6 +10,7 @@ import * as UserManagementActions from 'src/app/store/userManagement/actions'
 import * as UserActions from 'src/app/store/user/actions'
 import { LocalService } from 'src/app/services/local.service'
 import { jwtAuthService } from 'src/app/services/jwt'
+import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
   selector: 'app-setup-password',
@@ -29,6 +30,7 @@ export class SetupPasswordComponent implements OnInit {
     show: '',
     message: '',
   }
+  isMorongo: boolean = false
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -39,6 +41,7 @@ export class SetupPasswordComponent implements OnInit {
     private permission: Permission,
     private localService: LocalService,
     private jwtAuthService: jwtAuthService,
+    private config: ConfigService,
   ) {}
 
   passwordCondition = {
@@ -52,6 +55,7 @@ export class SetupPasswordComponent implements OnInit {
   passwordPassed: boolean = false
 
   ngOnInit(): void {
+    this.isMorongo = this.config.getConfig().program == 'morongo'
     this.activatedRoute.queryParams.subscribe(params => {
       this.id = params['linkedid']
       this.checkIfLinkIsValid(this.id)
