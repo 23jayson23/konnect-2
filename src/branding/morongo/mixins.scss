@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@100;300;400;500;600;700;800&family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aventa:wght@100;300;400;500;600;700;800&family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,600&display=swap');
 
 :root {
   --kit-color-white: #ffffff;
@@ -147,12 +147,12 @@
   --kit-color-menu-submenu-text-active: var(--kit-color-white);
 
   --kit-logo-margin: 1rem auto 2rem auto;
-  --kit-logo-max-width: 200px;
+  --kit-logo-max-width: 240px;
   --kit-logo2-max-width: 125px;
   --kit-logo-side-max-height: 50px;
   --kit-logo2-side-max-height: 25px;
 
-  --kit-font-family: 'Chivo', sans-serif;
+  --kit-font-family: 'Aventa', sans-serif;
   --kit-secondary-font-family: 'Nunito Sans', sans-serif;
 
   --kit-checkbox: var(--kit-color-primary);
@@ -160,7 +160,7 @@
 
   --logo: url('../../assets/images/logo/logo.png');
   --logo2: url('../../assets/images/logo/logo2.png');
-  --logo-height: 60px;
+  --logo-height: 80px;
   --login-bg: url('../../assets/images/background/background.jpg');
   --inner-logo: url('../../assets/images/logo/logo.png');
   --inner-logo2: url('../../assets/images/logo/logo2.png');

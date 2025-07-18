@@ -7,12 +7,13 @@
   padding: rem(30);
   margin: 0 !important;
   background: none;
-  width: calc(400px + 4rem);
+  // width: calc(400px + 4rem);
 }
 
 .form {
   max-width: 400px;
   width: 100%;
+  margin: auto;
 }
 
 .image-container {
@@ -67,9 +68,8 @@
   }
 
   .logo-text {
-    margin: 15px 100px 30px;
     text-align: center;
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: bold;
     color: var(--kit-color-primary);
   }
