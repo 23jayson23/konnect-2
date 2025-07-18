@@ -190,7 +190,7 @@ const s3 = {
     },
     "morongo": {
         url: {
-            rc: 'rc-morongo-kontrol.koinpayments.com',
+            rc: 'rc-morongo-kod2.koinpayments.com',
         },
         dist_id: {
             rc: 'E3L0IYJN7CVFLG',
