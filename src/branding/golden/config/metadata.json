@@ -1,15 +1,15 @@
 {
     "mode": "dev",
     "client": "golden",
-    "title": "Konnect Kontrol",
+    "title": "KOD 2.0",
     "home": {
-      "title" : "Konnect Kontrol"
+      "title" : "KOD 2.0"
     },
     "receipt": {
-      "title": "Konnect Kontrol"
+      "title": "KOD 2.0"
     },
     "footer": {
-      "copyright": "Copyright © 2022 Konnect Kontrol",
+      "copyright": "Copyright © 2022 KOD 2.0",
       "privacy": "https://www.koinpayments.com/privacy-policy"
     },
     "players": {

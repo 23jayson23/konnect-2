@@ -30,7 +30,6 @@ export class SetupPasswordComponent implements OnInit {
     show: '',
     message: '',
   }
-  isMorongo: boolean = false
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
@@ -55,7 +54,6 @@ export class SetupPasswordComponent implements OnInit {
   passwordPassed: boolean = false
 
   ngOnInit(): void {
-    this.isMorongo = this.config.getConfig().program == 'morongo'
     this.activatedRoute.queryParams.subscribe(params => {
       this.id = params['linkedid']
       this.checkIfLinkIsValid(this.id)

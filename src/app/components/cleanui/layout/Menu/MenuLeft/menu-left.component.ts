@@ -34,7 +34,6 @@ export class MenuLeftComponent implements OnInit {
   role: String
   logoutConfirmationModal = false
   settingsSelected: boolean = false
-  isMorongo: boolean = false
 
   constructor(
     private menuService: MenuService,
@@ -50,7 +49,6 @@ export class MenuLeftComponent implements OnInit {
   ngOnInit() {
     // this.permission.idleTimeOut(this.authSettings.SessionTimeout)
     const settings = this.permission.loginSettings()
-    this.isMorongo = this.config.getConfig().program == 'morongo'
     // setTimeout(() => {
     //   if (settings) {
     //     this.permission.idleTimeOut(settings['SESSION_TIMEOUT'])

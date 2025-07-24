@@ -23,7 +23,6 @@ export class ForgotPasswordPage {
     show: 'success',
     message: '',
   }
-  isMorongo: boolean = false
   constructor(
     private router: Router,
     private store: Store<any>,
@@ -47,7 +46,6 @@ export class ForgotPasswordPage {
 
   ngOnInit() {
     this.settings = this.permission.loginSettings()
-    this.isMorongo = this.config.getConfig().program == 'morongo'
   }
 
   get email() {

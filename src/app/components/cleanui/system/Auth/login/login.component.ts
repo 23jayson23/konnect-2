@@ -61,7 +61,6 @@ export class LoginComponent implements OnInit {
     show: '',
     message: '',
   }
-  isMorongo: boolean = false
 
   constructor(
     private router: Router,
@@ -123,7 +122,6 @@ export class LoginComponent implements OnInit {
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || this.misc.landingPage
     this.checkIfAlreadyLoggedIn()
     this.idle.setIdle(0)
-    this.isMorongo = this.config.getConfig().program == 'morongo'
   }
 
   checkIfAlreadyLoggedIn() {

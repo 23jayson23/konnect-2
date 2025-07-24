@@ -38,7 +38,7 @@
               <!-- upper menu item -->
               <!-- <div class="logo"></div> -->
         
-              <div *ngIf="isMorongo">
+              <div>
                 <li (click)="showSearchModal()" class="ant-menu-item">
                   <span [ngStyle]="{'padding-left.px': '0'}">
                     <i class="icon fe fe-search mr-2"></i>
@@ -46,16 +46,7 @@
                   </span>
                 </li>
               </div>
-
-              <div class="logoContainer">
-                <div class="logo">
-                  <img
-                    *ngIf="!isMorongo"
-                    (click)="redirect()"
-                    src="./assets/images/logo/{{isMenuCollapsed && !isMobileView ? 'squared-logo' :  'logo-long' }}.png"
-                    class="menu-logo" />
-                </div>
-              </div>
+              <div class="logoContainer"></div>
             <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: menuDataActivated, level: 0}"></ng-container>
             <ng-template #menuTpl let-menuDataActivated let-level="level">
               <!-- main menu items -->   
