@@ -6,7 +6,7 @@
   background: none !important; //var(--kit-color-pagebg) !important;
 }
 .footerInner {
-  max-width: 450px;
+  text-align: center;
   margin: 0 auto;
 
   .footer-list {
@@ -20,6 +20,31 @@
     }
     li:first-child {
       list-style: none;
+    }
+  }
+}
+
+// dark theme
+:host-context([data-kit-theme='dark']) {
+  .footer {
+    color: $dark-gray-1;
+  }
+
+  .footerInner {
+    border-top: 1px solid $border;
+    padding-top: rem(30);
+    color: $primary;
+    color: #747474;
+    font-weight: 500;
+  }
+
+  .logo {
+    color: $dark-gray-1;
+    &:hover {
+      color: $primary;
+    }
+    span {
+      background: $dark-gray-1;
     }
   }
 }
