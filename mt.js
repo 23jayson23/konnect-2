@@ -203,8 +203,23 @@ const s3 = {
             SECRET: "",
             API_KEY: ""
         }
+    },
+    "pauma": {
+        url: {
+            prod: 'casinopauma-kod2.koinpayments.com',
+        },
+        dist_id: {
+            prod: 'E1C1KX4X1Z7Y6D',
+        },
+        api: {
+            prod: 'https://konnect-kontrol-casinopauma.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
     }
-    
 }
 
 if (env != "docker") {
