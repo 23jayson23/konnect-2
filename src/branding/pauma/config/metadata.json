@@ -1,12 +1,12 @@
 {
     "mode": "dev",
     "client": "pauma",
-    "title": "KOD 2.0",
+    "title": "Koin Direct",
     "home": {
-      "title" : "KOD 2.0"
+      "title" : "Koin Direct"
     },
     "receipt": {
-      "title": "KOD 2.0"
+      "title": "Koin Direct"
     },
     "footer": {
       "copyright": "Koin Mobile LLC",
