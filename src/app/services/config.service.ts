@@ -67,6 +67,12 @@ export class ConfigService {
       version: 'V3',
       walletId: 'KOIN',
     },
+    {
+      program: 'konami-gli',
+      code: 'KONAMI',
+      version: 'V3',
+      walletId: 'KOIN',
+    },
   ]
 
   reportList = [

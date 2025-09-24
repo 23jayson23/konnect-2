@@ -219,6 +219,22 @@ const s3 = {
             SECRET: "",
             API_KEY: ""
         }
+    },
+    "konami-gli": {
+        url: {
+            qa: 'qa-synkros4010r5-kod2.koinpayments.com'
+        },
+        dist_id: {
+            qa: 'E3VKUXMBHWWZW5',
+        },
+        api: {
+            qa: 'https://qa-konnect-kontrol-synkros4010r5.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
     }
 }
 
