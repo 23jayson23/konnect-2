@@ -1027,6 +1027,7 @@ export class PlayerDetailsComponent implements OnInit {
   email
   mobile
   address
+  ssn
 
   patronInfo() {
     let data = this.playerData['data'].find(k => {
@@ -1054,6 +1055,7 @@ export class PlayerDetailsComponent implements OnInit {
     this.email = data.email
     this.mobile = data.mobileNumber
     this.address = data.address1
+    this.ssn = data.ssn || ''
   }
 
   getAvailableLimits() {
