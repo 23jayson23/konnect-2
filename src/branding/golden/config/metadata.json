@@ -1,15 +1,15 @@
 {
     "mode": "dev",
     "client": "golden",
-    "title": "KOD 2.0",
+    "title": "Koin Direct",
     "home": {
-      "title" : "KOD 2.0"
+      "title" : "Koin Direct"
     },
     "receipt": {
-      "title": "KOD 2.0"
+      "title": "Koin Direct"
     },
     "footer": {
-      "copyright": "Copyright © 2022 KOD 2.0",
+      "copyright": "Koin Mobile LLC",
       "privacy": "https://www.koinpayments.com/privacy-policy"
     },
     "players": {
