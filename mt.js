@@ -209,7 +209,7 @@ const s3 = {
             prod: 'casinopauma-kod2.koinpayments.com',
         },
         dist_id: {
-            prod: 'E1C1KX4X1Z7Y6D',
+            prod: 'E2VV6ORTZPNFO2',
         },
         api: {
             prod: 'https://konnect-kontrol-casinopauma.koinpayments.com/kontrol',
