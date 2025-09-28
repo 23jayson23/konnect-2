@@ -194,28 +194,28 @@
                   <nz-tabset class="tab-default">
                     <nz-tab *ngIf="permission.hasAccessTo('personal_info', 'R')" (nzClick)="clickPersonalTab('1')" nzTitle="Personal Info">
                       <div id="patron_info">
-                        <div class="row item">
+                        <div class="row item" *ngIf="permission.hasAccessTo('personal_info', 'E')">
                           <div class="col-md-12 col-lg-8">
                           </div>
                           <div class="col-md-12 col-lg-4">
                             <nz-space *ngIf="isEdit">
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E') && isModified" 
+                              <a *ngIf="isModified" 
                               nz-button nzType="link"
                               class="text-dark active-text"
                               (click)="updatePlayerDetails()">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E') && !isModified" 
+                              <a *ngIf="!isModified" 
                               nz-button nzType="link"
                               class="text-gray-7 gray-out">
                                 <span style="font-weight: 400">Save Changes</span>
                               </a>
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetDetailsDefault()">
+                              <a nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetDetailsDefault()">
                                 <span style="font-weight: 400">Cancel</span>
                               </a>
                             </nz-space>
                             <nz-space *ngIf="!isEdit">
-                              <a *ngIf="permission.hasAccessTo('personal_info', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; changeStat(playerStatus)">
+                              <a nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; changeStat(playerStatus)">
                                 <span style="font-weight: 400">Edit</span>
                                 <i nz-icon nzType="edit" nzTheme="outline"></i>
                               </a>
