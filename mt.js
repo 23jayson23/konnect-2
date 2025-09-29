@@ -255,9 +255,9 @@ if (env != "docker") {
 const actions = {
     dev: `yarn run:web`,
     serve: `ng serve --configuration ${env}`,
-    build: `ng build -c=${env}`,
+    build: `ng build -c=${env} --output-hashing=all`,
     sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --profile=koin`,
-    invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/*" --profile=koin`,
+    invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/index.html" --profile=koin`,
 }
 
 if (typeof actions[action] == "undefined") {
