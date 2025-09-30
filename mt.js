@@ -235,7 +235,23 @@ const s3 = {
             SECRET: "",
             API_KEY: ""
         }
-    }
+    },
+    "eclipse": {
+        url: {
+            prod: 'eclipse-kod2.koinpayments.com',
+        },
+        dist_id: {
+            prod: 'EYCY5U0Q3PXWR',
+        },
+        api: {
+            prod: 'https://konnect-kontrol-eclipse.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
 }
 
 if (env != "docker") {

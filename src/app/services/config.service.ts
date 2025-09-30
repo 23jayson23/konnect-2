@@ -73,6 +73,12 @@ export class ConfigService {
       version: 'V3',
       walletId: 'KOIN',
     },
+    {
+      program: 'eclipse',
+      code: 'KONAMI',
+      version: 'V3',
+      walletId: 'KOIN',
+    },
   ]
 
   reportList = [
