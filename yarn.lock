@@ -285,7 +285,7 @@
   dependencies:
     tslib "^2.0.0"
 
-"@angular/cdk@^9.0.0":
+"@angular/cdk@^9.0.0", "@angular/cdk@^9.2.2":
   version "9.2.4"
   resolved "https://registry.yarnpkg.com/@angular/cdk/-/cdk-9.2.4.tgz#8413958bd275e4c34be3b96f56444671dd30ba93"
   integrity sha512-iw2+qHMXHYVC6K/fttHeNHIieSKiTEodVutZoOEcBu9rmRTGbLB26V/CRsfIRmA1RBk+uFYWc6UQZnMC3RdnJQ==
@@ -1921,6 +1921,16 @@
     "@types/node" "*"
     "@types/source-list-map" "*"
     source-map "^0.6.1"
+
+"@wakwakin/ng-zorro-antd@github:wakwakin/ng-zorro-antd#9.3.0-pagination.fix":
+  version "9.3.0-pagination.fix"
+  resolved "https://codeload.github.com/wakwakin/ng-zorro-antd/tar.gz/8c90ed437c31e8c1cf4e8642b79ab1672d427e41"
+  dependencies:
+    "@angular/cdk" "^9.2.2"
+    "@ant-design/icons-angular" "^9.0.0"
+    date-fns "^2.10.0"
+    ngx-quicklink "^0.2.1"
+    resize-observer-polyfill "^1.5.1"
 
 "@webassemblyjs/ast@1.9.0":
   version "1.9.0"
@@ -8097,6 +8107,13 @@ ngx-print@^1.2.0-beta.6:
   integrity sha512-+xz5wbVO9N5vAT/W6dgTzbE1RBB1jUeBOSF04Gs66QqTrb46paRAjHgqMr4TvE8CUiTp5aMmkL54QEKat9gj6w==
   dependencies:
     tslib "^1.9.3"
+
+ngx-quicklink@^0.2.1:
+  version "0.2.7"
+  resolved "https://registry.yarnpkg.com/ngx-quicklink/-/ngx-quicklink-0.2.7.tgz#189cc5ffa74ed29674053fd8038e4787bc5bf962"
+  integrity sha512-5ZSUCu79dTqLNqDTsXDzofaSjB1ddOxfSMUVR4gmg0mDI2M/6G/ASgs9tVM2LoR8on3wp2ExLGHOHvzg7qWkRA==
+  dependencies:
+    tslib "^2.0.0"
 
 ngx-quill@^8.1.7:
   version "8.1.8"

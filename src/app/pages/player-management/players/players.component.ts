@@ -301,6 +301,16 @@ export class PlayersComponent implements OnInit {
     }
     this.getPlayerList()
   }
+
+  onPageIndexChange(pageIndex: number) {
+    this.pageIndex = pageIndex
+    this.getPlayerList()
+  }
+  onPageSizeChange(pageSize: number) {
+    this.pageSize = pageSize
+    this.pageIndex = 1
+    this.getPlayerList()
+  }
   doc_gen = ''
   updateDateTime() {
     this.doc_gen = moment()

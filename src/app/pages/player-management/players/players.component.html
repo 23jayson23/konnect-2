@@ -80,8 +80,7 @@
 
     </div>
     <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
-      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
-      [nzPageIndex]="pageIndex" (nzQueryParams)="onQueryParamsChange($event)">
+      nzShowSizeChanger="true" (nzQueryParams)="onQueryParamsChange($event)">
       <thead>
         <tr>
           <ng-container *ngFor="let column of listOfColumn">
@@ -120,6 +119,16 @@
         </tr>
       </tbody>
     </nz-table>
+    <nz-pagination
+      class="paginate-right"
+      nzShowSizeChanger
+      [nzPageSizeOptions] = "[10, 20, 50, 100]"
+      [nzPageIndex]="pageIndex"
+      [nzPageSize]="pageSize"
+      [nzTotal]="pageTotal"
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)">
+    </nz-pagination>
   </div>
 </div>
 <nz-modal [(nzVisible)]="isVisible" nzCloseIcon="">

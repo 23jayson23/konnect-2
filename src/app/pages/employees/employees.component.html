@@ -115,6 +115,7 @@
             [nzPageSizeOptions]="[10, 20, 50, 100]"
             nzTableLayout="fixed"
             [nzScroll]="{ x: '100px;' }"
+            [nzShowPagination]="false"
           >
             <thead>
               <tr>
@@ -178,6 +179,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions]="[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
 
         <div *ngIf="tab.key == '2' && permission.hasAccessTo('groups', 'R')">
@@ -284,6 +295,7 @@
             [nzData]="filteredGroupList"
             [nzPageSizeOptions]="[10, 20, 50, 100]"
             nzTableLayout="fixed"
+            [nzShowPagination]="false"
           >
             <thead>
               <tr>
@@ -330,6 +342,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions]="[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
 
         <div *ngIf="tab.key == '3' && permission.hasAccessTo('roles', 'R')">
@@ -383,6 +405,7 @@
               nzTableLayout="fixed"
               [nzPageSizeOptions]="[10, 20, 50, 100]"
               [nzScroll]="{ x: '100px;' }"
+              [nzShowPagination]="false"
             >
               <thead>
                 <tr>
@@ -429,6 +452,16 @@
                 </tr>
               </tbody>
             </nz-table>
+            <nz-pagination
+              class="paginate-right"
+              nzShowSizeChanger
+              [nzPageSizeOptions]="[10, 20, 50, 100]"
+              [nzPageIndex]="pageIndex"
+              [nzPageSize]="pageSize"
+              [nzTotal]="pageTotal"
+              (nzPageIndexChange)="onPageIndexChange($event)"
+              (nzPageSizeChange)="onPageSizeChange($event)">
+            </nz-pagination>
           </div>
           <div id="addNewRole" [class.hidden]="!isFormRole">
             <a nz-button nzType="primary" (click)="addRoleCancel()"

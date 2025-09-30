@@ -69,3 +69,8 @@ button.btn-back {
 .hovered {
   background-color: var(--kit-border);
 }
+
+.paginate-right {
+  display: flex;
+  justify-content: end;
+}

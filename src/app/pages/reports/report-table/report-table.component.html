@@ -80,10 +80,6 @@
           [nzData]="filtered_wageringBalanceSummaryOverall"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -102,6 +98,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -184,10 +190,6 @@
           [nzData]="filtered_wageringDetailedReport"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -213,6 +215,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -295,10 +307,6 @@
           [nzData]="filtered_wageringBalanceSummaryAccount"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -319,6 +327,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -401,10 +419,6 @@
           [nzData]="filtered_playerAccountSummary"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -424,6 +438,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -506,10 +530,6 @@
           [nzData]="filtered_playerAccountDetailed"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -529,6 +549,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -611,10 +641,6 @@
           [nzData]="filtered_liability"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -636,6 +662,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -718,10 +754,6 @@
           [nzData]="filtered_CSD"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -741,6 +773,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -817,10 +859,6 @@
           [nzData]="filtered_SA"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -839,6 +877,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -921,10 +969,6 @@
           [nzData]="filtered_WATDetail"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -945,6 +989,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -1027,10 +1081,6 @@
           [nzData]="filtered_WATSummaryGaming"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -1047,6 +1097,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -1129,10 +1189,6 @@
           [nzData]="filtered_WATSummaryOverall"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -1149,6 +1205,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -1231,10 +1297,6 @@
           [nzData]="filtered_UserAccessLogs"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -1256,6 +1318,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -1338,10 +1410,6 @@
           [nzData]="filtered_EL"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -1361,6 +1429,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -1448,10 +1526,6 @@
               [nzData]="filtered_playerActivityReport[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -1487,6 +1561,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
             <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('14', 2);resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
@@ -1519,10 +1603,6 @@
               [nzData]="filtered_playerActivityReport[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -1540,6 +1620,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
             <nz-tab nzTitle="Detailed" (nzClick)="resetFilter(); clickTab('14', 3);resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
@@ -1573,10 +1663,6 @@
               [nzData]="filtered_playerActivityReport[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -1636,6 +1722,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
             <nz-tab nzTitle="Consolidated" (nzClick)="resetFilter(); clickTab('14', 4);resetDatabyTable();setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
@@ -1669,10 +1765,6 @@
               [nzData]="filtered_playerActivityReport[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -1717,6 +1809,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
           </nz-tabset>
         </div>
@@ -1801,10 +1903,6 @@
               [nzData]="filtered_liabilityNew[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChangeSettle($event)">
                 <thead>
                   <tr>
@@ -1833,6 +1931,16 @@
                 </tbody>
 
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
             <nz-tab nzTitle="Summary" (nzClick)="resetFilter(); clickTab('15', 2);resetDatabyTable(); setTab = false ; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
@@ -1865,10 +1973,6 @@
               [nzData]="filtered_liabilityNew[tabType]"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -1886,6 +1990,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
           </nz-tabset>
         </div>
@@ -1969,10 +2083,6 @@
           [nzData]="filtered_watInRecon"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -1997,6 +2107,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2078,10 +2198,6 @@
           [nzData]="filtered_watOutRecon"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2106,6 +2222,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2188,10 +2314,6 @@
           [nzData]="filtered_failedTransactions"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2226,6 +2348,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2308,10 +2440,6 @@
           [nzData]="filtered_SystemErrors"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2343,6 +2471,16 @@
               </tr> -->
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2425,10 +2563,6 @@
           [nzData]="filtered_Audit_Trail_Report"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2478,6 +2612,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2559,10 +2703,6 @@
           [nzData]="filtered_CME"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2585,6 +2725,16 @@
               </tr> -->
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2665,10 +2815,6 @@
           [nzData]="filtered_CashierTransaction"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2700,6 +2846,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -2794,10 +2950,6 @@
               [nzData]="filtered_newCSRNewData"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -2816,6 +2968,16 @@
                 </tbody>
 
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
             <nz-tab nzTitle="Overall" (nzClick)="resetFilter(); clickTab('23', 2); resetDatabyTable(); setTab = false; dateRangeCheck = false">
               <div class="row justify-content-between mb-3">
@@ -2848,10 +3010,6 @@
               [nzData]="filtered_latest_data"
               [nzFrontPagination]="false"
               [nzLoading]="loading"
-              [nzTotal]="pageTotal"
-              [nzPageSize]="pageSize"
-              [nzPageIndex]="pageIndex"
-              [nzPageSizeOptions] = "[10, 20, 50, 100]"
               (nzQueryParams)="onQueryParamsChange($event)">
                 <thead>
                   <tr>
@@ -2869,6 +3027,16 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <nz-pagination
+                class="paginate-right"
+                nzShowSizeChanger
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                [nzPageIndex]="pageIndex"
+                [nzPageSize]="pageSize"
+                [nzTotal]="pageTotal"
+                (nzPageIndexChange)="onPageIndexChange($event)"
+                (nzPageSizeChange)="onPageSizeChange($event)">
+              </nz-pagination>
             </nz-tab>
           </nz-tabset>
         </div>
@@ -2951,10 +3119,6 @@
           [nzData]="filtered_LimitActivityReport"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -2978,6 +3142,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -3058,10 +3232,6 @@
           [nzData]="filtered_PSCR"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -3082,6 +3252,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -3174,10 +3354,6 @@
           [nzData]="filtered_patronInfo"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[100, 250, 500]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -3223,6 +3399,16 @@
             </tbody>
 
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -3305,10 +3491,6 @@
           [nzData]="filtered_ExceededDailyTransfer"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -3340,6 +3522,16 @@
               </tr> -->
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -3422,10 +3614,6 @@
           [nzData]="filtered_CashierAdjustmentReport"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -3460,6 +3648,16 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
@@ -3542,10 +3740,6 @@
           [nzData]="filtered_KODCustomerActivityReport"
           [nzFrontPagination]="false"
           [nzLoading]="loading"
-          [nzTotal]="pageTotal"
-          [nzPageSize]="pageSize"
-          [nzPageIndex]="pageIndex"
-          [nzPageSizeOptions] = "[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
             <thead>
               <tr>
@@ -3573,10 +3767,19 @@
               </tr>
             </tbody>
           </nz-table>
+          <nz-pagination
+            class="paginate-right"
+            nzShowSizeChanger
+            [nzPageSizeOptions] = "[10, 20, 50, 100]"
+            [nzPageIndex]="pageIndex"
+            [nzPageSize]="pageSize"
+            [nzTotal]="pageTotal"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            (nzPageSizeChange)="onPageSizeChange($event)">
+          </nz-pagination>
         </div>
       </div>
     </div>
-
   </div>
   <app-report
     hidden

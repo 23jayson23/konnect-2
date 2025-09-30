@@ -3,7 +3,7 @@ import { reportService } from 'src/app/services/report'
 import { Permission } from 'src/app/services/permission/index'
 import { Component, OnInit } from '@angular/core'
 import { select, Store } from '@ngrx/store'
-import { NzTableQueryParams } from 'ng-zorro-antd/table'
+import { NzTableQueryParams } from '@wakwakin/ng-zorro-antd/publish/table'
 import { NzModalService } from 'ng-zorro-antd/modal'
 import * as ReportActions from 'src/app/store/report/actions'
 import * as Reducers from 'src/app/store/reducers'
@@ -6121,6 +6121,15 @@ export class ReportTableComponent implements OnInit {
     this.pageSize = pageSize
 
     this.pageIndex = pageIndex
+    this.changeTab(this.tabSelected)
+  }
+  onPageIndexChange(pageIndex: number) {
+    this.pageIndex = pageIndex
+    this.changeTab(this.tabSelected)
+  }
+  onPageSizeChange(pageSize: number) {
+    this.pageSize = pageSize
+    this.pageIndex = 1
     this.changeTab(this.tabSelected)
   }
   onQueryParamsChangeSettle(params: NzTableQueryParams) {

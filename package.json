@@ -86,6 +86,7 @@
     "moment-timezone": "^0.5.33",
     "ng-chartist": "^4.1.0",
     "ng-zorro-antd": "^9.3.0",
+    "@wakwakin/ng-zorro-antd": "github:wakwakin/ng-zorro-antd#9.3.0-pagination.fix",
     "ng2-pdf-viewer": "^7.0.0",
     "ngx-nestable": "^0.9.4",
     "ngx-perfect-scrollbar": "^10.0.1",

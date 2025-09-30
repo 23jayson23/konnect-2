@@ -80,7 +80,9 @@ export class EmployeesComponent implements OnInit {
   invalidFormatError = false
   dateRange: any = []
   selected_day: any = ''
+  pageSize = 10
   pageIndex = 1
+  pageTotal = 0
   keyword: any = ''
   defFilterBy: any = []
   hasPdf = true
@@ -458,11 +460,14 @@ export class EmployeesComponent implements OnInit {
     }
     const lists = this.userList
     const fuse = new Fuse(lists, options)
-    this.filteredUserList = this.userFilter
+    const startIndex = (this.pageIndex - 1) * this.pageSize
+    const endIndex = startIndex + this.pageSize
+    this.filteredUserList = (this.userFilter
       ? fuse.search(this.userFilter).map(item => {
           return item.item
         })
       : lists
+    ).slice(startIndex, endIndex)
   }
 
   filterGroup(date?) {
@@ -551,6 +556,7 @@ export class EmployeesComponent implements OnInit {
       this.userList = state.Users
       setTimeout(() => {
         if (this.userList) {
+          this.pageTotal = this.userList.length
           this.filterUser()
         }
       }, 25)
@@ -563,6 +569,7 @@ export class EmployeesComponent implements OnInit {
       this.groupList = state.GroupList
       setTimeout(() => {
         if (this.groupList) {
+          this.pageTotal = this.groupList.length
           this.filterGroup()
         }
       }, 25)
@@ -592,6 +599,7 @@ export class EmployeesComponent implements OnInit {
       this.roleList = state.Roles
       setTimeout(() => {
         if (this.roleList) {
+          this.pageTotal = this.roleList.length
           this.filterRole()
         }
       }, 25)
@@ -626,11 +634,16 @@ export class EmployeesComponent implements OnInit {
     })
   }
 
+  currentTab = '1'
   clickTab(key): void {
     this.filterBy = []
     this.userFilter = ''
     this.groupFilter = ''
     this.roleFilter = ''
+    this.pageIndex = 1
+    this.pageSize = 10
+    this.pageTotal = 0
+    this.currentTab = key
     switch (key) {
       case '1':
         this.getUserList()
@@ -1330,6 +1343,21 @@ export class EmployeesComponent implements OnInit {
     if (result.length > 1) {
       this.filterGroup(result)
     }
+  }
+
+  onPageIndexChange(newIndex: number): void {
+    this.pageIndex = newIndex
+    if (this.currentTab == '1') this.filterUser()
+    else if (this.currentTab == '2') this.filterGroup()
+    else if (this.currentTab == '3') this.filterRole()
+  }
+
+  onPageSizeChange(newSize: number): void {
+    this.pageSize = newSize
+    this.pageIndex = 1
+    if (this.currentTab == '1') this.filterUser()
+    else if (this.currentTab == '2') this.filterGroup()
+    else if (this.currentTab == '3') this.filterRole()
   }
 
   // removeSymbols(e) {

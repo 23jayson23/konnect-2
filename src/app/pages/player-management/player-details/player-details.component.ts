@@ -3084,6 +3084,16 @@ export class PlayerDetailsComponent implements OnInit {
     // this.changeTab(this.tabSelected)
   }
 
+  onPageIndexChange(pageIndex: number) {
+    this.pageIndex = pageIndex
+    this.getPlayerActivity()
+  }
+  onPageSizeChange(pageSize: number) {
+    this.pageSize = pageSize
+    this.pageIndex = 1
+    this.getPlayerActivity()
+  }
+
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
