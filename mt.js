@@ -238,12 +238,15 @@ const s3 = {
     },
     "eclipse": {
         url: {
+            qa: 'qa-synkros3-kod2.koinmobility.com',
             prod: 'eclipse-kod2.koinpayments.com',
         },
         dist_id: {
+            qa: 'E2HVLWY2Z8Y4VK',
             prod: 'EYCY5U0Q3PXWR',
         },
         api: {
+            qa: 'https://qa-konnect-kontrol-synkros-3.koinpayments.com/kontrol',
             prod: 'https://konnect-kontrol-eclipse.koinpayments.com/kontrol',
         }[env],
         encryption: {
