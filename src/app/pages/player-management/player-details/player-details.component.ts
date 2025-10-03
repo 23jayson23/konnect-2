@@ -58,8 +58,8 @@ interface PaymentActList {
 }
 
 export const playerActivityTransactionType = {
-  'Funds Received from EGM': 'Transferred Funds from Player Card or Session',
-  'Transferred Funds to EGM': 'Transferred Funds to Player Card or Session',
+  'Funds Received from EGM': 'Transferred Funds from Player Card',
+  'Transferred Funds to EGM': 'Transferred Funds to Player Card',
 }
 
 @Component({

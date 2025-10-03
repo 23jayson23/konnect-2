@@ -2126,7 +2126,7 @@ export class ReportEffects {
             payload.payload.options.value = 'Funds Received from EGM'
           } else if (lowerSearch.includes('to')) {
             payload.payload.options.value = 'Transferred Funds to EGM'
-          } else if (/(transferred|funds|player|card|or|session)/i.test(lowerSearch)) {
+          } else if (/(transferred|funds|player|card)/i.test(lowerSearch)) {
             payload.payload.options.value = 'EGM'
           }
         }
