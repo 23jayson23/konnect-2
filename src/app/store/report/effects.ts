@@ -14,6 +14,7 @@ import * as moment from 'moment'
 import { CurrencyPipe, PercentPipe } from '@angular/common'
 import { MiscFunctions } from 'src/app/misc'
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast'
+import { playerActivityTransactionType } from 'src/app/pages/player-management/player-details/player-details.component'
 
 @Injectable()
 export class ReportEffects {
@@ -2116,6 +2117,20 @@ export class ReportEffects {
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
     switchMap(([payload, settings]) => {
+      const property = payload.payload.prop
+      const search = payload.payload.options.value
+      if (property == 'eclipse' && search) {
+        if (payload.payload.options.filter == 'transactionType') {
+          const lowerSearch = search.toLowerCase()
+          if (lowerSearch.includes('from')) {
+            payload.payload.options.value = 'Funds Received from EGM'
+          } else if (lowerSearch.includes('to')) {
+            payload.payload.options.value = 'Transferred Funds to EGM'
+          } else if (/(transferred|funds|player|card|or|session)/i.test(lowerSearch)) {
+            payload.payload.options.value = 'EGM'
+          }
+        }
+      }
       return this.reportService.getPlayerActivityHistory(payload).pipe(
         map(res => {
           res.data = res.data.map(v => {
@@ -2133,6 +2148,10 @@ export class ReportEffects {
               typeof v.transactionDateTime !== 'object' ? v.transactionDateTime : ''
             v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
             v.reason = typeof v.reason !== 'object' ? v.reason : ''
+            v.transactionTypeDesc =
+              property == 'eclipse'
+                ? playerActivityTransactionType[v.transactionTypeDesc]
+                : v.transactionTypeDesc
             return v
           })
           this.playerActivityHistory = []
