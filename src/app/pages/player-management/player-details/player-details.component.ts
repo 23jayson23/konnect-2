@@ -57,11 +57,6 @@ interface PaymentActList {
   credit: string
 }
 
-export const playerActivityTransactionType = {
-  'Funds Received from EGM': 'Transferred Funds from Player Card',
-  'Transferred Funds to EGM': 'Transferred Funds to Player Card',
-}
-
 @Component({
   selector: 'app-player-details',
   templateUrl: './player-details.component.html',
@@ -3574,7 +3569,6 @@ export class PlayerDetailsComponent implements OnInit {
         options: this.options,
         sortColumn: this.sortField,
         sortType: this.sortOrder,
-        prop: this.config.getConfig().program,
       }),
     )
     this.store.pipe(select(Reducers.getPlayerActivityHistory)).subscribe(state => {
