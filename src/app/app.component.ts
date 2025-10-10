@@ -79,7 +79,7 @@ export class AppComponent implements OnInit {
     // this.getCssStyles()
     ;(<any>window).onmessage = this.messageHandler.bind(this)
     let meta = () => {
-      this.config.getAppMetadata().subscribe(data => (this.metadata = data))
+      this.metadata = this.config.getAppMetadata()
     }
     meta()
 

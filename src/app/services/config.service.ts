@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { Observable } from 'rxjs'
+import { default as envConfig } from 'src/assets/config/env.json'
+import { default as metaConfig } from 'src/assets/config/metadata.json'
 
 @Injectable()
 export class ConfigService {
@@ -261,16 +263,8 @@ export class ConfigService {
   }
 
   loadAppConfig() {
-    return this.http
-      .get('/assets/config/env.json')
-      .toPromise()
-      .then(data => {
-        this.appConfig = data
-        this.loadAppMetadata()
-      })
-      .catch((response: any) => {
-        console.log(`Failed to load the config file`)
-      })
+    this.appConfig = envConfig
+    this.loadAppMetadata()
   }
 
   getProgramVersion() {
@@ -285,8 +279,8 @@ export class ConfigService {
     return this.appConfig ? this.appConfig : ''
   }
 
-  getAppMetadata(): Observable<any> {
-    return this.http.get('/assets/config/metadata.json')
+  getAppMetadata() {
+    return metaConfig
   }
 
   getCMS() {
@@ -308,16 +302,8 @@ export class ConfigService {
   }
 
   loadAppMetadata() {
-    return this.http
-      .get('/assets/config/metadata.json')
-      .toPromise()
-      .then(data => {
-        this.metaConfig = data
-        this.loadStyle(this.metaConfig.client)
-      })
-      .catch((response: any) => {
-        console.log(`Failed to load the config file`)
-      })
+    this.metaConfig = metaConfig
+    this.loadStyle(this.metaConfig.client)
   }
   getMetadataConfig() {
     return this.metaConfig ? this.metaConfig : ''
