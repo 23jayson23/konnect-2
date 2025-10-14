@@ -61,3 +61,6 @@ Thumbs.db
 /src/assets/config/*
 
 /src/optimize-images.sh
+
+.angular
+/compiler
