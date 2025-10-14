@@ -255,6 +255,22 @@ const s3 = {
             API_KEY: ""
         }
     },
+    "ellis": {
+        url: {
+            qa: 'qa-ellis-kod2.koinpayments.com',
+        },
+        dist_id: {
+            qa: 'E2PPAOWLK75HWH',
+        },
+        api: {
+            qa: 'https://qa-ellis-konnect-kontrol.koinpayment.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
 }
 
 if (env != "docker") {
