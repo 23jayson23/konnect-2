@@ -120,7 +120,7 @@ async function main() {
   const environment = await selectEnvironment(brand)
   const action = await selectAction()
 
-  const args = ['mt', brand, action, environment]
+  const args = ['kod', brand, action, environment]
 
   const ng = spawn('yarn', args, {
     stdio: 'inherit',

@@ -22,10 +22,8 @@
     "sync": "aws s3 sync ./dist s3://operator-dev.koinmobility.com --delete --profile=koin",
     "invalidate": "aws cloudfront create-invalidation --distribution-id EE05E4AI3BIDP --paths /* --profile=markertrax",
     "update": "yarn build:web && yarn sync && yarn invalidate",
-    "mt": "node mt",
-    "run:web": "ng serve --configuration dev",
-    "sync-dev": "yarn mt koin sync",
-    "sync-uat": "yarn mt emerald sync uat && yarn mt baldinis sync uat  && yarn mt quikcash sync uat && yarn mt ellis sync uat"
+    "kod": "node kod",
+    "run:web": "ng serve --configuration dev"
   },
   "husky": {
     "hooks": {

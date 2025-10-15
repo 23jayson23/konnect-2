@@ -301,10 +301,10 @@ let buildConf = (_options) => { }
 
 if (action == 'sync') {
     // "ng build -c=dev && aws s3 sync ./dist s3://ellisdashboard-dev.markertrax.io && aws cloudfront create-invalidation --distribution-id ERCI4CJ5U5UIO --paths /*"
-    action = `yarn mt ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn mt ${program} invalidate ${env}` : ``)
+    action = `yarn kod ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn kod ${program} invalidate ${env}` : ``)
 }
 else if (action == 'upload') {
-    action = `yarn mt ${program} build ${env} && yarn mt ${program} zip ${env} && ${actions[action]}`
+    action = `yarn kod ${program} build ${env} && yarn kod ${program} zip ${env} && ${actions[action]}`
 }
 else {
     action = actions[action]
