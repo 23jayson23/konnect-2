@@ -105,6 +105,10 @@ async function selectAction(): Promise<string> {
           value: 'sync',
         },
         {
+          name: 'zip    - build and compress KOD2',
+          value: 'zip',
+        },
+        {
           name: 'upload - upload assets to Koin S3 bucket',
           value: 'upload',
         }

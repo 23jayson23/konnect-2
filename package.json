@@ -6,11 +6,6 @@
     "ng": "ng",
     "start": "yarn configurations",
     "configurations": "tsc -p tsconfig.node.json && node compiler/configurations.js",
-    "start-prod": "ng serve --open && ng build -c=production",
-    "hmr": "ng serve --configuration=hmr --open",
-    "build": "ng build --prod --build-optimizer",
-    "build:web": "ng build --project=web --prod --stats-json",
-    "build-demo": "ng build --prod --build-optimizer --configuration=dev",
     "test": "ng test",
     "e2e": "ng e2e",
     "lint-staged": "lint-staged",
@@ -18,12 +13,7 @@
     "tslint": "tslint \"src/**/*.{ts}\"",
     "stylelint": "stylelint \"src/**/*.{scss,less}\"",
     "postinstall": "ngcc",
-    "dev": "node --max_old_space_size=4024 ./node_modules/@angular/cli/bin/ng serve",
-    "sync": "aws s3 sync ./dist s3://operator-dev.koinmobility.com --delete --profile=koin",
-    "invalidate": "aws cloudfront create-invalidation --distribution-id EE05E4AI3BIDP --paths /* --profile=markertrax",
-    "update": "yarn build:web && yarn sync && yarn invalidate",
-    "kod": "node kod",
-    "run:web": "ng serve --configuration dev"
+    "kod": "node kod"
   },
   "husky": {
     "hooks": {

@@ -306,6 +306,9 @@ if (action == 'sync') {
 else if (action == 'upload') {
     action = `yarn kod ${program} build ${env} && yarn kod ${program} zip ${env} && ${actions[action]}`
 }
+else if (action == 'zip') {
+    action = `yarn kod ${program} build ${env} && ${actions[action]}`
+}
 else {
     action = actions[action]
 }
