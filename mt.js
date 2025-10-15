@@ -275,9 +275,6 @@ const s3 = {
 
 if (env != "docker") {
     if (env) {
-        if (!existsSync(`.env-${program}`)) {
-            return console.error(`config file (.env-${program}) is missing.`)
-        }
         if (typeof s3[program] == "undefined") {
             return console.error('Program not defined.')
         }
@@ -293,6 +290,8 @@ const actions = {
     build: `ng build -c=${env} --output-hashing=all`,
     sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --delete --profile=koin`,
     invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/index.html" --profile=koin`,
+    zip: `cd dist && zip -r \"../${s3[program].url[env].replace('.koinpayments.com', '')}-$(date +'%Y%m%d')-$(git rev-parse --short HEAD).zip\" * && cd ..`,
+    upload: `aws s3 cp \"${s3[program].url[env].replace('.koinpayments.com', '')}-$(date +'%Y%m%d')-$(git rev-parse --short HEAD).zip\" s3://koin-update-bucket/buckets/${s3[program].url[env]}/ --profile koin && echo \"UPLOADED TO: s3://koin-update-bucket/buckets/${s3[program].url[env]}/${s3[program].url[env].replace('.koinpayments.com', '')}-$(date +'%Y%m%d')-$(git rev-parse --short HEAD).zip\"`
 }
 
 if (typeof actions[action] == "undefined") {
@@ -303,6 +302,9 @@ let buildConf = (_options) => { }
 if (action == 'sync') {
     // "ng build -c=dev && aws s3 sync ./dist s3://ellisdashboard-dev.markertrax.io && aws cloudfront create-invalidation --distribution-id ERCI4CJ5U5UIO --paths /*"
     action = `yarn mt ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn mt ${program} invalidate ${env}` : ``)
+}
+else if (action == 'upload') {
+    action = `yarn mt ${program} build ${env} && yarn mt ${program} zip ${env} && ${actions[action]}`
 }
 else {
     action = actions[action]
@@ -316,11 +318,8 @@ var options = {
 var path = `src/assets/config/env.${env}.json`
 
 if (env && env != "docker") {
-    fs.copyFile(`.env-${program}`, `.env`, (err) => {
-        if (err) throw err;
-        fs.appendFileSync('.env', `\nENV=${env}`);
-        fs.appendFileSync('.env', `\nBASE_URL=${s3[program].api}`);
-    });
+    fs.appendFileSync('.env', `\nENV=${env}`);
+    fs.appendFileSync('.env', `\nBASE_URL=${s3[program].api}`);
 
     fse.copySync(`src/branding/${program}/config`, `src/assets/config`, { overwrite: true }, (err) => {
         if (err) throw err;

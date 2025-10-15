@@ -47,14 +47,38 @@ async function selectEnvironment(brand: string): Promise<string> {
     process.exit(1)
   }
 
-  const envs = envFiles.map(file => file.match(/^env\.(.+)\.json$/)![1])
+  const envData = envFiles.map(file => {
+    const match = file.match(/^env\.(.+)\.json$/)
+    if (!match) return null
+
+    const envName = match[1]
+    const filePath = path.join(brandPath, file)
+    let version = 'ver unknown'
+
+    try {
+      const content = fs.readFileSync(filePath, 'utf-8')
+      const parsed = JSON.parse(content)
+      version = parsed.version || 'unknown'
+    } catch (err) {
+      console.warn(`⚠️ Failed to read version from ${file}: ${err.message}`)
+    }
+
+    return { envName, version }
+  }).filter(Boolean) as { envName: string, version: string }[]
+
+  const maxNameLength = Math.max(...envData.map(e => e.envName.length))
+
+  const choices = envData.map(({ envName, version }) => ({
+    name: `${envName.padEnd(maxNameLength)} - ${version}`,
+    value: envName
+  }))
 
   const answers = await inquirer.prompt<{ env: string }>([
     {
       type: 'list',
       name: 'env',
       message: 'Select an environment:',
-      choices: envs,
+      choices,
     },
   ])
 
@@ -67,7 +91,24 @@ async function selectAction(): Promise<string> {
       type: 'list',
       name: 'action',
       message: 'What do you want to do?',
-      choices: ['serve', 'build', 'sync'],
+      choices: [
+        {
+          name: 'serve  - run locally at http://localhost:4200',
+          value: 'serve',
+        },
+        {
+          name: 'build  - build KOD2 inside /dist',
+          value: 'build',
+        },
+        {
+          name: 'sync   - upload build to dev/qa environments',
+          value: 'sync',
+        },
+        {
+          name: 'upload - upload assets to Koin S3 bucket',
+          value: 'upload',
+        }
+      ],
     },
   ])
 

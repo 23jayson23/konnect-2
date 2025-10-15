@@ -1,16 +1,61 @@
-### Quick Start
+# 🧩 KOD 2.0
 
-- Install latest node.js: https://nodejs.org​
-- Install latest yarn package manager: https://yarnpkg.com/​
-- Install angular cli: `npm install -g @angular/cli`
-- Install node modules by running terminal command `yarn install`
-- Run the app `yarn mt konnect-kontrol` or `ng serve --open`
-- Or build production app `yarn build` or `ng build`
+### Environment Details
+- **Angular version:** 11.2.19  
+- **Node version:** 16.20.2  
+- **Yarn version:** 1.14  
 
-### Environment Config
+---
 
-- Environment runtime source : `https://bit.ly/2T4m95H`
-- Look for `assets/config/env.sample.json`
-- Rename `env.sample.json` to `env.json`
-- Change value of `endPoint` and `env` on `assets/config/env.json`
-- Change value of Pentest : `ENCRYPTION_ID`, `ENCRYPTION_SECRET`, `API_KEY`
+## 🚀 Getting Started
+
+After cloning the repository:
+
+```bash
+yarn install
+```
+
+To start the application:
+
+```bash
+yarn start
+```
+
+---
+
+## 🖥️ Application Prompts
+
+### Select a Branding
+```
+Select a branding -
+> golden
+> ellis
+> ...
+```
+
+### Select an Environment
+```
+Select an environment -
+> dev   - KSC v1.4
+> qa    - KSC v1.3
+> prod  - KSC v1
+```
+
+### What Do You Want To Do
+```
+What do you want to do - ...
+> serve  - run locally at http://localhost:4200
+> build  - build KOD2 inside /dist
+> sync   - upload build to dev/qa environments
+> upload - upload assets to Koin S3 bucket
+```
+
+---
+
+## 🧠 Notes
+- Make sure you have the correct Node and Yarn versions installed.  
+- For deployment and sync actions, ensure you have the required permissions and credentials configured. We use "koin" as a profile in AWS
+
+---
+
+📄 **Author:** Koin
