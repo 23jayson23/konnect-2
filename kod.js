@@ -263,7 +263,7 @@ const s3 = {
             qa: 'E2PPAOWLK75HWH',
         },
         api: {
-            qa: 'https://qa-ellis-konnect-kontrol.koinpayment.com/kontrol',
+            qa: 'https://qa-ellis-konnect-kontrol.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "",
