@@ -318,8 +318,10 @@ var options = {
 var path = `src/assets/config/env.${env}.json`
 
 if (env && env != "docker") {
+    fs.writeFileSync('.env', '', 'utf8');
     fs.appendFileSync('.env', `\nENV=${env}`);
     fs.appendFileSync('.env', `\nBASE_URL=${s3[program].api}`);
+    fs.appendFileSync('.env', `\nCLIENT_KEY=${program}`);
 
     fse.copySync(`src/branding/${program}/config`, `src/assets/config`, { overwrite: true }, (err) => {
         if (err) throw err;
