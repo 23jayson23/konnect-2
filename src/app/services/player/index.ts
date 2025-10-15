@@ -248,7 +248,7 @@ export class playerService {
     let cms = this.config.getCMS()
     return this.http.getv2(`Dashboard/RetrieveCMSTransaction`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
       },
     })
   }
@@ -256,7 +256,7 @@ export class playerService {
     let cms = this.config.getCMS()
     return this.http.getv2(`Dashboard/RetrieveWalletTransaction`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
       },
     })
   }
@@ -264,7 +264,7 @@ export class playerService {
     let cms = this.config.getCMS()
     return this.http.getv2(`Dashboard/RetrieveCMSTransactionAmount`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
         startdate: '',
         enddate: '',
         page: '',
@@ -278,7 +278,7 @@ export class playerService {
     let cms = this.config.getCMS()
     return this.http.getv2(`Dashboard/RetrieveWalletTransactionAmount`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
         startdate: '',
         enddate: '',
         page: '',

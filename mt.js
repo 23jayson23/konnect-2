@@ -14,9 +14,9 @@ if (!program) {
 }
 action = action || 'dev'
 env = env || 'dev'
-ENCRYPTION_ID = 'PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3'
-ENCRYPTION_SECRET = 'wJRz98PKuKGGeXQA'
-API_KEY = 'MPPWD72D6Z5VPCTN'
+ENCRYPTION_ID = ''
+ENCRYPTION_SECRET = ''
+API_KEY = ''
 
 const s3 = {
     "konnect-kontrol": {

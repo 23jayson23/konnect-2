@@ -19,7 +19,7 @@ export class reportService {
     let cms = this.config.getCMS()
     return this.http.getv2(`dashboard/RetrieveCMSDetails`, {
       params: {
-        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['version']}:WALLET_ID|${cms['walletId']}`,
+        filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
         startdate: '',
         enddate: '',
         page: data.payload.page,

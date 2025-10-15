@@ -8,86 +8,6 @@ import { default as metaConfig } from 'src/assets/config/metadata.json'
 export class ConfigService {
   private appConfig
   public metaConfig
-  private CMSDetails = [
-    {
-      program: 'ardent',
-      code: 'ARDENT',
-      version: 'V1',
-      walletId: '',
-    },
-    {
-      program: 'ardent-bmm',
-      code: 'ARDENT',
-      version: 'V1',
-      walletId: '',
-    },
-    {
-      program: 'konami',
-      code: 'SYNKROSV2',
-      version: 'v2',
-      walletId: '',
-    },
-    {
-      program: 'acres',
-      code: 'ACRESV3',
-      version: 'v3',
-      walletId: '',
-    },
-    {
-      program: 'lnw-sds',
-      code: 'LNW',
-      version: 'V1',
-      walletId: '',
-    },
-    {
-      program: 'kgi-gli',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'gli',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'golden',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'morongo',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'pauma',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'konami-gli',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'eclipse',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-    {
-      program: 'ellis',
-      code: 'KONAMI',
-      version: 'V3',
-      walletId: 'KOIN',
-    },
-  ]
 
   reportList = [
     {
@@ -298,9 +218,7 @@ export class ConfigService {
       },
     ]
     if (this.appConfig) {
-      cms = this.CMSDetails.filter(c => {
-        return c.program == this.appConfig.program
-      })
+      cms = this.appConfig
     } else {
       cms = []
     }
