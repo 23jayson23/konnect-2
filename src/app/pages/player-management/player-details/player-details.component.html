@@ -1670,7 +1670,13 @@
                   <tr *ngFor="let data of sortTable.data">
                     <td class="text-center">{{ data.transactionDateTime }}</td>
                     <td class="text-center">{{ data.transactionTypeDesc }}</td>
-                    <td class="text-center">{{ (data.transactionType === 'CMS_WITHDRAWAL' ? data.withdrawalsToFundingSource : data.transactionType === 'CMS_DEPOSIT'  ? data.depositToGamingActivity : data.adjustments) | currency:'USD':'symbol':'1.2-2'}}</td>
+                    <td class="text-center">{{ (
+                      data.transactionType === 'CMS_WITHDRAWAL' || data.transactionType === 'CARD_WITHDRAWAL'
+                      ? data.withdrawalsToFundingSource
+                      : data.transactionType === 'CMS_DEPOSIT' || data.transactionType === 'CARD_DEPOSIT'
+                      ? data.depositToGamingActivity
+                      : data.adjustments
+                    ) | currency:'USD':'symbol':'1.2-2'}}</td>
                     <td class="text-center">{{ data.transactionStatus }}</td>
                     <td class="text-center">{{ data.processedBy }}</td>
                     <td class="text-center">
