@@ -172,7 +172,7 @@ const s3 = {
     "golden": {
         url: {
             qa: 'qa-synkros401005-kontrol.koinpayments.com',
-            rc: 'rc-golden-kontrol.koinpayments.com',
+            rc: 'rc-golden-kod2.koinpayments.com',
         },
         dist_id: {
             qa: 'EKFXGRW7HW71N',
