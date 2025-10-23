@@ -1,0 +1,616 @@
+import { Component } from '@angular/core'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Permission } from 'src/app/services/permission'
+import {
+  customMap,
+  IReportConfigs,
+  IReportResponse,
+  IReportState,
+  reportConfig,
+} from '../reports-config'
+import { ReportApi } from '../reports-api'
+import { NzTableQueryParams } from 'ng-zorro-antd'
+import { reportColumns } from '../reports-columns'
+import moment from 'moment'
+import { ConfigService } from 'src/app/services/config.service'
+
+@Component({
+  selector: 'app-dynamic-report-table',
+  templateUrl: './dynamic-report-table.component.html',
+  styleUrls: ['../report-table/report-table.component.scss'],
+})
+export class DynamicReportTableComponent {
+  private key: string = '1'
+  public report: IReportConfigs
+  public visible: boolean = false
+  public downloading: boolean = false
+
+  private tabStates: Record<string, IReportState> = {}
+  private searchTimeout: ReturnType<typeof setTimeout> | null = null
+  private debounceTime: number = 200
+
+  public activeTabKey: string
+
+  // reports pdf
+  printReportTitle = ''
+  printReportFields: any[] = []
+  printReportData: any[] = []
+  printReportTotal: any = []
+  printReportId = ''
+  printTotalArray: any[] = []
+  printDateHeader = ''
+  printHasGrandTotal = false
+  printGrandTotal: any = {}
+  printPeriod = ''
+  printAgingOverview: any[] = []
+  printAgingHeader: any[] = []
+  printAgingColumn: any[] = []
+  printAgingCurrency: any[] = []
+  printAgingSub: any[] = []
+  printDocGen = ''
+  printVersion = this.config.getProgramVersion()
+  printAccountIds = ''
+  printAccountIdsCount = ''
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private permission: Permission,
+    private reports: ReportApi,
+    private router: Router,
+    private config: ConfigService,
+  ) {
+    this.activatedRoute.params.subscribe(_params => {
+      this.key = _params.id
+    })
+  }
+
+  ngOnInit() {
+    this.report = this.getReportConfig(this.key)
+    if (!this.report) this.router.navigate(['reports'])
+    this.visible = this.reportAccess(this.report.code)
+    if (!this.visible) this.router.navigate(['reports'])
+
+    this.activeTabKey = this.report.key
+    this.getState(this.report)
+  }
+
+  getState(report: IReportConfigs) {
+    const key = report.key
+    if (!this.tabStates[key]) {
+      this.tabStates[key] = {
+        dateRange: [],
+        dateSingle: null,
+        dateTime: null,
+        keyword: '',
+        page: 1,
+        limit: 10,
+        total: 0,
+        response: { data: [], total: 0 },
+        sortColumn: '',
+        sortType: 'DESC',
+        loading: false,
+      }
+    }
+    return this.tabStates[key]
+  }
+
+  getDateParams(report: IReportConfigs, state: IReportState) {
+    let start: Date | null = null
+    let end: Date | null = null
+
+    switch (report.dateType) {
+      case 'range':
+        if (state.dateRange?.length === 2) {
+          ;[start, end] = state.dateRange
+        }
+        break
+
+      case 'single':
+        if (state.dateSingle) {
+          start = end = state.dateSingle
+        }
+        break
+
+      case 'datetime':
+        if (state.dateTime) {
+          start = end = state.dateTime
+        }
+        break
+    }
+
+    return {
+      startdate: start ? this.formatDate(start) : '',
+      enddate: end ? this.formatDate(end) : '',
+    }
+  }
+
+  onTabChange(report: IReportConfigs) {
+    this.activeTabKey = report ? report.key : this.report.key
+    this.getState(report || this.report)
+  }
+
+  disabledFutureDate = (current: Date): boolean => {
+    return current && current > new Date()
+  }
+
+  resetSearch(report?: IReportConfigs) {
+    const key = report?.key || this.activeTabKey || this.report.key
+    this.tabStates[key] = {
+      dateRange: [],
+      dateSingle: null,
+      dateTime: null,
+      keyword: '',
+      page: 1,
+      limit: 10,
+      total: 0,
+      response: { data: [], total: 0 },
+      sortColumn: '',
+      sortType: 'DESC',
+      loading: false,
+    }
+  }
+
+  async reportSearch(report?: IReportConfigs) {
+    const state = this.getState(report)
+    if (this.searchTimeout) {
+      clearTimeout(this.searchTimeout)
+    }
+    this.searchTimeout = setTimeout(async () => {
+      if (state.loading) {
+        return
+      }
+      const { startdate, enddate } = this.getDateParams(report, state)
+      if (!startdate && !enddate) {
+        return
+      }
+
+      const response = await this.getReportData(report)
+      let data = response?.data ?? []
+      state.grandTotal = null
+
+      if (Array.isArray(data) && data.length > 0) {
+        const lastRow = data[data.length - 1]
+
+        // grand total strings here -> if ever the api returns different names for grand total
+        const hasTotalRow = Object.keys(lastRow).some(k =>
+          /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
+        )
+
+        if (hasTotalRow) {
+          const sampleRow = data.find(r => r && typeof r === 'object') || {}
+          const sampleKeys = Object.keys(sampleRow)
+
+          // add custom mappings of total here if grandTotal_{headerName} doesnt align
+          const _customMap: Record<string, string> = customMap(Object.keys(lastRow), sampleKeys)
+
+          const normalize = (s: string) =>
+            String(s || '')
+              .toLowerCase()
+              .replace(/[^a-z0-9]/g, '')
+
+          const totals: Record<string, string> = {}
+
+          for (const [key, value] of Object.entries(lastRow)) {
+            if (!/^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(key)) continue
+
+            const rawKey = key.replace(
+              /^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i,
+              '',
+            )
+            const normalized = normalize(rawKey)
+
+            let finalKey =
+              _customMap[normalize(key)] || _customMap[normalize(rawKey)] || _customMap[normalized]
+
+            if (!finalKey) {
+              let match = sampleKeys.find(k => normalize(k).includes(normalized))
+              if (!match) match = sampleKeys.find(k => normalized.includes(normalize(k)))
+              finalKey = match || rawKey
+            }
+
+            totals[finalKey] = String(value ?? '')
+          }
+
+          const formattedTotals: Record<string, string> = {}
+          for (const [k, v] of Object.entries(totals)) {
+            const num = parseFloat(String(v).replace(/,/g, ''))
+            if (isNaN(num)) {
+              formattedTotals[k] = v
+              continue
+            }
+
+            if (this.isPercentKey?.(k)) {
+              formattedTotals[k] = num.toLocaleString(undefined, { minimumFractionDigits: 2 }) + '%'
+            } else if (this.isAmountKey(k)) {
+              formattedTotals[k] = this.formatCurrency
+                ? this.formatCurrency(num)
+                : num.toLocaleString(undefined, { minimumFractionDigits: 2 })
+            } else {
+              formattedTotals[k] = v
+            }
+          }
+
+          state.grandTotal = formattedTotals
+          data = data.slice(0, -1)
+        } else {
+          state.grandTotal = null
+        }
+      }
+
+      let transformed: IReportResponse
+
+      if (report.key === '15') {
+        const flatData = this.transformSummaryData(data)
+        transformed = {
+          ...response,
+          data: flatData,
+          total: response.total,
+        }
+      } else {
+        transformed = this.transformResponse({
+          ...response,
+          data,
+          total: response.total,
+        })
+      }
+
+      state.response = transformed
+      state.total = transformed.total
+    }, this.debounceTime)
+  }
+
+  async getReportData(report: IReportConfigs) {
+    const state = this.getState(report)
+    try {
+      const { startdate, enddate } = this.getDateParams(report, state)
+      return (await this.reports
+        .apiCall(report.api, {
+          limit: state.limit,
+          page: state.page,
+          filter: state.keyword ? 'keyword' : '',
+          value: state.keyword || '',
+          startdate,
+          enddate,
+          sortColumn: state.sortColumn || '',
+          sortType: state.sortType || 'DESC',
+        })
+        .toPromise()) as IReportResponse
+    } catch (err) {
+      console.error(`Error loading data for report ${report.key}`, err)
+      return { data: [], total: 0 } as IReportResponse
+    }
+  }
+
+  /** Pagination handlers */
+  onPageIndexChange(page: number, report?: IReportConfigs) {
+    const state = this.getState(report)
+    state.page = page
+    this.reportSearch(report)
+  }
+
+  onPageSizeChange(limit: number, report?: IReportConfigs) {
+    const state = this.getState(report)
+    state.limit = limit
+    state.page = 1
+    this.reportSearch(report)
+  }
+
+  onQueryParamsChange(params: NzTableQueryParams, report: IReportConfigs): void {
+    const state = this.getState(report)
+    const { pageSize, pageIndex, sort } = params
+    const currentSort = sort.find(item => item.value !== null)
+
+    if (currentSort) {
+      state.sortColumn = currentSort.key
+      state.sortType = currentSort.value === 'ascend' ? 'ASC' : 'DESC'
+    }
+
+    state.limit = pageSize
+    state.page = pageIndex
+
+    this.reportSearch(report)
+  }
+
+  transformResponse(response: IReportResponse): IReportResponse {
+    if (!response?.data) return response
+
+    response.data = response.data.map(row => {
+      const transformed: Record<string, string> = { ...row }
+
+      Object.keys(transformed).forEach(key => {
+        const value = transformed[key]
+
+        if (value === null || typeof value === 'object') {
+          transformed[key] = ''
+          return
+        }
+
+        if (this.isPercentKey(key)) {
+          const num = parseFloat(value)
+          if (!isNaN(num)) {
+            transformed[key] = num.toLocaleString(undefined, { minimumFractionDigits: 2 }) + '%'
+          }
+          return
+        }
+
+        if (this.isAmountKey(key)) {
+          const num = parseFloat(value)
+          if (!isNaN(num)) {
+            transformed[key] = this.formatCurrency(num)
+          }
+        }
+      })
+
+      return transformed
+    })
+
+    return response
+  }
+
+  // Player Activity tab 2
+  transformSummaryData(data: any): any[] {
+    if (!data?.length) return []
+
+    const item = data[0]
+    const mapping: Record<string, string> = {
+      totalDeposits: 'Total Deposit from Funding Source',
+      totalWithdrawals: 'Total Withdrawals to Gaming Activity',
+      totalCashIn: 'Total Deposit from Gaming Activity',
+      totalCashOut: 'Total Withdrawals to Funding Source',
+      totalAdjustments: 'Total Adjustments',
+      // Cashier Summary Overall
+      totalDebit: 'Total Debit',
+      totalCredit: 'Total Credit',
+      transactionTotal: 'Total Transaction',
+    }
+
+    const rows = Object.keys(mapping)
+      .filter(key => !!item[key])
+      .map(key => {
+        const value = item[key] || {}
+
+        return {
+          CATEGORY: mapping[key],
+          CURRENT_DAY_TOTAL: this.formatValue(value?.CURRENT_DAY_TOTAL),
+          MONTH_TO_DATE_TOTALS: this.formatValue(value?.MONTH_TO_DATE_TOTALS),
+          YEAR_TO_DATE_TOTALS: this.formatValue(value?.YEAR_TO_DATE_TOTALS),
+          PREVIOUS_YEAR_TOTALS: this.formatValue(value?.PREVIOUS_YEAR_TOTALS),
+        }
+      })
+
+    return rows
+  }
+
+  isAmountKey(key: string): boolean {
+    return /(amount|credit|debit|balance|total|cash|deposit|withdrawal|adjustment|variance|wat|value)/i.test(
+      key,
+    )
+  }
+
+  isPercentKey(key: string): boolean {
+    return /(percent|pct|pctg|%)/i.test(key)
+  }
+
+  formatValue(value: any): string {
+    if (value === null || value === undefined || value === 'No data found.') return 'No data found.'
+    if (typeof value === 'number') {
+      const formatted = Math.abs(value).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+      return value < 0 ? `-$${formatted}` : `$${formatted}`
+    }
+    return value
+  }
+
+  formatCurrency(value: number): string {
+    return value.toLocaleString('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+    })
+  }
+
+  formatDate(date: Date): string {
+    const yyyy = date.getFullYear()
+    const mm = String(date.getMonth() + 1).padStart(2, '0')
+    const dd = String(date.getDate()).padStart(2, '0')
+    return `${yyyy}-${mm}-${dd}`
+  }
+
+  getReportConfig(key: string) {
+    return reportConfig.find(_config => _config.key == key)
+  }
+
+  reportAccess(code: string): boolean {
+    return this.permission.hasAccessTo(code, 'R')
+  }
+
+  async exportReport(pdf?: boolean) {
+    const activeSub = this.report?.sub?.find(sub => sub.key === this.activeTabKey)
+    const reportToExport = activeSub || this.report
+    const title = this.report.name.replace(
+      'Report',
+      activeSub ? `${activeSub?.name} Report` : 'Report',
+    )
+
+    const state = this.getState(reportToExport)
+    if (!reportToExport?.api) {
+      return
+    }
+
+    const { startdate, enddate } = this.getDateParams(reportToExport, state)
+    if (!startdate && !enddate) {
+      return
+    }
+
+    try {
+      this.downloading = true
+
+      const response = (await this.reports
+        .apiCall(reportToExport.api, {
+          limit: state.total,
+          page: 1,
+          filter: state.keyword ? 'keyword' : '',
+          value: state.keyword || '',
+          startdate,
+          enddate,
+          sortColumn: state.sortColumn || '',
+          sortType: state.sortType || 'DESC',
+        })
+        .toPromise()) as IReportResponse
+
+      let data = response?.data || []
+      if (!data.length) {
+        console.warn('No data found for export.')
+        this.downloading = false
+        return
+      }
+
+      if (reportToExport.key === '15') {
+        data = this.transformSummaryData(data)
+      } else {
+        data = this.transformResponse({ ...response, data }).data
+      }
+
+      const columns = reportToExport.columns
+      const now = new Date().toLocaleString('en-US', { hour12: false })
+
+      this.printReportTitle = title
+      this.printReportFields = columns.map(c => ({ title: c.header, dataIndex: c.data }))
+      this.printReportData = data
+      this.printReportId = reportToExport.key
+      this.printHasGrandTotal = reportToExport.grandTotal
+      this.printGrandTotal = state.grandTotal || {}
+      this.printReportTotal = state.response?.total || 0
+      this.printTotalArray = []
+      this.printDateHeader = ''
+      this.printPeriod = startdate && enddate ? `${startdate} to ${enddate}` : startdate || ''
+      this.printDocGen = now
+      this.printVersion = this.config.getProgramVersion()
+
+      this.printCSV(reportToExport, title, data, state, {
+        version: this.config.getProgramVersion(),
+        pdf,
+      })
+    } catch (error) {
+      console.error('Error exporting report:', error)
+    } finally {
+      this.downloading = false
+    }
+  }
+
+  printCSV(
+    report: IReportConfigs,
+    title: string,
+    data: any[],
+    state: any,
+    options?: {
+      version?: string
+      pdf?: boolean
+    },
+  ) {
+    const { version = '--', pdf = false } = options || {}
+
+    if (!data || data.length === 0) {
+      console.warn('No data to export.')
+      return
+    }
+
+    const columns = reportColumns[report.key]
+    if (!columns || columns.length === 0) {
+      console.warn(`No column configuration found for report key ${report.key}`)
+      return
+    }
+
+    const { startdate, enddate } = this.getDateParams(report, state)
+
+    const dateFormat = 'MMMM DD YYYY HH:mm:ss'
+    const formatDate = (d?: string) => {
+      if (!d) return ''
+      const m = moment(d)
+      const formatted = m.format(dateFormat)
+      return m.format('HH:mm:ss') === '00:00:00' ? m.format('MMMM DD YYYY') : formatted
+    }
+
+    const now = formatDate(moment().toISOString())
+    const start = formatDate(startdate)
+    const end = formatDate(enddate)
+
+    if (!pdf) {
+      const headerSection: string[] = []
+      headerSection.push(`Version Number: ${version}`)
+      headerSection.push(
+        start && end
+          ? `Date/Time Period: ${start} to ${end}`
+          : start
+          ? `Date/Time Period: ${start}`
+          : '',
+      )
+      headerSection.push(`Document Generated: ${now}`)
+      headerSection.push('')
+      headerSection.push(`"${title}"`)
+      headerSection.push('')
+
+      const headers = columns.map(col => col.header)
+      const keys = columns.map(col => col.data)
+      headerSection.push(headers.map(h => `"${h}"`).join(','))
+
+      const rows = data.map(row =>
+        keys
+          .map(k => {
+            const val = row[k]
+            return val == null ? '' : `"${String(val).replace(/"/g, '""')}"`
+          })
+          .join(','),
+      )
+
+      if (state?.grandTotal && Object.keys(state.grandTotal).length > 0) {
+        const totalRow = keys.map(k => {
+          const val = state.grandTotal[k]
+          return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
+        })
+
+        const firstValueIndex = totalRow.findIndex(v => v !== '')
+        const emptyCells = Array(Math.max(firstValueIndex - 1, 0))
+          .fill('""')
+          .join(',')
+        const grandTotalLine = [
+          emptyCells,
+          `"Grand Total"`,
+          totalRow.slice(firstValueIndex).join(','),
+        ]
+          .filter(Boolean)
+          .join(',')
+
+        rows.push('')
+        rows.push(grandTotalLine)
+      }
+
+      const csvContent = [...headerSection, ...rows].join('\r\n')
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      const fileName = `${title} ${version}.csv`
+      link.download = fileName
+      link.href = url
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    }
+
+    if (pdf) {
+      setTimeout(() => {
+        const style = document.createElement('style')
+        style.innerHTML = `
+          @media print {
+            @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; }
+          }
+        `
+        document.head.appendChild(style)
+        document.getElementById('printPDF')?.click()
+      }, 500)
+    }
+  }
+}
