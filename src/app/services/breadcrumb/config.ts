@@ -49,6 +49,12 @@ export const getBreadCrumbData: any[] = [
         url: '/reports/report-table/',
         hasWildCard: true,
       },
+      {
+        title: 'Report Details',
+        key: 'report-table',
+        url: '/reports/dynamic-table/',
+        hasWildCard: true,
+      },
     ],
   },
   {
