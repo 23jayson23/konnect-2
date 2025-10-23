@@ -9,7 +9,7 @@ import {
   reportConfig,
 } from '../reports-config'
 import { ReportApi } from '../reports-api'
-import { NzTableQueryParams } from 'ng-zorro-antd'
+import { NzTableComponent, NzTableQueryParams } from 'ng-zorro-antd'
 import { reportColumns } from '../reports-columns'
 import moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
@@ -320,7 +320,16 @@ export class DynamicReportTableComponent {
     state.limit = pageSize
     state.page = pageIndex
 
-    this.reportSearch(report)
+    const hasExistingData = Array.isArray(state.response?.data) && state.response.data.length > 0
+    if (hasExistingData) {
+      this.reportSearch(report)
+    }
+  }
+
+  onSortOrderChange(order: string | null, key: string, report: IReportConfigs) {
+    const state = this.getState(report)
+    state.sortColumn = order ? key : ''
+    state.sortType = order === 'ascend' ? 'ASC' : 'DESC'
   }
 
   transformResponse(response: IReportResponse): IReportResponse {

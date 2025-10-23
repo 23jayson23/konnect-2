@@ -11,6 +11,7 @@ export interface IReportConfigs {
   sub: IReportConfigs[]
   dateType: 'range' | 'single' | 'datetime'
   reportingTime: string
+  sortOrder: string | null
 }
 
 export interface IReportState {
@@ -496,8 +497,10 @@ const baseReports = [
 export const reportConfig: IReportConfigs[] = baseReports.map(r => ({
   ...r,
   columns: reportColumns[r.key] || [],
+  sortOrder: null,
   sub: (r.sub || []).map(sub => ({
     ...sub,
     columns: reportColumns[sub.key] || [],
+    sortOrder: null,
   })),
 }))

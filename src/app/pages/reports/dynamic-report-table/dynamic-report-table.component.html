@@ -110,8 +110,14 @@
               <tr>
                 <th
                   *ngFor="let column of currentReport.columns"
-                  [nzSortFn]="getState(currentReport).response?.data?.length ? true : null"
+                  [nzSortFn]="true"
                   [nzColumnKey]="column.data"
+                  [nzSortOrder]="
+                    getState(currentReport).sortColumn === column.data
+                      ? (getState(currentReport).sortType === 'ASC' ? 'ascend' : getState(currentReport).sortType === 'DESC' ? 'descend' : null)
+                      : null
+                  "
+                  (nzSortOrderChange)="onSortOrderChange($event, column.data, currentReport)"
                   class="text-center">
                   {{ column.header }}
                 </th>
