@@ -34,6 +34,7 @@ export class ReportDate {
     if (!startDate) {
       return { start: '', end: '' }
     }
+    startDate = moment(startDate).format('MMMM-DD-YYYY')
     if (!endDate) {
       endDate = moment(startDate).format('MMMM-DD-YYYY')
     }

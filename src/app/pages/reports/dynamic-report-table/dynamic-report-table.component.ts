@@ -13,6 +13,8 @@ import { NzTableQueryParams } from 'ng-zorro-antd'
 import { reportColumns } from '../reports-columns'
 import moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
+import { ReportDate } from 'src/app/services/date.service'
+import { settingsService } from 'src/app/services/settings'
 
 @Component({
   selector: 'app-dynamic-report-table',
@@ -30,6 +32,7 @@ export class DynamicReportTableComponent {
   private debounceTime: number = 200
 
   public activeTabKey: string
+  private reportTime: 'GamingDay' | 'CalendarDay' = 'CalendarDay'
 
   // reports pdf
   printReportTitle = ''
@@ -58,6 +61,8 @@ export class DynamicReportTableComponent {
     private reports: ReportApi,
     private router: Router,
     private config: ConfigService,
+    private reportDate: ReportDate,
+    private settingsService: settingsService,
   ) {
     this.activatedRoute.params.subscribe(_params => {
       this.key = _params.id
@@ -72,6 +77,13 @@ export class DynamicReportTableComponent {
 
     this.activeTabKey = this.report.key
     this.getState(this.report)
+
+    this.settingsService.getReportTime().subscribe(data => {
+      const list = this.config.getReportList()
+      const currentReport = list.find(l => l.key === this.key)
+      const matched = data.data.find(r => r.reportName === currentReport?.reportingTime)
+      this.reportTime = matched?.reportTime || 'CalendarDay'
+    })
   }
 
   getState(report: IReportConfigs) {
@@ -427,6 +439,7 @@ export class DynamicReportTableComponent {
   }
 
   async exportReport(pdf?: boolean) {
+    this.getCutOff()
     const activeSub = this.report?.sub?.find(sub => sub.key === this.activeTabKey)
     const reportToExport = activeSub || this.report
     const title = this.report.name.replace(
@@ -474,20 +487,10 @@ export class DynamicReportTableComponent {
       }
 
       const columns = reportToExport.columns
-      const now = new Date().toLocaleString('en-US', { hour12: false })
 
-      this.printReportTitle = title
-      this.printReportFields = columns.map(c => ({ title: c.header, dataIndex: c.data }))
-      this.printReportData = data
       this.printReportId = reportToExport.key
       this.printHasGrandTotal = reportToExport.grandTotal
-      this.printGrandTotal = state.grandTotal || {}
-      this.printReportTotal = state.response?.total || 0
-      this.printTotalArray = []
-      this.printDateHeader = ''
-      this.printPeriod = startdate && enddate ? `${startdate} to ${enddate}` : startdate || ''
-      this.printDocGen = now
-      this.printVersion = this.config.getProgramVersion()
+      this.printReportFields = columns.map(c => ({ title: c.header, dataIndex: c.data }))
 
       this.printCSV(reportToExport, title, data, state, {
         version: this.config.getProgramVersion(),
@@ -524,6 +527,7 @@ export class DynamicReportTableComponent {
     }
 
     const { startdate, enddate } = this.getDateParams(report, state)
+    let { start, end } = this.reportDate.cutOffDate(startdate, enddate, this.reportTime)
 
     const dateFormat = 'MMMM DD YYYY HH:mm:ss'
     const formatDate = (d?: string) => {
@@ -534,8 +538,18 @@ export class DynamicReportTableComponent {
     }
 
     const now = formatDate(moment().toISOString())
-    const start = formatDate(startdate)
-    const end = formatDate(enddate)
+    start = formatDate(start)
+    end = formatDate(end)
+
+    this.printReportTitle = title
+    this.printReportData = data
+    this.printGrandTotal = state.grandTotal || {}
+    this.printReportTotal = state.response?.total || 0
+    this.printTotalArray = []
+    this.printDateHeader = ''
+    this.printPeriod = start && end ? `${start} to ${end}` : start || ''
+    this.printDocGen = now
+    this.printVersion = this.config.getProgramVersion()
 
     if (!pdf) {
       const headerSection: string[] = []
@@ -612,5 +626,31 @@ export class DynamicReportTableComponent {
         document.getElementById('printPDF')?.click()
       }, 500)
     }
+  }
+  getCutOff() {
+    this.settingsService.getLoginType().subscribe(state => {
+      const data = state?.data
+      if (!Array.isArray(data)) return
+
+      const getValue = (code: string, fallback: string) => {
+        const item = data.find(d => d.pas_code === code)
+        const val = item?.pas_value
+        return val && val !== '00:00:00' && val !== 'Invalid date' ? val : fallback
+      }
+
+      const cutoff = {
+        TimeStart: getValue('CUT_OFF_START', '00:00:00'),
+        TimeEnd: getValue('CUT_OFF_END', '00:00:00'),
+        WeekTimeStart: getValue('CUT_OFF_WEEK_TIME_START', '00:00:00'),
+        WeekTimeEnd: getValue('CUT_OFF_WEEK_TIME_END', '00:00:00'),
+        WeekDayStart: getValue('CUT_OFF_WEEK_DAY_START', ''),
+        WeekDayEnd: getValue('CUT_OFF_WEEK_DAY_END', ''),
+      }
+
+      this.reportDate.setTime({
+        cutOffStartTime: cutoff.TimeStart,
+        cutOffEndTime: cutoff.TimeEnd,
+      })
+    })
   }
 }

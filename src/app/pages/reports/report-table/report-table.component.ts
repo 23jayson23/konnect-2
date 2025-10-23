@@ -5798,12 +5798,12 @@ export class ReportTableComponent implements OnInit {
     let list = this.config.getReportList()
 
     let filteredList = list.filter(l => {
-      return l.reportId == this.tabSelected
+      return l.key == this.tabSelected
     })
 
     this.settingService.getReportTime().subscribe(async (data: any) => {
       let report = data.data.filter(report => {
-        return filteredList[0].reportName == report.reportName
+        return filteredList[0].name == report.reportName
       })
       this.reportTime = report[0].reportTime
     })
