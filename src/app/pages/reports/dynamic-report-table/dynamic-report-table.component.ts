@@ -243,8 +243,14 @@ export class DynamicReportTableComponent {
             }
           }
 
-          state.grandTotal = formattedTotals
-          data = data.slice(0, -1)
+          const mainData = data.slice(0, -1)
+          if (mainData.length > 0) {
+            state.grandTotal = formattedTotals
+          } else {
+            state.grandTotal = null
+          }
+
+          data = mainData
         } else {
           state.grandTotal = null
         }
