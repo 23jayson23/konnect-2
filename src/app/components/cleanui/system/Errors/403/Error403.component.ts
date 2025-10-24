@@ -54,7 +54,6 @@ export class Error403Component implements OnInit {
     this.store.pipe(select(Reducers.getUser)).subscribe(state => {
       this.loading = state.loading
     })
-    this.settings = this.permission.loginSettings()
   }
 
   ngOnInit() {

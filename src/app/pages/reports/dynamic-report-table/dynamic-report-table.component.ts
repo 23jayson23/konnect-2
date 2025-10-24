@@ -70,6 +70,7 @@ export class DynamicReportTableComponent {
   }
 
   ngOnInit() {
+    this.reportDate.getTime('GamingDay')
     this.report = this.getReportConfig(this.key)
     if (!this.report) this.router.navigate(['reports'])
     this.visible = this.reportAccess(this.report.code)
@@ -448,7 +449,6 @@ export class DynamicReportTableComponent {
   }
 
   async exportReport(pdf?: boolean) {
-    this.getCutOff()
     const activeSub = this.report?.sub?.find(sub => sub.key === this.activeTabKey)
     const reportToExport = activeSub || this.report
     const title = this.report.name.replace(
@@ -512,7 +512,7 @@ export class DynamicReportTableComponent {
     }
   }
 
-  printCSV(
+  async printCSV(
     report: IReportConfigs,
     title: string,
     data: any[],
@@ -522,6 +522,7 @@ export class DynamicReportTableComponent {
       pdf?: boolean
     },
   ) {
+    this.permission.loginSettings()
     const { version = '--', pdf = false } = options || {}
 
     if (!data || data.length === 0) {
@@ -543,7 +544,7 @@ export class DynamicReportTableComponent {
       if (!d) return ''
       const m = moment(d)
       const formatted = m.format(dateFormat)
-      return m.format('HH:mm:ss') === '00:00:00' ? m.format('MMMM DD YYYY') : formatted
+      return formatted
     }
 
     const now = formatDate(moment().toISOString())
@@ -635,31 +636,5 @@ export class DynamicReportTableComponent {
         document.getElementById('printPDF')?.click()
       }, 500)
     }
-  }
-  getCutOff() {
-    this.settingsService.getLoginType().subscribe(state => {
-      const data = state?.data
-      if (!Array.isArray(data)) return
-
-      const getValue = (code: string, fallback: string) => {
-        const item = data.find(d => d.pas_code === code)
-        const val = item?.pas_value
-        return val && val !== '00:00:00' && val !== 'Invalid date' ? val : fallback
-      }
-
-      const cutoff = {
-        TimeStart: getValue('CUT_OFF_START', '00:00:00'),
-        TimeEnd: getValue('CUT_OFF_END', '00:00:00'),
-        WeekTimeStart: getValue('CUT_OFF_WEEK_TIME_START', '00:00:00'),
-        WeekTimeEnd: getValue('CUT_OFF_WEEK_TIME_END', '00:00:00'),
-        WeekDayStart: getValue('CUT_OFF_WEEK_DAY_START', ''),
-        WeekDayEnd: getValue('CUT_OFF_WEEK_DAY_END', ''),
-      }
-
-      this.reportDate.setTime({
-        cutOffStartTime: cutoff.TimeStart,
-        cutOffEndTime: cutoff.TimeEnd,
-      })
-    })
   }
 }

@@ -137,63 +137,91 @@ export class Permission implements OnInit {
     return typeof this.MenuAccess[menu] != 'undefined' && this.MenuAccess[menu].length > 1
   }
   loginSettings() {
-    if (this.config.getConfig()) {
-      this.settingService.getLoginType().subscribe(async state => {
-        let data = state.data
-        if (data) {
-          let fil = data.filter(d => d['pas_code'] == 'LOGIN')
-          this.localService.setJsonValue('login_type', fil[0].pas_value)
+    if (!this.config.getConfig()) return {}
 
-          let cutoff = data
-          cutoff.TimeStart =
-            cutoff.TimeStart != '00:00:00' &&
-            cutoff.TimeStart != '' &&
-            cutoff.TimeStart != 'Invalid date'
-              ? cutoff[3].pas_value
-              : '00:00:00'
-          cutoff.TimeEnd =
-            cutoff.TimeEnd != '00:00:00' && cutoff.TimeEnd != '' && cutoff.TimeEnd != 'Invalid date'
-              ? cutoff[4].pas_value
-              : '00:00:00'
-          cutoff.WeekTimeStart =
-            cutoff.WeekTimeStart != '00:00:00' &&
-            cutoff.WeekTimeStart != '' &&
-            cutoff.WeekTimeStart != 'Invalid date'
-              ? cutoff[7].pas_value
-              : '00:00:00'
-          cutoff.WeekTimeEnd =
-            cutoff.WeekTimeEnd != '00:00:00' &&
-            cutoff.WeekTimeEnd != '' &&
-            cutoff.WeekTimeEnd != 'Invalid date'
-              ? cutoff[8].pas_value
-              : '00:00:00'
-          cutoff.WeekDayStart = cutoff.WeekDayStart != '' ? cutoff[5].pas_value : ''
-          cutoff.WeekDayEnd = cutoff.WeekDayEnd != '' ? cutoff[6].pas_value : ''
+    const cachedLoginType = this.localService.getJsonValue('login_type')
+    const cachedSettings = this.localService.getJsonValue('settings')
 
-          this.reportDate.setTime({
-            cutOffStartTime: cutoff.TimeStart,
-            cutOffEndTime: cutoff.TimeEnd,
-          })
-        }
-      })
-      this.settingService.getAuthSettings().subscribe(async (d: any) => {
-        d.data.map(data => {
-          if (
-            data.lS_LOGIN_TYPE == this.localService.getJsonValue('login_type') ||
-            data.lS_CODE == 'ALLOW_SELF_WHITELIST'
-          ) {
-            this.settings[data.lS_CODE] = data.lS_VALUE
-          }
-        })
-        this.localService.setJsonValue('settings', JSON.stringify(this.settings))
+    const applySettings = (settings: any) => {
+      Object.entries(settings).forEach(([key, value]) => {
+        this.settings[key] = value
       })
     }
+
+    const buildSettings = (data: any[], loginType: string) => {
+      const filtered = data.filter(
+        d => d.lS_LOGIN_TYPE === loginType || d.lS_CODE === 'ALLOW_SELF_WHITELIST',
+      )
+      return filtered.reduce((acc, d) => {
+        acc[d.lS_CODE] = d.lS_VALUE
+        return acc
+      }, {} as Record<string, any>)
+    }
+
+    const loadAuthSettings = (loginType: string) => {
+      this.settingService.getAuthSettings().subscribe({
+        next: d => {
+          const newSettings = buildSettings(d.data, loginType)
+          this.localService.setJsonValue('settings', JSON.stringify(newSettings))
+          applySettings(newSettings)
+        },
+        error: () => {
+          console.warn('Cannot get login settings')
+        },
+      })
+    }
+
+    if (cachedLoginType) {
+      if (cachedSettings) {
+        applySettings(JSON.parse(cachedSettings))
+      } else {
+        loadAuthSettings(cachedLoginType)
+      }
+      return this.settings
+    }
+
+    this.settingService.getLoginType().subscribe({
+      next: state => {
+        const data = state?.data
+        if (!Array.isArray(data)) return
+
+        const loginTypeItem = data.find(d => d.pas_code === 'LOGIN')
+        const loginType = loginTypeItem?.pas_value || ''
+        if (loginType) this.localService.setJsonValue('login_type', loginType)
+
+        const getValue = (code: string, fallback: string) => {
+          const val = data.find(d => d.pas_code === code)?.pas_value
+          return val && val !== '00:00:00' && val !== 'Invalid date' ? val : fallback
+        }
+
+        const cutoff = {
+          TimeStart: getValue('CUT_OFF_START', '00:00:00'),
+          TimeEnd: getValue('CUT_OFF_END', '00:00:00'),
+          WeekTimeStart: getValue('CUT_OFF_WEEK_TIME_START', '00:00:00'),
+          WeekTimeEnd: getValue('CUT_OFF_WEEK_TIME_END', '00:00:00'),
+          WeekDayStart: getValue('CUT_OFF_WEEK_DAY_START', ''),
+          WeekDayEnd: getValue('CUT_OFF_WEEK_DAY_END', ''),
+        }
+
+        this.reportDate.setTime({
+          cutOffStartTime: cutoff.TimeStart,
+          cutOffEndTime: cutoff.TimeEnd,
+        })
+
+        if (cachedSettings) {
+          applySettings(JSON.parse(cachedSettings))
+        } else {
+          loadAuthSettings(loginType)
+        }
+      },
+      error: () => {
+        console.warn('Cannot get login type')
+      },
+    })
+
     return this.settings
-      ? this.settings
-      : this.localService.getJsonValue('settings')
-      ? JSON.parse(this.localService.getJsonValue('settings'))
-      : {}
   }
+
   idleTimeOut(time) {
     if (this.localService.getJsonValue('sessionId')) {
       this.timer = new IdleTimer({

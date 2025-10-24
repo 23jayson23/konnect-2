@@ -1,27 +1,32 @@
-import { BehaviorSubject, Subject } from 'rxjs'
+import { BehaviorSubject } from 'rxjs'
 import * as moment from 'moment'
+import { Injectable } from '@angular/core'
 
+@Injectable({ providedIn: 'root' })
 export class ReportDate {
-  _cutOffStartTime: Subject<any> = new BehaviorSubject<any>('')
-  _cutOffEndTime: Subject<any> = new BehaviorSubject<any>('')
+  private cutOffStartTime = new BehaviorSubject<string>('00:00:00')
+  private cutOffEndTime = new BehaviorSubject<string>('00:00:00')
 
-  constructor() {}
-
-  setTime({ cutOffStartTime = '', cutOffEndTime = '' }) {
-    this._cutOffStartTime.next(cutOffStartTime)
-    this._cutOffEndTime.next(cutOffEndTime)
+  constructor() {
+    const saved = localStorage.getItem('cutoff')
+    if (saved) {
+      const { cutOffStartTime, cutOffEndTime } = JSON.parse(saved)
+      this.cutOffStartTime.next(cutOffStartTime)
+      this.cutOffEndTime.next(cutOffEndTime)
+    }
   }
 
-  getTime(rt) {
-    let start, end
-    this._cutOffStartTime.asObservable().subscribe(data => {
-      start = data
-    })
-    this._cutOffEndTime.asObservable().subscribe(data => {
-      end = data
-    })
+  setTime({ cutOffStartTime = '00:00:00', cutOffEndTime = '00:00:00' }): void {
+    this.cutOffStartTime.next(cutOffStartTime)
+    this.cutOffEndTime.next(cutOffEndTime)
+    localStorage.setItem('cutoff', JSON.stringify({ cutOffStartTime, cutOffEndTime }))
+  }
 
-    if (rt == 'CalendarDay') {
+  getTime(reportType?: string): { start: string; end: string } {
+    let start = this.cutOffStartTime.getValue()
+    let end = this.cutOffEndTime.getValue()
+
+    if (reportType === 'CalendarDay') {
       start = '00:00:00'
       end = '23:59:59'
     }
@@ -29,21 +34,21 @@ export class ReportDate {
     return { start, end }
   }
 
-  cutOffDate(startDate: any = '', endDate: any = '', reportTime: string = '') {
-    let { start, end } = this.getTime(reportTime)
-    if (!startDate) {
-      return { start: '', end: '' }
-    }
-    startDate = moment(startDate).format('MMMM-DD-YYYY')
-    if (!endDate) {
-      endDate = moment(startDate).format('MMMM-DD-YYYY')
+  cutOffDate(startDate = '', endDate = '', reportType = ''): { start: string; end: string } {
+    const { start, end } = this.getTime(reportType)
+
+    if (!startDate) return { start: '', end: '' }
+
+    const startMoment = moment(startDate)
+    let endMoment = endDate ? moment(endDate) : moment(startDate)
+
+    if (moment(end, 'HH:mm:ss').isBefore(moment(start, 'HH:mm:ss'))) {
+      endMoment = endMoment.add(1, 'day')
     }
 
-    if (end < start) {
-      endDate = moment(endDate)
-        .add(1, 'd')
-        .format('MMMM-DD-YYYY')
+    return {
+      start: `${startMoment.format('MMMM-DD-YYYY')} ${start}`,
+      end: `${endMoment.format('MMMM-DD-YYYY')} ${end}`,
     }
-    return { start: `${startDate} ${start}`, end: `${endDate} ${end}` }
   }
 }

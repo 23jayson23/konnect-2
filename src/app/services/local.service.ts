@@ -14,8 +14,17 @@ export class LocalService {
   getJsonValue(key: string) {
     return this.storageService.secureStorage.getItem(key)
   }
+  // Clear specific key
+  removeJsonValue(key: string) {
+    this.storageService.secureStorage.removeItem(key)
+  }
   // Clear the local storage
   clearToken() {
     return this.storageService.secureStorage.clear()
+  }
+  // Clear login essentials
+  clearLoginCache() {
+    this.removeJsonValue('settings')
+    this.removeJsonValue('login_type')
   }
 }

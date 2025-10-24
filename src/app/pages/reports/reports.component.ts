@@ -12,6 +12,7 @@ import Fuse from 'fuse.js'
 // import { CompassOutline } from '@ant-design/icons-angular/icons'
 import { DatePipe, CurrencyPipe } from '@angular/common'
 import { IReportConfigs, reportConfig } from './reports-config'
+import { ReportDate } from 'src/app/services/date.service'
 // import session from 'store'
 
 @Component({
@@ -31,10 +32,12 @@ export class ReportsComponent implements OnInit {
     public currencyPipe: CurrencyPipe,
     public permission: Permission,
     private report: reportService,
+    private reportDate: ReportDate,
   ) {}
 
   ngOnInit() {
     this.filteredTable = this.sortList(this.reportLists)
+    this.reportDate.getTime('GamingDay')
   }
 
   sortList(list) {

@@ -5757,41 +5757,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   getCutOff() {
-    this.settingService.getLoginType().subscribe(async state => {
-      let data = state.data
-      if (data) {
-        let cutoff = data
-        cutoff.TimeStart =
-          cutoff.TimeStart != '00:00:00' &&
-          cutoff.TimeStart != '' &&
-          cutoff.TimeStart != 'Invalid date'
-            ? cutoff[3].pas_value
-            : '00:00:00'
-        cutoff.TimeEnd =
-          cutoff.TimeEnd != '00:00:00' && cutoff.TimeEnd != '' && cutoff.TimeEnd != 'Invalid date'
-            ? cutoff[4].pas_value
-            : '00:00:00'
-        cutoff.WeekTimeStart =
-          cutoff.WeekTimeStart != '00:00:00' &&
-          cutoff.WeekTimeStart != '' &&
-          cutoff.WeekTimeStart != 'Invalid date'
-            ? cutoff[7].pas_value
-            : '00:00:00'
-        cutoff.WeekTimeEnd =
-          cutoff.WeekTimeEnd != '00:00:00' &&
-          cutoff.WeekTimeEnd != '' &&
-          cutoff.WeekTimeEnd != 'Invalid date'
-            ? cutoff[8].pas_value
-            : '00:00:00'
-        cutoff.WeekDayStart = cutoff.WeekDayStart != '' ? cutoff[5].pas_value : ''
-        cutoff.WeekDayEnd = cutoff.WeekDayEnd != '' ? cutoff[6].pas_value : ''
-
-        this.reportDate.setTime({
-          cutOffStartTime: cutoff.TimeStart,
-          cutOffEndTime: cutoff.TimeEnd,
-        })
-      }
-    })
+    this.permission.loginSettings()
   }
   reportTime = ''
   getReportTime() {

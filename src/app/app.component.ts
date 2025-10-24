@@ -109,8 +109,14 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     // this.getCssStyles()
-    this.settings =
-      JSON.parse(this.localService.getJsonValue('settings')) || this.permission.loginSettings()
+    this.settings = JSON.parse(this.localService.getJsonValue('settings'))
+    if (!this.settings) {
+      this.router.navigate(['/auth/login'])
+      this.localService.removeJsonValue('userInfo')
+      this.localService.removeJsonValue('sessionId')
+      this.localService.clearLoginCache()
+      this.localService.removeJsonValue('iv_token')
+    }
     if (this.settings['SESSION_TIMEOUT']) {
       this.idleService.setIdle(this.settings['SESSION_TIMEOUT'])
     }

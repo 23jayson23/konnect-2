@@ -555,41 +555,7 @@ export class SettingsComponent implements OnInit {
   }
 
   getCurrentCutoff() {
-    return this.settings.getCutOff().subscribe(async (data: any) => {
-      this.cutoff = data.data
-      let def = moment(new Date()).format('YYYY-MM-DD')
-      this.cutoff.TimeStart =
-        this.cutoff.TimeStart != '00:00:00' &&
-        this.cutoff.TimeStart != '' &&
-        this.cutoff.TimeStart != 'Invalid date'
-          ? def + 'T' + this.cutoff[3].pas_value
-          : def + 'T00:00:00'
-      this.cutoff.TimeEnd =
-        this.cutoff.TimeEnd != '00:00:00' &&
-        this.cutoff.TimeEnd != '' &&
-        this.cutoff.TimeEnd != 'Invalid date'
-          ? def + 'T' + this.cutoff[4].pas_value
-          : def + 'T00:00:00'
-      this.cutoff.WeekTimeStart =
-        this.cutoff.WeekTimeStart != '00:00:00' &&
-        this.cutoff.WeekTimeStart != '' &&
-        this.cutoff.WeekTimeStart != 'Invalid date'
-          ? def + 'T' + this.cutoff[7].pas_value
-          : def + 'T00:00:00'
-      this.cutoff.WeekTimeEnd =
-        this.cutoff.WeekTimeEnd != '00:00:00' &&
-        this.cutoff.WeekTimeEnd != '' &&
-        this.cutoff.WeekTimeEnd != 'Invalid date'
-          ? def + 'T' + this.cutoff[8].pas_value
-          : def + 'T00:00:00'
-      this.cutoff.WeekDayStart = this.cutoff.WeekDayStart != '' ? this.cutoff[5].pas_value : ''
-      this.cutoff.WeekDayEnd = this.cutoff.WeekDayEnd != '' ? this.cutoff[6].pas_value : ''
-
-      this.reportDate.setTime({
-        cutOffStartTime: this.cutoff.TimeStart,
-        cutOffEndTime: this.cutoff.TimeEnd,
-      })
-    })
+    this.permission.loginSettings()
   }
 
   updateCutoff() {
@@ -1257,9 +1223,9 @@ export class SettingsComponent implements OnInit {
       data.data.map(report => {
         let list = this.config.getReportList()
         let filt = list.filter(l => {
-          return l.reportName == report.reportName
+          return l.reportingTime == report.reportName
         })
-        report.reportLabel = filt[0] ? filt[0].reportDescription : '-1'
+        report.reportLabel = filt[0] ? filt[0].name : '-1'
       })
       this.filtered_ReportingTimeColumn = data.data.sort((a, b) =>
         a.reportLabel.localeCompare(b.reportLabel),

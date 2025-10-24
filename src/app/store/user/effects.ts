@@ -31,8 +31,11 @@ export class UserEffects implements OnInitEffects {
   ) {}
   settings = {}
   ngrxOnInitEffects(): Action {
-    this.settings = this.permission.loginSettings()
     return { type: '' }
+  }
+
+  async ngOnInit() {
+    this.settings = this.permission.loginSettings()
   }
 
   @Effect()
