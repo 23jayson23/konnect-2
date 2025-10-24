@@ -53,6 +53,17 @@
           </td>
         </tr>
 
+        <tr *ngIf="report_id === '21' && report_data && report_data.length > 0">
+          <td class="text-right md-text" colspan="7">FAILED TRANSACTION TOTAL AMOUNT</td>
+          <td class="text-center">{{ getGrandTotalValues()[0] }}</td>
+          <td class="text-right md-text" colspan="4"><b></b></td>
+        </tr>
+        <tr *ngIf="report_id === '21' && report_data && report_data.length > 0">
+          <td class="text-right md-text" colspan="7">FAILED TRANSACTION COUNT</td>
+          <td class="text-center">{{ report_data.length }}</td>
+          <td class="text-right md-text" colspan="4"><b></b></td>
+        </tr>
+
         <tr *ngIf="getAutoNote()">
           <td [attr.colspan]="report_fields.length" class="text-left italic">
             {{ getAutoNote() }}

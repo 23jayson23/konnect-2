@@ -52,7 +52,7 @@ export class ReportComponent implements OnInit {
   }
 
   getAutoNote(): string | null {
-    if (this.report_id === '14.4') {
+    if (this.report_id === '17') {
       return '*Note: an unwagered balance should not accumulate when "pass-through" feature is enabled.'
     }
     return null

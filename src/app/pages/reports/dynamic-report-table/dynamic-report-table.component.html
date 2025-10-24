@@ -132,14 +132,24 @@
                 </td>
               </tr>
               <tr *ngIf="getState(currentReport).grandTotal">
-                <td *ngFor="let col of currentReport.columns">
-                  <ng-container *ngIf="col.data === currentReport.columns[0].data">
-                    <b>Grand Total</b>
-                  </ng-container>
-                  <ng-container *ngIf="getState(currentReport).grandTotal[col.data] && col.data !== currentReport.columns[0].data">
-                    {{ getState(currentReport).grandTotal[col.data] }}
-                  </ng-container>
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)">
+                  <b>{{ currentReport.key === '21' ? 'Failed Transaction Total Amount' : 'Grand Total' }}</b>
                 </td>
+                <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
+                  <td>
+                    {{ getState(currentReport).grandTotal[col.data] || '' }}
+                  </td>
+                </ng-container>
+              </tr>
+              <tr *ngIf="getState(currentReport).grandTotal && currentReport.key === '21'">
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)">
+                  <b>Failed Transaction Count</b>
+                </td>
+                <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
+                  <td>
+                    {{ getState(currentReport).grandTotal[col.data] ? getState(currentReport).total : '' }}
+                  </td>
+                </ng-container>
               </tr>
             </tbody>
           </nz-table>

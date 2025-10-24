@@ -70,7 +70,6 @@ export class DynamicReportTableComponent {
   }
 
   ngOnInit() {
-    this.reportDate.getTime('GamingDay')
     this.report = this.getReportConfig(this.key)
     if (!this.report) this.router.navigate(['reports'])
     this.visible = this.reportAccess(this.report.code)
@@ -495,6 +494,16 @@ export class DynamicReportTableComponent {
         return
       }
 
+      if (Array.isArray(data) && data.length > 0) {
+        const lastRow = data[data.length - 1]
+        const hasTotalRow = Object.keys(lastRow).some(k =>
+          /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
+        )
+        if (hasTotalRow) {
+          data = data.slice(0, -1)
+        }
+      }
+
       if (reportToExport.key === '15') {
         data = this.transformSummaryData(data)
       } else {
@@ -605,16 +614,34 @@ export class DynamicReportTableComponent {
         const emptyCells = Array(Math.max(firstValueIndex - 1, 0))
           .fill('""')
           .join(',')
-        const grandTotalLine = [
-          emptyCells,
-          `"Grand Total"`,
-          totalRow.slice(firstValueIndex).join(','),
-        ]
-          .filter(Boolean)
-          .join(',')
 
-        rows.push('')
-        rows.push(grandTotalLine)
+        if (report.key === '21') {
+          const totalAmountRow = [
+            emptyCells,
+            `"Failed Transaction Total Amount"`,
+            totalRow.slice(firstValueIndex).join(','),
+          ]
+            .filter(Boolean)
+            .join(',')
+
+          const totalCountRow = [emptyCells, `"Failed Transaction Count"`, data.length]
+            .filter(Boolean)
+            .join(',')
+
+          rows.push('')
+          rows.push(totalAmountRow)
+          rows.push(totalCountRow)
+        } else {
+          const grandTotalLine = [
+            emptyCells,
+            `"Grand Total"`,
+            totalRow.slice(firstValueIndex).join(','),
+          ]
+            .filter(Boolean)
+            .join(',')
+
+          rows.push(grandTotalLine)
+        }
       }
 
       const csvContent = [...headerSection, ...rows].join('\r\n')
@@ -642,5 +669,9 @@ export class DynamicReportTableComponent {
         document.getElementById('printPDF')?.click()
       }, 500)
     }
+  }
+  countGrandTotalCols(grandTotal: any, columns: any[]): number {
+    const firstValueIndex = columns.findIndex((col, i) => i > 0 && grandTotal[col.data])
+    return firstValueIndex > 0 ? firstValueIndex : columns.length - 1
   }
 }
