@@ -74,27 +74,29 @@
                 ></nz-date-picker>
             </div>
             <div class="col-12 col-xl-6"></div>
-            <div class="row col-12 col-xl">
-              <div [ngClass]="keyword || getState(currentReport).dateRange?.length > 0 ? 'col-6' : 'col-12'">
-                <button
-                  nz-button
-                  nzSize="large"
-                  nzType="primary"
-                  class="mr-0 w-100"
-                  (click)="reportSearch(currentReport)">
-                  Go
-                </button>
-              </div>
+            <div class="col-12 col-xl">
+              <div class="row">
+                <div [ngClass]="keyword || getState(currentReport).dateRange?.length > 0 ? 'col-6' : 'col-12'">
+                  <button
+                    nz-button
+                    nzSize="large"
+                    nzType="primary"
+                    class="mr-0 w-100"
+                    (click)="reportSearch(currentReport)">
+                    Go
+                  </button>
+                </div>
 
-              <div class="col-6" *ngIf="keyword || getState(currentReport).dateRange?.length > 0">
-                <button
-                  nz-button
-                  nzSize="large"
-                  nzType="danger"
-                  class="mr-0 w-100"
-                  (click)="resetSearch(currentReport)">
-                  Reset
-                </button>
+                <div class="col-6" *ngIf="keyword || getState(currentReport).dateRange?.length > 0">
+                  <button
+                    nz-button
+                    nzSize="large"
+                    nzType="danger"
+                    class="mr-0 w-100"
+                    (click)="resetSearch(currentReport)">
+                    Reset
+                  </button>
+                </div>
               </div>
             </div>
           </div>
