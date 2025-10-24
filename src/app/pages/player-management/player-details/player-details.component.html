@@ -1618,7 +1618,8 @@
                   <div class="col-12">
                     <nz-range-picker class="w-100" nzFormat="yyyy-MM-dd" nzSize="large"
                     [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
-                    (ngModelChange)="dateRange == '' ? getPlayerActivity() : ''"></nz-range-picker>
+                    (ngModelChange)="dateRange == '' ? getPlayerActivity() : ''
+                    " [nzDisabledDate]="disabledFutureDate"></nz-range-picker>
                   </div>
                 </div>
                 <div class="row col-12 col-xl-6">

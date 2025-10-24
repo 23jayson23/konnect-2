@@ -3658,4 +3658,7 @@ export class PlayerDetailsComponent implements OnInit {
       'Missing Information: Either Date Range or Filter By and Search should be filled up.',
     )
   }
+  disabledFutureDate = (current: Date): boolean => {
+    return current && current > new Date()
+  }
 }
