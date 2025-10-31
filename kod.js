@@ -238,17 +238,17 @@ const s3 = {
     },
     "eclipse": {
         url: {
-            dev: 'localhost-eclipse-kod2.local',
+            local: 'localhost-eclipse-kod2.local',
             qa: 'qa-synkros3-kod2.koinmobility.com',
             prod: 'eclipse-kod2.koinpayments.com',
         },
         dist_id: {
-            dev: '',
+            local: '',
             qa: 'E2HVLWY2Z8Y4VK',
             prod: 'EYCY5U0Q3PXWR',
         },
         api: {
-            dev: 'http://localhost:6900/kontrol',
+            local: 'http://localhost:6900/kontrol',
             qa: 'https://qa-konnect-kontrol-synkros-3.koinpayments.com/kontrol',
             prod: 'https://konnect-kontrol-eclipse.koinpayments.com/kontrol',
         }[env],

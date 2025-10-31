@@ -116,6 +116,14 @@
                   "with": "src/assets/config/env.prod.json"
                 }
               ]
+            },
+            "local": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.local.json"
+                }
+              ]
             }
           }
         },
@@ -146,6 +154,9 @@
             },
             "prod": {
               "browserTarget": "cleanui:build:prod"
+            },
+            "local": {
+              "browserTarget": "cleanui:build:local"
             }
           }
         },
