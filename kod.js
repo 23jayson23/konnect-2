@@ -180,7 +180,7 @@ const s3 = {
         },
         api: {
             qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
-            rc: 'https://rc-golden-kontrolapi.koinpayments.com/kontrol',
+            rc: 'https://rc-konnect-kontrol-golden.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "",
