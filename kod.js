@@ -274,6 +274,22 @@ const s3 = {
             API_KEY: ""
         }
     },
+    "twinpine": {
+        url: {
+            prod: 'twinpine-kod2.koinpayments.com',
+        },
+        dist_id: {
+            prod: 'E1Z7NY83FNXLSN',
+        },
+        api: {
+            prod: 'https://konnect-kontrol-twinpine.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
 }
 
 if (env != "docker") {
@@ -307,7 +323,7 @@ if (action == 'sync') {
     action = `yarn kod ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn kod ${program} invalidate ${env}` : ``)
 }
 else if (action == 'upload') {
-    action = `yarn kod ${program} build ${env} && yarn kod ${program} zip ${env} && ${actions[action]}`
+    action = `yarn kod ${program} zip ${env} && ${actions[action]}`
 }
 else if (action == 'zip') {
     action = `yarn kod ${program} build ${env} && ${actions[action]}`
