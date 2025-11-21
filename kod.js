@@ -196,7 +196,7 @@ const s3 = {
             rc: 'E3L0IYJN7CVFLG',
         },
         api: {
-            rc: 'https://rc-morongo-kontrolapi.koinpayments.com/kontrol',
+            rc: 'https://rc-konnect-kontrol-morongo.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "",
