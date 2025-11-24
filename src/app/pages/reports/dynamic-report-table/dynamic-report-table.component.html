@@ -34,6 +34,29 @@
               </ul>
             </nz-dropdown-menu>
           </div>
+          <div class="d-flex col-12" [ngClass]="{ 'border-bottom' : report.showProperty || report.showStatistics }">
+            <div class="mb-3" *ngIf="report.showProperty">
+              <nz-tag>Property ID: <span class="text-dark">{{ property.id }}</span></nz-tag>
+              <nz-tag>Property Name: <span class="text-dark">{{ property.name }}</span></nz-tag>
+            </div>
+            <div *ngIf="report.showStatistics">
+              <div class="stats-card">
+                <div class="stat">
+                  <div class="value">{{ statistics.success }} – {{ statistics.successPercent }}%</div>
+                  <div class="label">
+                    <span class="dot success"></span> Total Successful Transaction
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="stat">
+                  <div class="value">{{ statistics.failed }} – {{ statistics.failedPercent }}%</div>
+                  <div class="label">
+                    <span class="dot failed"></span> Total Failed Transaction
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- If has sub reports -->
@@ -128,7 +151,12 @@
             <tbody>
               <tr *ngFor="let row of getState(currentReport).response.data">
                 <td *ngFor="let col of currentReport.columns">
-                  {{ row[col.data] }}
+                  <span *ngIf="col.data === 'status'; else defaultCell" [ngClass]="statusClass[row[col.data].toLowerCase()]">
+                    {{ row[col.data] }}
+                  </span>
+                  <ng-template #defaultCell>
+                    {{ row[col.data] }}
+                  </ng-template>
                 </td>
               </tr>
               <tr *ngIf="getState(currentReport).grandTotal">
