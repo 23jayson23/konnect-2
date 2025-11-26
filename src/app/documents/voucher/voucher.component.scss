@@ -1,0 +1,68 @@
+.voucher-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .voucher-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8d8d8d;
+    margin-bottom: 16px;
+  }
+
+  hr {
+    margin: 0 0 20px 0;
+    border: none;
+    border-top: 1px solid #efefef;
+  }
+
+  .voucher-title {
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 24px;
+    border: 1px solid;
+    text-transform: capitalize;
+
+    &.Expired {
+      color: #d5a100;
+      border-color: #d5a10030;
+    }
+    &.Redeemed {
+      color: #3f7cd7;
+      border-color: #3f7cd730;
+    }
+    &.Cancelled {
+      color: #e84747;
+      border-color: #e8474730;
+    }
+  }
+
+  .voucher-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .amount {
+      font-weight: 700;
+      color: #4b4b4b;
+    }
+
+    .arrow {
+      color: #6a4df4;
+    }
+  }
+}
+
+.text-primary {
+  color: var(--kit-color-blue) !important;
+}

@@ -38,6 +38,7 @@ export class DynamicReportTableComponent {
     available: 'text-success',
     redeemed: 'text-primary',
     cancelled: 'text-danger',
+    expired: 'text-warning',
   }
 
   public property = {

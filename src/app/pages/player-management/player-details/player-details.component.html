@@ -1052,13 +1052,10 @@
                           </nz-form-item>
                         </div>
                       </div>
-                      <div class="row-item p-3">
-                        <nz-card style="width:300px;">
-                          <nz-card-meta nzTitle="Gaming Voucher" nzDescription="This is the description" [nzAvatar]="icon"></nz-card-meta>
-                        </nz-card>
-                        <ng-template #icon>
-                          <nz-avatar nzSrc="../../../../assets/icons/ticket.svg"></nz-avatar>
-                        </ng-template>
+                      <div nz-row nzGutter="[24, 24]">
+                        <div *ngFor="let voucher of vouchers" nz-col nzSpan="8" class="card-wrapper">
+                          <app-voucher [voucher]="voucher"></app-voucher>
+                        </div>
                       </div>
                     </nz-tab>
                   </nz-tabset>

@@ -23,6 +23,7 @@ import { settingsService } from 'src/app/services/settings'
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser'
 import { PdfViewerModule } from 'ng2-pdf-viewer'
 import { el } from 'date-fns/locale'
+import { Voucher } from 'src/app/documents/voucher/voucher.component'
 interface PlayerActList {
   created: string
   modified: string
@@ -903,6 +904,34 @@ export class PlayerDetailsComponent implements OnInit {
   isAgreementVisible: boolean
   isAuthenticationVisible: boolean
   isCWAVisible: boolean
+
+  vouchers: Voucher[] = [
+    {
+      transactionType: 'Gaming Voucher',
+      title: 'Ocean Casino Resort Voucher',
+      status: 'available',
+      amount: '100.00',
+    },
+    {
+      transactionType: 'Gaming Voucher',
+      title: 'Ocean Casino Resort Voucher',
+      status: 'redeemed',
+      amount: '100.00',
+    },
+    {
+      transactionType: 'Gaming Voucher',
+      title: 'Ocean Casino Resort Voucher',
+      status: 'expired',
+      amount: '100.00',
+    },
+    {
+      transactionType: 'Gaming Voucher',
+      title: 'Ocean Casino Resort Voucher',
+      status: 'cancelled',
+      amount: '100.00',
+    },
+  ]
+
   constructor(
     private activatedRoute: ActivatedRoute,
     private store: Store<any>,
