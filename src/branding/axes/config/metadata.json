@@ -1,0 +1,45 @@
+{
+    "mode": "dev",
+    "client": "axes",
+    "title": "Konnect Kontrol",
+    "home": {
+      "title" : "Konnect Kontrol"
+    },
+    "receipt": {
+      "title": "Konnect Kontrol"
+    },
+    "footer": {
+      "copyright": "Copyright © 2022 Konnect Kontrol",
+      "privacy": "https://www.koinpayments.com/privacy-policy"
+    },
+    "players": {
+      "thresholdConfigUnderwriting": {
+        "1": { "color": "#FF6065", "fallbackColor": "#FF6065" },
+        "51": { "color": "#cecccc", "fallbackColor": "#cecccc" },
+        "52": { "color": "#FE893F", "fallbackColor": "#FE893F" },
+        "62": { "color": "#cecccc", "fallbackColor": "#cecccc" },
+        "63": { "color": "#FDD322", "fallbackColor": "#FDD322" },
+        "72": { "color": "#cecccc", "fallbackColor": "#cecccc" },
+        "73": { "color": "#0292FC", "fallbackColor": "#0292FC" },
+        "82": { "color": "#cecccc", "fallbackColor": "#cecccc" },
+        "83": { "color": "#40DC91", "fallbackColor": "#40DC91" }
+      },
+      "thresholdConfigColor": {
+        "color": "#056937"
+      },
+      "thresholdConfigPercentage": {
+        "color": "#faad15"
+      }
+    },
+    "dashboard": {
+      "doughnut": {
+        "backgroundColors": ["#0FD089", "#EA8A35", "#F84343", "#A69E9E", "#F84343"],
+        "labels": ["Active", "Pending", "Suspended", "Closed", "Banned"],
+       "centerTextFill": "#4C4C4C",
+       "centerTextLabelStyle": "bold 10px Lexend",
+       "centerTextLabel": "TOTAL",
+       "centerTextTotalStyle": "bold 24px Lexend" 
+      }
+    }
+  }
+  
