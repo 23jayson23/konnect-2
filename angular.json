@@ -124,6 +124,94 @@
                   "with": "src/assets/config/env.local.json"
                 }
               ]
+            },
+            "cert": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.cert.json"
+                }
+              ]
+            },
+            "demo": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.demo.json"
+                }
+              ]
+            },
+            "acsc": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.acsc.json"
+                }
+              ]
+            },
+            "itl": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.itl.json"
+                }
+              ]
+            },
+            "sds": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.sds.json"
+                }
+              ]
+            },
+            "uw": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.uw.json"
+                }
+              ]
+            },
+            "macau": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.macau.json"
+                }
+              ]
+            },
+            "g2e": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.g2e.json"
+                }
+              ]
+            },
+            "fra": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.fra.json"
+                }
+              ]
+            },
+            "aus": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.aus.json"
+                }
+              ]
+            },
+            "rsa": {
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.rsa.json"
+                }
+              ]
             }
           }
         },
@@ -157,6 +245,36 @@
             },
             "local": {
               "browserTarget": "cleanui:build:local"
+            },
+            "cert": {
+              "browserTarget": "cleanui:build:cert"
+            },
+            "acsc": {
+              "browserTarget": "cleanui:build:acsc"
+            },
+            "itl": {
+              "browserTarget": "cleanui:build:itl"
+            },
+            "sds": {
+              "browserTarget": "cleanui:build:sds"
+            },
+            "uw": {
+              "browserTarget": "cleanui:build:uw"
+            },
+            "macau": {
+              "browserTarget": "cleanui:build:macau"
+            },
+            "g2e": {
+              "browserTarget": "cleanui:build:g2e"
+            },
+            "fra": {
+              "browserTarget": "cleanui:build:fra"
+            },
+            "aus": {
+              "browserTarget": "cleanui:build:aus"
+            },
+            "rsa": {
+              "browserTarget": "cleanui:build:rsa"
             }
           }
         },

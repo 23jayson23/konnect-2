@@ -9,13 +9,13 @@ export interface Voucher {
   title: string
   transactionType: string
   // Modal display
-  device: string
-  dateIssuance: string
-  sequenceNumber: string
-  validationNumber: string
-  validationNumberLeadingEdge: string
-  uniqueIdentifier: string
-  expirationDate: string
+  device?: string
+  dateIssuance?: string
+  sequenceNumber?: string
+  validationNumber?: string
+  validationNumberLeadingEdge?: string
+  uniqueIdentifier?: string
+  expirationDate?: string
 }
 
 @Component({

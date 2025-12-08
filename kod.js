@@ -106,7 +106,7 @@ const s3 = {
             qa: 'https://konnectapi-master-qa.koinpayments.com/kontrol'
         }[env],
         encryption: {
-            SERVICE:"KONTROL",
+            SERVICE: "KONTROL",
             ID: "KONTROLADMIN",
             SECRET: "fdda4cffda417e64dd8f8e2bb2e3814ef5f8dd55",
             API_KEY: "ACS5PUXBZ3802Y25"
@@ -132,15 +132,15 @@ const s3 = {
         url: {
             dev: 'kontrol-kgi-gli-dev.koinpayments.io',
             qa: 'kontrol-kgi-gli-qa.koinpayments.io',
-            uat:'kontrol-kgi-gli-cert.koinpayments.com',
+            uat: 'kontrol-kgi-gli-cert.koinpayments.com',
         },
         dist_id: {
-            dev:'E3I48L80BL7XMB',
+            dev: 'E3I48L80BL7XMB',
             qa: 'E2TPEZS0JQMFKI',
-            uat:'E26DOGE92MDW77'
+            uat: 'E26DOGE92MDW77'
         },
         api: {
-            dev:'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
+            dev: 'https://kontrol-kscv3-konami-dev.koinpayments.io/kontrol',
             qa: 'https://kontrol-kscv3-konami-qa.koinpayments.io/kontrol',
             uat: 'https://kontrol-kscv3-konami-gli-cert.koinpayments.com/kontrol',
         }[env],
@@ -153,11 +153,11 @@ const s3 = {
     "gli": {
         url: {
             qa: 'kontrol-gli-qa.koinpayments.com',
-            uat:'kontrol-kgi-gli-cert.koinpayments.com',
+            uat: 'kontrol-kgi-gli-cert.koinpayments.com',
         },
         dist_id: {
             qa: 'E19WC805R952X7',
-            uat:'E26DOGE92MDW77'
+            uat: 'E26DOGE92MDW77'
         },
         api: {
             qa: 'https://kontrol-kscv3-konami-gli-qa.koinpayments.com/kontrol',
@@ -290,6 +290,201 @@ const s3 = {
             API_KEY: ""
         }
     },
+    "plaza": {
+        url: {
+            qa: 'konnect-plaza-qa.koinpayments.com'
+        },
+        dist_id: {
+            qa: 'E1BFNJ2VCIW7U'
+        },
+        api: {
+            qa: 'https://konnect-kontrolapi-plaza-qa.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    },
+    "lnw": {
+        url: {
+            dev: 'kontrol-lnw-dev.koinpayments.io',
+            demo: 'kontrol-lnw-demo.koinpayments.io',
+            qa: 'kontrol-cgi-lnw-qa.koinpayments.com',
+            acsc: 'kontrol-cgi-lnw-acsc.koinpayments.com',
+            itl: 'kontrol-lnw-itl.koinpayments.com',
+            sds: 'kontrol-cgi-lnw-sds.koinpayments.com',
+            uw: 'kontrol-lnw-uw-g2e.koinpayments.io',
+            cert: 'cert-lnw-acsc-kod2.koinpayments.com',
+            rc: 'rc-lnwlabacsc-kod2.koinpayments.com',
+            prod: 'southpoint-kod2.koinpayments.com',
+            macau: 'dashboard-konnect-demo.koinpayments.io',
+            g2e: 'dashboard-demo-lnw-g2e.koinpayments.io',
+            fra: "dashboard-demo-lnw-fra.koinpayments.io",
+            aus: "dashboard-demo-lnw-aus.koinpayments.io",
+            rsa: "dashboard-demo-lnw-rsa.koinpayments.io"
+        },
+        dist_id: {
+            dev: 'E2YB7V82WWT69I',
+            demo: 'E3ODNAE8E1E065',
+            qa: 'E3ES4QY6Y13FYC',
+            acsc: 'E1MJX2QHE7P0QZ',
+            itl: 'E1OQV278MDVJ6Z',
+            sds: 'E2RQ8IXJIVYVKO',
+            uw: 'EIF0ES0ZC1KI1',
+            cert: '',
+            rc: '',
+            prod: '',
+            macau: "ETQJSVOWSVH84",
+            g2e: "E1U0RD6BRFRJOK",
+            fra: "EWLDR5ZKRTV3B",
+            aus: "E2BZ6I4D2EZZ9Z",
+            rsa: "E1BCAGIMV1MBHW"
+        },
+        api: {
+            dev: 'https://kontrol-cgi-lnw-dev.koinpayments.io/kontrol',
+            demo: 'https://kontrol-cgi-lnw-demo.koinpayments.io/kontrol',
+            qa: 'https://kontrol-lnw-qa.koinpayments.com/kontrol',
+            acsc: 'https://kontrol-lnw-acsc-gli.koinpayments.com/kontrol',
+            itl: 'https://kontrol-cgi-lnw-itl.koinpayments.com/kontrol',
+            sds: 'https://kontrol-lnw-sds-gli.koinpayments.com/kontrol',
+            uw: 'https://kontrol-cgi-lnw-uw-g2e.koinpayments.io/kontrol',
+            cert: 'https://kontrol-lnw-acsc-cert.koinpayments.com/kontrol',
+            rc: 'https://rc-konnect-kontrol-lnwlabacsc.koinpayments.com/kontrol',
+            prod: 'https://kontrol-southpoint.koinpayments.com/kontrol',
+            macau: "https://demo-konnect-ksa-mcu.koinpayments.io/kontrol",
+            g2e: 'https://demo-konnect-ksa-g2e.koinpayments.io/kontrol',
+            fra: "https://demo-konnect-ksa-fra.koinpayments.io/kontrol",
+            aus: "https://demo-konnect-ksa-aus.koinpayments.io/kontrol",
+            rsa: "https://demo-konnect-ksa-rsa.koinpayments.io/kontrol"
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "lnw-kod2": {
+        url: {
+            qa: 'qa-lnw-kod2.koinpayments.com',
+            cert: 'cert-lnw-acsc-kod2.koinpayments.com',
+            rc: 'rc-lnwlabacsc-kod2.koinpayments.com',
+            prod: 'southpoint-kod2.koinpayments.com'
+        },
+        dist_id: {
+            qa: 'E3MUSWRMRQGV9X',
+            cert: '',
+            rc: '',
+            prod: ''
+        },
+        api: {
+            qa: 'https://qa-konnect-kontrol-lnwdevacsc.koinpayments.com/kontrol',
+            cert: 'https://kontrol-lnw-acsc-cert.koinpayments.com/kontrol',
+            rc: 'https://rc-konnect-kontrol-lnwlabacsc.koinpayments.com/kontrol',
+            prod: 'https://kontrol-southpoint.koinpayments.com/kontrol'
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "konami-kod2": {
+        url: {
+            cert: 'cert-synkros4direct-kod2.koinpayments.com',
+        },
+        dist_id: {
+            cert: 'E3KY006OVINC64',
+        },
+        api: {
+            cert: 'https://cert-konnect-kontrol-synkros4direct.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "lnw-uw": {
+        url: {
+            dev: 'kontrolpanel-lnw-uw-dev.koinpayments.com'
+        },
+        dist_id: {
+            dev: 'E1QWEAC4X1HB3N'
+        },
+        api: {
+            dev: 'https://kontrolapi-lnw-uw-dev.koinpayments.com/kontrol'
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "axes": {
+        url: {
+            dev: 'kontrol-axes-demo.koinpayments.io'
+        },
+        dist_id: {
+            dev: 'E17QPQRIKTP01L'
+        },
+        api: {
+            dev: 'https://kontrol-axes-dev.koinpayments.io/kontrol',
+        }[env],
+        encryption: {
+            ID: "PLeQe0dmm3gc9gnYlvftYy14H5aaCpr3",
+            SECRET: "wJRz98PKuKGGeXQA",
+            API_KEY: "ACS5PUXBZ3802Y25"
+        }
+    },
+    "casinotrac": {
+        url: {
+            dev: 'dev-casinotrac-kod2.koinmobility.com'
+        },
+        dist_id: {
+            dev: 'E18O69I76112SN'
+        },
+        api: {
+            dev: 'https://inodev-casinotrac-konnect-kontrol.koinpayments.com/kontrol'
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "ellis42": {
+        url: {
+            qa: 'qa-ellis42-kod2.koinpayments.com'
+        },
+        dist_id: {
+            qa: 'E2IB84G20RQJFT'
+        },
+        api: {
+            qa: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol'
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
+    "kd-konami": {
+        url: {
+            qa: 'qa-synkros401005-kontrol.koinpayments.com',
+        },
+        dist_id: {
+            qa: 'EKFXGRW7HW71N',
+        },
+        api: {
+            qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    }
 }
 
 if (env != "docker") {
@@ -351,20 +546,20 @@ if (env && env != "docker") {
 
     jsonReader(path, (err, environment) => {
         if (err) {
-          console.log("Error reading file:", err);
-          return;
+            console.log("Error reading file:", err);
+            return;
         }
         environment.env = `${env}`;
         environment.endPoint = `${s3[program].api}`;
-        if(s3[program].encryption){
+        if (s3[program].encryption) {
             environment.ENCRYPTION_ID = s3[program].encryption.ID;
             environment.ENCRYPTION_SECRET = s3[program].encryption.SECRET;
             environment.API_KEY = s3[program].encryption.API_KEY;
         }
         fs.writeFile(path, JSON.stringify(environment, null, 2), (err) => {
             if (err) {
-              console.log('Failed to write updated data to file');
-              return;
+                console.log('Failed to write updated data to file');
+                return;
             }
         });
         fs.writeFile(`src/assets/config/env.${env}.json`, JSON.stringify(environment, null, 2), err => {
@@ -378,7 +573,7 @@ if (env && env != "docker") {
     fse.copyFile(`src/branding/${program}/images/favicon.png`, `src/favicon.png`, (err) => {
         if (err) throw err;
     });
-    fse.copySync(`src/branding/${program}/images/`, `src/assets/images`,  { overwrite: true }, (err) => {
+    fse.copySync(`src/branding/${program}/images/`, `src/assets/images`, { overwrite: true }, (err) => {
         if (err) throw err;
     });
 
@@ -386,21 +581,22 @@ if (env && env != "docker") {
 }
 buildConf(options);
 var cmd = `${action}`
+console.log(cmd)
 let child = execSync(cmd, options);
 child.stdout.on('data', function (data) {
-   console.log(data.toString());
+    console.log(data.toString());
 });
 
 function jsonReader(filePath, cb) {
     fs.readFile(filePath, (err, fileData) => {
-      if (err) {
-        return cb && cb(err);
-      }
-      try {
-        const object = JSON.parse(fileData);
-        return cb && cb(null, object);
-      } catch (err) {
-        return cb && cb(err);
-      }
+        if (err) {
+            return cb && cb(err);
+        }
+        try {
+            const object = JSON.parse(fileData);
+            return cb && cb(null, object);
+        } catch (err) {
+            return cb && cb(err);
+        }
     });
 }
