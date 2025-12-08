@@ -827,3 +827,52 @@ nz-select {
   display: flex;
   justify-content: end;
 }
+
+nz-input-group {
+  background-color: transparent !important;
+}
+
+.sort-radio-group {
+  width: 50%;
+  margin-left: 5px;
+  text-align: right;
+  label {
+    line-height: 45px;
+    height: 45px;
+    transform: scale(1);
+    transition: all 200ms ease-in-out;
+
+    i {
+      color: $gray-5;
+    }
+    &.ant-radio-button-wrapper-checked {
+      // transform: scale(1.1);
+
+      i {
+        color: #fff;
+      }
+    }
+  }
+  .ant-radio-button-wrapper-checked {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+
+  .ant-radio-button-wrapper-checked::before {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+  .ant-radio-button-wrapper:first-child {
+    border-radius: 5px 0 0 5px;
+  }
+  .ant-radio-button-wrapper:last-child {
+    border-radius: 0 5px 5px 0;
+  }
+}
+.card-wrapper {
+  padding: 0.5rem;
+}

@@ -74,3 +74,57 @@ button.btn-back {
   display: flex;
   justify-content: end;
 }
+
+.border-bottom {
+  border-bottom: black 1px solid;
+}
+
+.stats-card {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.stat {
+  flex: 1;
+}
+
+.divider {
+  width: 1px;
+  background: #e5e5e5;
+  margin: 0 1rem;
+}
+
+.value {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.label {
+  color: #777;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.success {
+  background-color: #4caf50;
+}
+
+.failed {
+  background-color: #f44336;
+}
+
+.text-primary {
+  color: var(--kit-color-blue) !important;
+}

@@ -12,6 +12,8 @@ export interface IReportConfigs {
   dateType: 'range' | 'single' | 'datetime'
   reportingTime: string
   sortOrder: string | null
+  showProperty: boolean
+  showStatistics: boolean
 }
 
 export interface IReportState {
@@ -92,6 +94,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WageringBalanceSummaryOverall_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Wagering Balance Detailed Report (Per Account)',
@@ -103,6 +107,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WageringDetailedReportPerAccount_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Wagering Balance Summary Report (Per Account)',
@@ -114,6 +120,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WageringBalanceSummaryPerAccount_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Patron / Player Account Summary Report',
@@ -125,6 +133,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'PlayerAccountSummary_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Patron / Player Account Detailed Report',
@@ -136,6 +146,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'DetailedPlayerActivity_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Liability Report (Old report)',
@@ -147,6 +159,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'LiabilityReportSummary_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Cashier Detail Reports',
@@ -158,6 +172,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'CashierDetailedReports_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'System Alteration Report/Log',
@@ -169,6 +185,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'SystemAlterationLog_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Wagering Account Transfer Detail Report (Gaming Area)',
@@ -180,6 +198,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WatDetailReport_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Wagering Account Transfer Summary Report (Gaming Area)',
@@ -191,6 +211,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WatSummaryReportByGamingArea_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Wagering Account Transfer Summary Report (Overall)',
@@ -202,6 +224,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WatSummaryReportOverall_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'User Access Logs',
@@ -213,6 +237,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'UserAccessLogs_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Exception Report/Log',
@@ -224,6 +250,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'ExceptionReport/Log_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Player Activity Report',
@@ -243,6 +271,8 @@ const baseReports = [
         sub: [],
         dateType: 'single' as const,
         reportingTime: 'ActivityReport_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
       {
         name: 'Summary',
@@ -254,6 +284,8 @@ const baseReports = [
         sub: [],
         dateType: 'single' as const,
         reportingTime: 'ActivityReportSummary_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
       {
         name: 'Detailed',
@@ -265,6 +297,8 @@ const baseReports = [
         sub: [],
         dateType: 'range' as const,
         reportingTime: 'DetailedPlayerActivity_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
       {
         name: 'Consolidated',
@@ -276,10 +310,14 @@ const baseReports = [
         sub: [],
         dateType: 'range' as const,
         reportingTime: 'DetailedPlayerActivity_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
     ],
     dateType: 'single' as const,
     reportingTime: 'ActivityReport_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Liability Report',
@@ -299,6 +337,8 @@ const baseReports = [
         sub: [],
         dateType: 'range' as const,
         reportingTime: 'LiabilityReports_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
       {
         name: 'Summary',
@@ -310,10 +350,14 @@ const baseReports = [
         sub: [],
         dateType: 'single' as const,
         reportingTime: 'LiabilityReports_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
     ],
     dateType: 'range' as const,
     reportingTime: 'LiabilityReports_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'WAT-In Recon Report',
@@ -325,6 +369,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WAT_In_Recon_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'WAT-Out Recon Report',
@@ -336,6 +382,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'WAT_Out_Recon_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Failed Transactions Report',
@@ -347,6 +395,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'FailedTransaction_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'System Errors and Exception',
@@ -358,6 +408,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'SystemErrorAndException_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Audit Trail Report',
@@ -369,6 +421,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'AuditTrail_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Cashless Month End Recon Report',
@@ -380,6 +434,8 @@ const baseReports = [
     sub: [],
     dateType: 'single' as const,
     reportingTime: 'CashlessMonthEndRecon_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Cashier Transaction Report',
@@ -391,6 +447,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'CashierTransaction_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Cashier Summary Report',
@@ -410,6 +468,8 @@ const baseReports = [
         sub: [],
         dateType: 'range' as const,
         reportingTime: 'CashierSummaryReports_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
       {
         name: 'Overall',
@@ -421,10 +481,14 @@ const baseReports = [
         sub: [],
         dateType: 'single' as const,
         reportingTime: 'CashierSummaryReports_REPORT_TIME',
+        showProperty: false,
+        showStatistics: false,
       },
     ],
     dateType: 'range' as const,
     reportingTime: 'CashierSummaryReports_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Limit Activity Report',
@@ -436,6 +500,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'LimitActivity_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Player Status Change Report',
@@ -447,6 +513,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'PlayerStatusChange_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Player Session Report',
@@ -458,6 +526,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'PlayerSession_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Exceeded Daily Transfer Report',
@@ -469,6 +539,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'ExceededDailyTransfer_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'Cashier Adjustment Report',
@@ -480,6 +552,8 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'CashierAdjustment_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
   {
     name: 'KOD Customer Activity Report',
@@ -491,6 +565,34 @@ const baseReports = [
     sub: [],
     dateType: 'range' as const,
     reportingTime: 'CustomerActivity_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
+  },
+  {
+    name: 'Voucher Report',
+    key: '33',
+    code: 'KODCAR',
+    api: 'InternalReport/VoucherReport',
+    grandTotal: false,
+    pdf: true,
+    sub: [],
+    dateType: 'range' as const,
+    reportingTime: 'VoucherReport_REPORT_TIME',
+    showProperty: true,
+    showStatistics: false,
+  },
+  {
+    name: 'Voucher Liability Report',
+    key: '34',
+    code: 'KODCAR',
+    api: 'InternalReport/VoucherLiabilityReport',
+    grandTotal: false,
+    pdf: true,
+    sub: [],
+    dateType: 'range' as const,
+    reportingTime: 'VoucherLiabilityReport_REPORT_TIME',
+    showProperty: false,
+    showStatistics: true,
   },
 ]
 

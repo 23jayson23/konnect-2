@@ -1,0 +1,17 @@
+<nz-card class="voucher-card" nzBorderless>
+  <div class="voucher-header">
+    <i nz-icon nzType="credit-card"></i>
+    <span>{{ voucher.transactionType }}</span>
+  </div>
+
+  <hr />
+
+  <div class="voucher-title">{{ voucher.title }}</div>
+
+  <span class="badge" [ngClass]="statusClass[voucher.status]">{{ voucher.status }}</span>
+
+  <div class="voucher-footer">
+    <div class="amount">{{ voucher.amount }}</div>
+    <i nz-icon nzType="arrow-right" class="arrow"></i>
+  </div>
+</nz-card>

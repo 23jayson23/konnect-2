@@ -1015,6 +1015,49 @@
                       </ng-container>
                       </nz-modal>
                     </nz-tab>
+                    <nz-tab (nzClick)="clickPersonalTab('5')" nzTitle="Vouchers">
+                      <div class="row">
+                        <div class="col-xl-3">
+                          <nz-select
+                            style="width: '100%'"
+                            [nzMaxTagCount]="2"
+                            nzMode="multiple"
+                            nzPlaceHolder="Filter by:"
+                            [(ngModel)]="keyword"
+                            nzSize="large"
+                          >
+                            <nz-option *ngFor="let item of listOfColumnFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                          </nz-select>
+                        </div>
+                        <div class="col-xl-3">
+                          <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="date" (ngModelChange)="filterPlayerAct()">
+                          </nz-range-picker>
+                        </div>
+                        <div class="col-xl-3">
+                          <nz-form-item>
+                            <nz-input-group nzSuffixIcon="search">
+                              <input nz-input [(ngModel)]="playerActFilter" (ngModelChange)="filterPlayerAct()"
+                                [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
+                            </nz-input-group>
+                          </nz-form-item>
+                        </div>
+                        <div class="col-xl-3">
+                          <nz-form-item>
+                            <nz-input-group nzCompact class="d-flex justify-content-end">
+                              <nz-radio-group class="sort-radio-group" [(ngModel)]="listType" nzButtonStyle="solid" nzSize="large" >
+                                <label nz-radio-button nzValue="grid"><i nz-icon nzType="appstore" nzTheme="outline"></i></label>
+                                <label nz-radio-button nzValue="list"><i nz-icon nzType="bars" nzTheme="outline"></i></label>
+                              </nz-radio-group>
+                            </nz-input-group>
+                          </nz-form-item>
+                        </div>
+                      </div>
+                      <div nz-row nzGutter="[24, 24]">
+                        <div *ngFor="let voucher of vouchers" nz-col nzSpan="8" class="card-wrapper">
+                          <app-voucher [voucher]="voucher"></app-voucher>
+                        </div>
+                      </div>
+                    </nz-tab>
                   </nz-tabset>
                 </div>
               </div>
