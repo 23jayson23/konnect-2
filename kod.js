@@ -206,12 +206,15 @@ const s3 = {
     },
     "pauma": {
         url: {
+            qa: 'qa-ellis42-kod2.koinpayments.com',
             prod: 'casinopauma-kod2.koinpayments.com',
         },
         dist_id: {
+            qa: 'E2IB84G20RQJFT',
             prod: 'E2VV6ORTZPNFO2',
         },
         api: {
+            qa: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol',
             prod: 'https://konnect-kontrol-casinopauma.koinpayments.com/kontrol',
         }[env],
         encryption: {
