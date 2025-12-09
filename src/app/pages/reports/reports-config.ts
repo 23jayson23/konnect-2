@@ -1,4 +1,4 @@
-import { IReportColumns, reportColumns } from './reports-columns'
+import { IReportColumns, reportColumns, reportColumnVariants } from './reports-columns'
 
 export interface IReportConfigs {
   name: string
@@ -12,8 +12,8 @@ export interface IReportConfigs {
   dateType: 'range' | 'single' | 'datetime'
   reportingTime: string
   sortOrder: string | null
-  showProperty: boolean
-  showStatistics: boolean
+  showProperty?: boolean
+  showStatistics?: boolean
 }
 
 export interface IReportState {
@@ -40,6 +40,24 @@ export interface IReportResponse {
 export interface IReportSort {
   key: string
   value: string
+}
+
+/**
+ * Get report columns based on client variant
+ * @param reportKey - The report key (e.g., '28', '30')
+ * @param clientType - The client type ('kd' for KOIN Direct, or undefined for default)
+ * @returns The appropriate column configuration
+ */
+export const getReportColumns = (reportKey: string, clientType?: 'kd'): IReportColumns[] => {
+  // Check if this report has client-specific variants
+  const variant = reportColumnVariants[reportKey]
+
+  if (variant && clientType && variant[clientType]) {
+    return variant[clientType]
+  }
+
+  // Return variant default if exists, otherwise fall back to regular columns
+  return variant?.default || reportColumns[reportKey] || []
 }
 
 export const customMap = (totalKeys: string[], sampleKeys: string[]): Record<string, string> => {
@@ -569,10 +587,10 @@ const baseReports = [
     showStatistics: false,
   },
   {
-    name: 'Voucher Report',
+    name: 'Voucher Transaction Report',
     key: '33',
-    code: 'KODCAR',
-    api: 'InternalReport/VoucherReport',
+    code: 'VTR',
+    api: 'InternalReport/VoucherTransactionReports',
     grandTotal: false,
     pdf: true,
     sub: [],
@@ -584,7 +602,7 @@ const baseReports = [
   {
     name: 'Voucher Liability Report',
     key: '34',
-    code: 'KODCAR',
+    code: 'VLR',
     api: 'InternalReport/VoucherLiabilityReport',
     grandTotal: false,
     pdf: true,
@@ -593,6 +611,33 @@ const baseReports = [
     reportingTime: 'VoucherLiabilityReport_REPORT_TIME',
     showProperty: false,
     showStatistics: true,
+  },
+  // KOIN Direct specific reports
+  {
+    name: 'Transaction Activity Report',
+    key: '35',
+    code: 'transaction_activity_report',
+    api: 'InternalReport/TransactionActivityReport',
+    grandTotal: false,
+    pdf: true,
+    sub: [],
+    dateType: 'range' as const,
+    reportingTime: 'TransactionActivity_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
+  },
+  {
+    name: 'Fee Report',
+    key: '36',
+    code: 'fee_report',
+    api: 'InternalReport/FeeReport',
+    grandTotal: false,
+    pdf: true,
+    sub: [],
+    dateType: 'range' as const,
+    reportingTime: 'FeeReport_REPORT_TIME',
+    showProperty: false,
+    showStatistics: false,
   },
 ]
 

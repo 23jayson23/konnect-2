@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router'
 import { Permission } from 'src/app/services/permission'
 import {
   customMap,
+  getReportColumns,
   IReportConfigs,
   IReportResponse,
   IReportState,
@@ -10,7 +11,6 @@ import {
 } from '../reports-config'
 import { ReportApi } from '../reports-api'
 import { NzTableComponent, NzTableQueryParams } from 'ng-zorro-antd'
-import { reportColumns } from '../reports-columns'
 import moment from 'moment'
 import { ConfigService } from 'src/app/services/config.service'
 import { ReportDate } from 'src/app/services/date.service'
@@ -33,6 +33,8 @@ export class DynamicReportTableComponent {
 
   public activeTabKey: string
   private reportTime: 'GamingDay' | 'CalendarDay' = 'CalendarDay'
+  private clientType: 'kd' | undefined = undefined
+  private metadata: any
 
   public statusClass = {
     available: 'text-success',
@@ -91,10 +93,17 @@ export class DynamicReportTableComponent {
   }
 
   ngOnInit() {
+    // Initialize metadata and determine client type
+    this.metadata = this.config.getMetadataConfig()
+    this.clientType = this.metadata?.client === 'lnw' ? 'kd' : undefined
+
     this.report = this.getReportConfig(this.key)
     if (!this.report) this.router.navigate(['reports'])
     this.visible = this.reportAccess(this.report.code)
     if (!this.visible) this.router.navigate(['reports'])
+
+    // Apply client-specific columns if variant exists
+    this.applyClientVariantColumns(this.report)
 
     this.activeTabKey = this.report.key
     this.getState(this.report)
@@ -105,6 +114,23 @@ export class DynamicReportTableComponent {
       const matched = data.data.find(r => r.reportName === currentReport?.reportingTime)
       this.reportTime = matched?.reportTime || 'CalendarDay'
     })
+  }
+
+  /**
+   * Apply client-specific column variants to a report and its sub-reports
+   */
+  private applyClientVariantColumns(report: IReportConfigs) {
+    if (!report) return
+
+    // Apply to main report
+    report.columns = getReportColumns(report.key, this.clientType)
+
+    // Apply to sub-reports if they exist
+    if (report.sub && report.sub.length > 0) {
+      report.sub.forEach(sub => {
+        sub.columns = getReportColumns(sub.key, this.clientType)
+      })
+    }
   }
 
   getState(report: IReportConfigs) {
@@ -647,7 +673,7 @@ export class DynamicReportTableComponent {
       return
     }
 
-    const columns = reportColumns[report.key]
+    const columns = getReportColumns(report.key, this.clientType)
     if (!columns || columns.length === 0) {
       console.warn(`No column configuration found for report key ${report.key}`)
       return

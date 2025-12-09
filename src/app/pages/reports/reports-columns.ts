@@ -3,6 +3,11 @@ export interface IReportColumns {
   data: string
 }
 
+export interface IReportColumnVariants {
+  default: IReportColumns[]
+  kd?: IReportColumns[] // KOIN Direct variant
+}
+
 export const reportColumns: Record<string, IReportColumns[]> = {
   '1': [
     { header: 'Source of Balance', data: 'SOURCE_OF_BALANCE' },
@@ -363,17 +368,16 @@ export const reportColumns: Record<string, IReportColumns[]> = {
     { header: 'Date Created', data: 'dateCreated' },
   ],
   '33': [
-    { header: 'Player ID', data: 'playerId' },
+    { header: 'Player ID', data: 'playerCardNumber' },
     { header: 'First Name', data: 'firstName' },
     { header: 'Last Name', data: 'lastName' },
-    { header: 'Voucher Name', data: 'voucherName' },
+    { header: 'Voucher Number', data: 'voucherNumber' },
     { header: 'Sequence No', data: 'sequenceNo' },
-    { header: 'Create Date', data: 'createDate' },
-    { header: 'Last Modified Date', data: 'lastModifiedDate' },
-    { header: 'Expiry Date', data: 'expiryDate' },
-    { header: 'Expiry Days', data: 'expiryDays' },
-    { header: 'Amount', data: 'amount' },
+    { header: 'Create Date', data: 'dateCreated' },
+    { header: 'Last Modified Date', data: 'lastModified' },
+    { header: 'Expiry Days', data: 'expiryDate' },
     { header: 'Status', data: 'status' },
+    { header: 'Amount', data: 'amount' },
   ],
   '34': [
     { header: 'Property Name', data: 'propertyName' },
@@ -385,4 +389,88 @@ export const reportColumns: Record<string, IReportColumns[]> = {
     { header: 'Amount', data: 'amount' },
     { header: 'Status', data: 'status' },
   ],
+  // New KOIN Direct specific reports
+  '35': [
+    // Transaction Activity Report
+    { header: 'Mobile Number', data: 'mobileNumber' },
+    { header: 'Provider Transaction ID', data: 'providerTransactionId' },
+    { header: 'Funding Type', data: 'fundingType' },
+    { header: 'Institution Name', data: 'institutionName' },
+    { header: 'Acct Number', data: 'accountNum' },
+    { header: 'Gaming Type', data: 'gameType' },
+    { header: 'Gaming Transaction ID', data: 'gameTranId' },
+    { header: 'Gaming Device ID', data: 'gameDeviceId' },
+    { header: 'Timestamp', data: 'timeStamp' },
+    { header: 'Internal Transaction ID', data: 'internalTranId' },
+    { header: 'Amount', data: 'amount' },
+    { header: 'Status', data: 'status' },
+    { header: 'Reason', data: 'reason' },
+    { header: 'Processed By', data: 'processedBy' },
+  ],
+  '36': [
+    // Fee Report
+    { header: 'Mobile Number', data: 'mobileNumber' },
+    { header: 'Provider Transaction ID', data: 'providerTransactionId' },
+    { header: 'Funding Type', data: 'fundingType' },
+    { header: 'Institution Name', data: 'institutionName' },
+    { header: 'Acct Number', data: 'accountNum' },
+    { header: 'Timestamp', data: 'timeStamp' },
+    { header: 'Gaming Transaction ID', data: 'gameTranId' },
+    { header: 'Internal Transaction ID', data: 'internalTranId' },
+    { header: 'Amount', data: 'amount' },
+    { header: 'Fee Amount', data: 'feeAmount' },
+    { header: 'Charged to', data: 'chargedTo' },
+    { header: 'Processed By', data: 'processedBy' },
+  ],
+}
+
+// Client-specific column variants (for reports that differ by client)
+export const reportColumnVariants: Record<string, IReportColumnVariants> = {
+  '28': {
+    // Player Status Change Report
+    default: [
+      { header: 'Player ID', data: 'playerId' },
+      { header: 'First Name', data: 'firstName' },
+      { header: 'Last Name', data: 'lastName' },
+      { header: 'Previous Player Status', data: 'prevStatus' },
+      { header: 'New Player Status', data: 'newStatus' },
+      { header: 'Type of Change', data: 'changeType' },
+      { header: 'Timestamp', data: 'timeStamp' },
+      { header: 'Updated by', data: 'updateBy' },
+    ],
+    kd: [
+      { header: 'Mobile Number', data: 'mobileNumber' },
+      { header: 'Player Card Number', data: 'playerCardNumber' },
+      { header: 'Previous Player Status', data: 'prevPlayerStatus' },
+      { header: 'New Player Status', data: 'newPlayerStatus' },
+      { header: 'Type of Change', data: 'changeType' },
+      { header: 'Timestamp', data: 'timeStamp' },
+      { header: 'Processed By', data: 'processedBy' },
+    ],
+  },
+  '30': {
+    // Exceeded Daily Transfer Report
+    default: [
+      { header: 'Player ID', data: 'playerCardNumber' },
+      { header: 'First Name', data: 'firstName' },
+      { header: 'Last Name', data: 'lastName' },
+      { header: 'Machine ID', data: 'deviceId' },
+      { header: 'Date and Time Stamp', data: 'transactionDateTime' },
+      { header: 'Amount of Attempted Transfer', data: 'attemptedTransfer' },
+      { header: 'Reason', data: 'reason' },
+    ],
+    kd: [
+      { header: 'Mobile Number', data: 'mobileNumber' },
+      { header: 'Funding Type', data: 'fundingType' },
+      { header: 'Institution Name', data: 'institutionName' },
+      { header: 'Acct Number', data: 'accountNum' },
+      { header: 'Gaming Type', data: 'gameType' },
+      { header: 'Gaming Device ID', data: 'gameDeviceId' },
+      { header: 'Timestamp', data: 'timeStamp' },
+      { header: 'Attempted Transfer Amount', data: 'amount' },
+      { header: 'Reason', data: 'reason' },
+      { header: 'Status', data: 'status' },
+      { header: 'Processed By', data: 'processedBy' },
+    ],
+  },
 }
