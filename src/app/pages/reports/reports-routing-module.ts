@@ -1,19 +1,13 @@
-import { ReportTableComponent } from './report-table/report-table.component'
 import { NgModule } from '@angular/core'
-import { Routes, RouterModule } from '@angular/router'
-import { ReportsComponent } from './reports.component'
+import { RouterModule, Routes } from '@angular/router'
 import { DynamicReportTableComponent } from './dynamic-report-table/dynamic-report-table.component'
+import { ReportsComponent } from './reports.component'
 
 const routes: Routes = [
   {
     path: '',
     component: ReportsComponent,
     data: { title: 'Reports' },
-  },
-  {
-    path: 'report-table/:id',
-    component: ReportTableComponent,
-    data: { title: 'Report Details' },
   },
   {
     path: 'dynamic-table/:id',

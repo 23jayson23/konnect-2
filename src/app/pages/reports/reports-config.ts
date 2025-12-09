@@ -196,7 +196,7 @@ const baseReports = [
   {
     name: 'System Alteration Report/Log',
     key: '8',
-    code: 'sa',
+    code: 'system_alteration_report|sa',
     api: 'InternalReport/SystemAlterationLog',
     grandTotal: false,
     pdf: true,
@@ -524,7 +524,7 @@ const baseReports = [
   {
     name: 'Player Status Change Report',
     key: '28',
-    code: 'PCSR',
+    code: 'PCSR|player_status_change_report',
     api: 'InternalReport/PlayerStatusChangeReport',
     grandTotal: false,
     pdf: true,

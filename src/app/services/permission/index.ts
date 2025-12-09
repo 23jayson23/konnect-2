@@ -106,6 +106,15 @@ export class Permission implements OnInit {
   hasAccessTo(module, access) {
     // TODO: need to be removed, this is being used in the template so it rerenders everytime
     this.getMenuAccess()
+
+    // Support multiple module names separated by '|'
+    if (typeof module === 'string' && module.includes('|')) {
+      const modules = module.split('|').map(m => m.trim())
+      return modules.some(
+        m => typeof this.allAccess[m] != 'undefined' && this.allAccess[m].indexOf(access) >= 0,
+      )
+    }
+
     return (
       typeof this.allAccess[module] != 'undefined' && this.allAccess[module].indexOf(access) >= 0
     )

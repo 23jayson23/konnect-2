@@ -19,7 +19,7 @@ import { settingsService } from 'src/app/services/settings'
 @Component({
   selector: 'app-dynamic-report-table',
   templateUrl: './dynamic-report-table.component.html',
-  styleUrls: ['../report-table/report-table.component.scss'],
+  styleUrls: ['./dynamic-report-table.component.scss'],
 })
 export class DynamicReportTableComponent {
   private key: string = '1'
