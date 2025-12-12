@@ -1656,7 +1656,11 @@
         <div *ngIf="tab.key == '11' && permission.hasAccessTo('player_activity_history','R')">
           <div class="card">
             <div class="card-body">
-              <div class="row gap-5">
+              <div class="row gap-5" style="
+    gap: 1rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+">
                 <div class="row col-12 col-xl-4">
                   <div class="col-12">
                     <nz-range-picker class="w-100" nzFormat="yyyy-MM-dd" nzSize="large"
@@ -1673,7 +1677,7 @@
                     </nz-select>
                   </div>
                   <div class="col-6">
-                    <nz-form-item style="width: 100%;" class="table-search">
+                    <nz-form-item style="width: 100%;margin-bottom:0!important;" class="table-search">
                       <nz-input-group nzPrefixIcon="search">
                         <input nz-input [(ngModel)]="keyword" 
                           [ngModelOptions]="{standalone: true}" [disabled]="filterBy.length == 0" placeholder="Search" (keyup.enter)="search = true;" nzSize="large" />
