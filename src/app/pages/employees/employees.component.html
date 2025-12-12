@@ -108,14 +108,13 @@
             </div>
           </div>
           <nz-table
-            nzShowSizeChanger
             class="table"
             #user
             [nzData]="filteredUserList"
-            [nzPageSizeOptions]="[10, 20, 50, 100]"
             nzTableLayout="fixed"
             [nzScroll]="{ x: '100px;' }"
             [nzShowPagination]="false"
+            [nzFrontPagination]="false"
           >
             <thead>
               <tr>
@@ -288,14 +287,13 @@
             </div>
           </div>
           <nz-table
-            nzShowSizeChanger
             class="table"
             [nzScroll]="{ x: '100px;' }"
             #group
             [nzData]="filteredGroupList"
-            [nzPageSizeOptions]="[10, 20, 50, 100]"
             nzTableLayout="fixed"
             [nzShowPagination]="false"
+            [nzFrontPagination]="false"
           >
             <thead>
               <tr>
@@ -398,14 +396,13 @@
               </div>
             </div>
             <nz-table
-              nzShowSizeChanger
               class="table"
               #role
               [nzData]="filteredRoleList"
               nzTableLayout="fixed"
-              [nzPageSizeOptions]="[10, 20, 50, 100]"
               [nzScroll]="{ x: '100px;' }"
               [nzShowPagination]="false"
+              [nzFrontPagination]="false"
             >
               <thead>
                 <tr>
