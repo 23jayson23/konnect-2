@@ -151,7 +151,7 @@
             <tbody>
               <tr *ngFor="let row of getState(currentReport).response.data">
                 <td *ngFor="let col of currentReport.columns">
-                  <span *ngIf="col.data === 'status'; else defaultCell" [ngClass]="statusClass[row[col.data].toLowerCase()]">
+                  <span *ngIf="col.data === 'status'; else defaultCell" [ngClass]="statusClass[(row[col.data]||'').toLowerCase()]">
                     {{ row[col.data] }}
                   </span>
                   <ng-template #defaultCell>
