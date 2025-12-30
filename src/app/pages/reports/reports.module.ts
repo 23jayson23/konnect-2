@@ -10,9 +10,10 @@ import { NgxPrintModule } from 'ngx-print'
 import { ReportComponent } from 'src/app/documents/report/report.component'
 import { ReportDate } from 'src/app/services/date.service'
 import { DynamicReportTableComponent } from './dynamic-report-table/dynamic-report-table.component'
+import { ReportModule } from 'src/app/documents/report/report.module'
 
 @NgModule({
-  declarations: [ReportsComponent, ReportComponent, DynamicReportTableComponent],
+  declarations: [ReportsComponent, DynamicReportTableComponent],
   imports: [
     CommonModule,
     SharedModule,
@@ -20,6 +21,7 @@ import { DynamicReportTableComponent } from './dynamic-report-table/dynamic-repo
     FormsModule,
     ReactiveFormsModule,
     NgxPrintModule,
+    ReportModule,
   ],
   providers: [ReportDate],
 })

@@ -394,12 +394,15 @@ const s3 = {
     },
     "konami-kod2": {
         url: {
+            qa: 'qa-synkros401005-kontrol.koinpayments.com',
             cert: 'cert-synkros4direct-kod2.koinpayments.com',
         },
         dist_id: {
+            qa: 'EKFXGRW7HW71N',
             cert: 'E3KY006OVINC64',
         },
         api: {
+            qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
             cert: 'https://cert-konnect-kontrol-synkros4direct.koinpayments.com/kontrol',
         }[env],
         encryption: {
@@ -475,12 +478,15 @@ const s3 = {
     "kd-konami": {
         url: {
             qa: 'qa-synkros401005-kontrol.koinpayments.com',
+            cert: 'cert-synkros4direct-kod2.koinpayments.com',
         },
         dist_id: {
             qa: 'EKFXGRW7HW71N',
+            cert: 'E3KY006OVINC64',
         },
         api: {
             qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
+            cert: 'https://cert-konnect-kontrol-synkros4direct.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "",
@@ -536,6 +542,8 @@ var options = {
     shell: true
 };
 var path = `src/assets/config/env.${env}.json`
+const kdList = ["kd-konami","konami-kod2"];
+const IS_KD = kdList.includes(program);
 
 if (env && env != "docker") {
     fs.writeFileSync('.env', '', 'utf8');
@@ -554,6 +562,7 @@ if (env && env != "docker") {
         }
         environment.env = `${env}`;
         environment.endPoint = `${s3[program].api}`;
+        environment.isKD = IS_KD;
         if (s3[program].encryption) {
             environment.ENCRYPTION_ID = s3[program].encryption.ID;
             environment.ENCRYPTION_SECRET = s3[program].encryption.SECRET;

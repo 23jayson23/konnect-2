@@ -1,0 +1,29 @@
+<div class="row justify-content-between">
+<div class="col-xl-12">
+  <nz-form-item class="table-search">
+    <nz-input-group nzCompact class="d-flex justify-content-end">
+      <nz-radio-group class="sort-radio-group" [(ngModel)]="listType" nzButtonStyle="solid" nzSize="large" >
+        <label nz-radio-button nzValue="grid"><i nz-icon nzType="appstore" nzTheme="outline"></i></label>
+        <label nz-radio-button nzValue="list"><i nz-icon nzType="bars" nzTheme="outline"></i></label>
+      </nz-radio-group>
+      
+    </nz-input-group>
+  </nz-form-item>
+</div>
+</div>
+
+<div *ngIf="permission.hasAccessTo('report','R')">
+  <div [ngClass]="listType == 'grid' ? 'grid' : 'list'">
+    <div class="row">
+      <ng-container *ngFor="let r of filteredTable">
+        <div class="row-item" *ngIf="permission.hasAccessTo(r.code,'R')">
+          <button nz-button (click)="setTab(r.key)">
+            <img src="./assets/icons/icon-note.svg">
+            <span>{{r.name}}</span>
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+</div>

@@ -389,24 +389,6 @@ export const reportColumns: Record<string, IReportColumns[]> = {
     { header: 'Amount', data: 'amount' },
     { header: 'Status', data: 'status' },
   ],
-  // New KOIN Direct specific reports
-  '35': [
-    // Transaction Activity Report
-    { header: 'Mobile Number', data: 'mobileNumber' },
-    { header: 'Provider Transaction ID', data: 'providerTransactionId' },
-    { header: 'Funding Type', data: 'fundingType' },
-    { header: 'Institution Name', data: 'institutionName' },
-    { header: 'Acct Number', data: 'accountNum' },
-    { header: 'Gaming Type', data: 'gameType' },
-    { header: 'Gaming Transaction ID', data: 'gameTranId' },
-    { header: 'Gaming Device ID', data: 'gameDeviceId' },
-    { header: 'Timestamp', data: 'timeStamp' },
-    { header: 'Internal Transaction ID', data: 'internalTranId' },
-    { header: 'Amount', data: 'amount' },
-    { header: 'Status', data: 'status' },
-    { header: 'Reason', data: 'reason' },
-    { header: 'Processed By', data: 'processedBy' },
-  ],
   '36': [
     // Fee Report
     { header: 'Mobile Number', data: 'mobileNumber' },
@@ -470,6 +452,27 @@ export const reportColumnVariants: Record<string, IReportColumnVariants> = {
       { header: 'Attempted Transfer Amount', data: 'amount' },
       { header: 'Reason', data: 'reason' },
       { header: 'Status', data: 'status' },
+      { header: 'Processed By', data: 'processedBy' },
+    ],
+  },
+  // New KOIN Direct specific reports
+  '35': {
+    default: [],
+    kd: [
+      // Transaction Activity Report
+      { header: 'Mobile Number', data: 'mobileNumber' },
+      { header: 'Provider Transaction ID', data: 'providerTransactionId' },
+      { header: 'Funding Type', data: 'fundingType' },
+      { header: 'Institution Name', data: 'institutionName' },
+      { header: 'Acct Number', data: 'accountNum' },
+      { header: 'Gaming Type', data: 'gameType' },
+      { header: 'Gaming Transaction ID', data: 'gameTranId' },
+      { header: 'Gaming Device ID', data: 'gameDeviceId' },
+      { header: 'Timestamp', data: 'timeStamp' },
+      { header: 'Internal Transaction ID', data: 'internalTranId' },
+      { header: 'Amount', data: 'amount' },
+      { header: 'Status', data: 'status' },
+      { header: 'Reason', data: 'reason' },
       { header: 'Processed By', data: 'processedBy' },
     ],
   },

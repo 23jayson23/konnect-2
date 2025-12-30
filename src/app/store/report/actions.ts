@@ -143,6 +143,14 @@ export const REPORT_EXCEEDED_DAILY_TRANSFER_SUCCESSFUL =
 export const REPORT_EXCEEDED_DAILY_TRANSFER_UNSUCCESSFUL =
   'Get ReportExceededDailyTransfer Unsuccessful'
 
+export const TRANSACTION_ACTIVITY_REPORT = 'Get TransactionActivityReport'
+export const TRANSACTION_ACTIVITY_REPORT_SUCCESSFUL = 'Get TransactionActivityReport Successful'
+export const TRANSACTION_ACTIVITY_REPORT_UNSUCCESSFUL = 'Get TransactionActivityReport Unsuccessful'
+
+export const FEE_REPORT = 'Get FeeReport'
+export const FEE_REPORT_SUCCESSFUL = 'Get FeeReport Successful'
+export const FEE_REPORT_UNSUCCESSFUL = 'Get FeeReport Unsuccessful'
+
 export const RESET = 'Reset'
 
 /* cms details */
@@ -590,6 +598,32 @@ export class PlayerActivityHistoryUnSuccess implements Action {
   constructor() {}
 }
 
+//KOIN DIRECT REPORTS
+export class TransactionActivityReports implements Action {
+  readonly type = TRANSACTION_ACTIVITY_REPORT
+  constructor(public payload: any) {}
+}
+export class TransactionActivityReportsSuccess implements Action {
+  readonly type = TRANSACTION_ACTIVITY_REPORT_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class TransactionActivityReportsUnSuccess implements Action {
+  readonly type = TRANSACTION_ACTIVITY_REPORT_UNSUCCESSFUL
+  constructor() {}
+}
+export class FeeReport implements Action {
+  readonly type = FEE_REPORT
+  constructor(public payload: any) {}
+}
+export class FeeReportSuccess implements Action {
+  readonly type = FEE_REPORT_SUCCESSFUL
+  constructor(public data: any) {}
+}
+export class FeeReportUnSuccess implements Action {
+  readonly type = FEE_REPORT_UNSUCCESSFUL
+  constructor() {}
+}
+
 export class Reset implements Action {
   readonly type = RESET
   constructor() {}
@@ -692,4 +726,10 @@ export type Actions =
   | PlayerActivityHistory
   | PlayerActivityHistorySuccess
   | PlayerActivityHistoryUnSuccess
+  | TransactionActivityReports
+  | TransactionActivityReportsSuccess
+  | TransactionActivityReportsUnSuccess
+  | FeeReport
+  | FeeReportSuccess
+  | FeeReportUnSuccess
   | Reset

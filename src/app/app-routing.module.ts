@@ -5,10 +5,12 @@ import { SharedModule } from 'src/app/shared.module'
 import { LayoutsModule } from 'src/app/layouts/layouts.module'
 import { AppPreloader } from 'src/app/app-routing-loader'
 import { AuthGuard } from 'src/app/components/cleanui/system/Guard/auth.guard'
+import { default as envConfig } from 'src/assets/config/env.json'
 
 // layouts & notfound
 import { LayoutAuthComponent } from 'src/app/layouts/Auth/auth.component'
 import { LayoutMainComponent } from 'src/app/layouts/Main/main.component'
+const IS_KD = envConfig.isKD || false
 
 const routes: Routes = [
   {
@@ -40,12 +42,19 @@ const routes: Routes = [
         loadChildren: () =>
           import('src/app/pages/employees/employees.module').then(m => m.EmployeesModule),
       },
-      {
-        path: 'reports',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/reports/reports.module').then(m => m.ReportsModule),
-      },
+      IS_KD
+        ? {
+            path: 'reports',
+            canActivate: [AuthGuard],
+            loadChildren: () =>
+              import('src/app/pages/kd-reports/reports.module').then(m => m.ReportsModule),
+          }
+        : {
+            path: 'reports',
+            canActivate: [AuthGuard],
+            loadChildren: () =>
+              import('src/app/pages/reports/reports.module').then(m => m.ReportsModule),
+          },
       {
         path: 'edit-profile',
         canActivate: [AuthGuard],

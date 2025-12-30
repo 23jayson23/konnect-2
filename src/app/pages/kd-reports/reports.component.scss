@@ -1,0 +1,146 @@
+@import 'src/app/components/mixins.scss';
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+nz-range-picker {
+  padding: 10px !important;
+}
+
+button {
+  &[nz-button]:not([nzType='link']) {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px !important;
+    text-transform: inherit;
+    padding: 10px;
+    &:hover {
+      border-color: $primary-color !important;
+      box-shadow: inset 0 1px 1px $primary-color !important;
+
+      span {
+        color: $primary-color;
+      }
+    }
+
+    img {
+      height: 40px;
+      margin: 1.1rem;
+    }
+
+    span {
+      display: block;
+      color: $dark;
+      font-weight: 400;
+      font-size: 13px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+}
+
+.show {
+  display: block !important;
+}
+
+.table {
+  th {
+    vertical-align: middle;
+  }
+}
+
+.table-search {
+  .search {
+    width: 80%;
+    background-color: white !important;
+  }
+}
+
+.sort-radio-group {
+  width: 50%;
+  margin-left: 5px;
+  text-align: right;
+  label {
+    line-height: 45px;
+    height: 45px;
+    transform: scale(1);
+    transition: all 200ms ease-in-out;
+
+    i {
+      color: $gray-5;
+    }
+    &.ant-radio-button-wrapper-checked {
+      // transform: scale(1.1);
+
+      i {
+        color: #fff;
+      }
+    }
+  }
+  .ant-radio-button-wrapper-checked {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+
+  .ant-radio-button-wrapper-checked::before {
+    background: $primary-color !important;
+    border-color: $primary-color !important;
+    border-left-color: $primary-color !important;
+    border-right-color: $primary-color !important;
+  }
+  .ant-radio-button-wrapper:first-child {
+    border-radius: 5px 0 0 5px;
+  }
+  .ant-radio-button-wrapper:last-child {
+    border-radius: 0 5px 5px 0;
+  }
+}
+
+.grid {
+  .row-item {
+    flex: 0 0 20%;
+    max-width: 20%;
+    padding: 0.5rem;
+    min-height: 200px;
+  }
+}
+
+.list {
+  .row-item {
+    width: 100%;
+
+    button {
+      &[nz-button]:not([nzType='link']) {
+        height: 80px;
+        width: 50%;
+        margin: 0.2rem 1rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border-radius: 6px !important;
+        justify-content: flex-start;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .grid {
+    .row-item {
+      flex: 0 0 50%;
+      max-width: 50%;
+      padding: 1rem;
+      min-height: 200px;
+    }
+  }
+}

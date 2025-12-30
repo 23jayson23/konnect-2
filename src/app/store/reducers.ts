@@ -183,3 +183,10 @@ export const getKODCustomerActivityReport = createSelector(
   getReportState,
   fromReport.getKODCustomerActivityReport,
 )
+
+//KOIN DIRECT
+export const getTransactionActivityReport = createSelector(
+  getReportState,
+  fromReport.getTransactionActivityReport,
+)
+export const getFeeReport = createSelector(getReportState, fromReport.getFeeReport)

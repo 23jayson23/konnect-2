@@ -54,6 +54,8 @@ export class ReportEffects {
     PlayerActivity: {},
     CashierSummary: {},
   }
+  transactionActivityReport = []
+  feeReport = []
   tabType = ''
 
   constructor(
@@ -2138,6 +2140,81 @@ export class ReportEffects {
           this.playerActivityHistory = []
           this.playerActivityHistory['playerActivityHistory'] = res
           return new act.ReportCashierAdjustmentSuccess(this.playerActivityHistory)
+        }),
+      )
+    }),
+  )
+  //KOIN DIRECT REPORTS
+  @Effect()
+  getTransactionActivityReport: Observable<any> = this.actions.pipe(
+    ofType(act.TRANSACTION_ACTIVITY_REPORT),
+    map((action: act.TransactionActivityReports) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getTransactionActivityReports(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
+            v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
+            v.providerTransactionId =
+              typeof v.providerTransactionId !== 'object' ? v.providerTransactionId : ''
+            v.fundingType = typeof v.fundingType !== 'object' ? v.fundingType : ''
+            v.institutionName = typeof v.institutionName !== 'object' ? v.institutionName : ''
+            v.accountNum = typeof v.accountNum !== 'object' ? v.accountNum : ''
+            v.gameType = typeof v.gameType !== 'object' ? v.gameType : ''
+            v.gameTranId = typeof v.gameTranId !== 'object' ? v.gameTranId : ''
+            v.gameDeviceId = typeof v.gameDeviceId !== 'object' ? v.gameDeviceId : ''
+            v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+            v.internalTranId = typeof v.internalTranId !== 'object' ? v.internalTranId : ''
+            v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
+            v.grandTotal = this.currencyPipe.transform(v.grandTotal, 'USD', 'symbol', '1.2-2')
+            v.status = typeof v.status !== 'object' ? v.status : ''
+            v.reason = typeof v.reason !== 'object' ? v.reason : ''
+            v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
+            return v
+          })
+          this.transactionActivityReport = []
+          this.transactionActivityReport['TransactionActivityReport'] = res
+          return new act.TransactionActivityReportsSuccess(this.transactionActivityReport)
+        }),
+      )
+    }),
+  )
+
+  @Effect()
+  getFeeReport: Observable<any> = this.actions.pipe(
+    ofType(act.FEE_REPORT),
+    map((action: act.FeeReport) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getFeeReports(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
+            v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
+            v.providerTransactionId =
+              typeof v.providerTransactionId !== 'object' ? v.providerTransactionId : ''
+            v.fundingType = typeof v.fundingType !== 'object' ? v.fundingType : ''
+            v.institutionName = typeof v.institutionName !== 'object' ? v.institutionName : ''
+            v.accountNum = typeof v.accountNum !== 'object' ? v.accountNum : ''
+            v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+            v.internalTranId = typeof v.internalTranId !== 'object' ? v.internalTranId : ''
+            v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
+            v.feeAmount = this.currencyPipe.transform(v.feeAmount, 'USD', 'symbol', '1.2-2')
+            v.grandTotal = this.currencyPipe.transform(v.grandTotal, 'USD', 'symbol', '1.2-2')
+            v.reason = typeof v.reason !== 'object' ? v.reason : ''
+            v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
+            v.chargedTo = typeof v.chargedTo !== 'object' ? v.chargedTo : ''
+            v.feeTotal = this.currencyPipe.transform(v.feeTotal, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.feeReport = []
+          this.feeReport['FeeReports'] = res
+          return new act.FeeReportSuccess(this.feeReport)
         }),
       )
     }),
