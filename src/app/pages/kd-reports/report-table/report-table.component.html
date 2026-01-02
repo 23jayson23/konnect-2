@@ -322,7 +322,6 @@
         </div>
       </div>
     </div>
-
     <!-- PLAYER ACCOUNT SUMMARY REPORT -->
     <div *ngIf="tabSelected=='4' && permission.hasAccessTo('pas','R')">
       <div class="card" >
@@ -746,7 +745,7 @@
     </div>
 
     <!-- SYSTEM ALTERATION REPORT -->
-    <div *ngIf="tabSelected=='8' && permission.hasAccessTo('system_alteration_report','R')">
+    <div *ngIf="tabSelected=='8' && permission.hasAccessTo('system_alteration_report|sa','R')">
       <div class="card" >
         <div class="card-body">
           <div class="row align-items-center mb-3">

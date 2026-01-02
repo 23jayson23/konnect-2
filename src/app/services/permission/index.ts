@@ -23,6 +23,19 @@ type ModuleLike = {
   subModules: ModuleLike[]
 }
 
+/**
+ * Module key type that supports single or multiple module names separated by '|'
+ * @example 'system_alteration_report'
+ * @example 'system_alteration_report|sa'
+ */
+type ModuleKey = string
+
+/**
+ * Access permission key
+ * R - Read, E - Edit, A - Add, D - Delete, P - Print
+ */
+type AccessKey = 'R' | 'E' | 'A' | 'D' | 'P'
+
 @Injectable()
 export class Permission implements OnInit {
   public userProfilePicture: any
@@ -103,7 +116,7 @@ export class Permission implements OnInit {
     })
   }
 
-  hasAccessTo(module, access) {
+  hasAccessTo(module: ModuleKey, access: AccessKey) {
     // TODO: need to be removed, this is being used in the template so it rerenders everytime
     this.getMenuAccess()
 

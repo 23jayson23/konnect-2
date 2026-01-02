@@ -60,7 +60,7 @@ export class KDReportsComponent implements OnInit {
     {
       name: 'System Alteration Report/Log',
       key: '8',
-      code: 'system_alteration_report',
+      code: 'system_alteration_report|sa',
     },
     {
       name: 'Wagering Account Transfer Detail Report (Gaming Area)',
