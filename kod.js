@@ -394,15 +394,18 @@ const s3 = {
     },
     "konami-kod2": {
         url: {
-            qa: 'qa-synkros401005-kontrol.koinpayments.com',
+            // qa: 'qa-synkros401005-kontrol.koinpayments.com',
+            qa: 'qa-ellis42-kod2.koinpayments.com',
             cert: 'cert-synkros4direct-kod2.koinpayments.com',
         },
         dist_id: {
-            qa: 'EKFXGRW7HW71N',
+            // qa: 'EKFXGRW7HW71N',
+            qa: 'E2IB84G20RQJFT',
             cert: 'E3KY006OVINC64',
         },
         api: {
-            qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
+            // qa: 'https://qa-synkros401005-kontrolapi.koinpayments.com/kontrol',
+            qa: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol',
             cert: 'https://cert-konnect-kontrol-synkros4direct.koinpayments.com/kontrol',
         }[env],
         encryption: {
