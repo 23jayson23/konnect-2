@@ -1721,7 +1721,7 @@
                     <td class="text-center">{{ (
                       data.transactionType === 'CMS_WITHDRAWAL' || data.transactionType === 'CARD_WITHDRAWAL'
                       ? data.withdrawalsToFundingSource
-                      : data.transactionType === 'CMS_DEPOSIT' || data.transactionType === 'CARD_DEPOSIT'
+                      : data.transactionType === 'CMS_DEPOSIT' || data.transactionType === 'CARD_DEPOSIT' || data.transactionType === 'SWIFTTRANSACTION'
                       ? data.depositToGamingActivity
                       : data.adjustments
                     ) | currency:'USD':'symbol':'1.2-2'}}</td>
