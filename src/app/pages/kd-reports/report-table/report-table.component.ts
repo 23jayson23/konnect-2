@@ -6152,7 +6152,7 @@ export class ReportTableComponent implements OnInit {
             this.grand_total = tmpData.slice(tmpData.length - 1)[0]
             // if has grand total return true
             this.has_gt = true
-            this.padding = 9
+            this.padding = 8
 
             this.loadingJson = false
             this.downloading = false
