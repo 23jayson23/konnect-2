@@ -512,6 +512,24 @@ const s3 = {
             SECRET: "",
             API_KEY: ""
         }
+    },
+    "ocean": {
+        url: {
+            rc: 'rc-kontrol-ocean.koinpayments.com',
+        },
+        dist_id: {
+            rc: '',
+        },
+        api: {
+            // rc: 'https://qa-konnect-kontrol-synkros-3.koinpayments.com/kontrol',
+            rc: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol',
+            // rc: 'https://rc-ocean-kontrolapi.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
     }
 }
 

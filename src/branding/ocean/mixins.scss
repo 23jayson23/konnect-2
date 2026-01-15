@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Aventa:wght@100;300;400;500;600;700;800&family=Nunito+Sans:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+  --kit-color-white: #ffffff;
+  --kit-color-white-rgb: 255, 255, 255;
+  --kit-color-white-shade: #e0e0e0;
+  --kit-color-white-tint: #ffffff;
+
+  --kit-color-black: #303030;
+  --kit-color-black-rgb: 48, 48, 48;
+  --kit-color-black-shade: #2a2a2a;
+  --kit-color-black-tint: #454545;
+
+  --kit-color-blue: #73caf8;
+  --kit-color-blue-rgb: 115, 202, 248;
+  --kit-color-blue-shade: #65b2da;
+  --kit-color-blue-tint: #81cff9;
+
+  --kit-color-blue-light: #42baf9;
+  --kit-color-blue-light-rgb: 66, 186, 249;
+  --kit-color-blue-light-shade: #3aa4db;
+  --kit-color-blue-light-tint: #55c1fa;
+
+  --kit-color-blue-dark: #2c60e4;
+  --kit-color-blue-dark-rgb: 44, 96, 228;
+  --kit-color-blue-dark-shade: #2754c9;
+  --kit-color-blue-dark-tint: #4170e7;
+
+  --kit-color-yellow: #fccd36;
+  --kit-color-yellow-rgb: 252, 205, 54;
+  --kit-color-yellow-shade: #deb430;
+  --kit-color-yellow-tint: #fcd24a;
+
+  --kit-color-orange: #faad15;
+  --kit-color-orange-rgb: 250, 173, 21;
+  --kit-color-orange-shade: #dc9812;
+  --kit-color-orange-tint: #fbb52c;
+
+  --kit-color-red: #f5222e;
+  --kit-color-red-rgb: 245, 34, 46;
+  --kit-color-red-shade: #d81e28;
+  --kit-color-red-tint: #f63843;
+
+  --kit-color-pink: #fd3995;
+  --kit-color-pink-rgb: 253, 57, 149;
+  --kit-color-pink-shade: #df3283;
+  --kit-color-pink-tint: #fd4da0;
+
+  --kit-color-purple: #5246a4;
+  --kit-color-purple-rgb: 82, 70, 164;
+  --kit-color-purple-shade: #483e90;
+  --kit-color-purple-tint: #6359ad;
+
+  --kit-color-green: #41bd8f;
+  --kit-color-green-rgb: 65, 189, 143;
+  --kit-color-green-shade: #39a67e;
+  --kit-color-green-tint: #54c49a;
+
+  --kit-color-gray-1: #f2f4f8;
+  --kit-color-gray-1-rgb: 242, 244, 248;
+  --kit-color-gray-1-shade: #d5d7da;
+  --kit-color-gray-1-tint: #f3f5f9;
+
+  --kit-color-gray-2: #e4e9f0;
+  --kit-color-gray-2-rgb: 228, 233, 240;
+  --kit-color-gray-2-shade: #c9cdd3;
+  --kit-color-gray-2-tint: #e7ebf2;
+
+  --kit-color-gray-3: #d9dee9;
+  --kit-color-gray-3-rgb: 217, 222, 233;
+  --kit-color-gray-3-shade: #bfc3cd;
+  --kit-color-gray-3-tint: #dde1eb;
+
+  --kit-color-gray-4: #c8c4db;
+  --kit-color-gray-4-rgb: 200, 196, 219;
+  --kit-color-gray-4-shade: #b0acc1;
+  --kit-color-gray-4-tint: #cecadf;
+
+  --kit-color-gray-5: #a1a1c2;
+  --kit-color-gray-5-rgb: 161, 161, 194;
+  --kit-color-gray-5-shade: #8e8eab;
+  --kit-color-gray-5-tint: #aaaac8;
+
+  --kit-color-gray-6: #595c97;
+  --kit-color-gray-6-rgb: 89, 92, 151;
+  --kit-color-gray-6-shade: #4e5185;
+  --kit-color-gray-6-tint: #6a6ca1;
+
+  --kit-color-gray-7: #747474;
+  --kit-color-gray-7-rgb: 116, 116, 116;
+  --kit-color-gray-7-shade: #666666;
+  --kit-color-gray-7-tint: #828282;
+
+  --kit-text: var(--kit-color-gray-7);
+  --kit-border: var(--kit-color-gray-2);
+  --kit-default: var(--kit-color-gray-4-rgb);
+
+  --kit-color-primary: var(--kit-color-purple);
+  --kit-color-primary-rgb: var(--kit-color-purple-rgb);
+  --kit-color-primary-shade: var(--kit-color-purple-shade);
+  --kit-color-primary-tint: var(--kit-color-purple-tint);
+
+  --kit-color-secondary: var(--kit-color-purple);
+
+  --kit-color-success: var(--kit-color-green);
+  --kit-color-success-tint: var(--kit-color-green-tint);
+  --kit-color-success-shade: var(--kit-color-green-shade);
+
+  --kit-color-active: var(--kit-color-success);
+
+  --kit-color-info: var(--kit-color-blue-light);
+  --kit-color-info-tint: var(--kit-color-blue-light-tint);
+  --kit-color-info-shade: var(--kit-color-blue-light-shade);
+
+  --kit-color-warning: var(--kit-color-orange);
+  --kit-color-warning-tint: var(--kit-color-orange-tint);
+  --kit-color-warning-shade: var(--kit-color-orange-shade);
+
+  --kit-color-danger: var(--kit-color-red);
+  --kit-color-danger-tint: var(--kit-color-red-tint);
+  --kit-color-danger-shade: var(--kit-color-red-shade);
+
+  --kit-color-light: var(--kit-color-gray-1);
+  --kit-color-light-tint: var(--kit-color-gray-1-tint);
+  --kit-color-light-shade: var(--kit-color-gray-1-shade);
+
+  --kit-color-dark: var(--kit-color-black);
+  --kit-color-dark-tint: var(--kit-color-black-tint);
+  --kit-color-light-shade: var(--kit-color-black-shade);
+
+  --kit-color-pagebg: #f2f4f8;
+  --kit-color-pagebg-rgb: 242, 244, 248;
+  --kit-color-pagebg-shade: #d5d7da;
+  --kit-color-pagebg-tint: #f3f5f9;
+
+  --kit-color-pagebg-content: #f2f4f8;
+  --kit-color-pagebg-content-rgb: 242, 244, 248;
+  --kit-color-pagebg-content-shade: #d5d7da;
+  --kit-color-pagebg-content-tint: #f3f5f9;
+
+  --kit-color-menu-bg: var(--kit-color-dark);
+  --kit-color-menu-text: var(--kit-color-white);
+  --kit-color-menu-icon-default: var(--kit-color-black);
+  --kit-color-menu-submenu-icon-active: brightness(0) invert(1);
+  --kit-color-menu-submenu-item-active: var(--kit-color-primary);
+  --kit-color-menu-submenu-selected: var(--kit-color-primary);
+  --kit-color-menu-submenu-text-active: var(--kit-color-white);
+
+  --kit-logo-margin: 1rem auto 2rem auto;
+  --kit-logo-max-width: 240px;
+  --kit-logo2-max-width: 125px;
+  --kit-logo-side-max-height: 50px;
+  --kit-logo2-side-max-height: 25px;
+
+  --kit-font-family: 'Aventa', sans-serif;
+  --kit-secondary-font-family: 'Nunito Sans', sans-serif;
+
+  --kit-checkbox: var(--kit-color-primary);
+  --kit-action-icon: #056937;
+
+  --logo: url('../../assets/images/logo/logo.png');
+  --logo2: url('../../assets/images/logo/logo2.png');
+  --logo-height: 80px;
+  --login-bg: url('../../assets/images/background/background.jpg');
+  --inner-logo: url('../../assets/images/logo/logo.png');
+  --inner-logo2: url('../../assets/images/logo/logo2.png');
+
+  --kit-notification-logo: url('../../assets/images/logo/email-logo.png');
+  --kit-notification-background: url('../../assets/images/notification-header-bg.png');
+  --kit-email-logo-position: flex-end;
+  --kit-email-logo-height: 81px;
+  --kit-email-logo-width: 115px;
+
+  --menu-toggle-background: #543d8a;
+
+  .menu {
+    ul.navigation.ant-menu,
+    .menuInner div.logoContainer {
+      background: #211f21;
+    }
+
+    .title {
+      --kit-color-dark: white;
+    }
+
+    .item-icon {
+      filter: invert(0.8);
+    }
+
+    .icon.fe.fe-search {
+      color: white;
+    }
+  }
+
+  #top-searchbar .logoContainer .logo2 {
+    background-image: var(--inner-logo2);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    height: 60px;
+    width: 200px;
+  }
+}

@@ -56,6 +56,7 @@ export class ReportEffects {
   }
   transactionActivityReport = []
   feeReport = []
+  voucherTransaction: [] = []
   tabType = ''
 
   constructor(
@@ -2215,6 +2216,38 @@ export class ReportEffects {
           this.feeReport = []
           this.feeReport['FeeReports'] = res
           return new act.FeeReportSuccess(this.feeReport)
+        }),
+      )
+    }),
+  )
+  
+  @Effect()
+  getVoucherTransaction: Observable<any> = this.actions.pipe(
+    ofType(act.REPORT_VOUCHER_TRANSACTION),
+    map((action: act.VoucherTransaction) => action),
+    concatMap(action =>
+      of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
+    ),
+    switchMap(([payload, settings]) => {
+      return this.reportService.getVoucherTransaction(payload).pipe(
+        map(res => {
+          res.data = res.data.map(v => {
+            v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
+            v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
+            v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
+            v.voucherNumber = typeof v.voucherNumber !== 'object' ? v.voucherNumber : ''
+            v.dateCreated = typeof v.dateCreated !== 'object' ? v.dateCreated : ''
+            v.sequenceNo = typeof v.sequenceNo !== 'object' ? v.sequenceNo : ''
+            v.expiryDate = typeof v.expiryDate !== 'object' ? v.expiryDate : ''
+            v.expiryDays = typeof v.expiryDays !== 'object' ? v.expiryDays : ''
+            v.lastModified = typeof v.lastModified !== 'object' ? v.lastModified : ''
+            v.status = typeof v.status !== 'object' ? v.status : ''
+            v.amount = this.currencyPipe.transform(v.amount, 'USD', 'symbol', '1.2-2')
+            return v
+          })
+          this.voucherTransaction = []
+          this.voucherTransaction['VoucherTransaction'] = res
+          return new act.ReportCashierAdjustmentSuccess(this.voucherTransaction)
         }),
       )
     }),

@@ -905,32 +905,30 @@ export class PlayerDetailsComponent implements OnInit {
   isAuthenticationVisible: boolean
   isCWAVisible: boolean
 
-  vouchers: Voucher[] = [
+  vouchers: Voucher[] = []
+  filterVoucherStatusBy = [
     {
-      transactionType: 'Gaming Voucher',
-      title: 'Ocean Casino Resort Voucher',
-      status: 'available',
-      amount: '100.00',
+      label: 'All',
+      value: 'all',
     },
     {
-      transactionType: 'Gaming Voucher',
-      title: 'Ocean Casino Resort Voucher',
-      status: 'redeemed',
-      amount: '100.00',
+      label: 'Available',
+      value: 'available',
     },
     {
-      transactionType: 'Gaming Voucher',
-      title: 'Ocean Casino Resort Voucher',
-      status: 'expired',
-      amount: '100.00',
+      label: 'Redeemed',
+      value: 'redeemed',
     },
     {
-      transactionType: 'Gaming Voucher',
-      title: 'Ocean Casino Resort Voucher',
-      status: 'cancelled',
-      amount: '100.00',
+      label: 'Cancelled',
+      value: 'cancelled',
+    },
+    {
+      label: 'Expired',
+      value: 'expired',
     },
   ]
+  filterVoucherStatus = ''
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -1718,6 +1716,9 @@ export class PlayerDetailsComponent implements OnInit {
         break
       case '4':
         this.getS3ImageById()
+        break
+      case '5':
+        this.getVouchers()
         break
     }
   }
@@ -3611,6 +3612,71 @@ export class PlayerDetailsComponent implements OnInit {
       //   this.filterPlayer()
       // }, 25)
     })
+  }
+
+  getVouchers() {
+    const payload = {
+      payload: {
+        options: {
+          filter: 'status',
+          value: '',
+          playerCardNumber: this.playerCard,
+          startdate: '1970-1-1',
+          enddate: new Date().toISOString().split('T')[0],
+        },
+        page: 1,
+        limit: 100,
+        sortColumn: 'dateCreated',
+        sortType: 'desc',
+      },
+    }
+
+    console.log('Fetching vouchers with payload:', payload)
+    console.log('Player card:', this.playerCard)
+
+    this.report.getPlayerVouchers(payload).subscribe(
+      (response: any) => {
+        console.log('Voucher API Response:', response)
+        if (response && response.data) {
+          console.log('Voucher data array:', response.data)
+          this.vouchers = response.data.map(voucher => {
+            console.log('Mapping voucher:', voucher)
+            return {
+              transactionType: 'Gaming Voucher',
+              title: (voucher.propertyName || 'Gaming') + ' Voucher',
+              status: this.mapVoucherStatus(voucher.status),
+              amount: voucher.amount,
+              device: voucher.deviceId,
+              dateIssuance: voucher.dateCreated,
+              sequenceNumber: voucher.sequenceNo,
+              validationNumber: voucher.voucherNumber,
+              expirationDate: voucher.expiryDate,
+            }
+          })
+          console.log('Mapped vouchers:', this.vouchers)
+        } else {
+          console.log('No data in response or response is empty')
+        }
+      },
+      error => {
+        console.log('Error fetching vouchers:', error)
+        this.notification.error('Error', 'Failed to load vouchers')
+      },
+    )
+  }
+
+  mapVoucherStatus(status: string): 'available' | 'redeemed' | 'cancelled' | 'expired' {
+    const statusMap = {
+      available: 'available',
+      redeemed: 'redeemed',
+      cancelled: 'cancelled',
+      expired: 'expired',
+    }
+    return (statusMap[status?.toLowerCase()] || 'available') as
+      | 'available'
+      | 'redeemed'
+      | 'cancelled'
+      | 'expired'
   }
   getPDFReceipt(id: any) {
     return this.playerService.getPDFReceipt(id).subscribe(

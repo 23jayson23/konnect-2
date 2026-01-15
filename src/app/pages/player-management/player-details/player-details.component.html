@@ -1015,7 +1015,8 @@
                       </ng-container>
                       </nz-modal>
                     </nz-tab>
-                    <!-- <nz-tab (nzClick)="clickPersonalTab('5')" nzTitle="Vouchers">
+                    <nz-tab *ngIf="permission.hasAccessTo('player_vouchers|kyc_documents','R')" (nzClick)="clickPersonalTab('5')" nzTitle="Vouchers">
+                      <nz-empty nzNotFoundImage="simple"></nz-empty>
                       <div class="row">
                         <div class="col-xl-3">
                           <nz-select
@@ -1023,10 +1024,10 @@
                             [nzMaxTagCount]="2"
                             nzMode="multiple"
                             nzPlaceHolder="Filter by:"
-                            [(ngModel)]="keyword"
+                            [(ngModel)]="filterVoucherStatus"
                             nzSize="large"
                           >
-                            <nz-option *ngFor="let item of listOfColumnFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+                            <nz-option *ngFor="let item of filterVoucherStatusBy" [nzLabel]="item.label" [nzValue]="item.value"></nz-option>
                           </nz-select>
                         </div>
                         <div class="col-xl-3">
@@ -1057,7 +1058,8 @@
                           <app-voucher [voucher]="voucher"></app-voucher>
                         </div>
                       </div>
-                    </nz-tab> -->
+                      <nz-pagination [nzPageIndex]="3" [nzTotal]="500" nzShowSizeChanger [nzPageSize]="10"></nz-pagination>
+                    </nz-tab>
                   </nz-tabset>
                 </div>
               </div>

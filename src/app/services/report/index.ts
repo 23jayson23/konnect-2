@@ -13,7 +13,7 @@ export class reportService {
     private http: CustomHttpService,
     private router: Router,
     private config: ConfigService,
-  ) {}
+  ) { }
 
   CMSDetails(data?): Observable<any> {
     let cms = this.config.getCMS()
@@ -329,10 +329,10 @@ export class reportService {
       data.payload.type == 'DAILY_REPORT'
         ? 'InternalReport/ActivityReports'
         : data.payload.type == 'SUMMARY'
-        ? 'InternalReport/ActivitySummaryReports'
-        : data.payload.type == 'DETAILED'
-        ? 'InternalReport/DetailedPlayerActivityReports'
-        : 'InternalReport/ConsolidatedPlayerActivityReports'
+          ? 'InternalReport/ActivitySummaryReports'
+          : data.payload.type == 'DETAILED'
+            ? 'InternalReport/DetailedPlayerActivityReports'
+            : 'InternalReport/ConsolidatedPlayerActivityReports'
     return this.http.getv2(url, {
       params: {
         filter: options ? options.filter : '',
@@ -615,6 +615,23 @@ export class reportService {
       },
     })
   }
+  getVoucherTransaction(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/VoucherTransactionReports`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
 
   getFeeReports(data?): Observable<any> {
     let date = new Date()
@@ -624,6 +641,25 @@ export class reportService {
       params: {
         filter: options ? options.filter : '',
         value: options ? options.value : '',
+        startdate: options ? options.startdate : '1970-1-1',
+        enddate: options ? options.enddate : enddate,
+        page: data.payload.page,
+        limit: data.payload.limit,
+        sortColumn: data.payload.sortColumn,
+        sortType: data.payload.sortType,
+      },
+    })
+  }
+
+  getPlayerVouchers(data?): Observable<any> {
+    let date = new Date()
+    let options = data.payload.options
+    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    return this.http.getv2(`InternalReport/V2/VoucherTransactionReports`, {
+      params: {
+        filter: options ? options.filter : '',
+        value: options ? options.value : '',
+        playerCardNumber: options.playerCardNumber ? options.playerCardNumber : '',
         startdate: options ? options.startdate : '1970-1-1',
         enddate: options ? options.enddate : enddate,
         page: data.payload.page,

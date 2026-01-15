@@ -1,4 +1,3 @@
-import { state } from '@angular/animations'
 import * as act from './actions'
 
 export const initialState: object = {}
@@ -40,6 +39,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.PLAYER_ACTIVITY_HISTORY:
     case act.TRANSACTION_ACTIVITY_REPORT:
     case act.FEE_REPORT:
+    case act.REPORT_VOUCHER_TRANSACTION:
       return {
         ...state,
         loading: true,
@@ -77,6 +77,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.PLAYER_ACTIVITY_HISTORY_SUCCESSFUL:
     case act.TRANSACTION_ACTIVITY_REPORT_SUCCESSFUL:
     case act.FEE_REPORT_SUCCESSFUL:
+    case act.REPORT_VOUCHER_TRANSACTION_SUCCESSFUL:
       return {
         ...state,
         ...action.data,
@@ -116,6 +117,7 @@ export function reducer(state = initialState, action: act.Actions): object {
     case act.PLAYER_ACTIVITY_HISTORY_UNSUCCESSFUL:
     case act.TRANSACTION_ACTIVITY_REPORT_UNSUCCESSFUL:
     case act.FEE_REPORT_UNSUCCESSFUL:
+    case act.REPORT_VOUCHER_TRANSACTION_UNSUCCESSFUL:
       return {
         ...state,
         loading: false,
@@ -160,3 +162,4 @@ export const getKODCustomerActivityReport = (state: any) => state
 export const getPlayerActivityHistory = (state: any) => state
 export const getTransactionActivityReport = (state: any) => state
 export const getFeeReport = (state: any) => state
+export const getVoucherTransaction = (state: any) => state
