@@ -261,6 +261,22 @@ const s3 = {
             API_KEY: ""
         }
     },
+    "baldinis": {
+        url: {
+            prod: 'baldinis-kod2.koinpayments.com',
+        },
+        dist_id: {
+            prod: 'EYCY5U0Q3PXWR',
+        },
+        api: {
+            prod: 'https://konnect-kontrol-baldinis.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
+    },
     "ellis": {
         url: {
             qa: 'qa-ellis-kod2.koinpayments.com',
