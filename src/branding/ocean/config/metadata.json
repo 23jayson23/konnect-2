@@ -40,5 +40,14 @@
       "centerTextLabel": "TOTAL",
       "centerTextTotalStyle": "bold 24px Lexend"
     }
+  },
+  "property": {
+    "id": "7654321",
+    "name": "Ocean Casino Resort",
+    "licensee": {
+      "name": "Ocean Casino Resort",
+      "city": "Atlantic City",
+      "state": "NJ 08401"
+    }
   }
 }

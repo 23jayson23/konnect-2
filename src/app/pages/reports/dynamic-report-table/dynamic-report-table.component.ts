@@ -43,10 +43,7 @@ export class DynamicReportTableComponent {
     expired: 'text-warning',
   }
 
-  public property = {
-    id: '7654321',
-    name: 'Ocean Casino Resort',
-  }
+  public property: { id: string; name: string }
 
   public statistics = {
     success: this.formatValue(31500.0),
@@ -54,8 +51,6 @@ export class DynamicReportTableComponent {
     failed: this.formatValue(3500.0),
     failedPercent: '10',
   }
-
-  public showSampleVoucher: boolean = true
 
   // reports pdf
   printReportTitle = ''
@@ -96,6 +91,12 @@ export class DynamicReportTableComponent {
     // Initialize metadata and determine client type
     this.metadata = this.config.getMetadataConfig()
     this.clientType = this.metadata?.client === 'lnw' ? 'kd' : undefined
+
+    // Initialize property from metadata with fallbacks
+    this.property = {
+      id: this.metadata?.property?.id || '',
+      name: this.metadata?.property?.name || '',
+    }
 
     this.report = this.getReportConfig(this.key)
     if (!this.report) this.router.navigate(['reports'])
@@ -226,86 +227,6 @@ export class DynamicReportTableComponent {
       const response = await this.getReportData(report)
       let data = response?.data ?? []
 
-      if (this.showSampleVoucher && report.name == 'Voucher Report' && !data.length) {
-        data = [
-          {
-            playerId: '1',
-            firstName: 'Hello',
-            lastName: 'World',
-            voucherName: 'Test voucher',
-            sequenceNo: 'Sequence 1',
-            createDate: '2025-11-25 | 03:55:46 PDT',
-            lastModifiedDate: '2025-11-25 | 03:55:46 PDT',
-            expiryDate: '2026-11-25',
-            expiryDays: '365',
-            amount: '10000',
-            status: 'Available',
-          },
-          {
-            playerId: '2',
-            firstName: 'Hello',
-            lastName: 'World',
-            voucherName: 'Test voucher',
-            sequenceNo: 'Sequence 1',
-            createDate: '2025-11-25 | 03:55:46 PDT',
-            lastModifiedDate: '2025-11-25 | 03:55:46 PDT',
-            expiryDate: '2026-11-25',
-            expiryDays: '365',
-            amount: '10000',
-            status: 'Redeemed',
-          },
-          {
-            playerId: '3',
-            firstName: 'Hello',
-            lastName: 'World',
-            voucherName: 'Test voucher',
-            sequenceNo: 'Sequence 1',
-            createDate: '2025-11-25 | 03:55:46 PDT',
-            lastModifiedDate: '2025-11-25 | 03:55:46 PDT',
-            expiryDate: '2026-11-25',
-            expiryDays: '365',
-            amount: '10000',
-            status: 'Cancelled',
-          },
-        ]
-      } else if (
-        this.showSampleVoucher &&
-        report.name == 'Voucher Liability Report' &&
-        !data.length
-      ) {
-        data = [
-          {
-            propertyName: 'Ocean Casino',
-            firstName: 'Hello',
-            lastName: 'World',
-            playerId: 'P01919',
-            voucherNumber: 'VCH-499191',
-            dateIssuance: '2025-11-25 | 03:55:46 PDT',
-            amount: '10000',
-            status: 'Available',
-          },
-          {
-            propertyName: 'Ocean Casino',
-            firstName: 'Halo',
-            lastName: 'Underwater',
-            playerId: 'P01010',
-            voucherNumber: 'VCH-496191',
-            dateIssuance: '2025-11-25 | 03:55:46 PDT',
-            amount: '10000',
-            status: 'Available',
-          },
-          {
-            propertyName: 'Ocean Casino',
-            firstName: 'FLM',
-            lastName: 'Orayt',
-            playerId: 'P02020',
-            voucherNumber: 'VCH-509191',
-            dateIssuance: '2025-11-25 | 03:55:46 PDT',
-            amount: '10000',
-            status: 'Available',
-          },
-        ]
-      }
       state.grandTotal = null
 
       if (Array.isArray(data) && data.length > 0) {

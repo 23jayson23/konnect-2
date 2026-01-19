@@ -1,0 +1,104 @@
+<div class="voucher-modal">
+  <!-- Debug: Show if component is rendering -->
+  <div *ngIf="!voucher" style="padding: 20px; text-align: center; color: #666;">
+    Loading voucher details...
+  </div>
+
+  <span class="badge" [ngClass]="voucher.status" *ngIf="voucher">{{ voucher.status }}</span>
+
+  <div *ngIf="voucher" class="licensee-section">
+    <div class="licensee-icon">A</div>
+    <div class="licensee-info">
+      <h3 class="licensee-name">{{ voucher?.licenseeName || '' }}</h3>
+      <p class="licensee-address">{{ (voucher?.licenseeCity || '') + ', ' +
+        (voucher?.licenseeState || '') }}</p>
+    </div>
+  </div>
+
+  <!-- Voucher Details Grid -->
+  <div *ngIf="voucher" class="details-grid">
+    <!-- Device / Printer Number -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">B</span>
+        <span>Device / Printer Number</span>
+      </div>
+      <div class="detail-value">{{ voucher?.device || 'N/A' }}</div>
+    </div>
+
+    <!-- Date Issuance -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">C</span>
+        <span>Date Issuance</span>
+      </div>
+      <div class="detail-value">{{ voucher?.dateIssuance || 'N/A' }}</div>
+    </div>
+
+    <!-- Amount -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">D</span>
+        <span>Amount</span>
+      </div>
+      <div class="detail-value amount-value">
+        <div>${{ voucher?.amount || '0.00' }}</div>
+        <div class="amount-written" *ngIf="voucher?.amountWritten">{{ voucher?.amountWritten }}</div>
+      </div>
+    </div>
+
+    <!-- Sequence Number -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">E</span>
+        <span>Sequence Number</span>
+      </div>
+      <div class="detail-value">{{ voucher?.sequenceNumber || 'N/A' }}</div>
+    </div>
+
+    <!-- Validation Number -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">F</span>
+        <span>Validation Number</span>
+      </div>
+      <div class="detail-value">{{ voucher?.validationNumber || 'N/A' }}</div>
+    </div>
+
+    <!-- Validation Number (Leading Edge) -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">G</span>
+        <span>Validation Number (Leading Edge)</span>
+      </div>
+      <div class="detail-value">{{ voucher?.validationNumberLeadingEdge || voucher?.validationNumber || 'N/A' }}</div>
+    </div>
+
+    <!-- Unique Identifier -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">H</span>
+        <span>Unique Identifier</span>
+      </div>
+      <div class="detail-value">{{ voucher?.uniqueIdentifier || 'N/A' }}</div>
+    </div>
+
+    <!-- Transaction Type -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">I</span>
+        <span>Transaction Type</span>
+      </div>
+      <div class="detail-value">{{ voucher?.transactionType || 'N/A' }}</div>
+    </div>
+
+    <!-- Expiration Date -->
+    <div class="detail-row">
+      <div class="detail-label">
+        <span class="label-icon">J</span>
+        <span>Expiration Date</span>
+      </div>
+      <div class="detail-value">{{ voucher?.expirationDate || 'N/A' }}</div>
+    </div>
+  </div>
+</div>

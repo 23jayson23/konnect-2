@@ -906,6 +906,7 @@ export class PlayerDetailsComponent implements OnInit {
   isCWAVisible: boolean
 
   vouchers: Voucher[] = []
+  filteredVouchers: Voucher[] = []
   filterVoucherStatusBy = [
     {
       label: 'All',
@@ -928,7 +929,14 @@ export class PlayerDetailsComponent implements OnInit {
       value: 'expired',
     },
   ]
-  filterVoucherStatus = ''
+  filterVoucherStatus: string = ''
+  voucherSearchText = ''
+  isVoucherDetailVisible = false
+  selectedVoucher: Voucher | null = null
+  voucherModalBodyStyle = { padding: '24px' }
+  voucherPageIndex = 1
+  voucherPageSize = 6
+  voucherTotal = 0
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -3372,7 +3380,44 @@ export class PlayerDetailsComponent implements OnInit {
     this.isAgreementVisible = false
     this.isAuthenticationVisible = false
     this.isCWAVisible = false
+    this.isVoucherDetailVisible = false
+    this.selectedVoucher = null
   }
+
+  showVoucherDetail(voucher: Voucher) {
+    console.log('Opening voucher detail modal with voucher:', voucher)
+    this.selectedVoucher = voucher
+    this.isVoucherDetailVisible = true
+  }
+
+  filterVouchers() {
+    let filtered = [...this.vouchers]
+
+    // Filter by search text (voucher number or amount) - client-side only
+    if (this.voucherSearchText) {
+      const searchLower = this.voucherSearchText.toLowerCase()
+      filtered = filtered.filter(
+        voucher =>
+          voucher.voucherNumber?.toLowerCase().includes(searchLower) ||
+          voucher.amount?.toLowerCase().includes(searchLower) ||
+          voucher.sequenceNumber?.toLowerCase().includes(searchLower),
+      )
+    }
+
+    this.filteredVouchers = filtered
+  }
+
+  onVoucherPageIndexChange(pageIndex: number) {
+    this.voucherPageIndex = pageIndex
+    this.getVouchers()
+  }
+
+  onVoucherPageSizeChange(pageSize: number) {
+    this.voucherPageSize = pageSize
+    this.voucherPageIndex = 1
+    this.getVouchers()
+  }
+
   formattedDate: any
   downloadImages(title: any) {
     this.ImageTitle = title
@@ -3615,17 +3660,42 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   getVouchers() {
+    // Prepare date range
+    let startdate = '1970-1-1'
+    const today = new Date()
+    let enddate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(
+      today.getDate(),
+    ).padStart(2, '0')}`
+
+    if (this.date && this.date.length === 2 && this.date[0] && this.date[1]) {
+      const start = this.date[0]
+      const end = this.date[1]
+
+      startdate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(
+        start.getDate(),
+      ).padStart(2, '0')}`
+      enddate = `${end.getFullYear()}-${String(end.getMonth() + 1).padStart(2, '0')}-${String(
+        end.getDate(),
+      ).padStart(2, '0')}`
+    }
+
+    // Prepare status filter
+    let statusValue = ''
+    if (this.filterVoucherStatus && this.filterVoucherStatus !== 'all') {
+      statusValue = this.filterVoucherStatus
+    }
+
     const payload = {
       payload: {
         options: {
           filter: 'status',
-          value: '',
+          value: statusValue,
           playerCardNumber: this.playerCard,
-          startdate: '1970-1-1',
-          enddate: new Date().toISOString().split('T')[0],
+          startdate: startdate,
+          enddate: enddate,
         },
-        page: 1,
-        limit: 100,
+        page: this.voucherPageIndex,
+        limit: this.voucherPageSize,
         sortColumn: 'dateCreated',
         sortType: 'desc',
       },
@@ -3639,28 +3709,45 @@ export class PlayerDetailsComponent implements OnInit {
         console.log('Voucher API Response:', response)
         if (response && response.data) {
           console.log('Voucher data array:', response.data)
+          this.voucherTotal = response.total || 0
           this.vouchers = response.data.map(voucher => {
             console.log('Mapping voucher:', voucher)
             return {
+              // Display fields
               transactionType: 'Gaming Voucher',
               title: (voucher.propertyName || 'Gaming') + ' Voucher',
               status: this.mapVoucherStatus(voucher.status),
               amount: voucher.amount,
-              device: voucher.deviceId,
+              amountWritten: this.convertAmountToWords(voucher.amount),
+
+              // Regulatory fields
+              licenseeName: voucher.licenseeName || this.metadata?.property?.licensee?.name || '',
+              licenseeCity: voucher.licenseeCity || this.metadata?.property?.licensee?.city || '',
+              licenseeState:
+                voucher.licenseeState || this.metadata?.property?.licensee?.state || '',
+              device: voucher.deviceId || voucher.printerNumber || '',
               dateIssuance: voucher.dateCreated,
               sequenceNumber: voucher.sequenceNo,
-              validationNumber: voucher.voucherNumber,
+              validationNumber: voucher.validationNumber || '',
+              validationNumberLeadingEdge:
+                voucher.validationNumberLeadingEdge || voucher.validationNumber || '',
+              uniqueIdentifier:
+                voucher.uniqueIdentifier || voucher.voucherNumber || voucher.barCode,
               expirationDate: voucher.expiryDate,
+              voucherNumber: voucher.voucherNumber,
             }
           })
           console.log('Mapped vouchers:', this.vouchers)
+          this.filterVouchers()
         } else {
           console.log('No data in response or response is empty')
+          this.voucherTotal = 0
         }
       },
       error => {
         console.log('Error fetching vouchers:', error)
         this.notification.error('Error', 'Failed to load vouchers')
+        this.voucherTotal = 0
       },
     )
   }
@@ -3677,6 +3764,103 @@ export class PlayerDetailsComponent implements OnInit {
       | 'redeemed'
       | 'cancelled'
       | 'expired'
+  }
+
+  convertAmountToWords(amount: string | number): string {
+    if (!amount) return ''
+
+    // Parse the amount, removing $ and commas
+    const numAmount = typeof amount === 'string' ? parseFloat(amount.replace(/[$,]/g, '')) : amount
+
+    if (isNaN(numAmount)) return ''
+
+    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+    const teens = [
+      'Ten',
+      'Eleven',
+      'Twelve',
+      'Thirteen',
+      'Fourteen',
+      'Fifteen',
+      'Sixteen',
+      'Seventeen',
+      'Eighteen',
+      'Nineteen',
+    ]
+    const tens = [
+      '',
+      '',
+      'Twenty',
+      'Thirty',
+      'Forty',
+      'Fifty',
+      'Sixty',
+      'Seventy',
+      'Eighty',
+      'Ninety',
+    ]
+    const thousands = ['', 'Thousand', 'Million', 'Billion']
+
+    const convertHundreds = (num: number): string => {
+      let str = ''
+      if (num > 99) {
+        str += ones[Math.floor(num / 100)] + ' Hundred '
+        num %= 100
+      }
+      if (num > 19) {
+        str += tens[Math.floor(num / 10)] + ' '
+        num %= 10
+      } else if (num > 9) {
+        str += teens[num - 10] + ' '
+        return str.trim()
+      }
+      if (num > 0) {
+        str += ones[num] + ' '
+      }
+      return str.trim()
+    }
+
+    // Split into dollars and cents
+    const dollars = Math.floor(numAmount)
+    const cents = Math.round((numAmount - dollars) * 100)
+
+    if (dollars === 0 && cents === 0) {
+      return 'Zero Dollars'
+    }
+
+    let result = ''
+
+    // Convert dollars
+    if (dollars > 0) {
+      const parts: string[] = []
+      let remaining = dollars
+      let thousandIndex = 0
+
+      while (remaining > 0) {
+        const chunk = remaining % 1000
+        if (chunk > 0) {
+          const chunkWords = convertHundreds(chunk)
+          const thousand = thousands[thousandIndex]
+          parts.unshift(chunkWords + (thousand ? ' ' + thousand : ''))
+        }
+        remaining = Math.floor(remaining / 1000)
+        thousandIndex++
+      }
+
+      result = parts.join(' ') + (dollars === 1 ? ' Dollar' : ' Dollars')
+    }
+
+    // Add cents if present
+    if (cents > 0) {
+      const centsWords = convertHundreds(cents)
+      if (result) {
+        result += ' and ' + centsWords + (cents === 1 ? ' Cent' : ' Cents')
+      } else {
+        result = centsWords + (cents === 1 ? ' Cent' : ' Cents')
+      }
+    }
+
+    return result
   }
   getPDFReceipt(id: any) {
     return this.playerService.getPDFReceipt(id).subscribe(
@@ -3755,5 +3939,9 @@ export class PlayerDetailsComponent implements OnInit {
   }
   disabledFutureDate = (current: Date): boolean => {
     return current && current > new Date()
+  }
+
+  get voucherSpan() {
+    return this.listType == 'list' ? 24 : 8
   }
 }

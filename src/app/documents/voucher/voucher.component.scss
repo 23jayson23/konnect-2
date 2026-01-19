@@ -5,6 +5,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  cursor: pointer;
 
   .voucher-header {
     display: flex;
@@ -29,32 +30,57 @@
     padding: 6px 14px;
     border-radius: 20px;
     display: inline-block;
-    margin-bottom: 24px;
+    // margin-bottom: 24px;
     border: 1px solid;
     text-transform: capitalize;
+    flex: 1;
+    max-width: fit-content;
 
     &.Expired {
       color: #d5a100;
       border-color: #d5a10030;
     }
+
     &.Redeemed {
       color: #3f7cd7;
       border-color: #3f7cd730;
     }
+
     &.Cancelled {
       color: #e84747;
       border-color: #e8474730;
     }
   }
 
+  .voucher-footer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  :host-context(.ant-col-8) .voucher-footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    .voucher-footer {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
   .voucher-footer {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center;
+    align-items: flex-end;
+    flex: 1;
+    flex-direction: column;
 
     .amount {
       font-weight: 700;
       color: #4b4b4b;
+      flex: 1;
     }
 
     .arrow {
