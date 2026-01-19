@@ -18,11 +18,7 @@ export class VoucherDetailModalComponent implements OnInit, OnChanges {
 
   constructor() {}
 
-  ngOnInit() {
-    console.log('VoucherDetailModalComponent initialized with voucher:', this.voucher)
-  }
+  ngOnInit() {}
 
-  ngOnChanges(changes: SimpleChanges) {
-    console.log('VoucherDetailModalComponent voucher changed:', changes.voucher?.currentValue)
-  }
+  ngOnChanges(changes: SimpleChanges) {}
 }

@@ -1034,6 +1034,12 @@
                           </nz-range-picker>
                         </div>
                         <div class="col-xl-3">
+                          <nz-form-item>
+                            <nz-input-group nzSuffixIcon="search">
+                              <input nz-input [(ngModel)]="voucherSearchText" (ngModelChange)="filterVouchers()"
+                                [ngModelOptions]="{standalone: true}" placeholder="Search voucher number" nzSize="large" />
+                            </nz-input-group>
+                          </nz-form-item>
                         </div>
                         <div class="col-xl-3">
                           <nz-form-item>

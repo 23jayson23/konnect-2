@@ -3385,7 +3385,6 @@ export class PlayerDetailsComponent implements OnInit {
   }
 
   showVoucherDetail(voucher: Voucher) {
-    console.log('Opening voucher detail modal with voucher:', voucher)
     this.selectedVoucher = voucher
     this.isVoucherDetailVisible = true
   }
@@ -3396,11 +3395,8 @@ export class PlayerDetailsComponent implements OnInit {
     // Filter by search text (voucher number or amount) - client-side only
     if (this.voucherSearchText) {
       const searchLower = this.voucherSearchText.toLowerCase()
-      filtered = filtered.filter(
-        voucher =>
-          voucher.voucherNumber?.toLowerCase().includes(searchLower) ||
-          voucher.amount?.toLowerCase().includes(searchLower) ||
-          voucher.sequenceNumber?.toLowerCase().includes(searchLower),
+      filtered = filtered.filter(voucher =>
+        voucher.voucherNumber?.toLowerCase().includes(searchLower),
       )
     }
 
@@ -3701,17 +3697,11 @@ export class PlayerDetailsComponent implements OnInit {
       },
     }
 
-    console.log('Fetching vouchers with payload:', payload)
-    console.log('Player card:', this.playerCard)
-
     this.report.getPlayerVouchers(payload).subscribe(
       (response: any) => {
-        console.log('Voucher API Response:', response)
         if (response && response.data) {
-          console.log('Voucher data array:', response.data)
           this.voucherTotal = response.total || 0
           this.vouchers = response.data.map(voucher => {
-            console.log('Mapping voucher:', voucher)
             return {
               // Display fields
               transactionType: 'Gaming Voucher',
@@ -3737,15 +3727,12 @@ export class PlayerDetailsComponent implements OnInit {
               voucherNumber: voucher.voucherNumber,
             }
           })
-          console.log('Mapped vouchers:', this.vouchers)
           this.filterVouchers()
         } else {
-          console.log('No data in response or response is empty')
           this.voucherTotal = 0
         }
       },
       error => {
-        console.log('Error fetching vouchers:', error)
         this.notification.error('Error', 'Failed to load vouchers')
         this.voucherTotal = 0
       },
