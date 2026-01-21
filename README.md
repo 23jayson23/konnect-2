@@ -272,6 +272,10 @@ yarn tslint
 4. Test builds across multiple brands
 5. Submit pull request with clear description
 
+### Adding New Properties
+
+See [ADDING_NEW_PROPERTY.md](ADDING_NEW_PROPERTY.md) for a complete guide on adding new casino properties/brands to the system.
+
 ---
 
 📄 **Maintained by:** Koin Development Team

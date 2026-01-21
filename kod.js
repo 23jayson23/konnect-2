@@ -531,6 +531,22 @@ const s3 = {
             SECRET: "",
             API_KEY: ""
         }
+    },
+    "gli-422": {
+        url: {
+            cert: 'cert-synkros42-kod2.koinpayments.com',
+        },
+        dist_id: {
+            cert: '',
+        },
+        api: {
+            cert: 'https://cert-konnect-kontrol-synkros42.koinpayments.com/kontrol',
+        }[env],
+        encryption: {
+            ID: "",
+            SECRET: "",
+            API_KEY: ""
+        }
     }
 }
 
