@@ -1258,6 +1258,46 @@ export class EmployeesComponent implements OnInit {
         })
         this.JsonData += '\n'
       })
+    } else if (title == 'Roles') {
+      this.report_fields = this.listOfColumnRole
+      if (this.sortField && this.sortOrder) {
+        this.sortField = this.sortField.indexOf('Currency')
+          ? this.sortField.replace('Currency', '')
+          : this.sortField
+        let isNumber = false
+        if (isNumber) {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField] - b[this.sortField]
+                : b[this.sortField] - a[this.sortField],
+            )
+        } else {
+          this.filteredTable = this.filteredTable
+            .slice()
+            .sort((a, b) =>
+              this.sortOrder == 'ascend'
+                ? a[this.sortField].localeCompare(b[this.sortField])
+                : b[this.sortField].localeCompare(a[this.sortField]),
+            )
+        }
+      }
+      this.loadingJson = true
+      this.JsonData = ''
+      this.JsonTable = this.filteredRoleList
+      this.loadingJson = false
+      this.downloading = false
+
+      this.JsonFields = this.listOfColumnRole.map(a => {
+        return a.title
+      })
+      this.JsonTable.forEach(element => {
+        this.JsonData += this.listOfColumnRole.map(a => {
+          return element[a.dataIndex]
+        })
+        this.JsonData += '\n'
+      })
     }
 
     this.printCSV(title, pdf)
