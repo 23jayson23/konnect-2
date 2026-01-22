@@ -516,14 +516,15 @@ const s3 = {
     "ocean": {
         url: {
             rc: 'rc-kontrol-ocean.koinpayments.com',
+            qa: 'qa-ocean-kod2.koinpayments.com',
         },
         dist_id: {
             rc: '',
+            qa: '',
         },
         api: {
-            // rc: 'https://qa-konnect-kontrol-synkros-3.koinpayments.com/kontrol',
-            rc: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol',
-            // rc: 'https://rc-ocean-kontrolapi.koinpayments.com/kontrol',
+            qa: 'https://qa-konnect-kontrol-ellis42.koinpayments.com/kontrol',
+            rc: 'https://rc-ocean-kontrolapi.koinpayments.com/kontrol',
         }[env],
         encryption: {
             ID: "",
@@ -579,7 +580,7 @@ var options = {
     shell: true
 };
 var path = `src/assets/config/env.${env}.json`
-const kdList = ["kd-konami","konami-kod2"];
+const kdList = ["kd-konami", "konami-kod2"];
 const IS_KD = kdList.includes(program);
 
 if (env && env != "docker") {
