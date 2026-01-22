@@ -655,6 +655,7 @@ export class EmployeesComponent implements OnInit {
         break
       case '3':
         this.getRoleList()
+        this.getModuleList()
         break
     }
   }
@@ -780,6 +781,21 @@ export class EmployeesComponent implements OnInit {
 
   allowedPermissions = []
 
+  // Helper method to find a module in the moduleList (including nested subModules)
+  findModuleInList(moduleId: string, moduleList: any[]): any {
+    for (const module of moduleList) {
+      if (module.moduleId == moduleId) {
+        return module
+      }
+      // Check in subModules recursively
+      if (module.subModules && Array.isArray(module.subModules)) {
+        const found = this.findModuleInList(moduleId, module.subModules)
+        if (found) return found
+      }
+    }
+    return null
+  }
+
   addRole(roleData?): void {
     this.isRoleModified = false
     this.modifiedCheck = false
@@ -792,60 +808,79 @@ export class EmployeesComponent implements OnInit {
       this.addRoleForm.RoleDescription = roleData.rolesDesc
       this.addRoleForm.GroupId = roleData.rolesGroupId
       /* distribute value of permission to checkboxes */
-      roleData.modulePermissions.map(data => {
-        this.modules[data.moduleName + '|R'] = false
-        this.modules[data.moduleName + '|E'] = false
-        this.modules[data.moduleName + '|A'] = false
-        this.modules[data.moduleName + '|D'] = false
-        this.modules[data.moduleName + '|P'] = false
+      const processModule = (module: any) => {
+        // Find corresponding permission data for this module
+        const permissionData = roleData.modulePermissions.find(p => p.moduleId === module.moduleId)
 
-        let a = data.rolePermissions.split('*')
-        a.map(perm => {
-          if (perm.includes('~')) {
-            let b = perm.split('~')
-            b.map(type => {
-              perm = '|' + type
-              if (this.addPermCheck.indexOf(data.moduleId + perm) === -1)
-                this.addPermCheck.push(data.moduleId + perm)
-              this.modules[data.moduleName + perm] = true
-              if (
-                this.allowedPermissions.indexOf({
-                  module: data.moduleId,
-                  perms: perm,
-                }) === -1
-              )
-                this.allowedPermissions.push({
-                  module: data.moduleId,
-                  perms: perm,
-                })
-            })
-          } else {
-            perm = '|' + perm
-            if (this.addPermCheck.indexOf(data.moduleId + perm) === -1)
-              this.addPermCheck.push(data.moduleId + perm)
-            this.modules[data.moduleName + perm] = true
-            if (
-              this.allowedPermissions.indexOf({
-                module: data.moduleId,
-                perms: perm,
-              }) === -1
-            )
-              this.allowedPermissions.push({
-                module: data.moduleId,
-                perms: perm,
+        if (permissionData) {
+          this.modules[permissionData.moduleName + '|R'] = false
+          this.modules[permissionData.moduleName + '|E'] = false
+          this.modules[permissionData.moduleName + '|A'] = false
+          this.modules[permissionData.moduleName + '|D'] = false
+          this.modules[permissionData.moduleName + '|P'] = false
+
+          let a = permissionData.rolePermissions.split('*')
+          a.map(perm => {
+            if (perm.includes('~')) {
+              let b = perm.split('~')
+              b.map(type => {
+                perm = '|' + type
+                // Only add permission if it's in the module's allowed permissions
+                if (module.moduleAllowedPermission.includes(type)) {
+                  if (this.addPermCheck.indexOf(permissionData.moduleId + perm) === -1)
+                    this.addPermCheck.push(permissionData.moduleId + perm)
+                  this.modules[permissionData.moduleName + perm] = true
+                  if (
+                    this.allowedPermissions.indexOf({
+                      module: permissionData.moduleId,
+                      perms: perm,
+                    }) === -1
+                  )
+                    this.allowedPermissions.push({
+                      module: permissionData.moduleId,
+                      perms: perm,
+                    })
+                }
               })
-          }
-        })
+            } else {
+              perm = '|' + perm
+              // Only add permission if it's in the module's allowed permissions
+              if (module.moduleAllowedPermission.includes(perm.replace('|', ''))) {
+                if (this.addPermCheck.indexOf(permissionData.moduleId + perm) === -1)
+                  this.addPermCheck.push(permissionData.moduleId + perm)
+                this.modules[permissionData.moduleName + perm] = true
+                if (
+                  this.allowedPermissions.indexOf({
+                    module: permissionData.moduleId,
+                    perms: perm,
+                  }) === -1
+                )
+                  this.allowedPermissions.push({
+                    module: permissionData.moduleId,
+                    perms: perm,
+                  })
+              }
+            }
+          })
 
-        let toRemove = []
-        this.allowedPermissions.map(a => {
-          if (a.module == data.moduleId) {
-            if (toRemove.indexOf(a.perms) === -1) toRemove.push(a.perms)
-          }
-        })
+          let toRemove = []
+          this.allowedPermissions.map(a => {
+            if (a.module == permissionData.moduleId) {
+              if (toRemove.indexOf(a.perms) === -1) toRemove.push(a.perms)
+            }
+          })
 
-        this.removePermissionsAll(data.moduleId, toRemove, '|All')
-      })
+          this.removePermissionsAll(permissionData.moduleId, toRemove, '|All')
+        }
+
+        // Process submodules recursively
+        if (module.subModules && module.subModules.length > 0) {
+          module.subModules.forEach(processModule)
+        }
+      }
+
+      // Iterate over moduleList instead of modulePermissions
+      this.moduleList.forEach(processModule)
     }
     if (this.permission.hasAccessTo('groups', 'R')) this.getGroupList()
     this.getModuleList()
@@ -1259,45 +1294,199 @@ export class EmployeesComponent implements OnInit {
         this.JsonData += '\n'
       })
     } else if (title == 'Roles') {
-      this.report_fields = this.listOfColumnRole
-      if (this.sortField && this.sortOrder) {
-        this.sortField = this.sortField.indexOf('Currency')
-          ? this.sortField.replace('Currency', '')
-          : this.sortField
-        let isNumber = false
-        if (isNumber) {
-          this.filteredTable = this.filteredTable
-            .slice()
-            .sort((a, b) =>
-              this.sortOrder == 'ascend'
-                ? a[this.sortField] - b[this.sortField]
-                : b[this.sortField] - a[this.sortField],
-            )
-        } else {
-          this.filteredTable = this.filteredTable
-            .slice()
-            .sort((a, b) =>
-              this.sortOrder == 'ascend'
-                ? a[this.sortField].localeCompare(b[this.sortField])
-                : b[this.sortField].localeCompare(a[this.sortField]),
-            )
-        }
-      }
+      this.report_data = []
       this.loadingJson = true
       this.JsonData = ''
       this.JsonTable = this.filteredRoleList
       this.loadingJson = false
       this.downloading = false
 
-      this.JsonFields = this.listOfColumnRole.map(a => {
-        return a.title
+      // Set up headers with R, E, A, D, P as columns
+      this.JsonFields = [
+        'Role Name',
+        'Role Description',
+        'Group Name',
+        'Module Path',
+        'Read',
+        'Edit',
+        'Add',
+        'Delete',
+        'Process',
+      ]
+
+      // Set up report_fields for PDF rendering
+      this.report_fields = [
+        { title: 'Role Name', dataIndex: 'roleName' },
+        { title: 'Role Description', dataIndex: 'roleDesc' },
+        { title: 'Group Name', dataIndex: 'groupName' },
+        { title: 'Module Path', dataIndex: 'modulePath' },
+        { title: 'Read', dataIndex: 'read' },
+        { title: 'Edit', dataIndex: 'edit' },
+        { title: 'Add', dataIndex: 'add' },
+        { title: 'Delete', dataIndex: 'delete' },
+        { title: 'Process', dataIndex: 'process' },
+      ]
+
+      // Prepare structured data for PDF
+      const pdfData: any[] = []
+
+      this.JsonTable.forEach((element: any, roleIndex: number) => {
+        const roleName = element['rolesName'] || ''
+        const roleDesc = element['rolesDesc'] || ''
+        const groupName = element['groupName'] || ''
+
+        // Add placeholder row before each role (except the first one)
+        if (roleIndex > 0) {
+          this.JsonData += ',,,,,,,,\n'
+        }
+
+        // Helper to recursively collect all modules from moduleList
+        const collectModules = (modules: any[], parentPath: string = ''): any[] => {
+          const result: any[] = []
+
+          modules
+            .filter(m => m.status == 'A')
+            .forEach(module => {
+              const currentPath = parentPath
+                ? `${parentPath} > ${module.moduleDescription || module.moduleName}`
+                : module.moduleDescription || module.moduleName
+
+              // Find permission data for this module
+              const permissionData = element['modulePermissions']?.find(
+                (p: any) => p.moduleId === module.moduleId,
+              )
+
+              result.push({
+                module: permissionData,
+                moduleInList: module,
+                path: currentPath,
+              })
+
+              // Recursively collect submodules
+              if (module.subModules && module.subModules.length > 0) {
+                result.push(...collectModules(module.subModules, currentPath))
+              }
+            })
+
+          return result
+        }
+
+        if (this.moduleList && this.moduleList.length > 0) {
+          // Collect all modules from moduleList hierarchy
+          const modulesWithPaths = collectModules(this.moduleList)
+
+          // Sort modules by path alphabetically
+          modulesWithPaths.sort((a: any, b: any) => a.path.localeCompare(b.path))
+
+          modulesWithPaths.forEach((item: any, moduleIndex: number) => {
+            // use allowed permission if active otherwise empty
+            const currentModuleAllowedPerms =
+              item.moduleInList.status == 'A'
+                ? (item.moduleInList.moduleAllowedPermission || '').split('~')
+                : []
+
+            // rolePermissions could be in format like "R~E~A" or contain multiple module permissions separated by *
+            const rolePermissionsStr = item.module ? item.module.rolePermissions || '' : ''
+            let allowedPerms: string[] = []
+            if (rolePermissionsStr) {
+              // Try splitting by * first (for multiple modules), then by ~ (for individual permissions)
+              const permParts = rolePermissionsStr.includes('*')
+                ? rolePermissionsStr
+                    .split('*')
+                    .filter((p: string) => p)
+                    .map((p: string) => p.split('~'))
+                    .flat()
+                : rolePermissionsStr.split('~')
+              allowedPerms = permParts.filter((p: string) => p)
+            }
+            // Helper to determine permission status
+            const getPermStatus = (permType: string): string => {
+              // If the module doesn't allow this permission type in the current system, mark as DISABLED
+              if (
+                currentModuleAllowedPerms.length === 0 ||
+                !currentModuleAllowedPerms.includes(permType)
+              ) {
+                return 'DISABLED'
+              }
+              // If no permission data exists for this module, all permissions are NO
+              if (!item.module) {
+                return 'NO'
+              }
+              // If rolePermissions is empty or null, all permissions are disabled
+              if (allowedPerms.length === 0) {
+                return 'NO'
+              }
+              // Split by ~ to get individual role permission types
+              if (!allowedPerms.includes(permType)) {
+                return 'NO'
+              }
+              return 'YES'
+            }
+
+            const rowData = [
+              // Show role details only on first module row
+              moduleIndex === 0 ? `"${roleName}"` : '""',
+              moduleIndex === 0 ? `"${roleDesc}"` : '""',
+              moduleIndex === 0 ? `"${groupName}"` : '""',
+              `"${item.path}"`,
+              getPermStatus('R'),
+              getPermStatus('E'),
+              getPermStatus('A'),
+              getPermStatus('D'),
+              getPermStatus('P'),
+            ]
+
+            // Add to CSV data
+            this.JsonData += rowData.join(',')
+            this.JsonData += '\n'
+
+            // Add to PDF data
+            pdfData.push({
+              roleName: moduleIndex === 0 ? roleName : '',
+              roleDesc: moduleIndex === 0 ? roleDesc : '',
+              groupName: moduleIndex === 0 ? groupName : '',
+              modulePath: item.path,
+              read: getPermStatus('R'),
+              edit: getPermStatus('E'),
+              add: getPermStatus('A'),
+              delete: getPermStatus('D'),
+              process: getPermStatus('P'),
+            })
+          })
+        } else {
+          // If no modules in moduleList, create a single row with empty module/permission
+          const rowData = [
+            `"${roleName}"`,
+            `"${roleDesc}"`,
+            `"${groupName}"`,
+            '""',
+            '',
+            '',
+            '',
+            '',
+            '',
+          ]
+          this.JsonData += rowData.join(',')
+          this.JsonData += '\n'
+
+          // Add to PDF data
+          pdfData.push({
+            roleName: roleName,
+            roleDesc: roleDesc,
+            groupName: groupName,
+            modulePath: '',
+            read: '',
+            edit: '',
+            add: '',
+            delete: '',
+            process: '',
+          })
+        }
       })
-      this.JsonTable.forEach(element => {
-        this.JsonData += this.listOfColumnRole.map(a => {
-          return element[a.dataIndex]
-        })
-        this.JsonData += '\n'
-      })
+
+      // Set the report_data for PDF rendering
+      this.report_data = pdfData // it looks like this should be the one used
+      this.JsonTable = pdfData // but on the render function itself replaces it with this
     }
 
     this.printCSV(title, pdf)
