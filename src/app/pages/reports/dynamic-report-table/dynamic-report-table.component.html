@@ -76,6 +76,22 @@
 
         <ng-template #reportTemplate let-currentReport>
           <div class="row justify-content-between mb-3">
+            <div class="col-12 col-xl-3" *ngIf="currentReport.key === '33'">
+              <nz-select
+                class="w-100 filter"
+                nzSize="large"
+                [(ngModel)]="getState(currentReport).status"
+                [ngModelOptions]="{ standalone: true }"
+                nzPlaceHolder="Select Status"
+                nzSize="large"
+                >
+                <nz-option nzValue="" nzLabel="All Statuses"></nz-option>
+                <nz-option nzValue="Available" nzLabel="Available"></nz-option>
+                <nz-option nzValue="Redeemed" nzLabel="Redeemed"></nz-option>
+                <nz-option nzValue="Expired" nzLabel="Expired"></nz-option>
+                <nz-option nzValue="Cancelled" nzLabel="Cancelled"></nz-option>
+              </nz-select>
+            </div>
             <div class="col-12 col-xl-3">
               <nz-range-picker
                 *ngIf="currentReport.dateType == 'range'"
@@ -96,7 +112,7 @@
                 [nzDisabledDate]="disabledFutureDate"
                 ></nz-date-picker>
             </div>
-            <div class="col-12 col-xl-6"></div>
+            <div class="col-12 col-xl-3"></div>
             <div class="col-12 col-xl">
               <div class="row">
                 <div [ngClass]="keyword || getState(currentReport).dateRange?.length > 0 ? 'col-6' : 'col-12'">

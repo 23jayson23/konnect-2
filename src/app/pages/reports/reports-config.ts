@@ -21,6 +21,7 @@ export interface IReportState {
   dateSingle?: Date | null
   dateTime?: Date | null
   keyword: string
+  status?: string
   page: number
   limit: number
   total: number
@@ -587,7 +588,7 @@ const baseReports = [
     showStatistics: false,
   },
   {
-    name: 'Voucher Transaction Report',
+    name: 'Voucher Report',
     key: '33',
     code: 'VTR',
     api: 'InternalReport/VoucherTransactionReports',

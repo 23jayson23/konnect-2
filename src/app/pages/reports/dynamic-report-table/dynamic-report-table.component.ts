@@ -142,6 +142,7 @@ export class DynamicReportTableComponent {
         dateSingle: null,
         dateTime: null,
         keyword: '',
+        status: '',
         page: 1,
         limit: 10,
         total: 0,
@@ -202,6 +203,7 @@ export class DynamicReportTableComponent {
       dateSingle: null,
       dateTime: null,
       keyword: '',
+      status: '',
       page: 1,
       limit: 10,
       total: 0,
@@ -336,12 +338,25 @@ export class DynamicReportTableComponent {
     const state = this.getState(report)
     try {
       const { startdate, enddate, date } = this.getDateParams(report, state)
+
+      // Determine filter based on report type
+      let filter = ''
+      let value = ''
+
+      if (report.key === '33' && state.status) {
+        filter = 'status'
+        value = state.status
+      } else if (state.keyword) {
+        filter = 'keyword'
+        value = state.keyword
+      }
+
       return (await this.reports
         .apiCall(report.api, {
           limit: state.limit,
           page: state.page,
-          filter: state.keyword ? 'keyword' : '',
-          value: state.keyword || '',
+          filter,
+          value,
           startdate,
           enddate,
           date,

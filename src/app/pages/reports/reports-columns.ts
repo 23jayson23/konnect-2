@@ -376,8 +376,8 @@ export const reportColumns: Record<string, IReportColumns[]> = {
     { header: 'Create Date', data: 'dateCreated' },
     { header: 'Last Modified Date', data: 'lastModified' },
     { header: 'Expiry Days', data: 'expiryDate' },
-    { header: 'Status', data: 'status' },
     { header: 'Amount', data: 'amount' },
+    { header: 'Status', data: 'status' },
   ],
   '34': [
     { header: 'Property Name', data: 'propertyName' },
