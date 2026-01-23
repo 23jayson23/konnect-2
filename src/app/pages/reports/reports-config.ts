@@ -607,7 +607,7 @@ const baseReports = [
     grandTotal: false,
     pdf: true,
     sub: [],
-    dateType: 'range' as const,
+    dateType: 'single' as const,
     reportingTime: 'VoucherLiabilityReport_REPORT_TIME',
     showProperty: false,
     showStatistics: true,

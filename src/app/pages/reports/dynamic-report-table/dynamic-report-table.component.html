@@ -42,14 +42,14 @@
             <div *ngIf="report.showStatistics">
               <div class="stats-card">
                 <div class="stat">
-                  <div class="value">{{ statistics.success }} – {{ statistics.successPercent }}%</div>
+                  <div class="value">{{ statistics.success | currency }}</div>
                   <div class="label">
                     <span class="dot success"></span> Total Successful Transaction
                   </div>
                 </div>
-                <div class="divider"></div>
-                <div class="stat">
-                  <div class="value">{{ statistics.failed }} – {{ statistics.failedPercent }}%</div>
+                <div class="divider" *ngIf="statistics.failed>0"></div>
+                <div class="stat" *ngIf="statistics.failed>0">
+                  <div class="value">{{ statistics.failed | currency }}</div>
                   <div class="label">
                     <span class="dot failed"></span> Total Failed Transaction
                   </div>

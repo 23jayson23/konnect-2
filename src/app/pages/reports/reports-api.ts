@@ -6,8 +6,9 @@ export interface IReportPayload {
   page: number
   filter: string
   value: string
-  startdate: string
-  enddate: string
+  startdate?: string
+  enddate?: string
+  date?: string
   sortColumn: string
   sortType: string
 }
@@ -19,10 +20,13 @@ export class ReportApi {
   constructor(private http: CustomHttpService) {}
 
   apiCall(api: string, params: IReportPayload) {
-    if (!params.startdate) params.startdate = '1970-1-1'
-    if (!params.enddate) {
-      let date = new Date()
-      params.enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    // For single date reports, use 'date' parameter only
+    if (!params.date) {
+      if (!params.startdate) params.startdate = '1970-1-1'
+      if (!params.enddate) {
+        let date = new Date()
+        params.enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+      }
     }
     return this.http.getv2(api, { params })
   }

@@ -46,10 +46,10 @@ export class DynamicReportTableComponent {
   public property: { id: string; name: string }
 
   public statistics = {
-    success: this.formatValue(31500.0),
-    successPercent: '90',
-    failed: this.formatValue(3500.0),
-    failedPercent: '10',
+    success: 0,
+    successPercent: 0,
+    failed: 0,
+    failedPercent: 0,
   }
 
   // reports pdf
@@ -157,6 +157,7 @@ export class DynamicReportTableComponent {
   getDateParams(report: IReportConfigs, state: IReportState) {
     let start: Date | null = null
     let end: Date | null = null
+    let single: Date | null = null
 
     switch (report.dateType) {
       case 'range':
@@ -167,7 +168,7 @@ export class DynamicReportTableComponent {
 
       case 'single':
         if (state.dateSingle) {
-          start = end = state.dateSingle
+          single = state.dateSingle
         }
         break
 
@@ -181,6 +182,7 @@ export class DynamicReportTableComponent {
     return {
       startdate: start ? this.formatDate(start) : '',
       enddate: end ? this.formatDate(end) : '',
+      date: single ? this.formatDate(single) : '',
     }
   }
 
@@ -219,8 +221,9 @@ export class DynamicReportTableComponent {
       if (state.loading) {
         return
       }
-      const { startdate, enddate } = this.getDateParams(report, state)
-      if (!startdate && !enddate) {
+      const { startdate, enddate, date } = this.getDateParams(report, state)
+      const hasDateParams = report.dateType === 'single' ? date : startdate && enddate
+      if (!hasDateParams) {
         return
       }
 
@@ -314,11 +317,14 @@ export class DynamicReportTableComponent {
           total: response.total,
         }
       } else {
-        transformed = this.transformResponse({
-          ...response,
-          data,
-          total: response.total,
-        })
+        transformed = this.transformResponseWithReport(
+          {
+            ...response,
+            data,
+            total: response.total,
+          },
+          report,
+        )
       }
 
       state.response = transformed
@@ -329,7 +335,7 @@ export class DynamicReportTableComponent {
   async getReportData(report: IReportConfigs) {
     const state = this.getState(report)
     try {
-      const { startdate, enddate } = this.getDateParams(report, state)
+      const { startdate, enddate, date } = this.getDateParams(report, state)
       return (await this.reports
         .apiCall(report.api, {
           limit: state.limit,
@@ -338,6 +344,7 @@ export class DynamicReportTableComponent {
           value: state.keyword || '',
           startdate,
           enddate,
+          date,
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
         })
@@ -421,6 +428,50 @@ export class DynamicReportTableComponent {
     })
 
     return response
+  }
+
+  transformResponseWithReport(response: IReportResponse, report: IReportConfigs): IReportResponse {
+    response = this.transformResponse(response)
+
+    // For report 34 (VoucherLiabilityReport), replace propertyName with property.name
+    if (report.key === '34') {
+      response.data = response.data.map(row => ({
+        ...row,
+        propertyName: this.property.name,
+      }))
+      this.computeStatistics(response.data)
+    }
+
+    return response
+  }
+
+  computeStatistics(data: any[]): void {
+    if (!Array.isArray(data)) {
+      return
+    }
+
+    let successTotal = 0
+    let failedTotal = 0
+
+    data.forEach(row => {
+      const status = row.status?.toLowerCase() || ''
+      const amount = parseFloat(String(row.amount || 0).replace(/[$,]/g, ''))
+
+      if (!isNaN(amount)) {
+        if (status === 'available' || status === 'redeemed') {
+          successTotal += amount
+        } else if (status === 'expired' || status === 'cancelled') {
+          failedTotal += amount
+        }
+      }
+    })
+
+    this.statistics = {
+      success: successTotal,
+      successPercent: 0,
+      failed: failedTotal,
+      failedPercent: 0,
+    }
   }
 
   // Player Activity tab 2
@@ -515,22 +566,25 @@ export class DynamicReportTableComponent {
       return
     }
 
-    const { startdate, enddate } = this.getDateParams(reportToExport, state)
-    if (!startdate && !enddate) {
+    const { startdate, enddate, date } = this.getDateParams(reportToExport, state)
+    const hasDateParams = reportToExport.dateType === 'single' ? date : startdate && enddate
+    if (!hasDateParams) {
       return
     }
 
     try {
       this.downloading = true
 
+      const dateParams = this.getDateParams(reportToExport, state)
       const response = (await this.reports
         .apiCall(reportToExport.api, {
           limit: state.total,
           page: 1,
           filter: state.keyword ? 'keyword' : '',
           value: state.keyword || '',
-          startdate,
-          enddate,
+          startdate: dateParams.startdate,
+          enddate: dateParams.enddate,
+          date: dateParams.date,
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
         })
@@ -556,7 +610,7 @@ export class DynamicReportTableComponent {
       if (reportToExport.key === '15') {
         data = this.transformSummaryData(data)
       } else {
-        data = this.transformResponse({ ...response, data }).data
+        data = this.transformResponseWithReport({ ...response, data }, reportToExport).data
       }
 
       const columns = reportToExport.columns
