@@ -1,18 +1,17 @@
-import { Component, OnInit, Input } from '@angular/core'
-import { Router, NavigationStart } from '@angular/router'
-import { filter } from 'rxjs/operators'
-import * as _ from 'lodash'
+import { Component, OnInit } from '@angular/core'
+import { NavigationStart, Router } from '@angular/router'
 import { select, Store } from '@ngrx/store'
-import { MenuService } from 'src/app/services/menu'
-import * as SettingsActions from 'src/app/store/settings/actions'
-import * as Reducers from 'src/app/store/reducers'
+import * as _ from 'lodash'
 import { NzNotificationService } from 'ng-zorro-antd'
-import * as UserActions from 'src/app/store/user/actions'
-import session from 'store'
-import { Permission } from 'src/app/services/permission/index'
-import { LocalService } from 'src/app/services/local.service'
+import { filter } from 'rxjs/operators'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
+import { LocalService } from 'src/app/services/local.service'
+import { MenuService } from 'src/app/services/menu'
+import { Permission } from 'src/app/services/permission/index'
+import * as Reducers from 'src/app/store/reducers'
+import * as SettingsActions from 'src/app/store/settings/actions'
+import * as UserActions from 'src/app/store/user/actions'
 
 @Component({
   selector: 'cui-menu-left',
@@ -34,6 +33,7 @@ export class MenuLeftComponent implements OnInit {
   role: String
   logoutConfirmationModal = false
   settingsSelected: boolean = false
+  currentCategory: any = null
 
   constructor(
     private menuService: MenuService,
@@ -97,12 +97,50 @@ export class MenuLeftComponent implements OnInit {
 
   activateMenu(url: any, menuData = this.menuData) {
     menuData = JSON.parse(JSON.stringify(menuData))
-    const pathWithSelection = this.getPath({ url: url }, menuData, (entry: any) => entry, 'url')
+
+    // First, try exact match
+    let pathWithSelection = this.getPath({ url: url }, menuData, (entry: any) => entry, 'url')
+
+    // If no exact match, try to find a parent menu item that matches the beginning of the URL
+    if (!pathWithSelection) {
+      pathWithSelection = this.findParentMenuMatch(url, menuData)
+    }
+
     if (pathWithSelection) {
       pathWithSelection.pop().selected = true
       _.each(pathWithSelection, (parent: any) => (parent.open = true))
     }
+    // Assign category to each item for grouping
+    this.assignCategoriesToItems(menuData)
     this.menuDataActivated = menuData.slice()
+  }
+
+  findParentMenuMatch(url: string, menuData: any[], path: any[] = []): any[] | null {
+    for (const item of menuData) {
+      const itemPath = path.concat(item)
+
+      // Check if the URL starts with this item's URL (for parent matching)
+      if (item.url && url.startsWith(item.url)) {
+        return itemPath
+      }
+
+      // Recursively check children
+      if (item.children && item.children.length > 0) {
+        const childPath = this.findParentMenuMatch(url, item.children, itemPath)
+        if (childPath) return childPath
+      }
+    }
+    return null
+  }
+
+  assignCategoriesToItems(menuData: any[], currentCategory: any = null) {
+    menuData.forEach(item => {
+      if (item.category) {
+        currentCategory = item
+      } else {
+        item._category = currentCategory
+      }
+    })
   }
 
   getPath(
@@ -178,7 +216,65 @@ export class MenuLeftComponent implements OnInit {
     this.logoutConfirmationModal = true
   }
 
+  toggleCategory(category: any) {
+    category.open = !category.open
+    this.menuDataActivated = this.menuDataActivated.slice()
+  }
+
   redirect() {
     this.router.navigate([this.misc.landingPage])
+  }
+
+  hasCategoryItems(category: any): boolean {
+    // Check if this category has any accessible menu items
+    if (!this.menuDataActivated) return false
+
+    return this.menuDataActivated.some(item => {
+      // Skip categories and find items that belong to this category
+      if (!item.category && item._category === category) {
+        // Check if the item is accessible
+        if (!item.roles || item.roles.includes(this.role)) {
+          return (
+            this.permission.hasAccessToMenu(item.key, 'R') &&
+            (item.key.indexOf('report') === -1 ||
+              this.permission.hasAccessibleReportChildren(item.key))
+          )
+        }
+      }
+      return false
+    })
+  }
+
+  getMenuByCategory() {
+    const permissions = this.localService.getJsonValue('permissions')
+    if (!permissions) return this.menuData
+
+    const parsedPermissions =
+      typeof permissions === 'string' ? JSON.parse(permissions) : permissions
+    const allowedCategories = new Set<string>()
+
+    parsedPermissions.forEach((program: any) => {
+      if (program.modules && program.modules.length > 0) {
+        if (program.programName === 'Koin Life' || program.programName === 'Koin Pay') {
+          allowedCategories.add('koin-life')
+        } else if (program.programName === 'Koin Direct') {
+          allowedCategories.add('koin-direct')
+        } else {
+          allowedCategories.add('organization')
+        }
+      }
+    })
+
+    // If no specific categories, show all nonspecific categories
+    if (allowedCategories.size === 0) {
+      allowedCategories.add('organization')
+    }
+
+    return this.menuData.filter(item => {
+      if (item.category) {
+        return allowedCategories.has(item.key)
+      }
+      return true
+    })
   }
 }

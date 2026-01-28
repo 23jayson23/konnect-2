@@ -1,19 +1,15 @@
 import { Injectable } from '@angular/core'
-import { Router, ActivatedRoute } from '@angular/router'
-import { Actions, Effect, ofType, OnInitEffects } from '@ngrx/effects'
-import { Action, select, Store } from '@ngrx/store'
-import { from, Observable, of } from 'rxjs'
-import { map, switchMap, catchError, withLatestFrom, concatMap, switchMapTo } from 'rxjs/operators'
-import store from 'store'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Actions, Effect, ofType } from '@ngrx/effects'
+import { select, Store } from '@ngrx/store'
 import { NzNotificationService } from 'ng-zorro-antd'
-
-import * as Reducers from 'src/app/store/reducers'
-import * as userAct from './../user/actions'
-import * as act from './actions'
-
-import { userMenuService } from 'src/app/services/userMenu'
+import { from, Observable, of } from 'rxjs'
+import { catchError, concatMap, map, switchMap, withLatestFrom } from 'rxjs/operators'
 import { LocalService } from 'src/app/services/local.service'
 import { Permission } from 'src/app/services/permission'
+import { userMenuService } from 'src/app/services/userMenu'
+import * as Reducers from 'src/app/store/reducers'
+import * as act from './actions'
 
 @Injectable()
 export class UserMenuEffects {
@@ -51,7 +47,7 @@ export class UserMenuEffects {
             show: 'success',
             message: 'Profile successfully updated!',
           })
-          this.router.navigate(['profile'])
+          this.router.navigate(['account/profile'])
           return new act.UpdateProfileSuccess(res)
         }),
         catchError(error => {

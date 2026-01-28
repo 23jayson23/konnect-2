@@ -27,20 +27,81 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
     // justify-content: space-between;
 
     li {
       height: 60px;
       line-height: 60px;
+      width: 100%;
     }
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
 
     .middle-menu {
       margin-top: 3.5vw !important;
+      flex: 1;
     }
+
+    .menu-scrollable {
+      flex: 1;
+    }
+
     .bottom-menu {
-      position: absolute;
-      bottom: 0;
+      flex-shrink: 0;
+      background: inherit;
+      z-index: 10;
+      margin-top: auto;
+      overflow: hidden;
       width: 100%;
+
+      .logout-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 60px;
+        line-height: 60px;
+        padding: 0 33px;
+        cursor: pointer;
+        transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+        background: #211f21;
+        width: 100%;
+
+        .logout-text {
+          color: $white;
+          font-size: rem(15);
+          margin: 0;
+        }
+
+        .logout-icon {
+          color: $white;
+          width: 20px;
+          height: 20px;
+          flex-shrink: 0;
+        }
+
+        &:hover {
+          background: $menu-submenu-item-active;
+        }
+      }
+
+      ::ng-deep {
+        .ant-menu-item {
+          &:hover {
+            background: $menu-submenu-item-active !important;
+
+            .title {
+              color: $white !important;
+            }
+
+            .item-icon {
+              color: $white;
+            }
+          }
+        }
+      }
     }
   }
 
@@ -51,7 +112,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #fff;
+    background-color: transparent;
     margin-bottom: 20px;
 
     .logo {
@@ -64,6 +125,7 @@
       width: 100%;
       max-width: 100%;
       padding-left: 33px;
+
       img {
         // height: 50px;
         max-width: 130px;
@@ -71,6 +133,7 @@
         transition: width 0.0001s !important; // collapsed state ant-menu fix
       }
     }
+
     .name {
       font-size: rem(20);
       font-weight: 700;
@@ -81,6 +144,7 @@
       max-width: 90%;
       display: block;
     }
+
     .descr {
       margin-left: rem(11);
       padding-left: rem(11);
@@ -106,11 +170,10 @@
   .icon {
     text-align: center;
     position: relative;
-    top: 2px;
     margin: 0 !important;
     line-height: 1 !important;
     color: $menu-icon-default;
-    font-size: rem(17);
+    font-size: 20px; // same as the other icons
     transition: color 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
   }
 
@@ -121,6 +184,7 @@
       width: 50px;
       top: 22px;
     }
+
     .logo {
       // background-image: var(--inner-logo);
       background-repeat: no-repeat;
@@ -139,6 +203,14 @@
       background: var(--menu-toggle-background);
       color: $text;
       transition: none;
+
+      img {
+        color: white;
+      }
+
+      img.flipped {
+        transform: scaleX(-1);
+      }
     }
 
     .ant-menu-inline-collapsed + .banner {
@@ -159,7 +231,7 @@
     overflow-x: hidden;
 
     .title {
-      font-size: rem(15);
+      font-size: rem(14);
       margin-left: 1rem;
       color: $dark;
     }
@@ -211,12 +283,23 @@
         outline: none;
         padding: 0 33px !important;
         transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1) !important;
+
+        > div {
+          display: flex;
+          align-items: center;
+        }
+
         > span {
           color: $white;
+          display: flex;
+          align-items: center;
+          width: 100%;
         }
 
         > a {
           color: $white;
+          display: flex;
+          align-items: center;
 
           &:hover {
             color: $secondary;
@@ -224,6 +307,18 @@
             .icon {
               color: $secondary;
             }
+          }
+        }
+
+        &:hover {
+          background: $menu-submenu-item-active !important;
+
+          .title {
+            color: $white !important;
+          }
+
+          .item-icon {
+            color: $white;
           }
         }
       }
@@ -239,8 +334,9 @@
         .icon {
           color: $menu-submenu-selected;
         }
+
         .item-icon {
-          filter: invert(1);
+          color: $white;
 
           // fill: green;
         }
@@ -263,6 +359,7 @@
             color: $white !important;
           }
         }
+
         .title {
           color: $white !important;
         }
@@ -270,8 +367,9 @@
         &:after {
           display: none;
         }
+
         .item-icon {
-          filter: var(--kit-color-menu-submenu-icon-active);
+          color: $white;
         }
       }
 
@@ -315,6 +413,7 @@
 
       .ant-menu-item-group {
         position: relative;
+
         &:after {
           content: '';
           display: block;
@@ -392,6 +491,7 @@
     .name {
       color: $white;
     }
+
     .descr {
       color: $dark-gray-2;
       border-left: 1px solid $dark-gray-4;
@@ -427,6 +527,7 @@
         > span {
           color: $dark-gray-2;
         }
+
         > a,
         > span {
           color: $dark-gray-2;
@@ -451,6 +552,7 @@
         > span {
           color: $primary;
         }
+
         .ant-menu-item-selected {
           background: $secondary !important;
         }
@@ -539,6 +641,7 @@
   max-width: 90%;
   display: block;
 }
+
 .descr {
   margin-left: rem(11);
   padding-left: rem(11);
@@ -547,6 +650,103 @@
   border-left: 1px solid $gray-2;
   font-size: rem(14);
 }
+
 .menu-logo:hover {
   cursor: pointer;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////
+/* MENU CATEGORY HEADERS */
+.search-bar-container {
+  background-color: #211f21;
+  width: 100%;
+
+  li.ant-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 0 33px !important;
+    height: 60px;
+    width: 100%;
+
+    > span {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .title {
+      margin-left: 1rem;
+    }
+
+    &:hover {
+      background: $menu-submenu-item-active !important;
+
+      .title {
+        color: $white;
+      }
+
+      .icon {
+        color: $white;
+      }
+    }
+  }
+
+  .ant-layout-sider-collapsed & {
+    pointer-events: none;
+
+    li.ant-menu-item {
+      &:hover {
+        background: #211f21 !important;
+
+        .title {
+          color: inherit;
+        }
+
+        .icon {
+          color: inherit;
+        }
+      }
+    }
+  }
+}
+
+.menu-category {
+  list-style: none;
+  height: 40px;
+  line-height: 40px;
+  padding: 0 33px !important;
+  margin-bottom: 4px !important;
+  cursor: pointer;
+  transition: background 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  &:hover {
+    background: $menu-submenu-item-active;
+
+    .category-title {
+      color: $white;
+    }
+
+    .category-icon {
+      color: $white;
+    }
+  }
+
+  .category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  .category-title {
+    font-size: rem(14);
+    color: #a2a1a6;
+    transition: color 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  .category-icon {
+    width: 20px;
+    height: 20px;
+    transition: filter 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
 }

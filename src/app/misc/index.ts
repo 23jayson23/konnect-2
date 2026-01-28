@@ -1,12 +1,12 @@
+import { CurrencyPipe, PercentPipe } from '@angular/common'
 import { Injectable } from '@angular/core'
-import { select, Store } from '@ngrx/store'
-import { DatePipe, CurrencyPipe, PercentPipe } from '@angular/common'
+import { Store } from '@ngrx/store'
 
 @Injectable({
   providedIn: 'root',
 })
 export class MiscFunctions {
-  landingPage = '/reports'
+  landingPage = '/organization/dashboard'
   useDefaultReportDate = false
   dateToday = new Date().toISOString().split('T')[0]
   defaultReportStartDate = this.useDefaultReportDate ? this.dateToday : '1970-1-1'

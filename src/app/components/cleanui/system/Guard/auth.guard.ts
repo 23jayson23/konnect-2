@@ -1,13 +1,8 @@
 import { Injectable } from '@angular/core'
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router'
-import { Observable } from 'rxjs'
-import { environment } from 'src/environments/environment'
-import { select, Store } from '@ngrx/store'
-import * as Reducers from 'src/app/store/reducers'
-import store from 'store'
-import { LocalService } from 'src/app/services/local.service'
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router'
+import { Store } from '@ngrx/store'
 import { NzNotificationService } from 'ng-zorro-antd'
-import * as UserActions from 'src/app/store/user/actions'
+import { LocalService } from 'src/app/services/local.service'
 
 @Injectable({
   providedIn: 'root',
@@ -30,7 +25,8 @@ export class AuthGuard implements CanActivate {
     const currentUser = this.localService.getJsonValue('sessionId')
     const session_expiry = this.localService.getJsonValue('session_expiry')
     const logTime = this.localService.getJsonValue('log_time')
-    const user = JSON.parse(this.localService.getJsonValue('userInfo'))
+    const userInfo = this.localService.getJsonValue('userInfo')
+    const user = userInfo ? JSON.parse(userInfo) : null
     let timer = 10
     let dateTimerInterval = timer * 60 * 1000
     let expiry = logTime + dateTimerInterval
@@ -44,6 +40,8 @@ export class AuthGuard implements CanActivate {
       return true
     }
     // not logged in so redirect to login page with the return url
+    const returnUrl = state.url.startsWith('/') ? state.url : '/' + state.url
+    localStorage.setItem('returnUrl', returnUrl)
     this.router.navigate(['/auth/login'])
     return false
   }

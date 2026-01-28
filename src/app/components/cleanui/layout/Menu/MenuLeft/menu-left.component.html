@@ -7,7 +7,7 @@
 
 
   <i class="ant-layout-sider-trigger" nzTheme="outline" (click)="onCollapse(isMenuCollapsed = !isMenuCollapsed)">
-    <img [src]="isMenuCollapsed ? '/assets/icons/icon-sider-right.svg' : '/assets/icons/icon-sider-left.svg'"/>
+    <img [src]="'/assets/icons/v3/CaretLeft.svg'" [alt]="isMenuCollapsed ? 'Expand menu' : 'Collapse menu'" [ngClass]="{ 'flipped': isMenuCollapsed }" />
   </i>
 
   <div class="menuOuter" [ngStyle]="{
@@ -15,7 +15,7 @@
     height: isMobileView || isMenuUnfixed ? 'calc(100% - 64px)' : '100%'
   }">
 
-  <!-- SUBMENU  -->
+    <!-- SUBMENU  -->
     <!-- <div style="display: flex; height: 100%;">
       <div id="subMenu">
         <ul>
@@ -27,119 +27,86 @@
           <li routerLink="/help-tickets-management/help-tickets"><i class="fe fe-message-circle"></i></li>
           <li routerLink="/help-tickets-management/help-type"><i class="fe fe-help-circle"></i></li>
           <li (click)="setNav('settings')"><i class="fe fe-settings"></i></li> -->
-        <!-- </ul>
+    <!-- </ul>
       </div> -->
-      <!-- end of sub menu -->
-       <div id="mainMenu">
-        <perfect-scrollbar >
+    <!-- end of sub menu -->
+    <div id="mainMenu">
+      <div class="menuInner">
+        <!-- upper menu item -->
+        <div class="search-bar-container">
+          <li (click)="showSearchModal()" class="ant-menu-item">
+            <span [ngStyle]="{'padding-left.px': '0'}">
+              <img class="icon mr-2" src="/assets/icons/v3/MagnifyingGlass.svg" alt="Search" />
+              <span class="title">Search</span>
+            </span>
+          </li>
+        </div>
+        <!-- scrollable menu content -->
+        <perfect-scrollbar class="menu-scrollable">
           <ul nz-menu class="navigation" [nzInlineIndent]="15" [nzMode]="'inline'"
             [nzInlineCollapsed]="isMenuCollapsed && !isMobileView">
-            <div class="menuInner">
-              <!-- upper menu item -->
-              <!-- <div class="logo"></div> -->
-        
-              <div>
-                <li (click)="showSearchModal()" class="ant-menu-item">
-                  <span [ngStyle]="{'padding-left.px': '0'}">
-                    <i class="icon fe fe-search mr-2"></i>
-                    <span class="title">Search</span>
-                  </span>
-                </li>
-              </div>
-              <div class="logoContainer"></div>
-            <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: menuDataActivated, level: 0}"></ng-container>
-            <ng-template #menuTpl let-menuDataActivated let-level="level">
-              <!-- main menu items -->   
-              <div class='middle-menu'>
-                <ng-container *ngFor="let item of menuDataActivated">
-                  <ng-container *ngIf="!item.roles || item.roles.includes(role)">
-                    <ng-template #tooltipTpl>
-                      <!-- {{ item.title }} -->
-                    </ng-template>
+            <ng-container *ngFor="let item of menuDataActivated">
+              <ng-container *ngIf="!item.roles || item.roles.includes(role)">
+                <ng-template #tooltipTpl>
+                  <!-- {{ item.title }} -->
+                </ng-template>
 
-                    <!-- group title item -->
-                    <!-- <li nz-menu-group [nzTitle]="item.title" *ngIf="item.category"></li> -->
-                    <!-- disabled item -->
-                    <li nz-menu-item *ngIf="item.disabled" [nzSelected]="item.selected" [nzDisabled]="true" nz-tooltip
-                      nzTooltipPlacement="right" [nzTooltipTitle]="isMenuCollapsed && level === 0 ? tooltipTpl : ''">
-                      <div [ngStyle]="{'padding-left.px': isMenuCollapsed ? '0' : level * 15}">
-                        <span *ngIf="item.count" class="badge badge-success ml-2">{{ item.count }}</span>
-                        <img [src]="item.icon" [ngClass]="[item.icon, 'icon']"/>
-                        <!-- <i *ngIf="item.icon" [ngClass]="[item.icon, 'icon']"></i> -->
-                        <span class="title">{{item.title}}</span>
-                      </div>
-                    </li>
-                    <!-- main item -->
-                    <!-- && permission.hasAccessTo(item.key,'R') -->
-                    <li nz-menu-item *ngIf="!item.children && item.url && permission.hasAccessTo(item.key,'R') && item.position!='bottom'" routerLink={{item.url}} [nzSelected]="item.selected"
-                      [nzDisabled]="item.disabled" nz-tooltip nzTooltipPlacement="right"
-                      [nzTooltipTitle]="isMenuCollapsed && level === 0 ? item.title : ''">
-                      <div [ngStyle]="{'padding-left.px': isMenuCollapsed ? '0' : level * 15}">
-                        <span *ngIf="item.count" class="badge badge-success ml-2">{{ item.count }}</span>
-                        <img class="item-icon" [src]="item.icon"/>
-                        <!-- <i *ngIf="item.icon" [ngClass]="[item.icon, 'icon']"></i> -->
-                        <span class="title">{{item.title}}</span>
-                      </div>
-                    </li>
-
-                    <!-- submenu item with recursive template -->
-                    <li nz-submenu *ngIf="item.children" [nzOpen]="item.open && !isMenuCollapsed">
-                      <div title [ngStyle]="{'padding-left.px': isMenuCollapsed ? '0' : level * 15}">
-                        <span *ngIf="item.count" class="badge badge-success ml-2">{{ item.count }}</span>
-                        <i *ngIf="item.icon" [ngClass]="[item.icon, 'icon']"></i>
-                        <span class="title">{{item.title}}</span>
-                      </div>
-                      <ul>
-                        <ng-container *ngTemplateOutlet="menuTpl; context: {$implicit: item.children, level: level + 1}">
-                        </ng-container>
-                      </ul>
-                    </li>
-                  </ng-container>
-                </ng-container>
-              </div>
-            </ng-template>
-             <!-- lower menu items -->
-              <div class='bottom-menu'>
-                <!-- <li nz-menu-item nz-tooltip nzTooltipPlacement="right"
-                [nzTooltipTitle]="isMenuCollapsed ? 'Change Password' : ''" routerLink="/change-password">
-                  <span [ngStyle]="{'padding-left.px': '0'}">
-                    <i class="icon fe fe-settings mr-2"></i>
-                    <span class="title">{{ 'topBar.profileMenu.changePassword' | translate }}</span>
-                  </span>
-                </li> -->
-                <li nz-menu-item nz-tooltip nzTooltipPlacement="right" *ngIf="permission.hasAccessTo('settings','R')"
-                  [nzTooltipTitle]="isMenuCollapsed ? 'Settings' : ''" routerLink="/settings" [nzSelected]="settingsSelected">
-                  <div [ngStyle]="{'padding-left.px': '0'}">
-                    <img class="item-icon" src="/assets/icons/icon-settings.svg"/>
-
-                    <!-- <i class="icon fe fe-settings mr-2"></i> -->
-                    <span class="title">Settings</span>
-                  </div>
-                </li>
-
-                <li nz-menu-item nz-tooltip nzTooltipPlacement="right"
-                [nzTooltipTitle]="isMenuCollapsed ? 'Logout' : ''" (click)="showConfirmation()">
-                    <div [ngStyle]="{'padding-left.px': '0'}">
-                      <img class="item-icon" src="/assets/icons/icon-logout.svg"/>
-                      <span class="title">{{ 'topBar.profileMenu.logout' | translate }}</span>
+                <!-- category header item -->
+                <ng-container *ngIf="item.category && permission.hasMenuCategoryAccess(item.key) && hasCategoryItems(item)">
+                  <li class="menu-category" (click)="toggleCategory(item)">
+                    <div class="category-header">
+                      <span class="category-title">{{ item.title }}</span>
+                      <img class="category-icon"
+                        [src]="item.open ? '/assets/icons/v3/CaretUp.svg' : '/assets/icons/v3/CaretDown.svg'"
+                        alt="Expand or collapse category" />
                     </div>
-                </li>
-              </div>
-            </div>
+                  </li>
+                </ng-container>
+
+                <!-- Regular items (show only if parent category is open) -->
+                <ng-container *ngIf="!item.category && (!item._category || item._category.open)">
+                  <!-- disabled item -->
+                  <li nz-menu-item *ngIf="item.disabled" [nzSelected]="item.selected" [nzDisabled]="true" nz-tooltip
+                    nzTooltipPlacement="right" [nzTooltipTitle]="isMenuCollapsed ? tooltipTpl : ''">
+                    <div [ngStyle]="{'padding-left.px': '0'}">
+                      <span *ngIf="item.count" class="badge badge-success ml-2">{{ item.count }}</span>
+                      <img [src]="item.icon" [ngClass]="[item.icon, 'icon']" [alt]="item.title" />
+                      <span class="title">{{item.title}}</span>
+                    </div>
+                  </li>
+                  <!-- main item -->
+                  <li nz-menu-item
+                    *ngIf="item.url && item.position!='bottom' && permission.hasAccessToMenu(item.key,'R') && (item.key.indexOf('report') === -1 || permission.hasAccessibleReportChildren(item.key))"
+                    routerLink={{item.url}} [nzSelected]="item.selected" [nzDisabled]="item.disabled" nz-tooltip
+                    nzTooltipPlacement="right" [nzTooltipTitle]="isMenuCollapsed ? item.title : ''">
+                    <div [ngStyle]="{'padding-left.px': '0'}">
+                      <span *ngIf="item.count" class="badge badge-success ml-2">{{ item.count }}</span>
+                      <img class="item-icon" [src]="item.icon" [alt]="item.title" />
+                      <span class="title">{{item.title}}</span>
+                    </div>
+                  </li>
+                </ng-container>
+              </ng-container>
+            </ng-container>
           </ul>
         </perfect-scrollbar>
+
+        <!-- sticky bottom menu items -->
+        <div class='bottom-menu'>
+          <div class="logout-item" nz-tooltip nzTooltipPlacement="right" [nzTooltipTitle]="isMenuCollapsed ? 'Logout' : ''"
+            (click)="showConfirmation()">
+            <span class="logout-text">{{ 'topBar.profileMenu.logout' | translate }}</span>
+            <img class="logout-icon" src="/assets/icons/v3/ArrowRight.svg" alt="Logout arrow" />
+          </div>
+        </div>
       </div>
+    </div>
   </div>
 </nz-sider>
 
 <!-- Logout confirmation -->
-<nz-modal
-  nzWidth="500"
-  nzVisible="{{ logoutConfirmationModal }}"
-  class="fw-600"
-  nzTitle="Logout"
-  (nzOnCancel)="logoutConfirmationModal = false"
->
+<nz-modal nzWidth="500" nzVisible="{{ logoutConfirmationModal }}" class="fw-600" nzTitle="Logout"
+  (nzOnCancel)="logoutConfirmationModal = false">
   <div nzModalContent class="text-center">
     <div class="font-size-16 text-dark">
       Are you sure you want to exit?

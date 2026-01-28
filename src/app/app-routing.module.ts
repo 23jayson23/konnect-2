@@ -1,62 +1,38 @@
 import { NgModule } from '@angular/core'
-import { Routes, RouterModule } from '@angular/router'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
-import { SharedModule } from 'src/app/shared.module'
-import { LayoutsModule } from 'src/app/layouts/layouts.module'
+import { RouterModule, Routes } from '@angular/router'
 import { AppPreloader } from 'src/app/app-routing-loader'
 import { AuthGuard } from 'src/app/components/cleanui/system/Guard/auth.guard'
-import { default as envConfig } from 'src/assets/config/env.json'
-
-// layouts & notfound
 import { LayoutAuthComponent } from 'src/app/layouts/Auth/auth.component'
+import { LayoutsModule } from 'src/app/layouts/layouts.module'
 import { LayoutMainComponent } from 'src/app/layouts/Main/main.component'
-const IS_KD = envConfig.isKD || false
+import { SharedModule } from 'src/app/shared.module'
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'auth/login',
-    pathMatch: 'full',
-  },
-  {
-    path: '',
     component: LayoutMainComponent,
+    canActivate: [AuthGuard],
     children: [
       {
-        path: 'dashboard',
+        path: '',
+        redirectTo: 'organization/dashboard',
+        pathMatch: 'full',
+      },
+      {
+        path: 'organization/dashboard',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/dashboard/dashboard.module').then(m => m.DashboardModule),
       },
       {
-        path: 'customer-management',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/player-management/player-management.module').then(
-            m => m.PlayerManagementModule,
-          ),
-      },
-      {
-        path: 'users',
+        path: 'organization/employees',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/employees/employees.module').then(m => m.EmployeesModule),
       },
-      IS_KD
-        ? {
-            path: 'reports',
-            canActivate: [AuthGuard],
-            loadChildren: () =>
-              import('src/app/pages/kd-reports/reports.module').then(m => m.ReportsModule),
-          }
-        : {
-            path: 'reports',
-            canActivate: [AuthGuard],
-            loadChildren: () =>
-              import('src/app/pages/reports/reports.module').then(m => m.ReportsModule),
-          },
       {
-        path: 'edit-profile',
+        path: 'account/edit-profile',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/profile/edit-profile/edit-profile.module').then(
@@ -64,29 +40,30 @@ const routes: Routes = [
           ),
       },
       {
-        path: 'profile',
+        path: 'account/profile',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/profile/profile.module').then(m => m.ProfileModule),
       },
       {
-        path: 'change-password',
+        path: 'account/change-password',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/change-password/change-password.module').then(
             m => m.ChangePasswordModule,
           ),
       },
+      // doesnt seem like its being used
+      // {
+      //   path: 'properties-management',
+      //   canActivate: [AuthGuard],
+      //   loadChildren: () =>
+      //     import('src/app/pages/properties-management/properties-management.module').then(
+      //       m => m.PropertiesManagementModule,
+      //     ),
+      // },
       {
-        path: 'properties-management',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/properties-management/properties-management.module').then(
-            m => m.PropertiesManagementModule,
-          ),
-      },
-      {
-        path: 'notifications',
+        path: 'account/notifications',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/notifications/notifications.module').then(
@@ -94,16 +71,45 @@ const routes: Routes = [
           ),
       },
       {
-        path: 'settings',
+        path: 'organization/settings',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/settings/settings.module').then(m => m.SettingsModule),
       },
+      // i think this is now obsolete since we will be having a finance portal
       {
         path: 'settlement',
         canActivate: [AuthGuard],
         loadChildren: () =>
           import('src/app/pages/settlement/settlement.module').then(m => m.SettlementModule),
+      },
+      {
+        path: 'koin-direct/customers',
+        canActivate: [AuthGuard],
+        loadChildren: () =>
+          import('src/app/pages/player-management/player-management.module').then(
+            m => m.PlayerManagementModule,
+          ),
+      },
+      {
+        path: 'koin-life/customers',
+        canActivate: [AuthGuard],
+        loadChildren: () =>
+          import('src/app/pages/player-management/player-management.module').then(
+            m => m.PlayerManagementModule,
+          ),
+      },
+      {
+        path: 'koin-direct/reports',
+        canActivate: [AuthGuard],
+        loadChildren: () =>
+          import('src/app/pages/kd-reports/reports.module').then(m => m.ReportsModule),
+      },
+      {
+        path: 'koin-life/reports',
+        canActivate: [AuthGuard],
+        loadChildren: () =>
+          import('src/app/pages/reports/reports.module').then(m => m.ReportsModule),
       },
     ],
   },
@@ -119,7 +125,7 @@ const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/auth/404',
+    redirectTo: '/auth/login',
   },
 ]
 

@@ -1,7 +1,7 @@
 <div class="breadcrumbs">
   <div class="path">
     <a routerLink="{{breadcrumbs[0].url}}" [class.current]="breadcrumbs[0]==false">{{ breadcrumbs[0].title }}</a>
-    <ng-container *ngFor="let item of breadcrumbs; let last = last;">
+    <ng-container *ngFor="let item of breadcrumbs.slice(1); let last = last;">
       <span *ngIf="breadcrumbs.length - 1 > 1 && !last">
         <span> / </span>
         <a href routerLink="{{item.url}}">

@@ -1,18 +1,10 @@
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core'
+import { Router } from '@angular/router'
 import { select, Store } from '@ngrx/store'
-import {
-  Component,
-  ViewChild,
-  ElementRef,
-  OnInit,
-  Output,
-  Input,
-  EventEmitter,
-} from '@angular/core'
-import * as PlayerActions from 'src/app/store/player/actions'
-import * as Reducers from 'src/app/store/reducers'
-import * as SettingsActions from 'src/app/store/settings/actions'
 import Fuse from 'fuse.js'
 import { playerService } from 'src/app/services/player'
+import * as Reducers from 'src/app/store/reducers'
+import * as SettingsActions from 'src/app/store/settings/actions'
 
 interface DataItem {
   playercardnumber: string
@@ -39,7 +31,11 @@ export class TopbarSearchComponent implements OnInit {
   pageSize = 1000
   pageTotal = 0
   pageIndex = 1
-  constructor(private store: Store<any>, private playerService: playerService) {
+  constructor(
+    private store: Store<any>,
+    private playerService: playerService,
+    private router: Router,
+  ) {
     document.addEventListener('keydown', this.handleKeyDown.bind(this), false)
     this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
       this.showSearch = state.isLiveSearchVisible
@@ -141,5 +137,19 @@ export class TopbarSearchComponent implements OnInit {
           : lists
       }
     }, 300)
+  }
+
+  getCustomerDetailsUrl(accountNumber: string): string[] {
+    const category = this.inferCategoryFromUrl()
+    return [`/${category}/customers/profile`, accountNumber]
+  }
+
+  private inferCategoryFromUrl(): string {
+    const url = this.router.url
+    const urlSegments = url.split('/')
+    const segment = urlSegments.find(
+      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+    )
+    return segment || 'organization'
   }
 }

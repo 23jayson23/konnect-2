@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
-import { Observable } from 'rxjs'
 import { default as envConfig } from 'src/assets/config/env.json'
 import { default as metaConfig } from 'src/assets/config/metadata.json'
 import { reportConfig } from '../pages/reports/reports-config'
@@ -40,19 +39,13 @@ export class ConfigService {
   }
 
   getCMS() {
-    let cms = [
-      {
+    return (
+      this.appConfig || {
         program: '',
         code: '',
         version: '',
-      },
-    ]
-    if (this.appConfig) {
-      cms = this.appConfig
-    } else {
-      cms = []
-    }
-    return cms ? cms[0] : []
+      }
+    )
   }
 
   loadAppMetadata() {

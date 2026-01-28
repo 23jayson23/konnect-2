@@ -1,52 +1,63 @@
 export const getMenuData: any[] = [
   {
     category: true,
-    title: 'Dashboard',
+    title: 'ORGANIZATION',
+    key: 'organization',
+    open: true,
   },
   {
     title: 'Dashboard',
-    key: 'dashboard',
-    icon: '/assets/icons/icon-dashboard.svg',
-    url: '/dashboard',
-    // roles: ['admin'], // set user roles with access to this route
+    key: 'organization:dashboard',
+    icon: '/assets/icons/v3/HouseLine.svg',
+    url: '/organization/dashboard',
   },
   {
-    title: 'Reports',
-    key: 'report',
-    icon: '/assets/icons/icon-reports.svg',
-    url: '/reports',
-  },
-  {
-    title: 'Players',
-    key: 'players',
-    icon: 'assets/icons/icon-users.svg',
-    url: '/customer-management/customers',
-  },
-
-  {
-    title: 'Users',
-    key: 'user_management',
-    icon: '/assets/icons/icon-users.svg',
-    url: '/users',
+    title: 'Employees',
+    key: 'organization:users',
+    icon: '/assets/icons/v3/IdentificationBadge.svg',
+    url: '/organization/employees',
   },
   {
     title: 'Settings',
-    key: 'settings',
-    icon: '/assets/icons/icon-settings.svg',
-    url: '/settings',
-    position: 'bottom',
+    key: 'organization:settings',
+    icon: '/assets/icons/v3/Gear.svg',
+    url: '/organization/settings',
   },
 
-  // {
-  //   title: 'Properties Management',
-  //   key: 'propertiesManagement',
-  //   icon: 'fe fe-users',
-  //   url: '/properties-management',
-  // },
-  // {
-  //   title: 'Notifications',
-  //   key: 'notifications',
-  //   icon: 'fe fe-bell',
-  //   url: '/notifications',
-  // },
+  {
+    category: true,
+    title: 'KOIN LIFE',
+    key: 'koin-life',
+    open: true,
+  },
+  {
+    title: 'Reports',
+    key: 'koin-life:report',
+    icon: '/assets/icons/v3/ChartLine.svg',
+    url: '/koin-life/reports',
+  },
+  {
+    title: 'Customers',
+    key: 'koin-life:players',
+    icon: '/assets/icons/v3/User.svg',
+    url: '/koin-life/customers',
+  },
+  {
+    category: true,
+    title: 'KOIN DIRECT',
+    key: 'koin-direct',
+    open: true,
+  },
+  {
+    title: 'Reports',
+    key: 'koin-direct:report',
+    icon: '/assets/icons/v3/ChartLine.svg',
+    url: '/koin-direct/reports',
+  },
+  {
+    title: 'Customers',
+    key: 'koin-direct:players',
+    icon: '/assets/icons/v3/User.svg',
+    url: '/koin-direct/customers',
+  },
 ]

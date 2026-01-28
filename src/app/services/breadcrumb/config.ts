@@ -1,84 +1,128 @@
 export const getBreadCrumbData: any[] = [
   {
-    title: 'Dashboard',
-    key: 'dashboard',
-    url: '/dashboard',
+    title: 'Organization',
+    key: 'organization',
+    url: '/organization',
     children: [
       {
-        title: 'CMS Details',
-        key: 'cms-details',
-        url: '/dashboard/dashboard-table',
-        hasWildCard: true,
+        title: 'Dashboard',
+        key: 'organization:dashboard',
+        url: '/organization/dashboard',
+        children: [
+          {
+            title: 'CMS Details',
+            key: 'cms-details',
+            url: '/organization/dashboard/dashboard-table',
+            hasWildCard: true,
+          },
+        ],
+      },
+      {
+        title: 'Employees',
+        key: 'organization:users',
+        url: '/organization/employees',
+      },
+      {
+        title: 'Settings',
+        key: 'organization:settings',
+        url: '/organization/settings',
       },
     ],
   },
   {
-    title: 'Players',
-    key: 'players',
-    url: '/customer-management/customers',
+    title: 'Koin Life',
+    key: 'koin-life',
+    url: '/koin-life',
     children: [
       {
-        title: 'Player Details',
-        key: 'player-details',
-        url: '/customer-management/customer-details/',
-        hasWildCard: true,
+        title: 'Reports',
+        key: 'koin-life:report',
+        url: '/koin-life/reports',
+        children: [
+          {
+            title: 'Report Details',
+            key: 'dynamic-table',
+            url: '/koin-life/reports/dynamic-table/',
+            hasWildCard: true,
+            isDynamic: true,
+          },
+        ],
+      },
+      {
+        title: 'Customers',
+        key: 'koin-life:players',
+        url: '/koin-life/customers',
+        children: [
+          {
+            title: 'Profile',
+            key: 'player-details',
+            url: '/koin-life/customers/profile/',
+            hasWildCard: true,
+          },
+        ],
       },
     ],
   },
   {
-    title: 'Users',
-    key: 'users',
-    url: '/users',
+    title: 'Koin Direct',
+    key: 'koin-direct',
+    url: '/koin-direct',
     children: [
       {
-        title: 'Activity History',
-        key: 'report-table',
-        url: '/view-user/activity-history/',
-        hasWildCard: true,
+        title: 'Reports',
+        key: 'koin-direct:report',
+        url: '/koin-direct/reports',
+        children: [
+          {
+            title: 'Report Details',
+            key: 'report-table',
+            url: '/koin-direct/reports/report-table/',
+            hasWildCard: true,
+            isDynamic: true,
+          },
+        ],
+      },
+      {
+        title: 'Customers',
+        key: 'koin-direct:players',
+        url: '/koin-direct/customers',
+        children: [
+          {
+            title: 'Profile',
+            key: 'player-details',
+            url: '/koin-direct/customers/profile/',
+            hasWildCard: true,
+          },
+        ],
       },
     ],
   },
   {
-    title: 'Reports',
-    key: 'reports',
-    url: '/reports',
+    title: 'Account',
+    key: 'account',
+    url: '/account',
     children: [
       {
-        title: 'Report Details',
-        key: 'report-table',
-        url: '/reports/report-table/',
-        hasWildCard: true,
+        title: 'Profile',
+        key: 'account:profile',
+        url: '/account/profile',
       },
       {
-        title: 'Report Details',
-        key: 'report-table',
-        url: '/reports/dynamic-table/',
-        hasWildCard: true,
+        title: 'Edit Profile',
+        key: 'account:edit-profile',
+        url: '/account/edit-profile',
+      },
+      {
+        title: 'Change Password',
+        key: 'account:change-password',
+        url: '/account/change-password',
+      },
+      {
+        title: 'Notifications',
+        key: 'account:notifications',
+        url: '/account/notifications',
       },
     ],
-  },
-  {
-    title: 'Properties Management',
-    key: 'propertiesManagement',
-    url: '/properties-management',
-  },
-  {
-    title: 'Notifications',
-    key: 'notifications',
-    url: '/notifications',
-  },
-  {
-    title: 'Settings',
-    key: 'settings',
-    url: '/settings',
-  },
-  {
-    title: 'Change Password',
-    url: '/change-password',
-  },
-  {
-    title: 'Profile',
-    url: '/profile',
   },
   {
     title: 'Settlement',

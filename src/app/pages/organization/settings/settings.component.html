@@ -1,0 +1,1156 @@
+<div class="page-title fw-500 mb-3 text-dark">Settings</div>
+<div class="card">
+  <div class="card-body">
+    <nz-tabset>
+      
+      <nz-tab nzTitle="General" *ngIf="permission.hasAccessToMenu('general','R')" (nzClick)="clickTab(1)" >
+        <div class="inner-tab">
+          <nz-tabset>
+            <nz-tab nzTitle="Timezone" *ngIf="permission.hasAccessToMenu('timezone','R')" (nzClick)="clickTab(1)">
+              <br>
+              <form nz-form [nzLayout]="'vertical'" role="form" >
+                <nz-form-item>
+                  <div nz-row>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">Timezone</span>
+                      <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Timezone" [(ngModel)]="timezone" [ngModelOptions]="{standalone: true}">
+                        <nz-option *ngFor="let tz of timezoneList" nzValue="{{tz.stz_utc}};{{tz.stz_name}}" nzLabel="{{tz.stz_time}}"></nz-option>
+                      </nz-select>
+                    </div>
+                  </div>
+                </nz-form-item>
+                <div class="btn-group" *ngIf="edit && permission.hasAccessToMenu('timezone','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updateTimezone();edit=false">Save</button>
+                  <button nz-button nzSize="large" (click)="getCurrentTimezone();edit=false">Cancel</button>
+                </div>
+                <div class="btn-group" *ngIf="!edit && permission.hasAccessToMenu('timezone','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessToMenu('timezone','E')" (click)="edit=true;"  >Edit</button>
+                </div>
+                
+              </form>
+            </nz-tab>
+            
+            <nz-tab nzTitle="Property Cut-off" (nzClick)="clickTab(6)" *ngIf="permission.hasAccessToMenu('cut_off','R')">
+              <br>
+              <form nz-form [nzLayout]="'vertical'" role="form" >
+                <h6 h6 class="text-uppercase">Gaming Day</h6>
+                <nz-form-item>
+                  <div nz-row>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">Start Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                  </div>
+                  </nz-form-item>
+                  <h6 class="text-uppercase">Gaming Week</h6>
+                  <nz-form-item>
+                    <div nz-row>
+                      <div nz-col nzSpan="8" class="mr-4">
+                        <span class="text-gray-7 text-uppercase">Start Day</span>
+                        <nz-select [disabled]="!edit" [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Start Day" [(ngModel)]="cutoff.WeekDayStart" [ngModelOptions]="{standalone: true}">
+                          <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
+                        </nz-select>
+                      </div>
+                      <div nz-col nzSpan="8" class="mr-4">
+                        <span class="text-gray-7 text-uppercase">Start Time</span>
+                        <nz-time-picker [nzAllowEmpty]="false" date="false" time="true" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                      </div>
+                    </div>
+                  </nz-form-item>
+                  <nz-form-item>
+                  <div nz-row>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Day</span>
+                      <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select End Day" [(ngModel)]="cutoff.WeekDayEnd" [ngModelOptions]="{standalone: true}">
+                        <nz-option *ngFor="let d of days" nzValue="{{d}}" nzLabel="{{d}}"></nz-option>
+                      </nz-select>
+                    </div>
+                    <div nz-col nzSpan="8" class="mr-4">
+                      <span class="text-gray-7 text-uppercase">End Time</span>
+                      <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.WeekTimeEnd" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
+                    </div>
+                  </div>
+                </nz-form-item>
+                <div class="btn-group" *ngIf="edit && permission.hasAccessToMenu('cut_off','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updateCutoff();edit=false">Save</button>
+                  <button nz-button nzSize="large" (click)="getCurrentCutoff();edit=false">Cancel</button>
+                </div>
+                <div class="btn-group" *ngIf="!edit && permission.hasAccessToMenu('cut_off','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessToMenu('cut_off','E')" (click)="edit=true;"  >Edit</button>
+                </div>
+                
+              </form>
+            </nz-tab>
+           
+            <nz-tab nzTitle="Ip Whitelisting" *ngIf="permission.hasAccessToMenu('ip_whitelisting','R')" (nzClick)="clickTab(2)">
+              <div class="row mb-2">
+                <div class="col-xl-6">
+                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessToMenu('ip_whitelisting','E')" (ngModelChange)="updateIP()" [ngModel]="enableIP" >Enable IP Whitelisting</label>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-xl-6">
+                  <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessToMenu('ip_whitelisting','E')" (ngModelChange)="updateSelfIP()" [ngModel]="enableSelfIP" >Enable Self-Whitelisting</label>
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-xl-3">
+                  <nz-form-item class="table-search">
+                    <nz-input-group nzSuffixIcon="search" >
+                      <input nz-input [(ngModel)]="keyword" [ngModelOptions]="{standalone: true}" placeholder="Search" (ngModelChange)="filterIpAddress()" nzSize="large"/>
+                    </nz-input-group>
+                  </nz-form-item>
+                </div> 
+                <div class="col-xl-9 text-right" *ngIf="permission.hasAccessToMenu('ip_whitelisting','A')">
+                  <button nz-button nzSize="large" nzType="primary" (click)="showAddIP()">
+                    <i nz-icon class="font-size-14" nzType="plus"></i>
+                    <span class="font-size-14">Add New</span>
+                  </button>
+                </div>
+              </div>
+              
+              <!-- <nz-table class="table" #ipList [nzData]="ipwhitelists" nzSize="small"
+              nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]"> -->
+              <nz-table nzShowSizeChanger nzSize="small" class="table" #ipList [nzData]="filteredIpAddress" [nzPageSizeOptions]="[10, 20, 50, 100]" nzTableLayout="fixed">
+                <thead>
+                  <tr>
+                    <th *ngFor="let column of ipCols" [(nzSortOrder)]="column.sortOrder" [nzColumnKey]="column.dataIndex"  [nzSortFn]="column.sortFn" [class]="column.class">{{ column.title }}</th>
+                    <th class="text-center" *ngIf="permission.hasAccessToMenu('ip_whitelisting','E')">Status</th>
+                    <th class="text-center" *ngIf="permission.hasAccessToMenu('ip_whitelisting','D')">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let d of ipList.data">
+                    <td>{{d.iP_ADDRESS}}</td>
+                    <td>{{d.description}}</td>
+                    <td>{{d.CreateDate}}</td>
+                    <td>{{d.processeD_BY}}</td>
+                    <td class="text-center" *ngIf="permission.hasAccessToMenu('ip_whitelisting','E')"><nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="d.status=='Active'" (ngModelChange)="changeStatus($event,d)"></nz-switch></td>
+                    <td class="text-center" *ngIf="permission.hasAccessToMenu('ip_whitelisting','D')">
+                      <a nz-button nzType="link" *ngIf="permission.hasAccessToMenu('ip_whitelisting','E')" class="text-primary" (click)="showAddIP(d)"><i nz-icon nzType="edit" nzTheme="outline"></i></a>
+                      <nz-divider nzType="vertical"></nz-divider>
+                      <a nz-button nzType="link" class="text-danger" (click)="confirmIPDelete(d.id, d.iP_ADDRESS)"><i nz-icon nzType="delete" nzTheme="outline"></i></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-tab>
+            
+            <nz-tab nzTitle="Reporting Time" *ngIf="permission.hasAccessToMenu('reporting_time','R')" (nzClick)="clickTab(10)">
+              <br>
+              <nz-table
+              #sortTable
+              class="table" 
+              nzShowSizeChanger
+              [nzData]="filtered_ReportingTimeColumn"
+              [nzFrontPagination]="false"
+              [nzLoading]="loading"
+              [nzTotal]="pageTotal"
+              [nzPageSize]="pageSize"
+              [nzPageIndex]="pageIndex"
+              [nzPageSizeOptions] = "[10, 20, 50, 100]"
+              (nzQueryParams)="onQueryParamsChange($event)">
+                <thead>
+                  <tr>
+                    <th *ngFor="let column of ReportingTimeColumn" [nzColumnKey]="column.dataIndex"
+                      [class]="column.class">{{ column.title }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr [ngClass]="{'hidden-column': isHiddenReport(data.reportName)}" *ngFor="let data of sortTable.data">
+                    <ng-container *ngIf="data.reportLabel != '-1'">
+                      <td>{{ data.reportLabel }}</td>
+                      <td>
+                        <nz-radio-group [(ngModel)]="data.reportTime" (ngModelChange)="updateReportTime(data.reportName, data.reportTime)" class="radio-group checkmark w-100 d-flex justify-content-around">
+                          <label [disabled]="permission.hasAccessToMenu('reporting_time','E')" nz-radio nzValue="GamingDay">Gaming Day</label>
+                          <label [disabled]="permission.hasAccessToMenu('reporting_time','E')" nz-radio nzValue="CalendarDay">Calendar Day</label>
+                        </nz-radio-group>
+                      </td>
+                    </ng-container>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-tab>
+             <!--  -->
+          </nz-tabset>
+        </div>
+      </nz-tab>
+      <nz-tab nzTitle="Authentication" *ngIf="permission.hasAccessToMenu('authentication','R')" (nzClick)="clickTab(3)" >
+        <div id="authentication">
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Login Type</span>
+            </div>
+            <div class="col-md-12 col-lg-4">
+              <nz-radio-group [disabled]="!edit" [(ngModel)]="authSettings.LoginType">
+                <label nz-radio nzValue="EMAIL">Email</label>
+                <label nz-radio nzValue="NON-EMAIL">Non-Email</label>
+              </nz-radio-group>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Multi Session</span>
+            </div>
+            <div class="col-md-12 col-lg-4">
+              <nz-radio-group [disabled]="!edit" [(ngModel)]="authSettings.MULTI_SESSION">
+                <label nz-radio nzValue="true">Yes</label>
+                <label nz-radio nzValue="false">No</label>
+              </nz-radio-group>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Timeout</span>
+            </div>
+            <div class="col-md-12 col-lg-4 d-flex align-items-center">
+
+              <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.SESSION_TIMEOUT" placeholder="0" nzSize="large" style="width: 75px!important;" />
+              <span class="text-gray-7 ">minutes</span>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Login Retries</span>
+            </div>
+            <div class="col-md-12 col-lg-4 d-flex align-items-center">
+
+              <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.MAX_ATTEMP"  nzSize="large" style="width: 75px!important;" />
+              <span class="text-gray-7 ">retry</span>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Locked Timeout</span>
+            </div>
+            <div class="col-md-12 col-lg-4 d-flex align-items-center">
+
+              <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.USER_LOCK_TIMEOUT" placeholder="0" nzSize="large" style="width: 75px!important;" />
+              <span class="text-gray-7 ">minutes</span>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Password Expiry</span>
+            </div>
+            <div class="col-md-12 col-lg-4 d-flex align-items-center">
+
+              <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.DAYS_LAST_PASSWORD" placeholder="0" nzSize="large" style="width: 75px!important;" />
+              <span class="text-gray-7 ">Days</span>
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Username rules</span>
+            </div>
+            <div class="col-md-12 col-lg-6 ">
+              <div class="row">
+                <div class="col-4">
+                  <input [disabled]="!edit" nz-input (keydown)="misc.lettersOnly($event)" [(ngModel)]="authSettings.USERNAME_LABEL" placeholder="Username Label" nzSize="large" />
+                </div>
+                <!-- <div class="col-6">
+                  <div class="mb-1 d-flex align-items-center">
+                    <label nz-checkbox >Lowercase</label>
+                    <input nz-input placeholder="0" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label nz-checkbox >Uppercase</label>
+                    <input nz-input placeholder="0" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label nz-checkbox >Numbers</label>
+                    <input nz-input placeholder="0" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label nz-checkbox >Symbols</label>
+                    <input nz-input placeholder="0" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                </div> -->
+              </div>
+              
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="row item">
+            <div class="col-md-12 col-lg-4">
+              <span class="text-gray-7 text-uppercase">Password rules</span>
+            </div>
+            <div class="col-md-12 col-lg-6 ">
+              <div class="row">
+                <div class="col-6">
+                  <input [disabled]="!edit" nz-input (keydown)="misc.lettersOnly($event)" placeholder="Password Label" [(ngModel)]="authSettings.PASSWORD_LABEL" nzSize="large" class="mb-2" />
+                  <div class="d-flex align-items-center mb-2">
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" (keyup)="checkMinMax('min')" nz-input placeholder="0" ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.PASSWORD_MIN_CHAR" nzSize="large" style="width: 75px!important;"/>
+                    <span class="text-gray-7 ">minimum length</span>
+                  </div>
+                  <div class="d-flex align-items-center mb-2">
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" (keyup)="checkMinMax('max')" nz-input placeholder="0" ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" [(ngModel)]="authSettings.PASSWORD_MAX_CHAR" nzSize="large" style="width: 75px!important;"/>
+                    <span class="text-gray-7 ">maximum length</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mb-1 d-flex align-items-center">
+                    <label [disabled]="!edit" nz-checkbox [ngModel]="authSettings.PASSWORD_AL_SML_LETTER>0" >Lowercase</label>
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.PASSWORD_AL_SML_LETTER"  nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label [disabled]="!edit" nz-checkbox [ngModel]="authSettings.PASSWORD_AL_CAP_LETTER>0" >Uppercase</label>
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.PASSWORD_AL_CAP_LETTER" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label [disabled]="!edit" nz-checkbox [ngModel]="authSettings.PASSWORD_AL_NUMBER>0" >Numbers</label>
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.PASSWORD_AL_NUMBER" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                  <div class="mb-1 d-flex align-items-center">
+                    <label [disabled]="!edit" nz-checkbox [ngModel]="authSettings.PASSWORD_AL_SPL_CHAR>0"  >Symbols</label>
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="authSettings.PASSWORD_AL_SPL_CHAR" nzSize="large" style="width: 75px!important;" />
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <nz-divider></nz-divider>
+          <div class="btn-group" *ngIf="edit && permission.hasAccessToMenu('authentication','E')">
+            <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessToMenu('authentication','E')" (click)="updateAuthSettings()">Save</button>
+            <button nz-button nzSize="large" (click)="getAuthSettings();edit=false">Cancel</button>
+          </div>
+          <div class="btn-group" *ngIf="!edit && permission.hasAccessToMenu('authentication','E')">
+            <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="edit=true;"  >Edit</button>
+          </div>
+        </div>
+      </nz-tab>
+      <nz-tab nzTitle="Notification" *ngIf="permission.hasAccessToMenu('notification','R')" (nzClick)="clickTab(4)">
+        <form nz-form [nzLayout]="'vertical'" role="form">
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="email" class="text-gray-7 text-uppercase">Sender Key</nz-form-label>
+            <nz-form-control [nzSpan]="8">
+              <input [disabled]="!edit" nz-input nzSize="large" type="email" [(ngModel)]="notifSettings.NOTIFICATION_SENDER_KEY" [ngModelOptions]="{standalone: true}" placeholder="Sender Key">
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="email" class="text-gray-7 text-uppercase">Sender Email Address</nz-form-label>
+            <nz-form-control [nzSpan]="8">
+              <input [disabled]="!edit" nz-input nzSize="large" type="email" [(ngModel)]="notifSettings.NOTIFICATION_SENDER_EMAIL_ADDRESS" [ngModelOptions]="{standalone: true}" placeholder="Sender Email Address">
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="userID" class="text-gray-7 text-uppercase">New User Template ID
+            </nz-form-label>
+            <nz-form-control [nzSpan]="8">
+              <input [disabled]="!edit" nz-input nzSize="large" [(ngModel)]="notifSettings.NOTIFICATION_NEW_TEMPLATE_ID" [ngModelOptions]="{standalone: true}" type="text" placeholder="Template ID">
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="templateID" class="text-gray-7 text-uppercase">Forgot Password Template
+              ID</nz-form-label>
+            <nz-form-control [nzSpan]="8">
+              <input [disabled]="!edit" nz-input nzSize="large" [(ngModel)]="notifSettings.NOTIFICATION_FORGOT_PASSWORD_ID" [ngModelOptions]="{standalone: true}" type="text" placeholder="Template ID">
+            </nz-form-control>
+          </nz-form-item>
+          <nz-form-item>
+            <nz-form-label [nzSpan]="8" nzFor="email" class="text-gray-7 text-uppercase">Forgot Password Url</nz-form-label>
+            <nz-form-control [nzSpan]="8">
+              <input [disabled]="!edit" nz-input nzSize="large" type="email" [(ngModel)]="notifSettings.NOTIFICATION_FORGOT_PASSWORD_URL" [ngModelOptions]="{standalone: true}" placeholder="Forgot Password Url">
+            </nz-form-control>
+          </nz-form-item>
+          <div class="btn-group" *ngIf="edit && permission.hasAccessToMenu('notification','E')">
+            <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessToMenu('notification','E')" (click)="updateNotification();edit=false">Save</button>
+            <button nz-button nzSize="large" (click)="getNotificationSettings();edit=false">Cancel</button>
+          </div>
+          <div class="btn-group" *ngIf="!edit && permission.hasAccessToMenu('notification','E')">
+            <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="edit=true;"  >Edit</button>
+          </div>
+        </form>
+      </nz-tab>
+      <nz-tab nzTitle="Geofence" (nzClick)="clickTab(5)" *ngIf="false" > <!-- permission.hasAccessToMenu('geofence','R') -->
+        <div id="geofence">
+          <div class="mb-1 d-flex align-items-center">
+            <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessToMenu('geofence','E')" (ngModelChange)="updateGeo()" [ngModel]="enableGeo" >Enable Geo Fence</label>
+          </div>
+          <div class="mb-1 d-flex align-items-center">
+            <agm-map id="map" [zoom]="zoom" [latitude]="lat" [longitude]="long" (mapReady)="onMapReady($event)"></agm-map>
+          </div>
+          <div class="btn-group ">
+            <button nz-button nzSize="large" [disabled]="!permission.hasAccessToMenu('geofence','E')" nzType="primary" class="mr-2" (click)="savePointList()">Save</button>
+            <button nz-button nzSize="large"  [disabled]="!permission.hasAccessToMenu('geofence','E')" nzType="danger" (click)="deletePerimeter()">Reset All</button>
+          </div>
+        </div>
+      </nz-tab>
+
+      <nz-tab nzTitle="Underwriting" (nzClick)="clickTab(7)" *ngIf="permission.hasAccessToMenu('underwriting','R')" >
+        <div id="underwriting">
+          <div class="inner-tab">
+            <nz-tabset>
+              <nz-tab nzTitle="Version History">
+                <nz-table 
+                #sortTable
+                class="table" 
+                nzShowSizeChanger
+                [nzData]="filtered_version"
+                [nzFrontPagination]="false"
+                [nzLoading]="loading"
+                [nzTotal]="pageTotal"
+                [nzPageSize]="pageSize"
+                [nzPageIndex]="pageIndex"
+                [nzPageSizeOptions] = "[10, 20, 50, 100]"
+                nzTableLayout="fixed" >
+                  <thead>
+                    <tr>
+                      <th *ngFor="let column of versionHistory"  [nzColumnKey]="column.dataIndex"
+                        [class]="column.class">{{ column.title }}</th>
+                      <th class="text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of sortTable.data">
+                      <td>{{ data.uD_VERSION_NAME }}</td>
+                      <td>{{ data.uD_DESCRIPTION }}</td>
+                      <td>{{ data.uD_DATE_APPROVAL | date: 'yyyy-MM-dd' }}</td>
+                      <td>{{ data.uD_DATE_IMPLEMENTATION | date: 'yyyy-MM-dd' }}</td>
+                      <td>{{ data.uD_DATE_CREATED | date: 'yyyy-MM-dd hh:mm a' }}</td>
+                      <td>{{ data.uD_DATE_UPDATED | date: 'yyyy-MM-dd hh:mm a' }}</td>
+                      <td>{{ data.uD_STATUS }}</td>
+                      <td class="text-center">
+                        <a nz-button nzType="link" class="text-dark" (click)="openSimulate(data.VersionName)"><img src="assets/icons/simulate.svg" /></a>  
+                        <nz-divider nzType="vertical"></nz-divider>
+                        <a nz-button nzType="link" class="text-dark" (click)="openUnderwriting(data)"><i nz-icon nzType="eye" nzTheme="outline" ></i></a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </nz-table>
+              </nz-tab>
+            </nz-tabset>
+          </div>
+        </div>
+      </nz-tab>
+      <!-- <nz-tab nzTitle="Transaction" *ngIf="permission.hasAccessToMenu('transaction','R')" (nzClick)="clickTab(8)" >
+        <div class="inner-tab">
+          <nz-tabset>
+            <nz-tab nzTitle="Check Payment Auto Posting" *ngIf="permission.hasAccessToMenu('check_payment','R')" (nzClick)="clickTab(8)">
+              <div>
+                <form nz-form role="form" >
+                  <nz-form-item>
+                    <div class="row item">
+                      <div class="col-md-8 col-lg-4 check-payment">
+                        <nz-switch nzSize="large" nzCheckedChildren="Enable" nzUnCheckedChildren="Disable" [ngModel]="checkpayment_stat" [disabled]="!permission.hasAccessToMenu('check_payment','E')" (ngModelChange)="updateCheckpayment($event)"></nz-switch>
+                      </div>
+                      <div class="col-md-8 col-lg-4 check-payment">
+                        <nz-radio-group [(ngModel)]="checkpayment_stat" [disabled]="!permission.hasAccessToMenu('check_payment','E')" (ngModelChange)="updateCheckpayment(checkpayment_stat)">
+                          <label nz-radio nzValue="true">Enable <span style="padding: 23px" nz-tooltip nzTooltipTitle="Transactions will be posted to Synkros. Post check page will be disabled." nzTooltipPlacement="right"><i class="fa fa-question-circle" aria-hidden="true"></i></span>
+                          </label>
+                          <label nz-radio nzValue="false">Disable <span style="padding: 20px" nz-tooltip nzTooltipTitle="Transactions will be completed through the Post Check page." nzTooltipPlacement="right"><i class="fa fa-question-circle" aria-hidden="true"></i></span>
+                          </label>
+                        </nz-radio-group>
+                      </div>
+                    </div>
+                  </nz-form-item>
+                </form>
+              </div>
+            </nz-tab>
+            
+            <nz-tab nzTitle="Line Activity" *ngIf="linelimit_read" (nzClick)="clickTab(9)">
+              <div class="row item">
+                <div class="col-md-12 col-lg-1">
+                  <nz-switch nzSize="large" nzCheckedChildren="Enable" nzUnCheckedChildren="Disable" [disabled]="!edit" [ngModel]="approval" (ngModelChange)="approvalChange($event)" [ngModelOptions]="{standalone: true}"></nz-switch>
+                </div>
+                <div class="col-md-12 col-lg-2">
+                  <span class="text-gray-7 text-uppercase">Multiple Approval</span>
+                </div>
+                <div class="col-md-12 col-lg-1">
+                  <input [disabled]="!edit" *ngIf="approval" name="approval_num" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="0" [(ngModel)]="approval_num"  nzSize="large" style="width: 75px!important;" />
+                </div>
+              </div>
+              <nz-divider></nz-divider>
+              <div class="btn-group" *ngIf="edit && linelimit_edit">
+                <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!linelimit_edit" (click)="updateApproval();edit=false">Save</button>
+                <button nz-button nzSize="large" (click)="getApprovalSetting();edit=false">Cancel</button>
+              </div>
+              <div class="btn-group" *ngIf="!edit && linelimit_edit">
+                <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="edit=true;"  >Edit</button>
+              </div>
+            </nz-tab>
+          </nz-tabset>
+        </div>
+      </nz-tab> -->
+      <nz-tab nzTitle="Responsible Gaming" *ngIf="permission.hasAccessToMenu('responsible_gaming','R')" (nzClick)="clickTab(13)" >
+        <div class="inner-tab">
+          <nz-tabset>   
+            <nz-tab nzTitle="Rg Settings" *ngIf="permission.hasAccessToMenu('rg_setting','R')" (nzClick)="clickTab(13)">
+              <div id="authentication">
+                <div class="row item">
+                  <div class="col-md-12 col-lg-6">
+                    <span class="text-gray-7 text-uppercase text-bold">Limit Change Effectivity</span>
+                  </div>
+                  <div class="col-md-12 col-lg-4" *ngIf="config.getConfig().program != 'ardent-bmm'">
+                    <nz-space *ngIf="isEdit">
+                      <a *ngIf="permission.hasAccessToMenu('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateAllRg(); isEdit = false">
+                        <span style="font-weight: 400">Save Changes</span>
+                      </a>
+                      <a *ngIf="permission.hasAccessToMenu('rg_setting', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetRG()">
+                        <span style="font-weight: 400">Cancel</span>
+                      </a>
+                    </nz-space>
+                    <nz-space *ngIf="!isEdit">
+                      <a *ngIf="permission.hasAccessToMenu('rg_setting', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true; hasError = false ">
+                        <span style="font-weight: 400">Edit</span>
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                      </a>
+                    </nz-space>
+                  </div>
+                </div>
+
+                <div class="row item">
+                  <div class="col-3 ml-3">
+                      <label>Enter Number of Hours</label>
+                  </div>
+                  <div class="col-md-4 d-flex align-items-center">
+                    <div *ngIf="!isEdit">
+                      <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{limitChangeEffectivity}} nzSize="large" style="width: 75px!important;" />
+                      <span class="text-gray-7 ">hours</span>
+                    </div>
+                    <div *ngIf="isEdit">
+                      <input [disabled]="edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{limitChangeEffectivity}} [(ngModel)]="limitChangeEffectivity" nzSize="large" style="width: 75px!important;" />
+                      <span class="text-gray-7 ">hours</span>
+                    </div>
+                    <div class="col-lg-7" style="margin-left: 30px;">
+                      {{errorMessage}}
+                    </div>
+                  </div>
+                </div>
+              <nz-divider></nz-divider>
+              <div class="row item">
+                <div class="col-xs col-3">
+                  <label class="text-gray-7 text-uppercase text-bold">Same Day Settings</label>
+                </div>
+                <div class="col-3 ml-3 d-flex align-items-center">
+                  <nz-switch
+                    [disabled]="!isEdit"
+                    nzSize="large"
+                    [ngModel]="sDaySettings"
+                    (ngModelChange)="sDaySettings = !sDaySettings;"
+                    [ngModelOptions]="{standalone: true}">
+                  </nz-switch>
+                  <span class="ml-2 text-dark text-capitalize">{{sDaySettings ? 'Enabled' : 'Disabled'}}</span>
+                </div>
+              </div>
+
+              <div class="row item" *ngIf="sDaySettings">
+                  <div class="col">
+                    <div class="row my-3">
+                      <div class="col-3 ml-3">
+                        <label>Allow Increase Limit</label> 
+                      </div>
+                      <div class="col-md-4 d-flex align-items-center">
+                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold"
+                          [disabled]="!isEdit"
+                          [ngModel]="sDayAllowIncrease"
+                          (ngModelChange)="getAllowIncreaseData($event);changeSameDay()">
+                          <label nz-radio nzValue="true">Yes</label>
+                          <label nz-radio nzValue="false">No</label>
+                        </nz-radio-group>   
+                      </div>
+                    </div> 
+                    <nz-divider></nz-divider>
+                    <div class="row my-3">
+                      <div class="col-3 ml-3">
+                        <label>Allow Decrease Limit</label> 
+                      </div>
+                      <div class="col-md-4 d-flex align-items-center">
+                        <nz-radio-group class="radio-group checkmark text-gray-7 text-bold"
+                        [disabled]="!isEdit"
+                        [ngModel]="sDayAllowDecrease"
+                        (ngModelChange)="getAllowDecreaseData($event);changeSameDay()">
+                          <label nz-radio nzValue="true">Yes</label>
+                          <label nz-radio nzValue="false">No</label>
+                        </nz-radio-group>   
+                      </div>
+                    </div> 
+                    <nz-divider></nz-divider>   
+                  </div>
+              </div>
+
+              <div class="row item">
+                <div class="col-xs col-3">
+                  <label class="text-gray-7 text-uppercase text-bold">Limit Change Restriction</label>
+                </div>
+                <div class="col-3 ml-3 col-lg-7 d-flex align-items-center">
+                  <nz-switch
+                    [disabled]="!isEdit"
+                    nzSize="large"
+                    [ngModel]="limitChangeRestriction"
+                    (ngModelChange)="limitChangeRestriction = !limitChangeRestriction;forceChange()"
+                    [ngModelOptions]="{standalone: true}">
+                  </nz-switch>
+                  <span class="ml-2 text-dark text-capitalize">{{limitChangeRestriction ? 'Enabled' : 'Disabled'}}</span>
+                  <div class="col-lg-7 text-red" style="margin-left: 50px;" *ngIf="isEdit && infoMessage">
+                    {{ infoMessage }}
+                  </div>     
+                </div>
+              </div>
+
+              <div class="row item" *ngIf="limitChangeRestriction">
+                <div class="col-3 ml-3">
+                  <label>Enter Number of Days</label>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                  <div *ngIf="!isEdit">
+                    <input [disabled]="!edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} nzSize="large" style="width: 75px!important;" />
+                    <span class="text-gray-7 ">days</span>
+                  </div>
+                  <div class="col-lg-7" style="margin-left: 30px;">
+                    {{disclaimerMessage}}
+                  </div>
+                  <div *ngIf="isEdit">
+                    <input [disabled]="edit" (keydown)="misc.numbersOnly($event)" nz-input ng-pattern="/^\d+$/" placeholder={{EnterDays}} [(ngModel)]="EnterDays" nzSize="large" style="width: 75px!important;" />
+                    <span class="text-gray-7 ">days</span>
+                  </div>
+                </div>
+                <nz-divider></nz-divider>
+                <br>
+              </div>
+            </div>
+            </nz-tab>
+
+            <nz-tab nzTitle="Property Limits" *ngIf="permission.hasAccessToMenu('global_limits','R')" (nzClick)="clickTab(11)">
+              <div id="global_limits">
+                <div class="row item py-0">
+                  <div class="col-md-12 col-lg-8">
+                    <span class="text-gray-7 text-uppercase text-bold">Global Limits</span>
+                  </div>
+                  <div class="row item">
+                    <div class="col-md-12 col-lg-4">
+                      <nz-space *ngIf="isEdit">
+                        <a *ngIf="permission.hasAccessToMenu('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="updateLimits(); getLimits(); resetValues()">
+                          <span style="font-weight: 400">Save Changes</span>
+                        </a>
+                        <a *ngIf="permission.hasAccessToMenu('global_limits', 'E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="resetLimitsDefault(); resetValues()">
+                          <span style="font-weight: 400">Cancel</span>
+                        </a>
+                      </nz-space>
+                      <nz-space *ngIf="!isEdit">
+                        <a *ngIf="permission.hasAccessToMenu('global_limits', 'E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                          <span style="font-weight: 400">Edit</span>
+                          <i nz-icon nzType="edit" nzTheme="outline"></i>
+                        </a>
+                      </nz-space>
+                    </div>
+                  </div>
+                </div>
+               <nz-table
+                #sortTable
+                class="table overflow-auto"
+                nzShowSizeChanger
+                [nzData]="limits"
+                [nzFrontPagination]="false"
+                [nzLoading]="loading"
+                [nzTotal]="pageTotal"
+                [nzPageSize]="pageSize"
+                [nzPageIndex]="pageIndex"
+                [nzPageSizeOptions] = "[10, 20, 50, 100]">
+                <thead>
+                  <tr>
+                    <th style=" padding: 8px !important; text-align: right;" *ngFor="let column of GlobalLimitsTitle" >
+                      {{column.title}}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of sortTable.data; let last = last, let index = index" >
+                    <td style="width: 10rem;text-align: right;">{{data.gameType}}</td>
+                    <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="limitsEdit[data.gameType].dailyMaxAmount"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      (input)="formatPatronAmount($event)" 
+                      (blur)="onBlurPatronAmount()"
+                      (focus)="onFocusPatronAmount()"
+                      [value]="tempInputValue"
+                      [maxlength]="11"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{(data.dailyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                    </td>
+                    <td style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <span class="col-lg-7" style="margin-left: 30px;">Last Modified {{data.utcUpdateDate == '' ? '' : data.utcUpdateDate}} </span>
+                    </td>
+                    <!-- <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="limitsEdit[data.gameType].weeklyMaxAmount"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{(data.weeklyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                    </td>
+                    <td style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="limitsEdit[data.gameType].monthlyMaxAmount"
+                      (keydown)="data.gameTypeId == '2' ? misc.numbersOnly($event) : misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{(data.monthlyMaxAmount.replace('$', '')| currency:'USD':'symbol':'1.2-2')}}</span>
+                    </td> -->
+                    <!-- <td *ngIf="isEdit">
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-danger"
+                        (click)="checkInList(data)"
+                      >
+                        <i class="icon fe fe-trash-2"></i>
+                      </a>
+                      <a
+                        *ngIf="last && !isAdd"
+                        nz-button
+                        nzType="link"
+                        class="text-success"
+                        (click)="isAdd = true"
+                      >
+                        <i class="icon fe fe-plus-circle"></i>
+                      </a>
+                    </td> -->
+                  </tr>
+                  <tr *ngIf="isAdd">
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.gameType"
+                      nz-input
+                      placeholder="Game Type"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.dailyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.weeklyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td style="min-width: 10rem" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      [(ngModel)]="newLimit.monthlyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                    </td>
+                    <td>
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-danger"
+                        (click)="cancelNewLimit(); isAdd = false"
+                      >
+                        <i class="icon fe fe-trash-2"></i>
+                      </a>
+                      <a
+                        nz-button
+                        nzType="link"
+                        class="text-success"
+                        (click)="addToList()"
+                      >
+                      <i class="icon fe fe-check-circle"></i>
+                      </a>
+                    </td>
+                  </tr>
+                  <!--<tr class="text-gray-7 text-uppercase text-bold">
+                    <td>{{Aggregation[0].gameType}}</td>
+                    <td
+                      style="min-width: 10rem;text-align: center;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="aggregateEdit.dailyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].dailyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td
+                      style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="aggregateEdit.weeklyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].weeklyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                    <td
+                      style="min-width: 10rem;text-align: right;" [ngClass]="{'padding-16': !isEdit, 'padding-0': isEdit}">
+                      <input
+                      *ngIf="isEdit"
+                      class="text-right"
+                      [(ngModel)]="aggregateEdit.monthlyMaxAmount"
+                      (keydown)="misc.numbersWithDecimal($event)"
+                      nz-input
+                      placeholder="0"
+                      nzSize="medium"
+                      style="max-width: 10rem"/>
+                      <span class="text-dark" *ngIf="!isEdit">{{Aggregation[0].monthlyMaxAmount | currency:'USD':'symbol':'1.2-2'}}</span>
+                    </td>
+                  </tr>-->
+                </tbody>
+               </nz-table>
+              </div>
+            </nz-tab>
+
+            <nz-tab nzTitle="Self-Exclusion" *ngIf="permission.hasAccessToMenu('global_exclusion','R')" (nzClick)="clickTab(12)">
+              <div id="authentication">
+                <div class="row item">
+                  <div class="col-md-12 col-lg-4">
+                    <span class="text-gray-7 text-uppercase text-bold">Global Self-Exclusion</span>
+                  </div>
+                  <div class="col-md-12 col-lg-4">
+                    <nz-space *ngIf="isEdit">
+                      <a *ngIf="permission.hasAccessToMenu('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="updateExclusion()">
+                        <span style="font-weight: 400">Save Changes</span>
+                      </a>
+                      <a *ngIf="permission.hasAccessToMenu('global_exclusion','E')" nz-button nzType="link" class="text-gray-7 grayed-out" (click)="isEdit = false; excludeDefault()">
+                        <span style="font-weight: 400">Cancel</span>
+                      </a>
+                    </nz-space>
+                    <nz-space *ngIf="!isEdit">
+                      <a *ngIf="permission.hasAccessToMenu('global_exclusion','E')" nz-button nzType="link" class="text-dark active-text" (click)="isEdit = true">
+                        <span style="font-weight: 400">Edit</span>
+                        <i nz-icon nzType="edit" nzTheme="outline"></i>
+                      </a>
+                    </nz-space>
+                  </div>
+                </div>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <span class="text-dark">Enabled</span>
+                  </div>
+                </div>
+                <nz-divider></nz-divider>
+                <div class="row item">
+                  <div class="col-md-6 col-lg-4">
+                    <div class="col-lg-4"></div>
+                    <div class="col-md-12 col-lg-8">
+                      <span class="text-gray-7 text-uppercase">Global Self-Exclusion Day Limit</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-lg-4 d-flex align-items-center">
+                    <div *ngIf="isEdit">
+                      <button nz-button nz-dropdown [nzDropdownMenu]="menu" [(ngModel)]="newDay">
+                        {{ newDay }}
+                        <span nz-icon nzType="down"></span>
+                      </button>
+                      <nz-dropdown-menu #menu="nzDropdownMenu">
+                        <ul nz-menu nzSelectable>
+                          <li [nzValue]="0" (click)="selfExcludeDays('0')" [nzLabel]="0" nz-menu-item>0</li>
+                          <li [nzValue]="30" (click)="selfExcludeDays('30')" [nzLabel]="30" nz-menu-item>30</li>
+                          <li [nzValue]="90" (click)="selfExcludeDays('90')" [nzLabel]="90" nz-menu-item>90</li>
+                          <li [nzValue]="180" (click)="selfExcludeDays('180')" [nzLabel]="180" nz-menu-item>180</li>
+                          <li [nzValue]="365" (click)="selfExcludeDays('365')" [nzLabel]="365" nz-menu-item>365</li>
+                        </ul>
+                      </nz-dropdown-menu>
+                    </div>
+                    <button *ngIf="!isEdit" nz-button>
+                      {{ seDayLimit }}
+                    </button>
+                    <span class="ml-2 text-dark">days</span>
+                  </div>
+                </div>
+              </div>
+            </nz-tab>
+          </nz-tabset>
+        </div>
+      </nz-tab>
+      <nz-tab nzTitle="KYC Documents" (nzClick)="clickTab(14)" *ngIf="permission.hasAccessToMenu('KYC_Documents','R')">
+        <div class="inner-tab">
+          <div class="col-xl-12 text-right" *ngIf="permission.hasAccessToMenu('KYC_Documents','E')">
+            <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn">
+              <div class="button-inner">
+                <i nz-icon class="font-size-14" nzType="plus"></i>
+                Add KYC Documents
+              </div>
+            </button>
+          </div>
+          <div class="kyc" *ngFor="let x of kycDocuments">
+            <div class="kyc_Container">
+              <div class="base-Container">
+                <div>
+                  <img src={{x.icon}}>
+                </div>
+                <div class="Detail-Status">
+                  <p style="font-size: 18px; margin-top: 10px;">{{x.name}}</p>
+                  <!-- <p style="font-size: 16px;">Status: <span class="badge-status" [style.background-color]="statColors[x.status]">{{x.docStatus}}</span></p>-->
+                </div>
+              </div>
+              <div class="toggle-container">
+                <p style="font-size: 18px;">{{x.isRequired === 'Y' || statusKYC ? 'ON' : 'OFF'}}</p>
+                <div class="TOGGLE-CONTAIN">
+                  <nz-switch
+                      nzSize="large"
+                      [ngModel]="x.isRequired === 'Y' ? true : false"
+                      (ngModelChange)="kycToggle = !kycToggle; changeStatsKYC(x.playerDocType,$event)"
+                      [ngModelOptions]="{standalone: true}">
+                  </nz-switch>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nz-tab>
+      
+      <nz-tab nzTitle="Transaction" (nzClick)="clickTab(15)" *ngIf="permission.hasAccessToMenu('transaction','R')">
+        <div class="inner-tab">
+          <nz-tabset>
+            <nz-tab nzTitle="Transaction Type"  *ngIf="permission.hasAccessToMenu('payment_Type','R')" (nzClick)="clickTab(15)">
+              <div class="">
+                <div *ngFor="let x of getPaymentTypeArray" class="text-gray-7 col-xl-5 p-3 d-flex flex-column align-items-start justify-content-center">
+                  <label nz-checkbox 
+                   [(ngModel)]="x.isEnabled"
+                   [nzValue]="x.isEnabled"
+                   [disabled]="!edit"
+                   (ngModelChange)="getPaymentValue($event,x); checkDisabled()"
+                   >{{x.label}}</label>
+                   <br>
+                   <nz-divider></nz-divider>
+                </div> 
+                
+                <div class="btn-group" *ngIf="edit && permission.hasAccessToMenu('payment_Type','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" (click)="updatePaymentType();edit=false" [disabled]="transactDisabled">Save</button>
+                  <button nz-button nzSize="large" (click)="getPaymentType();edit=false">Cancel</button>
+                </div>
+                <div class="btn-group" *ngIf="!edit && permission.hasAccessToMenu('payment_Type','E')">
+                  <button nz-button nzSize="large" nzType="primary" class="mr-2" [disabled]="!permission.hasAccessToMenu('payment_Type','E')" (click)="edit=true;">Edit</button>
+                </div>
+
+              </div>
+            </nz-tab>
+          </nz-tabset>
+        </div>
+      </nz-tab>
+    </nz-tabset>
+  </div>
+</div>
+<nz-modal nzWidth="500" nzVisible="{{addIPModal}}" class="fw-500"
+  [nzTitle]="(ipEdit?'Edit':'New')+ ' IP Address'" (nzOnCancel)="addIPModal=false; isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">
+  <div nzModalContent >
+    <form nz-form [nzLayout]="'vertical'" role="form">
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col [nzSpan]="ipEdit?15:23" class="mr-4">
+            <span class="text-gray-7">IP Address</span>
+            <input type="text" nz-input nzSize="large" placeholder="IP Address" (keydown)="misc.ipAddressChecker($event)" (keyup)="onIpChange(); isIpModified = true" [(ngModel)]="newIPAddress" [ngModelOptions]="{standalone: true}" />
+          </div>
+          <div  *ngIf="ipEdit" nz-col nzSpan="4" class="mr-4">
+            <span class="text-gray-7">Status</span>
+            <nz-switch nzSize="large" nzCheckedChildren="Active" nzUnCheckedChildren="Inactive" [ngModel]="newIPStat" (ngModelChange)="isIpModified = true; newIPStat=$event" [ngModelOptions]="{standalone: true}" ></nz-switch>
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23" class="mr-4"> 
+            <span class="text-gray-7">Description</span>
+            <input type="text" nz-input nzSize="large" (keyup)="isIpModified = true" placeholder="Description" [(ngModel)]="newIPDesc"
+              [ngModelOptions]="{standalone: true}" />
+          </div>
+        </div>
+      </nz-form-item>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addIPModal=false;isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">Cancel</button>
+    <button nz-button nzType="primary" (click)="addIPAddress()" [disabled]="!isIpModified || !newIPAddress || !newIPDesc" [disabled]="!isIpValid">Save</button>
+  </div>
+</nz-modal>
+<nz-modal nzWidth="auto" nzVisible="{{viewUnderwriting}}" 
+  [nzTitle]="versionData.uD_VERSION_NAME+' '+versionData.uD_DESCRIPTION" (nzOnCancel)="viewUnderwriting=false">
+  <div nzModalContent >
+    <img [src]="versionData.Base64Document"/>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="viewUnderwriting=false">Close</button>
+  </div>
+</nz-modal>
+
+<nz-modal nzWidth="600" nzVisible="{{underwritingSimulator}}" class="fw-500"
+  nzTitle="Underwriting Simulator" (nzOnCancel)="underwritingSimulator=false">
+  <div nzModalContent >
+    <form nz-form [nzLayout]="'vertical'" role="form">
+      <div class="row pb-2">
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Bank linked</span>
+            <nz-select name="isBankLinked" class="pb-2" nzSize="large" nzPlaceHolder="Bank linked" [(ngModel)]="uwg.isBankLinked" [ngModelOptions]="{standalone: true}" [disabled]="!filtered_uwg_fields.includes( 'isBankLinked' )" (ngModelChange)="validateSimulator()" >
+              <nz-option nzValue="true" nzLabel="Yes"></nz-option>
+              <nz-option nzValue="false" nzLabel="No"></nz-option>
+            </nz-select>
+          </nz-form-item>
+        </div>
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Verified Modeled Income</span>
+            <nz-select name="verifiedModeledIncome" nzSize="large" nzPlaceHolder="Verified Modeled Income"  [(ngModel)]="uwg.verifiedModeledIncome" [ngModelOptions]="{standalone: true}" [disabled]="!filtered_uwg_fields.includes( 'verifiedModeledIncome' )" (ngModelChange)="validateSimulator()">
+              <nz-option nzValue="true" nzLabel="Yes"></nz-option>
+              <nz-option nzValue="false" nzLabel="No"></nz-option>
+            </nz-select>
+          </nz-form-item>
+        </div>
+        
+      </div>
+      <div class="row pb-2">
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">OFAC</span>
+            <nz-select name="isOFAC" nzSize="large" nzPlaceHolder="OFAC"  [(ngModel)]="uwg.isOFAC" [ngModelOptions]="{standalone: true}" [disabled]="!filtered_uwg_fields.includes( 'isOFAC' )" (ngModelChange)="validateSimulator()">
+              <nz-option nzValue="true" nzLabel="Yes"></nz-option>
+              <nz-option nzValue="false" nzLabel="No"></nz-option>
+            </nz-select>
+          </nz-form-item>
+        </div>
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Hot address</span>
+            <nz-select name="hotAddress" nzSize="large" nzPlaceHolder="Hot address"  [(ngModel)]="uwg.hotAddress" [ngModelOptions]="{standalone: true}" [disabled]="!filtered_uwg_fields.includes( 'hotAddress' )" (ngModelChange)="validateSimulator()"> 
+              <nz-option nzValue="true" nzLabel="Yes"></nz-option>
+              <nz-option nzValue="false" nzLabel="No"></nz-option>
+            </nz-select>
+          </nz-form-item>
+        </div>
+        
+      </div>
+      <div class="row pb-1">
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Card tier</span>
+            <nz-select name="cardTier" nzSize="large" nzPlaceHolder="Card tier" [(ngModel)]="uwg.cardTier" [ngModelOptions]="{standalone: true}"  [disabled]="!filtered_uwg_fields.includes( 'cardTier' )" (ngModelChange)="validateSimulator()">
+              <nz-option *ngFor="let tier of card_tier_opt" [nzValue]="tier" [nzLabel]="tier"></nz-option>
+            </nz-select>
+          </nz-form-item>
+        </div>
+       
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Age</span>
+            <input nz-input name="age"  placeholder="0" nzSize="large" [(ngModel)]="uwg.age" [disabled]="!filtered_uwg_fields.includes( 'age' )" (keydown)="misc.numbersOnly($event)" (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+      
+      </div>
+      <div class="row pb-1">
+        
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Theo</span>
+            <input nz-input name="THEO" placeholder="0" nzSize="large" [(ngModel)]="uwg.THEO" [disabled]="!filtered_uwg_fields.includes( 'THEO' )" (keydown)="misc.numbersOnly($event)" (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Income per month</span>
+            <input nz-input name="incomePerMonth" placeholder="0" nzSize="large" [(ngModel)]="uwg.incomePerMonth" [disabled]="!filtered_uwg_fields.includes( 'incomePerMonth' )" (keyup)="validateAmount($event,'incomePerMonth')" (keydown)="misc.numbersOnly($event)" (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+      </div>
+      <div class="row pb-1">
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Vantage score</span>
+            <input nz-input name="vantageScore" placeholder="0" nzSize="large" [(ngModel)]="uwg.vantageScore" [disabled]="!filtered_uwg_fields.includes( 'vantageScore' )" (keydown)="misc.numbersOnly($event)"  (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Months in player club</span>
+            <input nz-input name="monthsInPlayersClub" placeholder="0" nzSize="large" (keydown)="misc.numbersOnly($event)" [(ngModel)]="uwg.monthsInPlayersClub" [disabled]="!filtered_uwg_fields.includes( 'monthsInPlayersClub' )" (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+      </div>
+      <div class="row pb-1">
+        <div class="col-6">
+          <nz-form-item>
+            <span class="text-gray-7 text-uppercase">Patron id</span>
+            <input nz-input name="PatronID" nzSize="large" [(ngModel)]="uwg.PatronID" (ngModelChange)="validateSimulator()"/>
+          </nz-form-item>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="underwritingSimulator=false">Cancel</button>
+    <button nz-button nzType="primary" (click)="simulateUnderwriting()" [disabled]="required_uwg" >Simulate</button>
+  </div>
+</nz-modal>
+
+<nz-modal nzWidth="500"  nzVisible="{{underwritingSimulatorResult}}" 
+  nzTitle="Underwriting Simulator Result" (nzOnCancel)="underwritingSimulatorResult=false">
+  <div nzModalContent class="font-size-20">
+    <p>
+      Response: <span class="font-weight-bold"> {{simulate_response.Response}}</span>
+    </p>
+
+    <p>{{simulate_response.RuleName}}</p>
+
+    <p class="font-weight-bold">
+      {{simulate_response.message}}
+    </p>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="underwritingSimulatorResult=false">Close</button>
+  </div>
+</nz-modal>
+
+<nz-modal nzWidth="500" nzVisible="{{isDelete}}" class="fw-500" nzClosable="false">
+  <div nzModalContent class="text-center">
+    <span class="text-dark">Are you sure you want to delete<br><span class="text-primary text-bold">{{limitDelete.gameType}}</span> Game?</span>
+  </div>
+  <div *nzModalFooter class="d-flex align-items-center justify-content-center">
+    <button nz-button nzType="default" (click)="deleteLimit()">Yes</button>
+    <button nz-button nzType="primary" (click)="isDelete=false">No</button>
+  </div>
+</nz-modal>

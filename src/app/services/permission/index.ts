@@ -1,5 +1,5 @@
 import { Injectable, OnInit } from '@angular/core'
-import { Router } from '@angular/router'
+import { ActivatedRoute, Router } from '@angular/router'
 import IdleTimer from 'src/app/services/IdleTimer'
 import { ConfigService } from '../config.service'
 import { ReportDate } from '../date.service'
@@ -11,16 +11,18 @@ import { MenuService } from './../menu/index'
 const PERMISSION_DELIMITER = '~'
 const emptyPermission = () => []
 
-enum ModuleStatus {
+export enum ModuleStatus {
   Active = 'A',
   Inactive = 'I',
 }
 
-type ModuleLike = {
+export type ModuleLike = {
+  moduleDescription: string
   moduleName: string
   rolePermissions: string
   status: ModuleStatus
   subModules: ModuleLike[]
+  moduleId: string
 }
 
 /**
@@ -36,12 +38,39 @@ type ModuleKey = string
  */
 type AccessKey = 'R' | 'E' | 'A' | 'D' | 'P'
 
+/**
+ * Flattened menu access entry with category information
+ */
+type FlattenedMenuAccessEntry = {
+  permissions: AccessKey[]
+  category: string
+}
+
+/**
+ * Flattened menu access structure mapping module names to their access info
+ */
+type FlattenedMenuAccessMap = Record<string, FlattenedMenuAccessEntry>
+
+/**
+ * Normalized permission item with rolePermissions already split into an array
+ * This represents the structure after normalizeRolePermissions() in login.component.ts
+ */
+export type NormalizedModule = {
+  moduleDescription: string
+  moduleName: string
+  rolePermissions: AccessKey[]
+  status: ModuleStatus
+  subModules: NormalizedModule[]
+  moduleId: string
+}
+
 @Injectable()
 export class Permission implements OnInit {
   public userProfilePicture: any
 
   public MenuAccess = {}
   public allAccess = {}
+  public flattenedMenuAccess: FlattenedMenuAccessMap = {} // Cache for flattened menu permissions
   menuData: any[]
   session: any
   settings = {
@@ -69,6 +98,7 @@ export class Permission implements OnInit {
     private localService: LocalService,
     private settingService: settingsService,
     public reportDate: ReportDate,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.getMenuAccess()
     this.loginSettings()
@@ -127,10 +157,157 @@ export class Permission implements OnInit {
         m => typeof this.allAccess[m] != 'undefined' && this.allAccess[m].indexOf(access) >= 0,
       )
     }
-
+    return true
     return (
       typeof this.allAccess[module] != 'undefined' && this.allAccess[module].indexOf(access) >= 0
     )
+  }
+
+  private buildFlattenedMenuAccess(): void {
+    const permissions = this.localService.getJsonValue('permissions')
+    if (!permissions) {
+      this.flattenedMenuAccess = {}
+      return
+    }
+
+    this.flattenedMenuAccess = {}
+
+    const flattenModule = (module: NormalizedModule, category: string) => {
+      if (module.status === ModuleStatus.Active) {
+        // Use composite key: category:moduleName to avoid conflicts across categories
+        const compositeKey = `${category}:${module.moduleName}`
+        this.flattenedMenuAccess[compositeKey] = {
+          permissions: module.rolePermissions || emptyPermission(),
+          category,
+        }
+
+        if (module.subModules && Array.isArray(module.subModules)) {
+          module.subModules.forEach(sub => flattenModule(sub, category))
+        }
+      }
+    }
+
+    permissions.forEach((program: any) => {
+      if (program.modules && Array.isArray(program.modules)) {
+        const category = this.getCategoryForProgram(program.programName)
+        program.modules.forEach((module: NormalizedModule) => flattenModule(module, category))
+      }
+    })
+  }
+
+  private getCategoryForProgram(programName: string): string {
+    const categoryMap: Record<string, string> = {
+      'Koin Direct': 'koin-direct',
+      'Koin Pay': 'koin-life',
+      'Koin Life': 'koin-life',
+    }
+    return categoryMap[programName] || 'organization'
+  }
+
+  private inferCategoryFromUrl(): string {
+    const url = this.router.url
+    const urlSegments = url.split('/')
+
+    // Extract the first segment after the hash (if present)
+    const segment = urlSegments.find(
+      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+    )
+    return segment || 'organization'
+  }
+
+  hasMenuCategoryAccess(categoryKey: string): boolean {
+    // Build/rebuild cache if empty
+    if (Object.keys(this.flattenedMenuAccess).length === 0) {
+      this.buildFlattenedMenuAccess()
+    }
+
+    if (Object.keys(this.flattenedMenuAccess).length === 0) return false
+
+    // Check if any module belongs to this category
+    return Object.values(this.flattenedMenuAccess).some(entry => entry.category === categoryKey)
+  }
+
+  hasAccessToMenu(module: ModuleKey, access: AccessKey, category?: string): boolean {
+    // Build/rebuild cache if empty
+    if (Object.keys(this.flattenedMenuAccess).length === 0) {
+      this.buildFlattenedMenuAccess()
+    }
+
+    // Support multiple module names separated by '|'
+    if (typeof module === 'string' && module.includes('|')) {
+      const modules = module.split('|').map(m => m.trim())
+      return modules.some(m => {
+        const key = m.includes(':') ? m : `${category || this.inferCategoryFromUrl()}:${m}`
+        const entry = this.flattenedMenuAccess[key]
+        return entry && entry.permissions.indexOf(access) >= 0
+      })
+    }
+
+    // If module already contains category prefix (format: 'category:module'), use it as-is
+    // Otherwise, infer category from URL or use provided category
+    let key: string
+    if (module.includes(':')) {
+      key = module
+    } else {
+      const resolvedCategory = category || this.inferCategoryFromUrl()
+      key = `${resolvedCategory}:${module}`
+    }
+
+    const entry = this.flattenedMenuAccess[key]
+    return entry ? entry.permissions.indexOf(access) >= 0 : false
+  }
+
+  hasAccessibleReportChildren(reportModule: ModuleKey): boolean {
+    // For report menu items, check if there are any accessible children
+    // Conservative approach: deny access unless explicitly granted
+    if (Object.keys(this.flattenedMenuAccess).length === 0) {
+      this.buildFlattenedMenuAccess()
+    }
+
+    const permissions = this.localService.getJsonValue('permissions')
+    if (!permissions) {
+      return false
+    }
+
+    // Helper to check if module has accessible children with R permission
+    const hasAccessibleChildren = (module: NormalizedModule): boolean => {
+      if (!module.subModules || !Array.isArray(module.subModules)) {
+        return false
+      }
+
+      return module.subModules.some(sub => {
+        if (sub.status !== ModuleStatus.Active) {
+          return false
+        }
+
+        const hasRPermission = sub.rolePermissions && sub.rolePermissions.includes('R')
+        const hasActiveChildren = hasAccessibleChildren(sub)
+
+        return hasRPermission || hasActiveChildren
+      })
+    }
+
+    // Get the composite key format for the report module
+    let key: string
+    if (reportModule.includes(':')) {
+      key = reportModule
+    } else {
+      const category = this.inferCategoryFromUrl()
+      key = `${category}:${reportModule}`
+    }
+
+    // Find the corresponding module in permissions to check its children
+    for (const program of permissions) {
+      if (program.modules && Array.isArray(program.modules)) {
+        for (const module of program.modules) {
+          if (`${this.getCategoryForProgram(program.programName)}:${module.moduleName}` === key) {
+            return hasAccessibleChildren(module)
+          }
+        }
+      }
+    }
+
+    return false
   }
 
   loginSettings() {

@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core'
-import { Router, NavigationStart } from '@angular/router'
+import { Component, OnDestroy, OnInit } from '@angular/core'
+import { NavigationStart, Router } from '@angular/router'
 import { Store } from '@ngrx/store'
-import { filter } from 'rxjs/operators'
 import { reduce } from 'lodash'
+import { merge, Subject } from 'rxjs'
+import { filter, takeUntil, tap, withLatestFrom } from 'rxjs/operators'
 import { BreadCrumbService } from 'src/app/services/breadcrumb'
 
 @Component({
@@ -10,9 +11,10 @@ import { BreadCrumbService } from 'src/app/services/breadcrumb'
   templateUrl: './breadcrumbs.component.html',
   styleUrls: ['./breadcrumbs.component.scss'],
 })
-export class BreadcrumbsComponent implements OnInit {
+export class BreadcrumbsComponent implements OnInit, OnDestroy {
   breadCrumbData: any[]
   breadcrumbs: any[]
+  private destroy$ = new Subject<void>()
 
   constructor(
     private breadcrumbService: BreadCrumbService,
@@ -21,15 +23,29 @@ export class BreadcrumbsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.breadcrumbService
-      .getMenuData()
-      .subscribe(breadCrumbData => (this.breadCrumbData = breadCrumbData))
-    this.generateBreadcrumbs(this.router.url)
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationStart))
-      .subscribe((event: NavigationStart) => {
+    const menuData$ = this.breadcrumbService.getMenuData().pipe(
+      tap(breadCrumbData => {
+        this.breadCrumbData = breadCrumbData
+        this.generateBreadcrumbs(this.router.url)
+      }),
+    )
+
+    const navigation$ = this.router.events.pipe(
+      filter(event => event instanceof NavigationStart),
+      withLatestFrom(menuData$),
+      tap(([event]: [NavigationStart, any]) => {
         this.generateBreadcrumbs(event.url ? event.url : null)
-      })
+      }),
+    )
+
+    merge(menuData$, navigation$)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe()
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 
   generateBreadcrumbs(event: any) {
@@ -53,7 +69,9 @@ export class BreadcrumbsComponent implements OnInit {
 
         if (entry.children) {
           const nested = this.getPath(entry.children, url, [entry].concat(parents))
-          return (result || []).concat(nested.filter((e: any) => !!e))
+          if (nested.length > 0 && nested[0] !== false) {
+            return nested
+          }
         }
         return result
       },
