@@ -2722,7 +2722,7 @@ export class ReportTableComponent implements OnInit {
       startNewDate = '',
       endNewDate = ''
     let date = this.dateRange
-    let date_format = 'YYYY-MM-DD HH:mm:ss'
+    let date_format = 'YYYY-MM-DD'
 
     end = moment(this.misc.defaultReportEndDate)
       .add(1, 'days')
@@ -6214,7 +6214,7 @@ export class ReportTableComponent implements OnInit {
 
   updateDateTime() {
     this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
+      .format('MMMM-DD-YYYY')
       .replace(/(-)/g, ' ')
   }
 
@@ -6512,7 +6512,7 @@ export class ReportTableComponent implements OnInit {
     var csvStr = ''
     const cols = this.report_fields.length - 2
     csvStr +=
-      moment(this.today).format('DD-MM-YYYY HH:mm:ss') +
+      moment(this.today).format('DD-MM-YYYY') +
       comma.repeat(cols) +
       this.metadata.title +
       this.version

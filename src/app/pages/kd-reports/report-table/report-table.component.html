@@ -793,9 +793,9 @@
           
           <div class="row mb-3">
             <div>
-              <nz-range-picker  nzFormat="yyyy-MM-dd HH:mm:ss" nzSize="large" nzSize="large" style="margin-left: 20px;"
-                (nzOnCalendarChange)="onCalendarChange($event)" [nzShowTime]="{nzDefaultOpenValue:defaultOpenValueStart}"
-                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" 
+              <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" nzSize="large" style="margin-left: 20px;"
+                (nzOnCalendarChange)="onCalendarChange($event)"
+                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                 (ngModelChange)="dateRange == '' ? resetDatabyTable() : '';checkRange($event)"></nz-range-picker>
             </div> 
             <div class="row col-md-4">
@@ -3027,10 +3027,10 @@
 
           <div class="row mb-3">
             <div>
-              <nz-range-picker  nzFormat="yyyy-MM-dd HH:mm:ss" nzSize="large" style="margin-left: 20px;"
-                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" [nzShowTime]="{nzDefaultOpenValue:defaultOpenValueStart}"
+              <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
+                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                 (ngModelChange)="dateRange == '' ? resetDatabyTable() : ''; checkRange($event)"></nz-range-picker>
-            </div> 
+            </div>
             <div class="row col-md-4">
               <div class="col">
                 <button nz-button nzSize="large" nzType="primary" class="mr-0" (click)="search = true; dateRangeCheck ? setDateData = true : '' ; resetDatabyTable(); dateRangeCheck ? getPlayerStatusChangeReport() : showError();">Go</button>
@@ -3276,8 +3276,8 @@
           </div>
           <div class="row mb-3">
             <div>
-              <nz-range-picker  nzFormat="yyyy-MM-dd HH:mm:ss" nzSize="large" style="margin-left: 20px;"
-                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" [nzShowTime]="{nzDefaultOpenValue:defaultOpenValueStart}"
+              <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
+                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                 (nzOnCalendarChange)="onCalendarChange($event)"
                 (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
             </div> 
@@ -3515,8 +3515,8 @@
           
           <div class="row mb-3">
             <div class="">
-              <nz-range-picker  nzFormat="yyyy-MM-dd HH:mm:ss" nzSize="large" style="margin-left: 20px;"
-                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" [nzShowTime]="{nzDefaultOpenValue:defaultOpenValueStart}"
+              <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
+                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                 (nzOnCalendarChange)="onCalendarChange($event)"
                 (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)">
               </nz-range-picker>
@@ -3645,8 +3645,8 @@
           </div>
           <div class="row mb-3">
             <div>
-              <nz-range-picker  nzFormat="yyyy-MM-dd HH:mm:ss" nzSize="large" style="margin-left: 20px;"
-                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}" [nzShowTime]="{nzDefaultOpenValue:defaultOpenValueStart}"
+              <nz-range-picker  nzFormat="yyyy-MM-dd" nzSize="large" style="margin-left: 20px;"
+                [(ngModel)]="dateRange" [ngModelOptions]="{standalone: true}"
                 (nzOnCalendarChange)="onCalendarChange($event)"
                 (ngModelChange)="dateRange == '' ? resetDatabyTable(): ''; checkRange($event)"></nz-range-picker>
             </div> 
