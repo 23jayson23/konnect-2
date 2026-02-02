@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { default as envConfig } from 'src/assets/config/env.json'
 import { default as metaConfig } from 'src/assets/config/metadata.json'
-import { reportConfig } from '../pages/reports/reports-config'
+import { reportConfig } from '../pages/koin-life/reports/reports-config'
 
 @Injectable()
 export class ConfigService {

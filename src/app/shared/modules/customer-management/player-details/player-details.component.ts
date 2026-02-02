@@ -18,7 +18,7 @@ import { settingsService } from 'src/app/services/settings'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import * as ReportActions from 'src/app/store/report/actions'
-import { CustomHttpService } from './../../../services/custom-http.service'
+import { CustomHttpService } from 'src/app/services/custom-http.service'
 interface PlayerActList {
   created: string
   modified: string

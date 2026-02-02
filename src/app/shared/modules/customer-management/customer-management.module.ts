@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 
 import { PlayersComponent } from './players/players.component'
 import { SharedModule } from 'src/app/shared.module'
-import { PlayerManagementRoutingModule } from './player-management-routing.module'
+import { CustomerManagementRoutingModule } from './customer-management-routing.module'
 import { PlayerDetailsComponent } from './player-details/player-details.component'
 import { NgxPrintModule } from 'ngx-print'
 import { ReceiptComponent } from 'src/app/documents/receipt/receipt.component'
@@ -24,7 +24,7 @@ import { VoucherDetailModalComponent } from 'src/app/documents/voucher-detail-mo
   ],
   imports: [
     CommonModule,
-    PlayerManagementRoutingModule,
+    CustomerManagementRoutingModule,
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
@@ -34,4 +34,4 @@ import { VoucherDetailModalComponent } from 'src/app/documents/voucher-detail-mo
   ],
   providers: [DatePipe, CurrencyPipe, DecimalPipe],
 })
-export class PlayerManagementModule {}
+export class CustomerManagementModule {}

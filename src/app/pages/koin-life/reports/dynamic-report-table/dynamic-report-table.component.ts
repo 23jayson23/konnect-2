@@ -101,9 +101,9 @@ export class DynamicReportTableComponent {
     }
 
     this.report = this.getReportConfig(this.key)
-    if (!this.report) this.router.navigate(['reports'])
+    if (!this.report) this.router.navigate(['../'])
     this.visible = this.reportAccess(this.report.code)
-    if (!this.visible) this.router.navigate(['reports'])
+    if (!this.visible) this.router.navigate(['../'])
 
     // Update breadcrumb with the actual report name
     const currentUrl = this.router.url.split('?')[0]

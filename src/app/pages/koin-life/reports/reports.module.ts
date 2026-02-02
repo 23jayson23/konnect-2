@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 
 import { SharedModule } from 'src/app/shared.module'
 
-import { ReportsComponent } from 'src/app/pages/reports/reports.component'
+import { ReportsComponent } from './reports.component'
 import { ReportsRoutingModule } from './reports-routing-module'
 import { NgxPrintModule } from 'ngx-print'
 import { ReportComponent } from 'src/app/documents/report/report.component'

@@ -12,7 +12,7 @@
 </div>
 </div>
 
-<div *ngIf="permission.hasAccessToMenu('report','R')">
+<div *ngIf="permission.hasAccessToMenu('koin-direct:report','R')">
   <div [ngClass]="listType == 'grid' ? 'grid' : 'list'">
     <div class="row">
       <ng-container *ngFor="let r of filteredTable">

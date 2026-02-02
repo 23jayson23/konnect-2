@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms'
 import { ChartistModule } from 'ng-chartist'
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common'
 // dashboard
-import { DashboardComponent } from 'src/app/pages/dashboard/dashboard.component'
+import { DashboardComponent } from './dashboard.component'
 import { DashboardTableComponent } from './dashboard-table/dashboard-table.component'
 import { ActivityLogComponent } from 'src/app/documents/activity-log/activity-log.component'
 import { NgxPrintModule } from 'ngx-print'

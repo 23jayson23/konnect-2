@@ -12,7 +12,7 @@ import { LocalService } from 'src/app/services/local.service'
 import { Permission } from 'src/app/services/permission'
 import * as Reducers from 'src/app/store/reducers'
 import * as UserManagementActions from 'src/app/store/userManagement/actions'
-import { userManagementService } from './../../services/userManagement/index'
+import { userManagementService } from 'src/app/services/userManagement/index'
 
 interface DataItem {
   employeeid: string
@@ -397,7 +397,7 @@ export class EmployeesComponent implements OnInit {
   ngOnInit(): void {
     this.getReadAccess()
     let tabToSelect = '1'
-    if (this.permission.hasAccessToMenu('users', 'R')) {
+    if (this.permission.hasAccessToMenu('organization:users', 'R')) {
       tabToSelect = '1'
     } else if (this.permission.hasAccessToMenu('groups', 'R')) {
       tabToSelect = '2'
@@ -406,9 +406,9 @@ export class EmployeesComponent implements OnInit {
     }
     this.clickTab(tabToSelect)
     this.settings = this.permission.loginSettings()
-    this.userAdd = this.permission.hasAccessToMenu('users', 'A')
-    this.userDel = this.permission.hasAccessToMenu('users', 'D')
-    this.userUpd = this.permission.hasAccessToMenu('users', 'E')
+    this.userAdd = this.permission.hasAccessToMenu('organization:users', 'A')
+    this.userDel = this.permission.hasAccessToMenu('organization:users', 'D')
+    this.userUpd = this.permission.hasAccessToMenu('organization:users', 'E')
 
     this.roleAdd = this.permission.hasAccessToMenu('roles', 'A')
     this.roleDel = this.permission.hasAccessToMenu('roles', 'D')
@@ -659,7 +659,7 @@ export class EmployeesComponent implements OnInit {
     }
   }
   viewUser(userData?): void {
-    this.router.navigate([`/users/view-user/activity-history`, userData.userId])
+    this.router.navigate([`/organization/employees/view-user/activity-history`, userData.userId])
   }
   isUserModified = false
   isGroupModified = false

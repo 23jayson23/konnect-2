@@ -1,7 +1,7 @@
 <div class="font-size-24 fw-600 mb-3 text-dark">
   Users
 </div>
-<div class="card" *ngIf="permission.hasAccessToMenu('users', 'R')">
+<div class="card" *ngIf="permission.hasAccessToMenu('organization:users', 'R')">
   <div class="card-body">
     <nz-tabset>
       <nz-tab
@@ -9,7 +9,7 @@
         [nzTitle]="tab.name"
         (nzClick)="clickTab(tab.key)"
       >
-        <div *ngIf="tab.key == '1' && permission.hasAccessToMenu('users', 'R')">
+        <div *ngIf="tab.key == '1' && permission.hasAccessToMenu('organization:users', 'R')">
           <div class="row">
             <div class="col-xl-4">
               <nz-select

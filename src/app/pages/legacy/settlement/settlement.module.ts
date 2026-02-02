@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 
 import { SharedModule } from 'src/app/shared.module'
 
-import { SettlementComponent } from 'src/app/pages/settlement/settlement.component'
+import { SettlementComponent } from './settlement.component'
 import { SettlementRoutingModule } from './settlement-routing-module'
 import { RegistrationComponent } from './registration/registration.component'
 

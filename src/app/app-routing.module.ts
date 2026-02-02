@@ -23,19 +23,23 @@ const routes: Routes = [
         path: 'organization/dashboard',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/dashboard/dashboard.module').then(m => m.DashboardModule),
+          import('src/app/pages/organization/dashboard/dashboard.module').then(
+            m => m.DashboardModule,
+          ),
       },
       {
         path: 'organization/employees',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/employees/employees.module').then(m => m.EmployeesModule),
+          import('src/app/pages/organization/employees/employees.module').then(
+            m => m.EmployeesModule,
+          ),
       },
       {
         path: 'account/edit-profile',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/profile/edit-profile/edit-profile.module').then(
+          import('src/app/pages/account/profile/edit-profile/edit-profile.module').then(
             m => m.EditProfileModule,
           ),
       },
@@ -43,13 +47,13 @@ const routes: Routes = [
         path: 'account/profile',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/profile/profile.module').then(m => m.ProfileModule),
+          import('src/app/pages/account/profile/profile.module').then(m => m.ProfileModule),
       },
       {
         path: 'account/change-password',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/change-password/change-password.module').then(
+          import('src/app/pages/account/change-password/change-password.module').then(
             m => m.ChangePasswordModule,
           ),
       },
@@ -66,7 +70,7 @@ const routes: Routes = [
         path: 'account/notifications',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/notifications/notifications.module').then(
+          import('src/app/pages/account/notifications/notifications.module').then(
             m => m.NotificationsModule,
           ),
       },
@@ -74,42 +78,42 @@ const routes: Routes = [
         path: 'organization/settings',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/settings/settings.module').then(m => m.SettingsModule),
+          import('src/app/pages/organization/settings/settings.module').then(m => m.SettingsModule),
       },
       // i think this is now obsolete since we will be having a finance portal
       {
         path: 'settlement',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/settlement/settlement.module').then(m => m.SettlementModule),
+          import('src/app/pages/legacy/settlement/settlement.module').then(m => m.SettlementModule),
       },
       {
         path: 'koin-direct/customers',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/player-management/player-management.module').then(
-            m => m.PlayerManagementModule,
+          import('src/app/shared/modules/customer-management/customer-management.module').then(
+            m => m.CustomerManagementModule,
           ),
       },
       {
         path: 'koin-life/customers',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/player-management/player-management.module').then(
-            m => m.PlayerManagementModule,
+          import('src/app/shared/modules/customer-management/customer-management.module').then(
+            m => m.CustomerManagementModule,
           ),
       },
       {
         path: 'koin-direct/reports',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/kd-reports/reports.module').then(m => m.ReportsModule),
+          import('src/app/pages/koin-direct/reports/reports.module').then(m => m.ReportsModule),
       },
       {
         path: 'koin-life/reports',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/reports/reports.module').then(m => m.ReportsModule),
+          import('src/app/pages/koin-life/reports/reports.module').then(m => m.ReportsModule),
       },
     ],
   },

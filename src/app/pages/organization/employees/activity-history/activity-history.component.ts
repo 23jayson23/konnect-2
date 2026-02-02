@@ -1,4 +1,4 @@
-import { userManagementService } from './../../../services/userManagement/index'
+import { userManagementService } from 'src/app/services/userManagement/index'
 import { Component, OnInit } from '@angular/core'
 import { select, Store } from '@ngrx/store'
 import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'

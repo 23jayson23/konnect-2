@@ -12,7 +12,7 @@ import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 import { LocalService } from 'src/app/services/local.service'
 import { Permission } from 'src/app/services/permission/index'
 import { IAuthSettings, ILoginSettings } from 'src/app/services/settings/interface'
-import { settingsService } from './../../services/settings/index'
+import { settingsService } from 'src/app/services/settings/index'
 
 declare const google
 @Component({

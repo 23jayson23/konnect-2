@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common'
 import { SharedModule } from 'src/app/shared.module'
 
 import { ProfileRoutingModule } from './profile-routing.module'
-import { ProfileComponent } from 'src/app/pages/profile/profile.component'
+import { ProfileComponent } from './profile.component'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { SystemModule } from 'src/app/components/cleanui/system/system.module'
 

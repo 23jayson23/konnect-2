@@ -1,5 +1,5 @@
 import { Permission } from 'src/app/services/permission/index'
-import { MiscFunctions } from './../../misc/index'
+import { MiscFunctions } from 'src/app/misc/index'
 import { Component, OnInit } from '@angular/core'
 import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms'
 import { Store } from '@ngrx/store'
