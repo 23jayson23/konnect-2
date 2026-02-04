@@ -1,8 +1,8 @@
-<div class="card" *ngIf="permission.hasAccessToMenu('players','R')">
+<div class="card" *ngIf="permission.hasAccessToMenu('customers','R')">
   <div class="card-body">
     <div class="row align-items-center mb-3">
       <div class="d-flex col-md-7 col-xl-8">
-        <div class="page-title fw-500 text-dark">Players</div>
+        <div class="page-title fw-500 text-dark">Customers</div>
       </div>
       <div class="col-md-5 col-xl-4 text-right">
         <button *ngIf="permission.hasAccessToMenu('player_list','E')" nz-button nzSize="large" nzType="primary" class="export-btn mr-2 btn-outline" (click)="upload()">

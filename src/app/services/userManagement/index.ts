@@ -1,11 +1,7 @@
-import { CustomHttpService } from './../../services/custom-http.service'
 import { Injectable } from '@angular/core'
-import { Observable } from 'rxjs'
-import { HttpClient } from '@angular/common/http'
-import store from 'store'
-import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
-import * as moment from 'moment'
+import { Observable } from 'rxjs'
+import { CustomHttpService } from './../../services/custom-http.service'
 
 @Injectable()
 export class userManagementService {
@@ -81,7 +77,7 @@ export class userManagementService {
   addRole(roleData): Observable<any> {
     return this.http.post(`role/SaveRole`, {
       rolesId: '',
-      rolesProgramId: '1',
+      rolesProgramId: '-1', // roles shouldnt be on program level since we have permissions a level higher than program
       rolesName: roleData.RoleName,
       rolesDesc: roleData.RoleDescription,
       rolesGroupId: roleData.GroupId,
@@ -92,7 +88,7 @@ export class userManagementService {
   updateRole(roleData): Observable<any> {
     return this.http.post(`role/SaveRole`, {
       rolesId: roleData.RoleId,
-      rolesProgramId: '1',
+      rolesProgramId: roleData.RolesProgramId || '-1',
       rolesName: roleData.RoleName,
       rolesDesc: roleData.RoleDescription,
       rolesGroupId: roleData.GroupId,

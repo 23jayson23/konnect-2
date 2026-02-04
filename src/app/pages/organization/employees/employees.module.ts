@@ -1,14 +1,16 @@
-import { NgModule } from '@angular/core'
 import { CommonModule } from '@angular/common'
+import { NgModule } from '@angular/core'
 import { SharedModule } from 'src/app/shared.module'
-
-import { EmployeesComponent } from './employees.component'
-import { EmployeesRoutingModule } from './employees-routing.module'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
-import { ActivityHistoryComponent } from './activity-history/activity-history.component'
 import { NgxPrintModule } from 'ngx-print'
 import { ActivityLogComponent } from 'src/app/documents/activity-log/activity-log.component'
 import { GroupComponent } from 'src/app/documents/group/group.component'
+import { ActivityHistoryComponent } from './activity-history/activity-history.component'
+import { EmployeesRoutingModule } from './employees-routing.module'
+import { EmployeesComponent } from './employees.component'
+import { GroupsComponent } from './groups/groups.component'
+import { RolesComponent } from './roles/roles.component'
+import { UsersComponent } from './users/users.component'
 
 @NgModule({
   declarations: [
@@ -16,6 +18,9 @@ import { GroupComponent } from 'src/app/documents/group/group.component'
     ActivityHistoryComponent,
     ActivityLogComponent,
     GroupComponent,
+    UsersComponent,
+    GroupsComponent,
+    RolesComponent,
   ],
   imports: [
     CommonModule,

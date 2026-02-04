@@ -13,7 +13,7 @@ export const getMenuData: any[] = [
   },
   {
     title: 'Employees',
-    key: 'organization:users',
+    key: 'organization:employees',
     icon: '/assets/icons/v3/IdentificationBadge.svg',
     url: '/organization/employees',
   },
@@ -38,7 +38,7 @@ export const getMenuData: any[] = [
   },
   {
     title: 'Customers',
-    key: 'koin-life:players',
+    key: 'koin-life:customers',
     icon: '/assets/icons/v3/User.svg',
     url: '/koin-life/customers',
   },
@@ -56,7 +56,7 @@ export const getMenuData: any[] = [
   },
   {
     title: 'Customers',
-    key: 'koin-direct:players',
+    key: 'koin-direct:customers',
     icon: '/assets/icons/v3/User.svg',
     url: '/koin-direct/customers',
   },

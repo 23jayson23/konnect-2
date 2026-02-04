@@ -34,9 +34,9 @@ type ModuleKey = string
 
 /**
  * Access permission key
- * R - Read, E - Edit, A - Add, D - Delete, P - Print
+ * R - Read, E - Edit, A - Add, D - Delete, P - Process
  */
-type AccessKey = 'R' | 'E' | 'A' | 'D' | 'P'
+export type AccessKey = 'R' | 'E' | 'A' | 'D' | 'P'
 
 /**
  * Flattened menu access entry with category information
@@ -196,6 +196,9 @@ export class Permission implements OnInit {
   }
 
   private getCategoryForProgram(programName: string): string {
+    if (!programName || programName.trim() === '') {
+      return 'organization'
+    }
     const categoryMap: Record<string, string> = {
       'Koin Direct': 'koin-direct',
       'Koin Pay': 'koin-life',
@@ -236,11 +239,7 @@ export class Permission implements OnInit {
     // Support multiple module names separated by '|'
     if (typeof module === 'string' && module.includes('|')) {
       const modules = module.split('|').map(m => m.trim())
-      return modules.some(m => {
-        const key = m.includes(':') ? m : `${category || this.inferCategoryFromUrl()}:${m}`
-        const entry = this.flattenedMenuAccess[key]
-        return entry && entry.permissions.indexOf(access) >= 0
-      })
+      return modules.some(m => this.hasAccessToMenu(m, access, category))
     }
 
     // If module already contains category prefix (format: 'category:module'), use it as-is
@@ -253,8 +252,57 @@ export class Permission implements OnInit {
       key = `${resolvedCategory}:${module}`
     }
 
-    const entry = this.flattenedMenuAccess[key]
-    return entry ? entry.permissions.indexOf(access) >= 0 : false
+    let entry = this.flattenedMenuAccess[key]
+    if (entry && entry.permissions.indexOf(access) >= 0) {
+      return true
+    }
+
+    // Check alternate keys (e.g., players <-> customers)
+    const alternateKey = this.getAlternateKeyForPermission(key)
+    if (alternateKey) {
+      entry = this.flattenedMenuAccess[alternateKey]
+      if (entry && entry.permissions.indexOf(access) >= 0) {
+        return true
+      }
+    }
+
+    // For organization-level modules, search across all categories if not found in specific category
+    if (module.includes(':')) {
+      const moduleName = module.split(':')[1]
+      const orgModules = ['user_management', 'employees', 'dashboard', 'settings']
+      if (orgModules.includes(moduleName)) {
+        // Search for this module in any category
+        for (const [flatKey, flatEntry] of Object.entries(this.flattenedMenuAccess)) {
+          if (flatKey.endsWith(`:${moduleName}`) && flatEntry.permissions.indexOf(access) >= 0) {
+            return true
+          }
+        }
+      }
+    }
+
+    return false
+  }
+
+  private getAlternateKeyForPermission(key: string): string | null {
+    if (key === 'organization:employees') {
+      return 'organization:user_management'
+    }
+    if (key === 'organization:user_management') {
+      return 'organization:employees'
+    }
+    if (key === 'koin-life:customers') {
+      return 'koin-life:players'
+    }
+    if (key === 'koin-life:players') {
+      return 'koin-life:customers'
+    }
+    if (key === 'koin-direct:customers') {
+      return 'koin-direct:players'
+    }
+    if (key === 'koin-direct:players') {
+      return 'koin-direct:customers'
+    }
+    return null
   }
 
   hasAccessibleReportChildren(reportModule: ModuleKey): boolean {
@@ -300,7 +348,10 @@ export class Permission implements OnInit {
     for (const program of permissions) {
       if (program.modules && Array.isArray(program.modules)) {
         for (const module of program.modules) {
-          if (`${this.getCategoryForProgram(program.programName)}:${module.moduleName}` === key) {
+          const compositeKey = `${this.getCategoryForProgram(program.programName)}:${
+            module.moduleName
+          }`
+          if (compositeKey === key || compositeKey === this.getAlternateKeyForPermission(key)) {
             return hasAccessibleChildren(module)
           }
         }

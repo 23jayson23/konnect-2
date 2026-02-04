@@ -1,0 +1,47 @@
+@import 'src/app/components/mixins.scss'; // import CLEANUI mixins
+
+.status {
+  font-weight: bold;
+}
+
+.active {
+  color: $primary-color;
+}
+
+.inactive {
+  color: $red;
+}
+
+.hidden {
+  display: none;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  button {
+    min-width: 200px;
+    height: 50px;
+    margin: 0 5px;
+  }
+}
+
+.text-gray-5.ant-btn-link.ant-btn-icon-only:hover {
+  color: var(--kit-action-icon) !important;
+}
+
+.action-header {
+  padding-top: 20px !important;
+  padding-bottom: 12px !important;
+}
+
+.error-border {
+  border: 1px solid red;
+}
+
+.paginate-right {
+  display: flex;
+  justify-content: end;
+}

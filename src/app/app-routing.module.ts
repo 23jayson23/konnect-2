@@ -3,6 +3,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { RouterModule, Routes } from '@angular/router'
 import { AppPreloader } from 'src/app/app-routing-loader'
 import { AuthGuard } from 'src/app/components/cleanui/system/Guard/auth.guard'
+import { PermissionGuard } from 'src/app/components/cleanui/system/Guard/permission.guard'
 import { LayoutAuthComponent } from 'src/app/layouts/Auth/auth.component'
 import { LayoutsModule } from 'src/app/layouts/layouts.module'
 import { LayoutMainComponent } from 'src/app/layouts/Main/main.component'
@@ -29,7 +30,8 @@ const routes: Routes = [
       },
       {
         path: 'organization/employees',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'organization:employees', access: 'R' } },
         loadChildren: () =>
           import('src/app/pages/organization/employees/employees.module').then(
             m => m.EmployeesModule,
@@ -76,7 +78,8 @@ const routes: Routes = [
       },
       {
         path: 'organization/settings',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'organization:settings', access: 'R' } },
         loadChildren: () =>
           import('src/app/pages/organization/settings/settings.module').then(m => m.SettingsModule),
       },
@@ -89,7 +92,8 @@ const routes: Routes = [
       },
       {
         path: 'koin-direct/customers',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'koin-direct:customers', access: 'R' } },
         loadChildren: () =>
           import('src/app/shared/modules/customer-management/customer-management.module').then(
             m => m.CustomerManagementModule,
@@ -97,7 +101,8 @@ const routes: Routes = [
       },
       {
         path: 'koin-life/customers',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'koin-life:customers', access: 'R' } },
         loadChildren: () =>
           import('src/app/shared/modules/customer-management/customer-management.module').then(
             m => m.CustomerManagementModule,
@@ -105,13 +110,15 @@ const routes: Routes = [
       },
       {
         path: 'koin-direct/reports',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'koin-direct:report', access: 'R' } },
         loadChildren: () =>
           import('src/app/pages/koin-direct/reports/reports.module').then(m => m.ReportsModule),
       },
       {
         path: 'koin-life/reports',
-        canActivate: [AuthGuard],
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'koin-life:report', access: 'R' } },
         loadChildren: () =>
           import('src/app/pages/koin-life/reports/reports.module').then(m => m.ReportsModule),
       },

@@ -1,0 +1,407 @@
+<div class="row">
+  <div class="col-xl-4">
+    <nz-select
+      style="width: '100%'"
+      [nzMaxTagCount]="2"
+      nzMode="multiple"
+      nzPlaceHolder="Filter by:"
+      [(ngModel)]="filterBy"
+      nzSize="large"
+      class="filter"
+    >
+      <nz-option
+        *ngFor="let item of listOfColumnUser"
+        [nzLabel]="item.title"
+        [nzValue]="item.dataIndex"
+      >
+      </nz-option>
+    </nz-select>
+  </div>
+
+  <div class="col-xl-4">
+    <nz-form-item class="table-search">
+      <nz-input-group nzPrefixIcon="search">
+        <input
+          nz-input
+          [(ngModel)]="userFilter"
+          (ngModelChange)="filterUser()"
+          [ngModelOptions]="{ standalone: true }"
+          placeholder="Search"
+          nzSize="large"
+        />
+      </nz-input-group>
+    </nz-form-item>
+  </div>
+
+  <div class="col text-right">
+    <button
+      style="width: 115px"
+      nz-button
+      nz-dropdown
+      nzSize="large"
+      nzType="primary"
+      class="mr-3"
+      [nzDropdownMenu]="menu"
+    >
+      <div class="button-inner">
+        Export
+        <svg
+          width="16"
+          height="16"
+          style="margin-left: 10px"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M8.0625 5.4375L12 1.5L15.9375 5.4375"
+            stroke="white"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 12V1.5"
+            stroke="white"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5"
+            stroke="white"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </button>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu>
+        <li nz-menu-item (click)="JsonToCSV('Users')">
+          <a><i nz-icon nzType="file"></i> CSV</a>
+        </li>
+        <li nz-menu-item (click)="JsonToCSV('Users', true)" *ngIf="hasPdf">
+          <a><i nz-icon nzType="file"></i> PDF</a>
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+    <button nz-button nzSize="large" nzType="primary" (click)="addUser()" *ngIf="userAdd">
+      <span class="font-size-14">Add New</span>
+      <i nz-icon class="font-size-14" nzType="plus"></i>
+    </button>
+  </div>
+</div>
+<nz-table
+  class="table"
+  #user
+  [nzData]="filteredUserList"
+  nzTableLayout="fixed"
+  [nzScroll]="{ x: '100px;' }"
+  [nzShowPagination]="false"
+  [nzFrontPagination]="false"
+>
+  <thead>
+    <tr>
+      <th
+        *ngFor="let column of listOfColumnUser"
+        [(nzSortOrder)]="column.sortOrder"
+        [nzSortFn]="column.sortFn"
+        [nzWidth]="column.width"
+      >
+        {{ column.title }}
+      </th>
+      <th *ngIf="userDel || userUpd" nzWidth="200px" class="action-header">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of user.data" [nzLoading]="loading">
+      <td>{{ data.firstName }}</td>
+      <td>{{ data.lastName }}</td>
+      <td>{{ data.username }}</td>
+      <td>{{ data.roleName }}</td>
+      <td>{{ data.groupName }}</td>
+      <td>{{ data.createdDate }}</td>
+      <td>{{ data.lastLogin }}</td>
+      <td>{{ data.passwordChangeDate }}</td>
+      <td>{{ data.updateDate }}</td>
+      <td [class]="data.status == 'active' ? 'status active' : 'status inactive'">
+        {{ data.status }}
+      </td>
+      <td *ngIf="userDel || userUpd">
+        <nz-space>
+          <a nz-button nzType="link" class="text-secondary" (click)="resetPassword(data)" [disabled]="data.status != 'active'">
+            <i nz-icon nzType="lock" nzTheme="outline"></i>
+          </a>
+          <nz-divider nzType="vertical"></nz-divider>
+          <a
+            nz-button
+            nzType="link"
+            class="text-secondary"
+            *ngIf="userUpd"
+            (click)="addUser(data); getPreviousValue(data)"
+            ><i nz-icon nzType="edit" nzTheme="outline"></i
+          ></a>
+          <nz-divider nzType="vertical"></nz-divider>
+          <a nz-button nzType="link" class="text-secondary" (click)="viewUser(data)"
+            ><i nz-icon nzType="eye" nzTheme="outline"></i
+          ></a>
+
+          <nz-divider nzType="vertical" *ngIf="userDel"></nz-divider>
+          <a
+            nz-button
+            nzType="link"
+            class="text-danger"
+            (click)="showConfirmUserDelete(data.userId)"
+            *ngIf="userDel"
+            ><i nz-icon nzType="delete" nzTheme="outline"></i
+          ></a>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-pagination
+  class="paginate-right"
+  nzShowSizeChanger
+  [nzPageSizeOptions]="[10, 20, 50, 100]"
+  [nzPageIndex]="pageIndex"
+  [nzPageSize]="pageSize"
+  [nzTotal]="pageTotal"
+  (nzPageIndexChange)="onPageIndexChange($event)"
+  (nzPageSizeChange)="onPageSizeChange($event)">
+</nz-pagination>
+
+<!-- MODALS -->
+<!-- add new user -->
+<nz-modal
+  nzWidth="600"
+  nzVisible="{{ UserModal }}"
+  nzTitle="{{ addUserForm.userId ? 'Edit' : 'Add New' }} User"
+  (nzOnCancel)="addUserCancel()"
+>
+  <div nzModalContent>
+    <div class="font-size-16 mb-3 text-dark">
+      All fields are required.
+    </div>
+    <form nz-form [nzLayout]="'vertical'" role="form" [formGroup]="form">
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">First Name</span>
+            <input
+              type="text"
+              (keyup)="isUserModified = true"
+              nz-input
+              [(ngModel)]="addUserForm.firstName"
+              nzSize="large"
+              placeholder="First Name"
+              formControlName="fname"
+            />
+          </div>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Last Name</span>
+            <input
+              type="text"
+              (keyup)="isUserModified = true"
+              nz-input
+              [(ngModel)]="addUserForm.lastName"
+              nzSize="large"
+              formControlName="lname"
+              placeholder="Last Name"
+            />
+          </div>
+        </div>
+      </nz-form-item>
+
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">{{ settings['USERNAME_LABEL'] || 'Username' }}</span>
+            <input
+              type="text"
+              nz-input
+              [readonly]="addUserForm.userId"
+              [(ngModel)]="addUserForm.username"
+              nzSize="large"
+              formControlName="username"
+              [placeholder]="settings['USERNAME_LABEL']"
+            />
+          </div>
+          <div nz-col nzSpan="11" class="mr-4">
+            <span class="text-gray-7">Phone Number</span>
+            <input
+              type="text"
+              nz-input
+              maxlength="14"
+              (keyup)="misc.reformstring($event, '', form.controls['mobile'])"
+              (keydown)="misc.numbersOnly($event)"
+              [(ngModel)]="addUserForm.mobile"
+              nzSize="large"
+              placeholder="Phone Number"
+              formControlName="mobile"
+            />
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23">
+            <span class="text-gray-7">Role</span>
+            <nz-select
+              nzSize="large"
+              nzPlaceHolder="Select Role"
+              [(ngModel)]="addUserForm.rolesId"
+              (ngModelChange)="isUserModified = addUserForm.rolesId != previousValue.rolesId"
+              formControlName="role"
+            >
+              <nz-option
+                *ngFor="let rl of roleList"
+                nzValue="{{ rl.rolesId }}"
+                nzLabel="{{ rl.rolesName }}"
+              ></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </nz-form-item>
+      <nz-form-item>
+        <div nz-row>
+          <div nz-col nzSpan="23">
+            <span class="text-gray-7">Status</span>
+            <nz-select
+              nzSize="large"
+              nzPlaceHolder="Select Status"
+              [(ngModel)]="addUserForm.status"
+              (ngModelChange)="isUserModified = addUserForm.status != previousValue.status"
+              formControlName="status"
+            >
+              <nz-option nzValue="active" nzLabel="Active"></nz-option>
+              <nz-option nzValue="inactive" nzLabel="Inactive"></nz-option>
+            </nz-select>
+          </div>
+        </div>
+      </nz-form-item>
+    </form>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="addUserCancel(); isUserModified = true">Cancel</button>
+    <button
+      *ngIf="metadata.client != 'emerald'"
+      nz-button
+      nzType="primary"
+      [disabled]="
+        !addUserForm.firstName ||
+        !addUserForm.lastName ||
+        !addUserForm.username ||
+        !addUserForm.mobile ||
+        !addUserForm.rolesId ||
+        !isUserModified
+      "
+      (click)="addUserOk()"
+    >
+      Submit
+    </button>
+    <button
+      *ngIf="metadata.client == 'emerald'"
+      nz-button
+      nzType="primary"
+      [disabled]="
+        !addUserForm.firstName ||
+        !addUserForm.lastName ||
+        !addUserForm.username ||
+        !addUserForm.rolesId ||
+        !isUserModified
+      "
+      (click)="addUserOk()"
+    >
+      Submit
+    </button>
+  </div>
+</nz-modal>
+
+<!-- operator reset password -->
+<nz-modal
+  nzWidth="500"
+  nzVisible="{{ resetPasswordModal }}"
+  class="fw-600"
+  nzTitle="Reset Password"
+  (nzOnCancel)="resetPasswordModal = false"
+>
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark">
+      Do you want to reset this user's password?
+    </div>
+    <div class="font-size-16 mb-3 text-dark">
+      <b>{{ resetUsername }}</b>
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="resetPasswordModal = false">
+      Cancel
+    </button>
+    <button nz-button nzType="primary" (click)="resetPasswordProcess($event, resetUsername)">
+      Yes
+    </button>
+  </div>
+</nz-modal>
+<nz-modal
+  nzWidth="500"
+  nzVisible="{{ resetSuccessPasswordModal }}"
+  class="fw-500"
+  nzTitle="Reset Password"
+  (nzOnCancel)="resetSuccessPasswordModal = false"
+>
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark" [innerHTML]="resetSuccessData['message']"></div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="resetSuccessPasswordModal = false">OK</button>
+  </div>
+</nz-modal>
+<nz-modal
+  nzWidth="500"
+  nzVisible="{{ newAccount }}"
+  class="fw-500"
+  nzTitle="New User"
+  (nzOnCancel)="newAccount = false"
+>
+  <div nzModalContent class="text-center">
+    <div class="font-size-16 mb-3 text-dark" *ngIf="newUserData.TemporaryPassword">
+      Successfully Created New User. Please provide this temporary password to
+      <b>{{ addUserForm.Username }}</b
+      >: <b>{{ newUserData.TemporaryPassword }}</b> to complete the process.
+    </div>
+    <div class="font-size-16 mb-3 text-dark" *ngIf="!newUserData.TemporaryPassword">
+      Successfully Created New User. Please advise <b>{{ addUserForm.Username }}</b> to check email
+      to complete the process.
+    </div>
+  </div>
+  <div *nzModalFooter>
+    <button nz-button nzType="primary" (click)="newAccount = false">OK</button>
+  </div>
+</nz-modal>
+
+<!-- PDF Print Components -->
+<app-group
+  hidden
+  id="reportpdf"
+  report_title="{{ report_title }}"
+  [period]="period"
+  [version_number]="version"
+  [selected_day]="selected_day"
+  [doc_gen]="doc_gen"
+  [report_fields]="report_fields"
+  [report_data]="report_data"
+  [report_total]="report_total"
+  [dateHeader]="dateHeader"
+></app-group>
+<button
+  id="printPDF"
+  hidden
+  aria-hidden="true"
+  printTitle="{{ report_title + ' - ' + metadata.title + ' ' + version + ' '+ formattedDate}}"
+  useExistingCss="true"
+  printSectionId="reportpdf"
+  ngxPrint
+></button>

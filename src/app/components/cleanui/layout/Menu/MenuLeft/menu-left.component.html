@@ -76,7 +76,7 @@
                   </li>
                   <!-- main item -->
                   <li nz-menu-item
-                    *ngIf="item.url && item.position!='bottom' && permission.hasAccessToMenu(item.key,'R') && (item.key.indexOf('report') === -1 || permission.hasAccessibleReportChildren(item.key))"
+                    *ngIf="item.url && item.position!='bottom' && hasMenuItemAccess(item.key,'R') && (item.key.indexOf('report') === -1 || hasAccessibleMenuChildren(item.key))"
                     routerLink={{item.url}} [nzSelected]="item.selected" [nzDisabled]="item.disabled" nz-tooltip
                     nzTooltipPlacement="right" [nzTooltipTitle]="isMenuCollapsed ? item.title : ''">
                     <div [ngStyle]="{'padding-left.px': '0'}">

@@ -10,7 +10,8 @@ import { ConfigService } from 'src/app/services/config.service'
 import { IdleTimeoutService } from 'src/app/services/idle-timeout.service'
 import { jwtAuthService } from 'src/app/services/jwt'
 import { LocalService } from 'src/app/services/local.service'
-import { ModuleLike, ModuleStatus, Permission } from 'src/app/services/permission/index'
+import { PermissionNormalizationService } from 'src/app/services/permission-normalization.service'
+import { Permission } from 'src/app/services/permission/index'
 import * as Reducers from 'src/app/store/reducers'
 import * as SettingsActions from 'src/app/store/settings/actions'
 import store from 'store'
@@ -22,10 +23,6 @@ import { settingsService } from './../../../../../services/settings/index'
   styleUrls: ['../style.component.scss'],
 })
 export class LoginComponent implements OnInit {
-  private readonly KOIN_LIFE_PROGRAMS = ['Koin Life', 'Koin Pay']
-  private readonly KOIN_DIRECT_PROGRAMS = ['Koin Direct']
-  private readonly ORG_MODULES = ['dashboard', 'user_management', 'settings']
-
   form: FormGroup
   logo: String
   loading: boolean = false
@@ -78,6 +75,7 @@ export class LoginComponent implements OnInit {
     private jwtAuthService: jwtAuthService,
     private route: ActivatedRoute,
     private idle: IdleTimeoutService,
+    private permissionNormalization: PermissionNormalizationService,
   ) {
     this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
       this.logo = state.logo
@@ -176,136 +174,6 @@ export class LoginComponent implements OnInit {
     store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
   }
 
-  mergeStatus(oldStatus: ModuleStatus, newStatus: ModuleStatus) {
-    return oldStatus === ModuleStatus.Active
-      ? ModuleStatus.Active
-      : newStatus === ModuleStatus.Active
-      ? ModuleStatus.Active
-      : ModuleStatus.Inactive
-  }
-
-  normalizeRolePermissions(module: any): void {
-    if (typeof module.rolePermissions === 'string') {
-      module.rolePermissions = module.rolePermissions.split('~').filter((p: string) => p)
-    }
-    if (module.subModules && module.subModules.length > 0) {
-      module.subModules.forEach((sub: any) => this.normalizeRolePermissions(sub))
-    }
-  }
-
-  normalizeProgram(program: any): void {
-    if (program.modules && program.modules.length > 0) {
-      program.modules.forEach((module: any) => this.normalizeRolePermissions(module))
-    }
-  }
-
-  mergeRolePermissions(oldPermissions: string | string[], newPermissions: string | string[]) {
-    const permissions = new Set<string>()
-    ;(typeof oldPermissions === 'string' ? oldPermissions.split('~') : oldPermissions).forEach(p =>
-      permissions.add(p),
-    )
-    ;(typeof newPermissions === 'string' ? newPermissions.split('~') : newPermissions).forEach(p =>
-      permissions.add(p),
-    )
-    return Array.from(permissions).filter(i => i)
-  }
-
-  mergeSubmodule(modulesA: ModuleLike[], modulesB: ModuleLike[]) {
-    if (modulesA.length < modulesB.length) {
-      ;[modulesA, modulesB] = [modulesB, modulesA]
-    }
-    const mapB = modulesB.reduce((m, item) => {
-      return { ...m, [item.moduleName.toLowerCase()]: item }
-    }, {} as Record<string, ModuleLike>)
-
-    return modulesA.map(moduleA => {
-      const moduleB = mapB[moduleA.moduleName.toLowerCase()]
-      return moduleB ? this.mergeModule(moduleA, moduleB) : this.mergeModule({} as any, moduleA)
-    })
-  }
-
-  mergeModule(oldModule: ModuleLike, newModule: ModuleLike) {
-    return {
-      ...oldModule,
-      ...newModule,
-      status: this.mergeStatus(
-        oldModule.status || ModuleStatus.Inactive,
-        newModule.status || ModuleStatus.Inactive,
-      ),
-      rolePermissions: this.mergeRolePermissions(
-        oldModule.rolePermissions || '',
-        newModule.rolePermissions || '',
-      ),
-      subModules: this.mergeSubmodule(
-        oldModule.subModules || [],
-        newModule.subModules || [],
-      ) as ModuleLike[],
-    }
-  }
-
-  private findProgramByNames(programs: any[], names: string[]): any {
-    const lowerNames = names.map(n => n.toLowerCase())
-    return programs.find(program => lowerNames.includes(program.programName.toLowerCase()))
-  }
-
-  private extractNonSpecificModules(modules: ModuleLike[], orgMenu: ModuleLike[]): void {
-    modules.forEach(item => {
-      const module = this.mergeModule({} as any, item)
-      if (this.ORG_MODULES.includes(module.moduleName)) {
-        const existingIndex = orgMenu.findIndex(m => m.moduleName === module.moduleName)
-        if (existingIndex >= 0) {
-          orgMenu[existingIndex] = this.mergeModule(orgMenu[existingIndex], module)
-        } else {
-          orgMenu.push(module)
-        }
-      }
-    })
-  }
-
-  private filterProgramModules(program: any, orgMenu: ModuleLike[]): ModuleLike[] {
-    if (!program?.modules) {
-      return []
-    }
-    this.extractNonSpecificModules(program.modules, orgMenu)
-    return (program.modules as ModuleLike[]).filter(
-      item => !this.ORG_MODULES.includes(item.moduleName),
-    )
-  }
-
-  /**
-   * Normalizes and reorganizes program permissions by merging org-level menu items.
-   *
-   * Extracts organization-level modules (dashboard, user_management, settings) from all programs
-   * and merges them into a single shared org menu. Since permissions are per-program, this ensures
-   * unified access to org-level features regardless of which program granted them.
-   *
-   * @param programPermissions - Array of programs with their permission structures
-   * @returns Array with merged org menu first, followed by program-specific modules for each program
-   */
-  getNormalizedPermissions(programPermissions: any[]) {
-    const programs = [...programPermissions] // copy to avoid mutating original array
-    programs.forEach((program: any) => this.normalizeProgram(program))
-
-    const orgMenu: ModuleLike[] = []
-
-    const koinLife = this.findProgramByNames(programs, this.KOIN_LIFE_PROGRAMS)
-    const koinLifeModules = this.filterProgramModules(koinLife, orgMenu)
-
-    const koinDirect = this.findProgramByNames(programs, this.KOIN_DIRECT_PROGRAMS)
-    const koinDirectModules = this.filterProgramModules(koinDirect, orgMenu)
-
-    const result = [{ modules: orgMenu }]
-
-    if (koinLife) {
-      result.push({ ...koinLife, modules: koinLifeModules })
-    }
-    if (koinDirect) {
-      result.push({ ...koinDirect, modules: koinDirectModules })
-    }
-
-    return result
-  }
-
   submitForm(): void {
     this.email.markAsDirty()
     this.email.updateValueAndValidity()
@@ -348,7 +216,9 @@ export class LoginComponent implements OnInit {
 
     this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).subscribe(
       async response => {
-        const permissions = this.getNormalizedPermissions(response.data.programsPermissions)
+        const permissions = this.permissionNormalization.getNormalizedPermissions(
+          response.data.programsPermissions,
+        )
         // temp: to see issues that uses the old permissions
         delete response.data.programsPermissions
 

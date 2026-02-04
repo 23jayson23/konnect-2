@@ -3,6 +3,7 @@ import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from
 import { Store } from '@ngrx/store'
 import { NzNotificationService } from 'ng-zorro-antd'
 import { LocalService } from 'src/app/services/local.service'
+import { Permission } from 'src/app/services/permission'
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +16,7 @@ export class AuthGuard implements CanActivate {
     public router: Router,
     private localService: LocalService,
     private notification: NzNotificationService,
+    private permissionService: Permission,
   ) {
     // this.store.pipe(select(Reducers.getUser)).subscribe(state => {
     //   this.authorized = state.authorized
@@ -36,7 +38,28 @@ export class AuthGuard implements CanActivate {
         : false
 
     if (allow) {
-      // logged in so return true
+      // Check permissions if route requires them
+      const permissionConfig = route.data['permission']
+      if (permissionConfig) {
+        const { module, access = 'R' } = permissionConfig
+
+        // Support array of modules (OR logic - require at least one)
+        if (Array.isArray(module)) {
+          const hasAccess = module.some(m => this.permissionService.hasAccessToMenu(m, access))
+          if (!hasAccess) {
+            this.router.navigate(['/organization/dashboard'])
+            return false
+          }
+        } else {
+          // Single module permission check
+          if (!this.permissionService.hasAccessToMenu(module, access)) {
+            this.router.navigate(['/organization/dashboard'])
+            return false
+          }
+        }
+      }
+
+      // logged in and authorized so return true
       return true
     }
     // not logged in so redirect to login page with the return url

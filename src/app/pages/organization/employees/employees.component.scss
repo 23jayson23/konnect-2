@@ -10,50 +10,6 @@
   color: $red;
 }
 
-.table-permission {
-  tr {
-    &.group-header {
-      font-weight: 700;
-
-      td {
-        background-color: #f7f7f7;
-      }
-    }
-    &:not(.group-header) {
-      td:first-child {
-        padding-left: 24px !important;
-      }
-    }
-  }
-  tr.submodule td:first-child {
-    padding-left: 36px !important;
-  }
-  .ant-table-row {
-    th:nth-child(2) {
-      font-weight: 500;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-
-    td {
-      font-size: 12px;
-
-      &:nth-child(2) {
-        text-transform: uppercase;
-      }
-      // &:not(:first-child) {
-      //   text-align: center;
-      // }
-    }
-
-    @media screen and (min-width: 580px) {
-      th:first-child {
-        width: 400px;
-      }
-    }
-  }
-}
-
 .hidden {
   display: none;
 }

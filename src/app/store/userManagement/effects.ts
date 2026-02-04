@@ -1,16 +1,13 @@
 import { Injectable } from '@angular/core'
-import { Router, ActivatedRoute } from '@angular/router'
-import { Actions, Effect, ofType, OnInitEffects } from '@ngrx/effects'
-import { Action, select, Store } from '@ngrx/store'
-import { from, Observable, of } from 'rxjs'
-import { map, switchMap, catchError, withLatestFrom, concatMap, switchMapTo } from 'rxjs/operators'
-import store from 'store'
+import { ActivatedRoute, Router } from '@angular/router'
+import { Actions, Effect, ofType } from '@ngrx/effects'
+import { select, Store } from '@ngrx/store'
 import { NzNotificationService } from 'ng-zorro-antd'
-
+import { from, Observable, of } from 'rxjs'
+import { catchError, concatMap, map, switchMap, withLatestFrom } from 'rxjs/operators'
+import { userManagementService } from 'src/app/services/userManagement'
 import * as Reducers from 'src/app/store/reducers'
 import * as act from './actions'
-import { userManagementService } from 'src/app/services/userManagement'
-import * as moment from 'moment'
 
 @Injectable()
 export class UserManagementEffects {
@@ -247,7 +244,20 @@ export class UserManagementEffects {
     switchMap(([payload, settings]) => {
       return this.userManagementService.getModuleList().pipe(
         map(res => {
-          res.ModuleList = res.data[0].modules
+          // Flatten modules from all programs and add programName to each module
+          const allModules = []
+          if (res.data && Array.isArray(res.data)) {
+            res.data.forEach((program: any) => {
+              if (program.modules && Array.isArray(program.modules)) {
+                const modulesWithProgram = program.modules.map((module: any) => ({
+                  ...module,
+                  programName: program.programName,
+                }))
+                allModules.push(...modulesWithProgram)
+              }
+            })
+          }
+          res.ModuleList = allModules.length > 0 ? allModules : res.data[0]?.modules || []
           return new act.ModuleListSuccess(res)
         }),
         catchError(error => {

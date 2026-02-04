@@ -19,8 +19,25 @@ export const getBreadCrumbData: any[] = [
       },
       {
         title: 'Employees',
-        key: 'organization:users',
+        key: 'organization:employees',
         url: '/organization/employees',
+        children: [
+          {
+            title: 'Users',
+            key: 'employees:users',
+            url: '/organization/employees/users',
+          },
+          {
+            title: 'Groups',
+            key: 'employees:groups',
+            url: '/organization/employees/groups',
+          },
+          {
+            title: 'Roles',
+            key: 'employees:roles',
+            url: '/organization/employees/roles',
+          },
+        ],
       },
       {
         title: 'Settings',
@@ -50,7 +67,7 @@ export const getBreadCrumbData: any[] = [
       },
       {
         title: 'Customers',
-        key: 'koin-life:players',
+        key: 'koin-life:customers',
         url: '/koin-life/customers',
         children: [
           {
@@ -84,7 +101,7 @@ export const getBreadCrumbData: any[] = [
       },
       {
         title: 'Customers',
-        key: 'koin-direct:players',
+        key: 'koin-direct:customers',
         url: '/koin-direct/customers',
         children: [
           {

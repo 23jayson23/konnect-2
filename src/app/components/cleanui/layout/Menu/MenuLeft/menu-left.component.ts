@@ -225,6 +225,16 @@ export class MenuLeftComponent implements OnInit {
     this.router.navigate([this.misc.landingPage])
   }
 
+  hasMenuItemAccess(menuKey: string, access: string = 'R'): boolean {
+    // Permission service handles alternate key resolution (employees ↔ user_management, players ↔ customers)
+    return this.permission.hasAccessToMenu(menuKey, access as any)
+  }
+
+  hasAccessibleMenuChildren(menuKey: string): boolean {
+    // Permission service handles alternate key resolution
+    return this.permission.hasAccessibleReportChildren(menuKey)
+  }
+
   hasCategoryItems(category: any): boolean {
     // Check if this category has any accessible menu items
     if (!this.menuDataActivated) return false
@@ -235,9 +245,8 @@ export class MenuLeftComponent implements OnInit {
         // Check if the item is accessible
         if (!item.roles || item.roles.includes(this.role)) {
           return (
-            this.permission.hasAccessToMenu(item.key, 'R') &&
-            (item.key.indexOf('report') === -1 ||
-              this.permission.hasAccessibleReportChildren(item.key))
+            this.hasMenuItemAccess(item.key, 'R') &&
+            (item.key.indexOf('report') === -1 || this.hasAccessibleMenuChildren(item.key))
           )
         }
       }
@@ -246,33 +255,24 @@ export class MenuLeftComponent implements OnInit {
   }
 
   getMenuByCategory() {
-    const permissions = this.localService.getJsonValue('permissions')
-    if (!permissions) return this.menuData
+    const allowedCategories = new Set<string>(['organization', 'koin-life', 'koin-direct'])
+    const filteredCategories = new Set<string>()
 
-    const parsedPermissions =
-      typeof permissions === 'string' ? JSON.parse(permissions) : permissions
-    const allowedCategories = new Set<string>()
-
-    parsedPermissions.forEach((program: any) => {
-      if (program.modules && program.modules.length > 0) {
-        if (program.programName === 'Koin Life' || program.programName === 'Koin Pay') {
-          allowedCategories.add('koin-life')
-        } else if (program.programName === 'Koin Direct') {
-          allowedCategories.add('koin-direct')
-        } else {
-          allowedCategories.add('organization')
-        }
+    // Check which categories have accessible menu items
+    for (const category in allowedCategories.values()) {
+      if (this.permission.hasMenuCategoryAccess(category)) {
+        filteredCategories.add(category)
       }
-    })
+    }
 
-    // If no specific categories, show all nonspecific categories
-    if (allowedCategories.size === 0) {
-      allowedCategories.add('organization')
+    // If no specific categories, show organization by default
+    if (filteredCategories.size === 0) {
+      filteredCategories.add('organization')
     }
 
     return this.menuData.filter(item => {
       if (item.category) {
-        return allowedCategories.has(item.key)
+        return filteredCategories.has(item.key)
       }
       return true
     })
