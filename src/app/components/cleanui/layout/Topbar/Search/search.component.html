@@ -34,7 +34,7 @@
             <span>Search Results:</span>
           </div>
           <div class="row">
-            <div class="col-lg-12" *ngFor="let player of filteredPlayerList" [routerLink]="getCustomerDetailsUrl(player.accountNumber)" (click)="setHidden()">
+            <div class="col-lg-12" *ngFor="let player of filteredPlayerList" [routerLink]="getCustomerDetailsUrl(player)" (click)="setHidden()">
               <div class="resultContent" >
                 <!-- <div class="resultThumb" style="background-image: url(assets/images/content/photos/1.jpeg)">
                   {{player.firstName[0]}}{{player.lastName[0]}}

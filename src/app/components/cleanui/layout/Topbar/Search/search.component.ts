@@ -3,6 +3,7 @@ import { Router } from '@angular/router'
 import { select, Store } from '@ngrx/store'
 import Fuse from 'fuse.js'
 import { playerService } from 'src/app/services/player'
+import { userManagementService } from 'src/app/services/userManagement'
 import * as Reducers from 'src/app/store/reducers'
 import * as SettingsActions from 'src/app/store/settings/actions'
 
@@ -31,9 +32,12 @@ export class TopbarSearchComponent implements OnInit {
   pageSize = 1000
   pageTotal = 0
   pageIndex = 1
+  modulesPerProgram: any[] = []
+
   constructor(
     private store: Store<any>,
     private playerService: playerService,
+    private userManagementService: userManagementService,
     private router: Router,
   ) {
     document.addEventListener('keydown', this.handleKeyDown.bind(this), false)
@@ -43,8 +47,20 @@ export class TopbarSearchComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // console.log('Im in here')
-    // this.getPlayerList({ data: this.searchText })
+    this.loadModulesPerProgram()
+  }
+
+  private loadModulesPerProgram(): void {
+    this.userManagementService.getModuleList().subscribe(
+      res => {
+        if (res.data && Array.isArray(res.data)) {
+          this.modulesPerProgram = res.data
+        }
+      },
+      error => {
+        console.error('Error loading modules per program:', error)
+      },
+    )
   }
 
   setVisible() {
@@ -139,17 +155,28 @@ export class TopbarSearchComponent implements OnInit {
     }, 300)
   }
 
-  getCustomerDetailsUrl(accountNumber: string): string[] {
-    const category = this.inferCategoryFromUrl()
-    return [`/${category}/customers/profile`, accountNumber]
+  getCustomerDetailsUrl(customer: any): string[] {
+    const programId = customer.programId || '1' // assume 1 if it doesnt exists, everything were assumed to be the case before we supported multi program / product
+    const category = this.getCategoryByProgramId(programId)
+    return [`/${category}/customers/profile`, customer.accountNumber]
   }
 
-  private inferCategoryFromUrl(): string {
-    const url = this.router.url
-    const urlSegments = url.split('/')
-    const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
-    )
-    return segment || 'organization'
+  private getCategoryByProgramId(programId: string): string {
+    if (!this.modulesPerProgram || this.modulesPerProgram.length === 0) {
+      return 'organization'
+    }
+
+    const program = this.modulesPerProgram.find(p => p.programId === programId)
+    if (!program) {
+      return 'organization'
+    }
+
+    const categoryMap: Record<string, string> = {
+      'Koin Direct': 'koin-direct',
+      'Koin Pay': 'koin-life',
+      'Koin Life': 'koin-life',
+    }
+
+    return categoryMap[program.programName] || 'organization'
   }
 }
