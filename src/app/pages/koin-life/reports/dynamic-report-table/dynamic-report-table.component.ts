@@ -541,9 +541,19 @@ export class DynamicReportTableComponent {
     return rows
   }
 
+  isDateKey(key: string): boolean {
+    return /((date|time)|stamp)/i.test(key)
+  }
+
+  // TODO: its clearly not the right abstraction
+  // but lets just patch it for now
   isAmountKey(key: string): boolean {
-    return /(amount|credit|debit|balance|total|cash|deposit|withdrawal|adjustment|variance|wat|value)/i.test(
-      key,
+    return (
+      !this.isPercentKey(key) &&
+      !this.isDateKey(key) &&
+      /(amount|credit|debit|balance|total|cash|deposit|withdrawal|adjustment|variance|wat|value)/i.test(
+        key,
+      )
     )
   }
 
