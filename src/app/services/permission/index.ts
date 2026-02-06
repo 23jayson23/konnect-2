@@ -218,6 +218,11 @@ export class Permission implements OnInit {
     return segment || 'organization'
   }
 
+  rebuildFlattenedMenuAccess(): void {
+    this.flattenedMenuAccess = {}
+    this.buildFlattenedMenuAccess()
+  }
+
   hasMenuCategoryAccess(categoryKey: string): boolean {
     // Build/rebuild cache if empty
     if (Object.keys(this.flattenedMenuAccess).length === 0) {

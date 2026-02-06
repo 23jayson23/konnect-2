@@ -19,6 +19,16 @@ interface RoleDataItem {
   updatedDate: string
 }
 
+interface ModulePermissions {
+  [key: string]: {
+    R?: boolean
+    E?: boolean
+    A?: boolean
+    D?: boolean
+    P?: boolean
+  }
+}
+
 @Component({
   selector: 'app-roles',
   templateUrl: './roles.component.html',
@@ -79,16 +89,16 @@ export class RolesComponent implements OnInit {
     RoleName: '',
     RoleDescription: '',
     GroupId: '',
-    ModulePermission: '',
+    ModulePermission: '', // formatted as `moduleId|R~E~A~D~P` joined by *
   }
 
-  addPermCheck: any[] = []
-  allowedPermissions: any[] = []
+  // allowedPermissions: any[] = []
   isRoleModified = false
   isCheckingButton = false
   modifiedCheck = false
   isRoleModifiedButton = false
   previousValue: any = {}
+  permissionForm: ModulePermissions = {}
 
   listOfColumnRole = [
     {
@@ -181,74 +191,48 @@ export class RolesComponent implements OnInit {
   addRole(roleData?): void {
     this.isRoleModified = false
     this.modifiedCheck = false
-    this.allowedPermissions = []
-    this.addPermCheck = []
+    // this.allowedPermissions = []
     this.modules = {}
+    this.permissionForm = {}
+    this.initializePermissionForm()
+
     if (roleData) {
       this.addRoleForm.RoleId = roleData.rolesId
       this.addRoleForm.RoleName = roleData.rolesName
       this.addRoleForm.RoleDescription = roleData.rolesDesc
       this.addRoleForm.GroupId = roleData.rolesGroupId
+
       const processModule = (module: any) => {
         const permissionData = roleData.modulePermissions.find(p => p.moduleId === module.moduleId)
 
         if (permissionData) {
-          this.modules[permissionData.moduleName + '|R'] = false
-          this.modules[permissionData.moduleName + '|E'] = false
-          this.modules[permissionData.moduleName + '|A'] = false
-          this.modules[permissionData.moduleName + '|D'] = false
-          this.modules[permissionData.moduleName + '|P'] = false
+          if (!this.permissionForm[module.moduleId]) {
+            this.permissionForm[module.moduleId] = {}
+          }
 
           let a = permissionData.rolePermissions.split('*')
           a.map(perm => {
             if (perm.includes('~')) {
               let b = perm.split('~')
               b.map(type => {
-                perm = '|' + type
                 if (module.moduleAllowedPermission.includes(type)) {
-                  if (this.addPermCheck.indexOf(permissionData.moduleId + perm) === -1)
-                    this.addPermCheck.push(permissionData.moduleId + perm)
-                  this.modules[permissionData.moduleName + perm] = true
-                  if (
-                    this.allowedPermissions.indexOf({
-                      module: permissionData.moduleId,
-                      perms: perm,
-                    }) === -1
-                  )
-                    this.allowedPermissions.push({
-                      module: permissionData.moduleId,
-                      perms: perm,
-                    })
+                  this.permissionForm[module.moduleId][type] = true
+                  // this.allowedPermissions.push({
+                  //   module: permissionData.moduleId,
+                  //   perms: '|' + type,
+                  // })
                 }
               })
             } else {
-              perm = '|' + perm
-              if (module.moduleAllowedPermission.includes(perm.replace('|', ''))) {
-                if (this.addPermCheck.indexOf(permissionData.moduleId + perm) === -1)
-                  this.addPermCheck.push(permissionData.moduleId + perm)
-                this.modules[permissionData.moduleName + perm] = true
-                if (
-                  this.allowedPermissions.indexOf({
-                    module: permissionData.moduleId,
-                    perms: perm,
-                  }) === -1
-                )
-                  this.allowedPermissions.push({
-                    module: permissionData.moduleId,
-                    perms: perm,
-                  })
+              if (module.moduleAllowedPermission.includes(perm)) {
+                this.permissionForm[module.moduleId][perm] = true
+                // this.allowedPermissions.push({
+                //   module: permissionData.moduleId,
+                //   perms: '|' + perm,
+                // })
               }
             }
           })
-
-          let toRemove = []
-          this.allowedPermissions.map(a => {
-            if (a.module == permissionData.moduleId) {
-              if (toRemove.indexOf(a.perms) === -1) toRemove.push(a.perms)
-            }
-          })
-
-          this.removePermissionsAll(permissionData.moduleId, toRemove, '|All')
         }
 
         if (module.subModules && module.subModules.length > 0) {
@@ -258,6 +242,7 @@ export class RolesComponent implements OnInit {
 
       this.moduleList.forEach(processModule)
     }
+
     if (this.permission.hasAccessToMenu('groups', 'R')) {
       this.store.dispatch(new UserManagementActions.GroupList())
     }
@@ -268,7 +253,6 @@ export class RolesComponent implements OnInit {
   }
 
   addRoleCancel(): void {
-    this.addPermCheck = []
     this.addRoleForm = {}
     this.isCheckingButton = false
     this.modifiedCheck = false
@@ -281,168 +265,63 @@ export class RolesComponent implements OnInit {
     this.previousValue = data
   }
 
-  getPerm(module) {
-    let perms = ['|R', '|E', '|A', '|D', '|P']
-    if (module >= 1 && module <= 4) perms = ['|R', '|E', '|A', '|P']
-    else if (module == 6 || module == 10 || module == 16) perms = ['|R', '|E', '|A', '|D']
-    else if (
-      (module >= 5 && module <= 9) ||
-      module == 14 ||
-      module == 17 ||
-      (module >= 18 && module <= 20)
-    )
-      perms = ['|R']
-    else if ((module >= 11 && module <= 13) || module == 15 || module == 45 || module == 43)
-      perms = ['|R', '|E']
-    this.allowedPermissions.map(a => {
-      if (a.module == module) perms.push(a.perms)
-    })
-    return perms
-  }
-
-  permChange(event, moduleId, type, parent?, parentId?, menuId?) {
-    let stat = event.target.checked
-    let c = moduleId + type
-    let perms = this.getPerm(moduleId)
-    this.modifiedCheck = stat
-    if (type != '|All') {
-      if (stat) {
-        if (this.addPermCheck.indexOf(c) === -1) this.addPermCheck.push(c)
-      } else {
-        this.addPermCheck = this.addPermCheck.map(data => {
-          if (data !== c) return data
-        })
-      }
-      this.addPermCheck = this.addPermCheck.filter(function(x) {
-        return x !== undefined
-      })
-      this.addPermCheck = this.addPermCheck.filter(function(x) {
-        return x !== '|All'
-      })
-
-      this.removePermissionsAll(moduleId, perms, type, parent)
-    }
-    if (parent && Array.isArray(parent.SubModules) && type != '|All') {
-      parent.SubModules.map(sub => {
-        this.modules[sub.moduleName + type] = stat
-        let d = sub.ModuleId + type
-
-        if (stat) {
-          if (this.addPermCheck.indexOf(d) === -1) this.addPermCheck.push(d)
-        } else {
-          this.addPermCheck = this.addPermCheck.map(data => {
-            if (data !== d) return data
-          })
+  initializePermissionForm(): void {
+    this.permissionForm = {}
+    const initModules = (modules: any[]) => {
+      modules.forEach(module => {
+        if (module.status === 'A') {
+          this.permissionForm[module.moduleId] = {
+            R: false,
+            E: false,
+            A: false,
+            D: false,
+            P: false,
+          }
+          if (module.subModules && module.subModules.length > 0) {
+            initModules(module.subModules)
+          }
         }
-        sub.SubModules.map(subsub => {
-          this.modules[sub.moduleName + type] = stat
-          let f = subsub.ModuleId + type
-
-          if (stat) {
-            if (this.addPermCheck.indexOf(f) === -1) this.addPermCheck.push(f)
-          } else {
-            this.addPermCheck = this.addPermCheck.map(data => {
-              if (data !== f) return data
-            })
-          }
-        })
-        this.addPermCheck = this.addPermCheck.filter(function(x) {
-          return x !== undefined
-        })
-        this.addPermCheck = this.addPermCheck.filter(function(x) {
-          return x !== '|All'
-        })
       })
     }
-    if (type == '|All') {
-      perms.map(p => {
-        this.modules[parent.moduleName + p] = stat
-        if (stat) {
-          if (this.addPermCheck.indexOf(moduleId + p) === -1) this.addPermCheck.push(moduleId + p)
-          if (this.addPermCheck.indexOf(moduleId + '|All') === -1)
-            this.addPermCheck.push(moduleId + '|All')
-        } else {
-          this.addPermCheck = this.addPermCheck.map(data => {
-            if (data !== moduleId + p) return data
-          })
-          let index = this.addPermCheck.indexOf(moduleId + '|All')
-          if (index > -1) this.addPermCheck.splice(index, 1)
-        }
-
-        this.removePermissionsAll(moduleId, perms, type, parent)
-      })
-    }
-    this.addPermCheck = this.addPermCheck.filter(function(x) {
-      return x !== undefined
-    })
-    this.addPermCheck = this.addPermCheck.filter(function(x) {
-      return x !== '|All'
-    })
-  }
-
-  removePermissionsAll(moduleId, perms, type, parent?) {
-    let checker = (arr, target) => target.every(v => arr.includes(moduleId + v))
-    if (checker(this.addPermCheck, perms)) this.addPermCheck.push(moduleId + '|All')
-    else {
-      let index = this.addPermCheck.indexOf(moduleId + '|All')
-      if (index > -1) this.addPermCheck.splice(index, 1)
-
-      if (parent) {
-        parent.subModules.map(a => {
-          let childRemoveIndex = []
-          if (type == '|All') {
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|R'))
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|E'))
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|A'))
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|D'))
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|P'))
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + '|All'))
-          } else {
-            childRemoveIndex.push(this.addPermCheck.indexOf(a.moduleId + type))
-          }
-          for (let i = 0; i < childRemoveIndex.length; i++) {
-            if (childRemoveIndex[i] > -1) this.addPermCheck.splice(childRemoveIndex[i], 1)
-          }
-
-          a.subModules.map(b => {
-            let gChildRemoveIndex = []
-            if (type == '|All') {
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|R'))
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|E'))
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|A'))
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|D'))
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|P'))
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + '|All'))
-            } else {
-              gChildRemoveIndex.push(this.addPermCheck.indexOf(b.moduleId + type))
-            }
-            for (let i = 0; i < gChildRemoveIndex.length; i++) {
-              if (gChildRemoveIndex[i] > -1) this.addPermCheck.splice(gChildRemoveIndex[i], 1)
-            }
-          })
-        })
-      }
+    if (this.moduleList && this.moduleList.length > 0) {
+      initModules(this.moduleList)
     }
   }
 
   addRoleOk(): void {
-    let a = []
-    let sortedPerm = []
+    const modulePermissions: { [key: string]: string[] } = {}
 
-    this.addPermCheck.map(data => {
-      let v = data.toString().split('|')
-      if (!a[v[0]]) a[v[0]] = []
-      if (a[v[0]].indexOf(v[1]) === -1 && v[1] && v[1] != 'All') a[v[0]].push(v[1])
-      if (a[v[0]].length == 0) a.splice(a.indexOf(a[v[0]]), 1)
+    // Build permissions from permissionForm
+    Object.keys(this.permissionForm).forEach(moduleId => {
+      const perms = this.permissionForm[moduleId]
+
+      if (moduleId && typeof perms === 'object' && perms !== null) {
+        const permArray: string[] = []
+        // Only process known permission types
+        const permTypes = ['R', 'E', 'A', 'D', 'P']
+        permTypes.forEach(perm => {
+          if (perms[perm] === true) {
+            permArray.push(perm)
+          }
+        })
+        if (permArray.length > 0) {
+          modulePermissions[moduleId] = permArray
+        }
+      }
     })
 
-    a.map((data, key) => {
-      data.filter(n => n)
-      if (data) sortedPerm.push(key + '|' + data.join('~'))
-    })
+    // 1 | R~E~A~D~P *
+    const ModulePermission = []
+    Object.keys(modulePermissions).reduce((out, moduleId) => {
+      const permissionOrder = ['R', 'E', 'A', 'D', 'P']
+      const permissions = modulePermissions[moduleId]
+        .sort((a, b) => permissionOrder.indexOf(a) - permissionOrder.indexOf(b))
+        .join('~')
+      out.push(`${moduleId}|${permissions}`)
+      return out
+    }, ModulePermission)
 
-    this.addRoleForm.ModulePermission = sortedPerm.join('*')
-
+    this.addRoleForm.ModulePermission = ModulePermission.join('*')
     if (this.addRoleForm.RoleId) {
       this.store.dispatch(new UserManagementActions.UpdateRole(this.addRoleForm))
     } else {
@@ -835,14 +714,123 @@ export class RolesComponent implements OnInit {
   }
 
   getModuleCheckState(module: any, perm: string, parentModule?: any, level?: number): boolean {
-    const isChecked = this.addPermCheck.includes(module.moduleId + '|' + perm)
+    const isChecked = this.permissionForm[module.moduleId]?.[perm] || false
     if (!level || level === 0) return isChecked
-    return isChecked && this.modules[parentModule?.moduleName + '|' + perm]
+    return isChecked && this.modules[parentModule?.moduleId + '|' + perm]
   }
 
   getModuleDisabledState(module: any, perm: string, parentModule?: any, level?: number): boolean {
     if (!module.moduleAllowedPermission.includes(perm)) return true
     if (!level || level === 0) return false
-    return !this.modules[parentModule?.moduleName + '|' + perm]
+    return !this.modules[parentModule?.moduleId + '|' + perm]
+  }
+
+  getPermissionCheckState(module: any): boolean | null {
+    const permissions = ['R', 'E', 'A', 'D', 'P']
+    const allowedPerms = permissions.filter(p => module.moduleAllowedPermission?.includes(p))
+
+    if (allowedPerms.length === 0) return false
+
+    const checkedCount = allowedPerms.filter(p => this.permissionForm[module.moduleId]?.[p]).length
+
+    // Return true if all checked, false if none checked, null if some checked (indeterminate)
+    if (checkedCount === allowedPerms.length) return true
+    if (checkedCount === 0) return false
+    return null
+  }
+
+  onParentPermissionChange(module: any): void {
+    const permissions = ['R', 'E', 'A', 'D', 'P']
+
+    // If indeterminate or unchecked, check all allowed permissions
+    // If all checked, uncheck all permissions
+    const currentState = this.getPermissionCheckState(module)
+    const shouldCheck = currentState !== true
+
+    permissions.forEach(perm => {
+      if (module.moduleAllowedPermission?.includes(perm)) {
+        this.permissionForm[module.moduleId][perm] = shouldCheck
+      }
+    })
+
+    // Uncheck children if unchecking parent
+    if (!shouldCheck && module.subModules && module.subModules.length > 0) {
+      this.uncheckChildPermissions(module.subModules)
+    }
+
+    this.onChange()
+  }
+
+  onPermissionChange(module: any, perm: string): void {
+    const isChecked = this.permissionForm[module.moduleId][perm]
+
+    // If unchecking a parent permission, uncheck all children for that permission
+    if (!isChecked && module.subModules && module.subModules.length > 0) {
+      this.uncheckChildPermissionType(module.subModules, perm)
+    }
+
+    this.onChange()
+  }
+
+  uncheckChildPermissions(subModules: any[]): void {
+    subModules.forEach(subModule => {
+      if (this.permissionForm[subModule.moduleId]) {
+        this.permissionForm[subModule.moduleId]['R'] = false
+        this.permissionForm[subModule.moduleId]['E'] = false
+        this.permissionForm[subModule.moduleId]['A'] = false
+        this.permissionForm[subModule.moduleId]['D'] = false
+        this.permissionForm[subModule.moduleId]['P'] = false
+      }
+      if (subModule.subModules && subModule.subModules.length > 0) {
+        this.uncheckChildPermissions(subModule.subModules)
+      }
+    })
+  }
+
+  uncheckChildPermissionType(subModules: any[], perm: string): void {
+    subModules.forEach(subModule => {
+      if (this.permissionForm[subModule.moduleId]) {
+        this.permissionForm[subModule.moduleId][perm] = false
+      }
+      if (subModule.subModules && subModule.subModules.length > 0) {
+        this.uncheckChildPermissionType(subModule.subModules, perm)
+      }
+    })
+  }
+
+  isPermissionDisabled(module: any, perm: string, parentModule?: any, level?: number): boolean {
+    // Root level permissions are never disabled by parent
+    if (!level || level === 0) {
+      return !module.moduleAllowedPermission?.includes(perm)
+    }
+
+    // Child permissions are disabled if:
+    // 1. The permission is not allowed for this module
+    // 2. The parent doesn't have this permission checked
+    const parentHasPermission = parentModule && this.permissionForm[parentModule.moduleId]?.[perm]
+    const permissionNotAllowed = !module.moduleAllowedPermission?.includes(perm)
+
+    return permissionNotAllowed || !parentHasPermission
+  }
+
+  onChange(): void {
+    this.modifiedCheck = true
+    this.isRoleModified = true
+  }
+
+  findModuleIdByName(moduleName: string): string | null {
+    const findInModules = (modules: any[]): string | null => {
+      for (const module of modules) {
+        if (module.moduleName === moduleName) {
+          return module.moduleId
+        }
+        if (module.subModules && module.subModules.length > 0) {
+          const found = findInModules(module.subModules)
+          if (found) return found
+        }
+      }
+      return null
+    }
+    return findInModules(this.moduleList)
   }
 }

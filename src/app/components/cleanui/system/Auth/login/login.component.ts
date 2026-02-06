@@ -226,6 +226,7 @@ export class LoginComponent implements OnInit {
         this.localService.setJsonValue('userInfo', JSON.stringify(response))
         this.localService.setJsonValue('sessionId', response.data.sessionId)
         this.localService.setJsonValue('permissions', permissions)
+        this.permission.rebuildFlattenedMenuAccess()
 
         let dateTimerInterval = parseFloat(this.settings['SESSION_TIMEOUT']) * 60 * 1000
         let lastTime = new Date().getTime()

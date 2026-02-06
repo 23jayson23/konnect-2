@@ -263,12 +263,14 @@ textarea {
   border-color: var(--kit-color-primary);
 }
 
-.ant-checkbox-checked .ant-checkbox-inner {
+.ant-checkbox-checked .ant-checkbox-inner,
+.ant-checkbox-indeterminate .ant-checkbox-inner::after {
   background-color: var(--kit-color-primary) !important;
 }
 
 .ant-select-focused.ant-select-multiple .ant-select-selector,
-.ant-checkbox-checked .ant-checkbox-inner {
+.ant-checkbox-checked .ant-checkbox-inner,
+.ant-checkbox-indeterminate .ant-checkbox-inner {
   border-color: var(--kit-color-primary) !important;
 }
 

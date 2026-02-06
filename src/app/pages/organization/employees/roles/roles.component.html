@@ -87,7 +87,13 @@
             </li>
           </ul>
         </nz-dropdown-menu>
-        <button nz-button nzSize="large" nzType="primary" (click)="addRole();isCheckingButton = true" *ngIf="roleAdd">
+        <button
+          nz-button
+          nzSize="large"
+          nzType="primary"
+          (click)="addRole(); isCheckingButton = true"
+          *ngIf="roleAdd"
+        >
           <span class="font-size-14">Add New</span>
           <i nz-icon class="font-size-14" nzType="plus"></i>
         </button>
@@ -153,7 +159,8 @@
       [nzPageSize]="pageSize"
       [nzTotal]="pageTotal"
       (nzPageIndexChange)="onPageIndexChange($event)"
-      (nzPageSizeChange)="onPageSizeChange($event)">
+      (nzPageSizeChange)="onPageSizeChange($event)"
+    >
     </nz-pagination>
   </div>
   <div id="addNewRole" [class.hidden]="!isFormRole">
@@ -178,16 +185,18 @@
         </div>
         <div class="col-12 col-lg-6">
           <nz-form-item>
-              <span class="text-gray-7">Role Description</span>
-              <input
-                type="text"
-                (ngModelChange)="isRoleModified = previousValue.RoleDescription != addRoleForm.RoleDescription"
-                nz-input
-                nzSize="large"
-                placeholder="Role Description"
-                [(ngModel)]="addRoleForm.RoleDescription"
-                [ngModelOptions]="{ standalone: true }"
-              />
+            <span class="text-gray-7">Role Description</span>
+            <input
+              type="text"
+              (ngModelChange)="
+                isRoleModified = previousValue.RoleDescription != addRoleForm.RoleDescription
+              "
+              nz-input
+              nzSize="large"
+              placeholder="Role Description"
+              [(ngModel)]="addRoleForm.RoleDescription"
+              [ngModelOptions]="{ standalone: true }"
+            />
           </nz-form-item>
         </div>
       </div>
@@ -234,12 +243,17 @@
           <tbody>
             <ng-container *ngFor="let categoryKey of getCategoryKeys()">
               <!-- Category Header -->
-              <tr *ngIf="groupedModules[categoryKey] && groupedModules[categoryKey].length > 0" class="category-header">
+              <tr
+                *ngIf="groupedModules[categoryKey] && groupedModules[categoryKey].length > 0"
+                class="category-header"
+              >
                 <td colspan="7" class="fw-600 text-dark">{{ getCategoryLabel(categoryKey) }}</td>
               </tr>
               <!-- Module Section -->
               <ng-container *ngFor="let ml of groupedModules[categoryKey]">
-                <ng-container *ngTemplateOutlet="moduleTemplate; context: { $implicit: ml, parentId: null }"></ng-container>
+                <ng-container
+                  *ngTemplateOutlet="moduleTemplate; context: { $implicit: ml, parentId: null }"
+                ></ng-container>
               </ng-container>
             </ng-container>
           </tbody>
@@ -247,32 +261,45 @@
 
         <!-- Recursive module template -->
         <ng-template #moduleTemplate let-module let-parentModule="parentModule" let-level="level">
-          <tr [ngClass]="{ 'group-header': !level, 'submodule': level && level > 1 }" *ngIf="module.status == 'A'">
+          <tr
+            [ngClass]="{ 'group-header': !level, submodule: level && level > 1 }"
+            *ngIf="module.status == 'A'"
+          >
             <td *ngIf="!level" class="text-center">
-              <label nz-checkbox
-                [ngModel]="addPermCheck.includes(module.moduleId + '|All')"
-                (ngModelChange)="permChange({ target: { checked: $event } }, module.moduleId, '|All', module);isCheking ? modiefiedCheck : isRoleModified = true"
+              <label
+                nz-checkbox
+                [ngModel]="getPermissionCheckState(module)"
+                [nzIndeterminate]="getPermissionCheckState(module) === null"
                 [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onParentPermissionChange(module)"
               ></label>
             </td>
             <td [attr.colspan]="!level ? 1 : 2" [ngClass]="{ 'text-gray-7': level === 1 }">
               {{ module.moduleDescription }}
             </td>
             <td *ngFor="let perm of ['R', 'E', 'A', 'D', 'P']" class="text-center">
-              <label nz-checkbox
-                [(ngModel)]="modules[module.moduleName + '|' + perm]"
+              <label
+              *ngIf="permissionForm[module.moduleId]"
+                nz-checkbox
+                [(ngModel)]="permissionForm[module.moduleId][perm]"
                 [ngModelOptions]="{ standalone: true }"
-                [ngClass]="parentModule?.moduleId + '|' + perm"
-                [checked]="getModuleCheckState(module, perm, parentModule, level)"
-                (ngModelChange)="permChange({ target: { checked: $event } }, module.moduleId, '|' + perm, module);isCheking ? modiefiedCheck : isRoleModified = true"
-                [nzDisabled]="getModuleDisabledState(module, perm, parentModule, level)"
+                [nzDisabled]="isPermissionDisabled(module, perm, parentModule, level)"
+                (ngModelChange)="onPermissionChange(module, perm)"
               ></label>
             </td>
           </tr>
 
           <!-- Recursively render submodules -->
-          <ng-container *ngFor="let submodule of module.subModules" [class.hidden]="level === 0 && addPermCheck.includes(module.moduleId + '|R')">
-            <ng-container *ngTemplateOutlet="moduleTemplate; context: { $implicit: submodule, parentModule: module, level: (level || 0) + 1 }"></ng-container>
+          <ng-container
+            *ngFor="let submodule of module.subModules"
+            [class.hidden]="level === 0 && !permissionForm[module.moduleId]['R']"
+          >
+            <ng-container
+              *ngTemplateOutlet="
+                moduleTemplate;
+                context: { $implicit: submodule, parentModule: module, level: (level || 0) + 1 }
+              "
+            ></ng-container>
           </ng-container>
         </ng-template>
       </nz-form-item>
@@ -281,7 +308,7 @@
           Cancel
         </button>
         <button
-        *ngIf="isCheckingButton"
+          *ngIf="isCheckingButton"
           nz-button
           nzType="primary"
           [disabled]="
@@ -331,7 +358,7 @@
   id="printPDF"
   hidden
   aria-hidden="true"
-  printTitle="{{ report_title + ' - ' + metadata.title + ' ' + version + ' '+ formattedDate}}"
+  printTitle="{{ report_title + ' - ' + metadata.title + ' ' + version + ' ' + formattedDate }}"
   useExistingCss="true"
   printSectionId="reportpdf"
   ngxPrint
