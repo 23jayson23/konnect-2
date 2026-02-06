@@ -4,8 +4,8 @@
   </div>
   <!-- WAGERING BALANCE SUMMARY REPORT OVERALL -->
   <div *ngIf="activeReportKey=='1' && permission.hasAccessToMenu('wbs_overall','R')">
-    <app-report-header title="Wagering Balance Summary Report (Overall)" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Wagering Balance Summary Report (Overall)" [backUrl]="getReportsUrl()"
+    [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     
     <div class="card">
@@ -229,9 +229,9 @@
   </div>
   <!-- PLAYER ACCOUNT SUMMARY REPORT -->
   <div *ngIf="activeReportKey=='4' && permission.hasAccessToMenu('pas','R')">
-        <app-report-header title="Patron / Player Account Summary Report" [backUrl]="getReportsUrl()"
-          [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
-        </app-report-header>
+    <app-report-header title="Patron / Player Account Summary Report" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    </app-report-header>
     <div class="card">
       <div class="card-body">
 
@@ -373,9 +373,9 @@
 
   <!-- LIABILITY REPORT OLD -->
   <div *ngIf="activeReportKey=='6' && permission.hasAccessToMenu('liability_old','R')">
-<app-report-header title="Liability Report" [backUrl]="getReportsUrl()"
-  [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
-</app-report-header>
+    <app-report-header title="Liability Report" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
+      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    </app-report-header>
     <div class="card">
       <div class="card-body">
 
@@ -448,8 +448,8 @@
 
   <!-- CSD REPORT -->
   <div *ngIf="activeReportKey=='7' && permission.hasAccessToMenu('csd','R')">
-    <app-report-header title="Cashier Summary and Detail Reports" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Cashier Summary and Detail Reports" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -521,8 +521,7 @@
   <!-- SYSTEM ALTERATION REPORT -->
   <div *ngIf="activeReportKey=='8' && permission.hasAccessToMenu('system_alteration_report|sa','R')">
     <app-report-header title="System Alteration Report/Log" [backUrl]="getReportsUrl()"
-      [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -573,8 +572,8 @@
 
   <!-- WAT DETAILED REPORT -->
   <div *ngIf="activeReportKey=='9' && permission.hasAccessToMenu('watd_gaming','R')">
-    <app-report-header title="Wagering Account Transfer Detail Report (Gaming Area)" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Wagering Account Transfer Detail Report (Gaming Area)" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -645,8 +644,8 @@
 
   <!-- WAT SUMMARY REPORT GAMING AREA -->
   <div *ngIf="activeReportKey=='10' && permission.hasAccessToMenu('wats_gaming','R')">
-    <app-report-header title="Wagering Account Transfer Summary Report (Gaming Area)" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Wagering Account Transfer Summary Report (Gaming Area)" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -713,8 +712,8 @@
 
   <!-- WAT SUMMARY REPORT OVERALL -->
   <div *ngIf="activeReportKey=='11' && permission.hasAccessToMenu('wats_overall','R')">
-    <app-report-header title="Wagering Account Transfer Summary Report (Overall)" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Wagering Account Transfer Summary Report (Overall)" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -1541,8 +1540,8 @@
 
   <!-- SYSTEM ERRORS AND EXCEPTIONS-->
   <div *ngIf="activeReportKey=='19' && permission.hasAccessToMenu('system_errors','R')">
-    <app-report-header title="System Errors and Exceptions" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="System Errors and Exceptions" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -1686,10 +1685,22 @@
               <td>{{ data.finalTransactionValue }}</td>
             </tr>
             <tr *ngIf="sortTable.data.length > 0">
-              <td colspan="15"><b>Grand Total</b></td>
+              <td colspan="15" style="text-align:right;"><b>Grand Total</b></td>
               <td>{{grand_total_display.prevTotal_Amount}}</td>
               <td>{{grand_total_display.adjustedTotal_Amount}}</td>
               <td>{{grand_total_display.finalTotal_Amount}}</td>
+            </tr>
+            <tr *ngIf="sortTable.data.length > 0">
+              <td colspan="15" style="text-align:right;"><b>Successful CMS_Deposits</b></td>
+              <td>{{grand_total_display.cms_deposit_prev}}</td>
+              <td>{{grand_total_display.cms_deposit_adjusted}}</td>
+              <td>{{grand_total_display.cms_deposit_final}}</td>
+            </tr>
+            <tr *ngIf="sortTable.data.length > 0">
+              <td colspan="15" style="text-align:right;"><b>Successful CMS_Withdrawals</b></td>
+              <td>{{grand_total_display.cms_withdrawal_prev}}</td>
+              <td>{{grand_total_display.cms_withdrawal_adjusted}}</td>
+              <td>{{grand_total_display.cms_withdrawal_final}}</td>
             </tr>
           </tbody>
         </nz-table>
@@ -1699,8 +1710,8 @@
 
   <!-- cashless month end recon -->
   <div *ngIf="activeReportKey=='21' && permission.hasAccessToMenu('CME','R')">
-    <app-report-header title="Cashless Month End Recon Report" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Cashless Month End Recon Report" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -1760,8 +1771,8 @@
   </div>
 
   <div *ngIf="activeReportKey=='22' && permission.hasAccessToMenu('CTR','R')">
-    <app-report-header title="Cashier Transaction Report" [backUrl]="getReportsUrl()" [isExportDisabled]="!dateRangeCheck"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Cashier Transaction Report" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!dateRangeCheck" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -2163,8 +2174,8 @@
 
   <!-- EXCEED DAILY TRANSFER REPORT -->
   <div *ngIf="activeReportKey=='27' && permission.hasAccessToMenu('exceeded_daily_transfer_report','R')">
-    <app-report-header title="Exceeded Daily Transfer Report" [backUrl]="getReportsUrl()" [isExportDisabled]="!setDateData"
-      (exportReport)="JsonToCSV($event.title, $event.isPdf)">
+    <app-report-header title="Exceeded Daily Transfer Report" [backUrl]="getReportsUrl()"
+      [isExportDisabled]="!setDateData" (exportReport)="JsonToCSV($event.title, $event.isPdf)">
     </app-report-header>
     <div class="card">
       <div class="card-body">
@@ -2454,7 +2465,6 @@
       </div>
     </div>
   </div>
-
 </div>
 <app-kd-report hidden id="reportpdf" report_title="{{report_title}}" [version_number]="version"
   [selected_day]="selected_day" [doc_gen]="doc_gen" [report_fields]="report_fields" [report_data]="report_data"

@@ -182,7 +182,7 @@
                 </td>
               </tr>
               <tr *ngIf="getState(currentReport).grandTotal">
-                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)">
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)" style="text-align: right;">
                   <b>{{ currentReport.key === '21' ? 'Failed Transaction Total Amount' : 'Grand Total' }}</b>
                 </td>
                 <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
@@ -192,12 +192,32 @@
                 </ng-container>
               </tr>
               <tr *ngIf="getState(currentReport).grandTotal && currentReport.key === '21'">
-                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)">
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)" style="text-align: right;">
                   <b>Failed Transaction Count</b>
                 </td>
                 <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
                   <td>
                     {{ getState(currentReport).grandTotal[col.data] ? getState(currentReport).total : '' }}
+                  </td>
+                </ng-container>
+              </tr>
+              <tr *ngIf="getState(currentReport).cmsDepositTotals && currentReport.key === '23'">
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)" style="text-align: right;">
+                  <b>Successful CMS_Deposits</b>
+                </td>
+                <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
+                  <td>
+                    {{ getState(currentReport).cmsDepositTotals[col.data] || '' }}
+                  </td>
+                </ng-container>
+              </tr>
+              <tr *ngIf="getState(currentReport).cmsWithdrawalTotals && currentReport.key === '23'">
+                <td [attr.colspan]="countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns)" style="text-align: right;">
+                  <b>Successful CMS_Withdrawals</b>
+                </td>
+                <ng-container *ngFor="let col of currentReport.columns.slice(countGrandTotalCols(getState(currentReport).grandTotal, currentReport.columns))">
+                  <td>
+                    {{ getState(currentReport).cmsWithdrawalTotals[col.data] || '' }}
                   </td>
                 </ng-container>
               </tr>
@@ -234,6 +254,8 @@
     [dateHeader]="printDateHeader"
     [has_gt]="printHasGrandTotal"
     [gt_data]="printGrandTotal"
+    [cmsWithdrawalTotals]="printCMSWithdrawalTotals"
+    [cmsDepositTotals]="printCMSDepositTotals"
     [period]="printPeriod"
     [aging_overview]="printAgingOverview"
     [agingHeader]="printAgingHeader"

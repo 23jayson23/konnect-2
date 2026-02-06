@@ -15,6 +15,8 @@ export class ReportComponent implements OnInit {
   @Input('dateHeader') dateHeader = ''
   @Input('has_gt') has_gt = false
   @Input('gt_data') gt_data: any = null
+  @Input('cmsWithdrawalTotals') cmsWithdrawalTotals: any = null
+  @Input('cmsDepositTotals') cmsDepositTotals: any = null
   @Input('version_number') version_number = ''
   @Input('doc_gen') doc_gen = ''
   @Input('period') period = ''

@@ -116,6 +116,18 @@
                                 <td class="text-center">{{gt_data.adjustedTotal_Amount}}</td>
                                 <td class="text-center">{{gt_data.finalTotal_Amount}}</td>
                             </tr>
+                            <tr *ngIf="has_gt && report_id === '20' && gt_data">
+                                <td class="text-right md-text" colspan="15">Successful CMS_Deposits</td>
+                                <td class="text-center">{{gt_data.cms_deposit_prev}}</td>
+                                <td class="text-center">{{gt_data.cms_deposit_adjusted}}</td>
+                                <td class="text-center">{{gt_data.cms_deposit_final}}</td>
+                            </tr>
+                            <tr *ngIf="has_gt && report_id === '20' && gt_data">
+                                <td class="text-right md-text" colspan="15">Successful CMS_Withdrawals</td>
+                                <td class="text-center">{{gt_data.cms_withdrawal_prev}}</td>
+                                <td class="text-center">{{gt_data.cms_withdrawal_adjusted}}</td>
+                                <td class="text-center">{{gt_data.cms_withdrawal_final}}</td>
+                            </tr>
                             <tr *ngIf="has_gt && report_id === '22'">
                                 <td class="text-right md-text" colspan="10">Grand Total</td>
                                 <td class="text-center">{{gt_data.debit_Total}}</td>

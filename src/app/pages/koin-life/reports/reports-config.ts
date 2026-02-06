@@ -28,6 +28,9 @@ export interface IReportState {
   sortColumn?: string
   sortType?: 'ASC' | 'DESC'
   grandTotal?: Record<string, string> | null
+  cmsTransactionTotals?: Record<string, any>
+  cmsWithdrawalTotals?: Record<string, any>
+  cmsDepositTotals?: Record<string, any>
   loading: boolean
 }
 

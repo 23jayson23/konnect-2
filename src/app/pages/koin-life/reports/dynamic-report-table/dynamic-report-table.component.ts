@@ -64,6 +64,8 @@ export class DynamicReportTableComponent {
   printDateHeader = ''
   printHasGrandTotal = false
   printGrandTotal: any = {}
+  printCMSWithdrawalTotals: any = {}
+  printCMSDepositTotals: any = {}
   printPeriod = ''
   printAgingOverview: any[] = []
   printAgingHeader: any[] = []
@@ -250,82 +252,8 @@ export class DynamicReportTableComponent {
       const response = await this.getReportData(report)
       let data = response?.data ?? []
 
-      state.grandTotal = null
-
-      if (Array.isArray(data) && data.length > 0) {
-        const lastRow = data[data.length - 1]
-
-        // grand total strings here -> if ever the api returns different names for grand total
-        const hasTotalRow = Object.keys(lastRow).some(k =>
-          /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
-        )
-
-        if (hasTotalRow) {
-          const sampleRow = data.find(r => r && typeof r === 'object') || {}
-          const sampleKeys = Object.keys(sampleRow)
-
-          // add custom mappings of total here if grandTotal_{headerName} doesnt align
-          const _customMap: Record<string, string> = customMap(Object.keys(lastRow), sampleKeys)
-
-          const normalize = (s: string) =>
-            String(s || '')
-              .toLowerCase()
-              .replace(/[^a-z0-9]/g, '')
-
-          const totals: Record<string, string> = {}
-
-          for (const [key, value] of Object.entries(lastRow)) {
-            if (!/^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(key)) continue
-
-            const rawKey = key.replace(
-              /^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i,
-              '',
-            )
-            const normalized = normalize(rawKey)
-
-            let finalKey =
-              _customMap[normalize(key)] || _customMap[normalize(rawKey)] || _customMap[normalized]
-
-            if (!finalKey) {
-              let match = sampleKeys.find(k => normalize(k).includes(normalized))
-              if (!match) match = sampleKeys.find(k => normalized.includes(normalize(k)))
-              finalKey = match || rawKey
-            }
-
-            totals[finalKey] = String(value ?? '')
-          }
-
-          const formattedTotals: Record<string, string> = {}
-          for (const [k, v] of Object.entries(totals)) {
-            const num = parseFloat(String(v).replace(/,/g, ''))
-            if (isNaN(num)) {
-              formattedTotals[k] = v
-              continue
-            }
-
-            if (this.isPercentKey?.(k)) {
-              formattedTotals[k] = num.toLocaleString(undefined, { minimumFractionDigits: 2 }) + '%'
-            } else if (this.isAmountKey(k)) {
-              formattedTotals[k] = this.formatCurrency
-                ? this.formatCurrency(num)
-                : num.toLocaleString(undefined, { minimumFractionDigits: 2 })
-            } else {
-              formattedTotals[k] = v
-            }
-          }
-
-          const mainData = data.slice(0, -1)
-          if (mainData.length > 0) {
-            state.grandTotal = formattedTotals
-          } else {
-            state.grandTotal = null
-          }
-
-          data = mainData
-        } else {
-          state.grandTotal = null
-        }
-      }
+      // Extract grand total if present
+      data = this.extractGrandTotal(data, state)
 
       let transformed: IReportResponse
 
@@ -349,6 +277,11 @@ export class DynamicReportTableComponent {
 
       state.response = transformed
       state.total = transformed.total
+
+      // Calculate CMS_WITHDRAWAL and CMS_DEPOSIT totals for audit trail reports
+      if (report.key === '23' && data.length > 0) {
+        this.calculateCMSTransactionTotals(data, state)
+      }
     }, this.debounceTime)
   }
 
@@ -596,6 +529,159 @@ export class DynamicReportTableComponent {
     return this.permission.hasAccessToMenu(code, 'R')
   }
 
+  /**
+   * Extract and format grand total from response data
+   * Returns the processed data array without the total row, and sets state.grandTotal
+   */
+  private extractGrandTotal(data: any[], state: IReportState): any[] {
+    state.grandTotal = null
+
+    if (!Array.isArray(data) || data.length === 0) {
+      return data
+    }
+
+    const lastRow = data[data.length - 1]
+    const hasTotalRow = Object.keys(lastRow).some(k =>
+      /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
+    )
+
+    if (!hasTotalRow) {
+      return data
+    }
+
+    const sampleRow = data.find(r => r && typeof r === 'object') || {}
+    const sampleKeys = Object.keys(sampleRow)
+    const _customMap: Record<string, string> = customMap(Object.keys(lastRow), sampleKeys)
+
+    const normalize = (s: string) =>
+      String(s || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '')
+
+    const totals: Record<string, string> = {}
+
+    for (const [key, value] of Object.entries(lastRow)) {
+      if (!/^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(key)) continue
+
+      const rawKey = key.replace(/^(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i, '')
+      const normalized = normalize(rawKey)
+
+      let finalKey =
+        _customMap[normalize(key)] || _customMap[normalize(rawKey)] || _customMap[normalized]
+
+      if (!finalKey) {
+        let match = sampleKeys.find(k => normalize(k).includes(normalized))
+        if (!match) match = sampleKeys.find(k => normalized.includes(normalize(k)))
+        finalKey = match || rawKey
+      }
+
+      totals[finalKey] = String(value ?? '')
+    }
+
+    const formattedTotals: Record<string, string> = {}
+    for (const [k, v] of Object.entries(totals)) {
+      const num = parseFloat(String(v).replace(/,/g, ''))
+      if (isNaN(num)) {
+        formattedTotals[k] = v
+        continue
+      }
+
+      if (this.isPercentKey?.(k)) {
+        formattedTotals[k] = num.toLocaleString(undefined, { minimumFractionDigits: 2 }) + '%'
+      } else if (this.isAmountKey(k)) {
+        formattedTotals[k] = this.formatCurrency
+          ? this.formatCurrency(num)
+          : num.toLocaleString(undefined, { minimumFractionDigits: 2 })
+      } else {
+        formattedTotals[k] = v
+      }
+    }
+
+    const mainData = data.slice(0, -1)
+    if (mainData.length > 0) {
+      state.grandTotal = formattedTotals
+    }
+
+    return mainData
+  }
+
+  parseNumericValue(value: any): number {
+    if (typeof value === 'number') {
+      return value
+    }
+    if (typeof value === 'string') {
+      const cleanValue = value.replace(/[$,]/g, '')
+      const parsed = parseFloat(cleanValue)
+      return isNaN(parsed) ? 0 : parsed
+    }
+    return 0
+  }
+
+  calculateCMSTransactionTotals(data: any[], state: IReportState) {
+    if (!data || data.length === 0) {
+      if (!state.cmsTransactionTotals) {
+        state.cmsTransactionTotals = {}
+      }
+      state.cmsTransactionTotals.prevTransactionValue = 0
+      state.cmsTransactionTotals.adjustedTransactionValue = 0
+      state.cmsTransactionTotals.finalTransactionValue = 0
+      return
+    }
+
+    let withdrawalPrev = 0
+    let withdrawalAdjusted = 0
+    let withdrawalFinal = 0
+    let depositPrev = 0
+    let depositAdjusted = 0
+    let depositFinal = 0
+
+    data.forEach(item => {
+      const isSuccessful =
+        item.transactionStatus && item.transactionStatus.toLowerCase() === 'successful'
+      if (isSuccessful) {
+        if (item.transactionType === 'CMS_WITHDRAWAL') {
+          withdrawalPrev += this.parseNumericValue(item.prevTransactionValue)
+          withdrawalAdjusted += this.parseNumericValue(item.adjustedTransactionValue)
+          withdrawalFinal += this.parseNumericValue(item.finalTransactionValue)
+        } else if (item.transactionType === 'CMS_DEPOSIT') {
+          depositPrev += this.parseNumericValue(item.prevTransactionValue)
+          depositAdjusted += this.parseNumericValue(item.adjustedTransactionValue)
+          depositFinal += this.parseNumericValue(item.finalTransactionValue)
+        }
+      }
+    })
+
+    if (!state.cmsTransactionTotals) {
+      state.cmsTransactionTotals = {}
+    }
+
+    // Store withdrawal totals - will be displayed in first row
+    state.cmsWithdrawalTotals = {
+      prevTransactionValue: this.formatCurrency
+        ? this.formatCurrency(withdrawalPrev)
+        : withdrawalPrev.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+      adjustedTransactionValue: this.formatCurrency
+        ? this.formatCurrency(withdrawalAdjusted)
+        : withdrawalAdjusted.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+      finalTransactionValue: this.formatCurrency
+        ? this.formatCurrency(withdrawalFinal)
+        : withdrawalFinal.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+    }
+
+    // Store deposit totals - will be displayed in second row
+    state.cmsDepositTotals = {
+      prevTransactionValue: this.formatCurrency
+        ? this.formatCurrency(depositPrev)
+        : depositPrev.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+      adjustedTransactionValue: this.formatCurrency
+        ? this.formatCurrency(depositAdjusted)
+        : depositAdjusted.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+      finalTransactionValue: this.formatCurrency
+        ? this.formatCurrency(depositFinal)
+        : depositFinal.toLocaleString(undefined, { minimumFractionDigits: 2 }),
+    }
+  }
+
   async exportReport(pdf?: boolean) {
     const activeSub = this.report?.sub?.find(sub => sub.key === this.activeTabKey)
     const reportToExport = activeSub || this.report
@@ -641,15 +727,21 @@ export class DynamicReportTableComponent {
         return
       }
 
-      if (Array.isArray(data) && data.length > 0) {
-        const lastRow = data[data.length - 1]
-        const hasTotalRow = Object.keys(lastRow).some(k =>
-          /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
-        )
-        if (hasTotalRow) {
-          data = data.slice(0, -1)
-        }
+      // Create a separate export state to track export totals without affecting display
+      const exportState = {
+        ...state,
+        grandTotal: null,
+        cmsWithdrawalTotals: null,
+        cmsDepositTotals: null,
       }
+
+      // Calculate CMS totals for audit trail reports before any transformations
+      if (reportToExport.key === '23' && data.length > 0) {
+        this.calculateCMSTransactionTotals(data, exportState)
+      }
+
+      // Extract grand total if present
+      data = this.extractGrandTotal(data, exportState)
 
       if (reportToExport.key === '15') {
         data = this.transformSummaryData(data)
@@ -663,7 +755,7 @@ export class DynamicReportTableComponent {
       this.printHasGrandTotal = reportToExport.grandTotal
       this.printReportFields = columns.map(c => ({ title: c.header, dataIndex: c.data }))
 
-      this.printCSV(reportToExport, title, data, state, {
+      this.printCSV(reportToExport, title, data, exportState, {
         version: this.config.getProgramVersion(),
         pdf,
       })
@@ -716,6 +808,8 @@ export class DynamicReportTableComponent {
     this.printReportTitle = title
     this.printReportData = data
     this.printGrandTotal = state.grandTotal || {}
+    this.printCMSWithdrawalTotals = state.cmsWithdrawalTotals || {}
+    this.printCMSDepositTotals = state.cmsDepositTotals || {}
     this.printReportTotal = state.response?.total || 0
     this.printTotalArray = []
     this.printDateHeader = ''
@@ -788,6 +882,43 @@ export class DynamicReportTableComponent {
             .join(',')
 
           rows.push(grandTotalLine)
+
+          // Add CMS transaction totals for audit trail reports
+          if (report.key === '23') {
+            if (state?.cmsDepositTotals && Object.keys(state.cmsDepositTotals).length > 0) {
+              const cmsDepositRow = keys.map(k => {
+                const val = state.cmsDepositTotals[k]
+                return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
+              })
+
+              const cmsDepositLine = [
+                emptyCells,
+                `"Successful CMS_Deposits"`,
+                cmsDepositRow.slice(firstValueIndex).join(','),
+              ]
+                .filter(Boolean)
+                .join(',')
+
+              rows.push(cmsDepositLine)
+            }
+
+            if (state?.cmsWithdrawalTotals && Object.keys(state.cmsWithdrawalTotals).length > 0) {
+              const cmsWithdrawalRow = keys.map(k => {
+                const val = state.cmsWithdrawalTotals[k]
+                return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
+              })
+
+              const cmsWithdrawalLine = [
+                emptyCells,
+                `"Successful CMS_Withdrawals"`,
+                cmsWithdrawalRow.slice(firstValueIndex).join(','),
+              ]
+                .filter(Boolean)
+                .join(',')
+
+              rows.push(cmsWithdrawalLine)
+            }
+          }
         }
       }
 

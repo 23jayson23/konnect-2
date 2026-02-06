@@ -3653,10 +3653,71 @@ export class ReportTableComponent implements OnInit {
           this.grand_total_display = this.grand_total
           this.Audit_Trail_Report = dataHolder.slice(0, dataHolder.length - 1)
           this.filtered_Audit_Trail_Report = this.Audit_Trail_Report
+
+          // Calculate CMS_WITHDRAWAL and CMS_DEPOSIT totals
+          this.calculateCMSTransactionTotals(this.Audit_Trail_Report)
         }
       }, 250)
     })
   }
+
+  parseNumericValue(value: any): number {
+    if (typeof value === 'number') {
+      return value
+    }
+    if (typeof value === 'string') {
+      // Remove currency symbols and commas, keep only numbers and decimal point
+      const cleanValue = value.replace(/[$,]/g, '')
+      const parsed = parseFloat(cleanValue)
+      return isNaN(parsed) ? 0 : parsed
+    }
+    return 0
+  }
+
+  calculateCMSTransactionTotals(data: any[], isExport: boolean = false) {
+    const target = isExport ? this.grand_total : this.grand_total_display
+
+    if (!data || data.length === 0) {
+      target.cms_withdrawal_prev = 0
+      target.cms_withdrawal_adjusted = 0
+      target.cms_withdrawal_final = 0
+      target.cms_deposit_prev = 0
+      target.cms_deposit_adjusted = 0
+      target.cms_deposit_final = 0
+      return
+    }
+
+    let withdrawalPrev = 0
+    let withdrawalAdjusted = 0
+    let withdrawalFinal = 0
+    let depositPrev = 0
+    let depositAdjusted = 0
+    let depositFinal = 0
+
+    data.forEach(item => {
+      const isSuccessful =
+        item.transactionStatus && item.transactionStatus.toLowerCase() === 'successful'
+      if (isSuccessful) {
+        if (item.transactionType === 'CMS_WITHDRAWAL') {
+          withdrawalPrev += this.parseNumericValue(item.prevTransactionValue)
+          withdrawalAdjusted += this.parseNumericValue(item.adjustedTransactionValue)
+          withdrawalFinal += this.parseNumericValue(item.finalTransactionValue)
+        } else if (item.transactionType === 'CMS_DEPOSIT') {
+          depositPrev += this.parseNumericValue(item.prevTransactionValue)
+          depositAdjusted += this.parseNumericValue(item.adjustedTransactionValue)
+          depositFinal += this.parseNumericValue(item.finalTransactionValue)
+        }
+      }
+    })
+
+    target.cms_withdrawal_prev = this.misc.transformCurrency(withdrawalPrev)
+    target.cms_withdrawal_adjusted = this.misc.transformCurrency(withdrawalAdjusted)
+    target.cms_withdrawal_final = this.misc.transformCurrency(withdrawalFinal)
+    target.cms_deposit_prev = this.misc.transformCurrency(depositPrev)
+    target.cms_deposit_adjusted = this.misc.transformCurrency(depositAdjusted)
+    target.cms_deposit_final = this.misc.transformCurrency(depositFinal)
+  }
+
   getExceededDailyTransferReport() {
     this.setOptions()
     this.store.dispatch(
@@ -3734,11 +3795,11 @@ export class ReportTableComponent implements OnInit {
             'symbol',
             '1.2-2',
           )
-          this.grand_total_display = tmpData.slice(tmpData.length - 1)[0]
-          this.grand_total_display.successTotal = successTransactions
-          this.grand_total_display.failedTotal = failedTransactions
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total.successTotal = successTransactions
+          this.grand_total.failedTotal = failedTransactions
 
-          console.log(this.grand_total_display)
+          console.log(this.grand_total)
         }
       }, 250)
     })
@@ -3756,7 +3817,7 @@ export class ReportTableComponent implements OnInit {
           this.pageTotal = dataList.total
           let dataHolder = dataList.data
           let tmpData = dataHolder
-          this.grand_total_display = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
           this.filtered_FeeReport = dataHolder.slice(0, dataHolder.length - 1)
         }
       }, 250)
@@ -5178,6 +5239,10 @@ export class ReportTableComponent implements OnInit {
             this.footerpadding = this.AuditTrailReport.length - 1
             this.downloading = false
 
+            // Calculate CMS_WITHDRAWAL and CMS_DEPOSIT totals for export
+            const auditTrailData = this.JsonTable.slice(0, -1)
+            this.calculateCMSTransactionTotals(auditTrailData, true)
+
             this.JsonFields = this.AuditTrailReport.map(a => {
               return a.title
             })
@@ -6076,6 +6141,28 @@ export class ReportTableComponent implements OnInit {
           this.grand_total.adjustedTotal_Amount +
           ',' +
           this.grand_total.finalTotal_Amount +
+          '\n' +
+          comma.repeat(this.padding - 1) +
+          'Successful CMS_Deposits,' +
+          ',' +
+          ',' +
+          ',' +
+          this.grand_total_display.cms_deposit_prev +
+          ',' +
+          this.grand_total_display.cms_deposit_adjusted +
+          ',' +
+          this.grand_total_display.cms_deposit_final +
+          '\n' +
+          comma.repeat(this.padding - 1) +
+          'Successful CMS_Withdrawals,' +
+          ',' +
+          ',' +
+          ',' +
+          this.grand_total_display.cms_withdrawal_prev +
+          ',' +
+          this.grand_total_display.cms_withdrawal_adjusted +
+          ',' +
+          this.grand_total_display.cms_withdrawal_final +
           '\n\n'
       } else if (this.isActiveReport(CTR_REPORT)) {
         csvStr +=

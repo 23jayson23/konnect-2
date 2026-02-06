@@ -53,6 +53,24 @@
           </td>
         </tr>
 
+        <tr *ngIf="report_id === '23' && cmsDepositTotals && (cmsDepositTotals | keyvalue).length > 0">
+          <td class="text-right fw-700" [attr.colspan]="getGrandTotalColspan()">
+            SUCCESSFUL CMS_DEPOSITS
+          </td>
+          <td *ngFor="let col of report_fields.slice(getGrandTotalColspan())" class="text-center fw-700">
+            {{ cmsDepositTotals[col.dataIndex || col.data] }}
+          </td>
+        </tr>
+
+        <tr *ngIf="report_id === '23' && cmsWithdrawalTotals && (cmsWithdrawalTotals | keyvalue).length > 0">
+          <td class="text-right fw-700" [attr.colspan]="getGrandTotalColspan()">
+            SUCCESSFUL CMS_WITHDRAWALS
+          </td>
+          <td *ngFor="let col of report_fields.slice(getGrandTotalColspan())" class="text-center fw-700">
+            {{ cmsWithdrawalTotals[col.dataIndex || col.data] }}
+          </td>
+        </tr>
+
         <tr *ngIf="report_id === '21' && report_data && report_data.length > 0">
           <td class="text-right md-text" colspan="7">FAILED TRANSACTION TOTAL AMOUNT</td>
           <td class="text-center">{{ getGrandTotalValues()[0] }}</td>
