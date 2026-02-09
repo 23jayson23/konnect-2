@@ -11,6 +11,7 @@ export interface IReportPayload {
   date?: string
   sortColumn: string
   sortType: string
+  programId: string
 }
 
 @Injectable({

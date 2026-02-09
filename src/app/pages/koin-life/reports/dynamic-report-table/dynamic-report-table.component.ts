@@ -16,6 +16,7 @@ import {
   IReportState,
   reportConfig,
 } from '../reports-config'
+import { userManagementService } from 'src/app/services/userManagement'
 
 @Component({
   selector: 'app-dynamic-report-table',
@@ -73,6 +74,7 @@ export class DynamicReportTableComponent {
   printVersion = this.config.getProgramVersion()
   printAccountIds = ''
   printAccountIdsCount = ''
+  programId = ''
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -83,13 +85,14 @@ export class DynamicReportTableComponent {
     private reportDate: ReportDate,
     private settingsService: settingsService,
     private breadcrumbService: BreadCrumbService,
+    private userManagement: userManagementService,
   ) {
     this.activatedRoute.params.subscribe(_params => {
       this.key = _params.id
     })
   }
 
-  ngOnInit() {
+  async ngOnInit() {
     // Initialize metadata and determine client type
     this.metadata = this.config.getMetadataConfig()
     this.clientType = this.metadata?.client === 'lnw' ? 'kd' : undefined
@@ -104,7 +107,16 @@ export class DynamicReportTableComponent {
     if (!this.report) this.router.navigate(['../'])
     this.visible = this.reportAccess(this.report.code)
     if (!this.visible) this.router.navigate(['../'])
-
+    this.userManagement
+      .getModuleList()
+      .toPromise()
+      .then(response => {
+        this.programId = response.data.find(program =>
+          ['koin life', 'koin pay', 'koinlife', 'koinpay'].includes(
+            program.programName.toLowerCase(),
+          ),
+        ).programId
+      })
     // Update breadcrumb with the actual report name
     const currentUrl = this.router.url.split('?')[0]
     this.breadcrumbService.updateBreadcrumbTitle(currentUrl, this.report.name)
@@ -356,7 +368,6 @@ export class DynamicReportTableComponent {
         filter = 'keyword'
         value = state.keyword
       }
-
       return (await this.reports
         .apiCall(report.api, {
           limit: state.limit,
@@ -368,6 +379,7 @@ export class DynamicReportTableComponent {
           date,
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
+          programId: this.programId,
         })
         .toPromise()) as IReportResponse
     } catch (err) {
@@ -608,6 +620,7 @@ export class DynamicReportTableComponent {
           date: dateParams.date,
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
+          programId: this.programId,
         })
         .toPromise()) as IReportResponse
 

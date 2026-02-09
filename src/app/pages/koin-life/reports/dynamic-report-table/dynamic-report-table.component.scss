@@ -5,15 +5,18 @@
   font-size: 14px;
   font-weight: 300;
 }
+
 nz-table {
   tbody tr td {
     text-align: center;
     max-width: 200px;
   }
 }
+
 nz-range-picker {
   padding: 10px !important;
 }
+
 button {
   &[nz-button]:not([nzType='link']) {
     height: 120px;
@@ -127,4 +130,9 @@ button.btn-back {
 
 .text-primary {
   color: var(--kit-color-blue) !important;
+}
+
+.ant-tag {
+  background-color: #f0edf5;
+  color: #7e7d80;
 }

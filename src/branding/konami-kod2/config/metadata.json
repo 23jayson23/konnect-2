@@ -40,6 +40,15 @@
        "centerTextLabel": "TOTAL",
        "centerTextTotalStyle": "bold 24px Lexend" 
       }
+    },
+    "property": {
+      "id": "0000000",
+      "name": "Property X",
+      "licensee": {
+        "name": "",
+        "city": "",
+        "state": ""
+      }
     }
   }
   
