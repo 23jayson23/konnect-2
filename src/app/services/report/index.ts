@@ -1,11 +1,25 @@
-import { CustomHttpService } from './../../services/custom-http.service'
 import { Injectable } from '@angular/core'
-import { Observable } from 'rxjs'
-import { HttpClient } from '@angular/common/http'
-import store from 'store'
-import { environment } from './../../../environments/environment'
 import { Router } from '@angular/router'
+import { Observable } from 'rxjs'
+import { ReportFilterPayload } from 'src/app/store/report/actions'
 import { ConfigService } from '../config.service'
+import { CustomHttpService } from './../../services/custom-http.service'
+
+export type ReportAPIResponse<Item> = {
+  isSuccess: boolean
+  message: string
+  total: number
+  data: Item[]
+}
+export type SAReportItem = {
+  logId: string
+  systemAlterationType: string
+  systemAlterationLog: string
+  dataValueBeforeAlteration: string
+  dataValueAfterAlteration: string
+  alterationOwner: string
+  logTimeStamp: string
+}
 
 @Injectable()
 export class reportService {
@@ -13,17 +27,17 @@ export class reportService {
     private http: CustomHttpService,
     private router: Router,
     private config: ConfigService,
-  ) { }
+  ) {}
 
   CMSDetails(data?): Observable<any> {
     let cms = this.config.getCMS()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`dashboard/RetrieveCMSDetails`, {
       params: {
+        ...params,
         filter: `CMS_CODE|${cms['code']}:CMS_VERSION|${cms['dashboardVersion']}:WALLET_ID|${cms['walletId']}`,
         startdate: '',
         enddate: '',
-        page: data.payload.page,
-        limit: data.payload.limit,
         sortColumn: '',
         sortType: '',
       },
@@ -31,278 +45,130 @@ export class reportService {
   }
 
   getReportWageringBalanceSummaryOverall(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WageringBalanceSummaryOverall`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportWageringDetailedReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WageringDetailedReportPerAccount`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportWageringBalanceSummaryAccount(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WageringBalanceSummaryPerAccount`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportPlayerAccountSummary(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/PlayerAccountSummary`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportPlayerAccountDetailed(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/PlayerAccountDetails`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportLiability(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/LiabilityReports`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportLiabilityNew(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     let url =
       data.payload.type == 'DETAILED'
         ? 'InternalReport/LiabilityReports'
         : 'InternalReport/LiabilitySummaryReports'
     return this.http.getv2(url, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options && data.payload.type == 'DETAILED' ? options.enddate : '',
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
+        ...params,
+        enddate: data.payload.type == 'DETAILED' ? params.enddate : '',
       },
     })
   }
   getReportCSD(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/CashierDetailedReports`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
-  getReportSA(data?): Observable<any> {
+
+  parseDefaultPayload(data: ReportFilterPayload) {
     let date = new Date()
-    let options = data.payload.options
+    let options = data.options
     let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
-    return this.http.getv2(`InternalReport/SystemAlterationLog`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
-    })
+    return {
+      filter: options ? options.filter : '',
+      value: options ? options.value : '',
+      startdate: options ? options.startdate : '1970-1-1',
+      enddate: options ? options.enddate : enddate,
+      page: data.page || 1,
+      limit: data.limit || 10,
+      sortColumn: data.sortColumn || '',
+      sortType: data.sortType || 'DESC',
+      programId: data.programId || '',
+    }
   }
+
+  getReportSA(payload: ReportFilterPayload) {
+    const params = this.parseDefaultPayload(payload)
+    return (this.http.getv2(`InternalReport/SystemAlterationLog`, {
+      params,
+    }) as any) as Observable<ReportAPIResponse<SAReportItem>>
+  }
+
   getReportWATDetail(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WatDetailReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportWATSummaryGaming(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WatSummaryReportByGamingArea`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportWATSummaryOverall(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WatSummaryReportOverall`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportUserAccessLogs(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/UserAccessLogs`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportEL(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/DataAlterationLog`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getTransactionSessionReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/TransactionSessionReport`, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
+        ...params,
         sortColumn: 'accountId',
-        sortType: data.payload.sortType,
       },
     })
   }
   getPatronInfoReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/PatronInfoSessionReport`, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn ? data.payload.sortColumn : 'accountId',
-        sortType: data.payload.sortType,
+        ...params,
+        sortColumn: params.sortColumn || 'accountId',
       },
     })
   }
@@ -322,221 +188,98 @@ export class reportService {
     })
   }
   getPlayerActivityReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     let url =
       data.payload.type == 'DAILY_REPORT'
         ? 'InternalReport/ActivityReports'
         : data.payload.type == 'SUMMARY'
-          ? 'InternalReport/ActivitySummaryReports'
-          : data.payload.type == 'DETAILED'
-            ? 'InternalReport/DetailedPlayerActivityReports'
-            : 'InternalReport/ConsolidatedPlayerActivityReports'
+        ? 'InternalReport/ActivitySummaryReports'
+        : data.payload.type == 'DETAILED'
+        ? 'InternalReport/DetailedPlayerActivityReports'
+        : 'InternalReport/ConsolidatedPlayerActivityReports'
     return this.http.getv2(url, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
+        ...params,
         enddate:
           data.payload.type == 'DETAILED' || data.payload.type == 'CONSOLIDATED'
-            ? options.enddate || enddate
+            ? params.enddate
             : '',
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
       },
     })
   }
   getReportWatInRecon(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WatInReconReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportWatOutRecon(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/WatOutReconReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportFailedTransactions(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/FailedTransactionReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
 
   getReportSystemErrorsandExceptions(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/SystemErrorAndExceptionReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getPlayerStatusReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`internalReport/PlayerStatusChangeReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportAuditTrail(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/AuditTrailReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getLimitActivityReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + (date.getDate() + 1)
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/LimitActivityReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getReportCME(data?): Observable<any> {
+    const params = this.parseDefaultPayload(data.payload)
     let date = new Date()
-    let options = data.payload.options
     let startdate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
     return this.http.getv2(`InternalReport/CashlessMonthEndReconReport`, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : startdate,
+        ...params,
+        startdate: data.payload.options?.startdate || startdate,
         enddate: '',
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
       },
     })
   }
   getCashierTransactionReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/CashierTransactionReports`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
 
   getCashierSummaryReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/CashierSummaryReports`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
 
   getExceededDailyTransferReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/ExceededDailyTransferReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   returnCheck(data?): Observable<any> {
@@ -546,126 +289,51 @@ export class reportService {
     return this.http.postv2(`Dashboard/PostPendingCheckPayment/${id}`, data)
   }
   getCashierAdjustmentReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/CashierAdjustmentReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getKODCustomerActivityReport(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/CustomerActivityReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getPlayerActivityHistory(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
-    return this.http.getv2(`Patron/PlayerActivityHistory/${options.PatronId}`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+    const params = this.parseDefaultPayload(data.payload)
+    return this.http.getv2(`Patron/PlayerActivityHistory/${data.payload.options.PatronId}`, {
+      params,
     })
   }
 
   //Koin Direct Reports
   getTransactionActivityReports(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`Internalreport/TransactionActivityReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
   getVoucherTransaction(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/VoucherTransactionReports`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
 
   getFeeReports(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`Internalreport/FeeReport`, {
-      params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
-      },
+      params,
     })
   }
 
   getPlayerVouchers(data?): Observable<any> {
-    let date = new Date()
-    let options = data.payload.options
-    let enddate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    const params = this.parseDefaultPayload(data.payload)
     return this.http.getv2(`InternalReport/V2/VoucherTransactionReports`, {
       params: {
-        filter: options ? options.filter : '',
-        value: options ? options.value : '',
-        playerCardNumber: options.playerCardNumber ? options.playerCardNumber : '',
-        startdate: options ? options.startdate : '1970-1-1',
-        enddate: options ? options.enddate : enddate,
-        page: data.payload.page,
-        limit: data.payload.limit,
-        sortColumn: data.payload.sortColumn,
-        sortType: data.payload.sortType,
+        ...params,
+        playerCardNumber: data.payload.options?.playerCardNumber || '',
       },
     })
   }

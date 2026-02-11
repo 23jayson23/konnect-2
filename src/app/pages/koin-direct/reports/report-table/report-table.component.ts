@@ -1,21 +1,59 @@
 import { CurrencyPipe } from '@angular/common'
 import { Component, OnInit } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
+import { Actions, ofType } from '@ngrx/effects'
 import { select, Store } from '@ngrx/store'
 import Fuse from 'fuse.js'
 import * as moment from 'moment'
 import { NzModalService } from 'ng-zorro-antd/modal'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { NzTableQueryParams } from 'ng-zorro-antd/table'
+import { filter, map, take, tap } from 'rxjs/operators'
 import { MiscFunctions } from 'src/app/misc'
 import { BreadCrumbService } from 'src/app/services/breadcrumb'
 import { ConfigService } from 'src/app/services/config.service'
 import { ReportDate } from 'src/app/services/date.service'
 import { Permission } from 'src/app/services/permission/index'
-import { reportService } from 'src/app/services/report'
+import { reportService, SAReportItem } from 'src/app/services/report'
 import { settingsService } from 'src/app/services/settings'
+import { userManagementService } from 'src/app/services/userManagement'
 import * as Reducers from 'src/app/store/reducers'
 import * as ReportActions from 'src/app/store/report/actions'
+import { KD_REPORTS } from '../reports.component'
+import { merge, Subject } from 'rxjs'
+
+const WBS_OVERALL_REPORT = KD_REPORTS.find(i => i.code === 'wbs_overall')
+const WDR_REPORT = KD_REPORTS.find(i => i.code === 'wdr')
+const WBS_ACCOUNT_REPORT = KD_REPORTS.find(i => i.code === 'wbs_account')
+const PAS_REPORT = KD_REPORTS.find(i => i.code === 'pas')
+const PAD_REPORT = KD_REPORTS.find(i => i.code === 'pad')
+const LIABILITY_OLD_REPORT = KD_REPORTS.find(i => i.code === 'liability_old')
+const CSD_REPORT = KD_REPORTS.find(i => i.code === 'csd')
+const SA_REPORT = KD_REPORTS.find(i => i.code.includes('system_alteration_report'))
+const WATD_GAMING_REPORT = KD_REPORTS.find(i => i.code === 'watd_gaming')
+const WATS_GAMING_REPORT = KD_REPORTS.find(i => i.code === 'wats_gaming')
+const WATS_OVERALL_REPORT = KD_REPORTS.find(i => i.code === 'wats_overall')
+const UA_REPORT = KD_REPORTS.find(i => i.code === 'ua')
+const ER_REPORT = KD_REPORTS.find(i => i.code === 'er')
+const PLAYER_ACTIVITY_REPORT = KD_REPORTS.find(i => i.code === 'player_activity')
+const LIABILITY_REPORT = KD_REPORTS.find(i => i.code === 'liability')
+const WAT_IN_RECON_REPORT = KD_REPORTS.find(i => i.code === 'wat_in_recon')
+const WAT_OUT_RECON_REPORT = KD_REPORTS.find(i => i.code === 'wat_out_recon')
+const FAILED_TRANSACTIONS_REPORT = KD_REPORTS.find(i => i.code === 'failed_transactions')
+const SYSTEM_ERRORS_REPORT = KD_REPORTS.find(i => i.code === 'system_errors')
+const ATR_REPORT = KD_REPORTS.find(i => i.code === 'ATR')
+const CME_REPORT = KD_REPORTS.find(i => i.code === 'CME')
+const CTR_REPORT = KD_REPORTS.find(i => i.code === 'CTR')
+const CSR_REPORT = KD_REPORTS.find(i => i.code === 'CSR')
+const LIMIT_ACTIVITY_REPORT = KD_REPORTS.find(i => i.code === 'limit_activity')
+const PLAYER_STATUS_CHANGE_REPORT = KD_REPORTS.find(i => i.code === 'player_status_change_report')
+const PSR_REPORT = KD_REPORTS.find(i => i.code === 'psr')
+const EXCEEDED_DAILY_TRANSFER_REPORT = KD_REPORTS.find(
+  i => i.code === 'exceeded_daily_transfer_report',
+)
+const CAR_REPORT = KD_REPORTS.find(i => i.code === 'CAR')
+const TAR_REPORT = KD_REPORTS.find(i => i.code === 'transaction_activity_report')
+const FEE_REPORT = KD_REPORTS.find(i => i.code === 'fee_report')
 
 @Component({
   selector: 'app-report-table',
@@ -25,6 +63,7 @@ import * as ReportActions from 'src/app/store/report/actions'
 })
 export class ReportTableComponent implements OnInit {
   metadata: any = {}
+  programId: string = ''
   constructor(
     private activatedRoute: ActivatedRoute,
     private router: Router,
@@ -39,6 +78,8 @@ export class ReportTableComponent implements OnInit {
     public reportDate: ReportDate,
     public settingService: settingsService,
     private breadcrumbService: BreadCrumbService,
+    private userManagement: userManagementService,
+    private actions$: Actions,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -75,7 +116,7 @@ export class ReportTableComponent implements OnInit {
   filtered_liabilityNew: any = []
   filtered_liabilitySummary: any = []
   filtered_CSD: any = []
-  filtered_SA: any = []
+  filtered_SA: SAReportItem[] = []
   filtered_WATDetail: any = []
   filtered_WATSummaryGaming: any = []
   filtered_WATSummaryOverall: any = []
@@ -108,7 +149,7 @@ export class ReportTableComponent implements OnInit {
   table: any = []
   filteredTable: any = []
   playerFilter: any
-  tabSelected: any
+  activeReportKey: typeof KD_REPORTS[number]['key']
   aging_data: any = []
   aging_overview: any = {
     TotalAmount: [],
@@ -2512,7 +2553,7 @@ export class ReportTableComponent implements OnInit {
   liabilityNewData = []
   liabilitySummaryData = []
   CSDData = []
-  SAData = []
+  // SAData = []
   LAData = []
   WATDetailData = []
   WATSummaryGamingData = []
@@ -2546,6 +2587,14 @@ export class ReportTableComponent implements OnInit {
     })
 
     this.getVersion()
+    this.userManagement
+      .getModuleList()
+      .toPromise()
+      .then(response => {
+        this.programId =
+          response.data.find(program => ['koin direct'].includes(program.programName.toLowerCase()))
+            ?.programId || ''
+      })
   }
 
   getVersion() {
@@ -2612,7 +2661,7 @@ export class ReportTableComponent implements OnInit {
   }
 
   changeTab(tab) {
-    if (this.tabSelected != tab) {
+    if (this.activeReportKey != tab) {
       this.filteredTable = []
       this.defFilterBy = []
       this.keyword = ''
@@ -2625,7 +2674,7 @@ export class ReportTableComponent implements OnInit {
       value: null,
     }
 
-    this.tabSelected = tab
+    this.activeReportKey = tab
     this.report_id = tab
 
     // Update breadcrumb with the actual report name
@@ -2753,7 +2802,9 @@ export class ReportTableComponent implements OnInit {
     this.selectedStat = api
   }
   options: any
-  setOptions() {
+  exportFormat: 'csv' | 'html' = 'html'
+
+  setOptions(format?: 'csv' | 'html') {
     let start = '',
       end = '',
       startNewDate = '',
@@ -2767,7 +2818,7 @@ export class ReportTableComponent implements OnInit {
 
     start = this.dateSet
       ? moment(this.dateSet).format(date_format)
-      : this.tabSelected == '14' && this.currentTab === 2
+      : this.activeReportKey == PLAYER_ACTIVITY_REPORT.key && this.currentTab === 2
       ? moment(new Date()).format(date_format)
       : this.misc.defaultReportStartDate
     this.selected_day = start
@@ -2792,9 +2843,9 @@ export class ReportTableComponent implements OnInit {
       this.selected_day = start + ';' + end
     }
     if (
-      ((this.multipleTabs.indexOf(this.tabSelected) != -1 && this.currentTab === 2) ||
-        (this.tabSelected == '14' && this.currentTab === 1)) &&
-      this.tabSelected == '26' &&
+      ((this.multipleTabs.indexOf(this.activeReportKey) != -1 && this.currentTab === 2) ||
+        (this.activeReportKey == PLAYER_ACTIVITY_REPORT.key && this.currentTab === 1)) &&
+      this.activeReportKey == PSR_REPORT.key &&
       this.currentTab !== 2
     ) {
       start = this.dateSet ? moment(this.dateSet).format(date_format) : ''
@@ -2804,10 +2855,10 @@ export class ReportTableComponent implements OnInit {
     this.search = false
     if (
       (this.filterBy && this.keyword) ||
-      (this.dateRange && this.dateRange.length > 0 && this.tabSelected === '26') ||
+      (this.dateRange && this.dateRange.length > 0 && this.isActiveReport(PSR_REPORT)) ||
       (this.dateRange &&
         this.dateRange.length > 0 &&
-        this.tabSelected === '23' &&
+        this.isActiveReport(CSR_REPORT) &&
         this.currentTab === 1)
     ) {
       let filters =
@@ -2831,6 +2882,7 @@ export class ReportTableComponent implements OnInit {
         value: this.keyword,
         startdate: start,
         enddate: end,
+        ...(format && { format }),
       }
     } else if ((this.filterBy && this.keyword) || (this.dateRange && this.dateRange.length > 0)) {
       // this.pageIndex = this.pageIndex > 1 ? 1 : this.pageIndex
@@ -2845,6 +2897,7 @@ export class ReportTableComponent implements OnInit {
         value: '',
         startdate: `${start}`,
         enddate: `${end}`,
+        ...(format && { format }),
       }
     } else if (this.dateSet) {
       this.options = {
@@ -2852,22 +2905,22 @@ export class ReportTableComponent implements OnInit {
         value: '',
         startdate: this.selected_day,
         enddate: '',
+        ...(format && { format }),
       }
     } else {
-      this.options = ''
+      this.options = format ? { format } : ''
     }
   }
+
+  isActiveReport(report: typeof KD_REPORTS[number]): boolean {
+    return this.activeReportKey === report.key
+  }
+
   search: Boolean = false
   getReportWageringBalanceSummaryOverall() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportWageringBalanceSummaryOverall({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportWageringBalanceSummaryOverall(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
       const dataList = state.ReportWageringBalanceSummaryOverall
@@ -2886,13 +2939,7 @@ export class ReportTableComponent implements OnInit {
   getPlayerStatusChangeReport() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.PlayerStatusChangeReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.PlayerStatusChangeReport(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getPlayerStatusChangeReport)).subscribe(state => {
       const dataList = state.ReportPlayerStatusChangeReport
@@ -2910,15 +2957,7 @@ export class ReportTableComponent implements OnInit {
   }
   getPatronInfoReport() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.PatronInfoReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.PatronInfoReport(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getPatronInfoReport)).subscribe(state => {
       const dataList = state.ReportPatronInfoReport
       this.startDateExport = this.options.startdate
@@ -2944,13 +2983,7 @@ export class ReportTableComponent implements OnInit {
   getTransactionSessionReport() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.TransactionSessionReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.TransactionSessionReport(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getTransactionSessionReport)).subscribe(state => {
       const dataList = state.ReportTransactionSession
@@ -2982,13 +3015,7 @@ export class ReportTableComponent implements OnInit {
   getReportWageringDetailedReport() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportWageringDetailedReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportWageringDetailedReport(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe(state => {
       const dataList = state.ReportWageringDetailedReport
@@ -3065,13 +3092,7 @@ export class ReportTableComponent implements OnInit {
   getReportWageringBalanceSummaryAccount() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportWageringBalanceSummaryAccount({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportWageringBalanceSummaryAccount(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe(state => {
       const dataList = state.ReportWageringBalanceSummaryAccount
@@ -3091,13 +3112,7 @@ export class ReportTableComponent implements OnInit {
   getCashlessMonthEnd() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportCashlessMonthEndRecon({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportCashlessMonthEndRecon(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportCME)).subscribe(state => {
       const dataList = state.ReportCashlessMonthEndRecon
@@ -3116,13 +3131,7 @@ export class ReportTableComponent implements OnInit {
   getReportPlayerAccountSummary() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportPlayerAccountSummary({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportPlayerAccountSummary(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe(state => {
       const dataList = state.ReportPlayerAccountSummary
@@ -3141,13 +3150,7 @@ export class ReportTableComponent implements OnInit {
   getReportPlayerAccountDetailed() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportPlayerAccountDetailed({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportPlayerAccountDetailed(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe(state => {
       const dataList = state.ReportPlayerAccountDetailed
@@ -3165,15 +3168,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportLiability() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportLiability({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportLiability(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
       const dataList = state.ReportLiability['Old']
       this.startDateExport = this.options.startdate
@@ -3375,15 +3370,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportCSD() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportCSD({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportCSD(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportCSD)).subscribe(state => {
       const dataList = state.ReportCSD
       this.startDateExport = this.options.startdate
@@ -3401,13 +3388,7 @@ export class ReportTableComponent implements OnInit {
   getCashierTransactionReport() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportCashierTransactions({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportCashierTransactions(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe(state => {
       const dataList = state.ReportCashierTransaction
@@ -3428,15 +3409,7 @@ export class ReportTableComponent implements OnInit {
   }
   getLimitActivityReport() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.LimitActivityReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.LimitActivityReport(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getLimitActivityReport)).subscribe(state => {
       const dataList = state.ReportLimitActivity
       this.startDateExport = this.options.startdate
@@ -3451,42 +3424,52 @@ export class ReportTableComponent implements OnInit {
       }, 250)
     })
   }
+  private reset$ = new Subject<void>()
+
+  getSAReport$ = this.store.pipe(
+    select(Reducers.getReportSA),
+    tap(state => {
+      console.log(state)
+    }),
+    filter(state => state && state.report && state.report.data && state.format === 'html'),
+    tap(state => {
+      this.pageTotal = state.report.total
+    }),
+    map(state => state.report.data),
+  )
+
+  saReport$ = merge(
+    this.getSAReport$,
+    this.reset$.pipe(map(() => null)), // When reset$ fires, emit null
+  )
+
+  reportActionPayload(view: 'html' | 'export', pdf = false) {
+    return view === 'export'
+      ? {
+          limit: this.pageTotal,
+          page: 1,
+          options: { ...this.options, format: pdf ? 'pdf' : 'csv' },
+          sortColumn: this.sortField,
+          sortType: this.sortOrder,
+          programId: this.programId,
+        }
+      : {
+          limit: this.pageSize,
+          page: this.pageIndex,
+          options: { ...this.options, format: 'html' },
+          sortColumn: this.sortField,
+          sortType: this.sortOrder,
+          programId: this.programId,
+        }
+  }
+
   getReportSA() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportSA({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
-    this.store.pipe(select(Reducers.getReportSA)).subscribe(state => {
-      const dataList = state.ReportSA
-      this.startDateExport = this.options.startdate
-      this.endDateExport = this.options.enddate
-      setTimeout(() => {
-        if (dataList) {
-          this.report_total = dataList.Totaldata
-          this.pageTotal = dataList.total
-          this.SAData = dataList.data
-          this.filtered_SA = this.SAData
-        }
-      }, 250)
-    })
+    this.store.dispatch(new ReportActions.ReportSA(this.reportActionPayload('html')))
   }
   getReportWATDetail() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportWATDetail({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportWATDetail(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportWATDetail)).subscribe(state => {
       const dataList = state.ReportWATDetail
       this.startDateExport = this.options.startdate
@@ -3503,15 +3486,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportWATSummaryGaming() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportWATSummaryGaming({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportWATSummaryGaming(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe(state => {
       const dataList = state.ReportWATSummaryGaming
       this.startDateExport = this.options.startdate
@@ -3528,15 +3503,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportWATSummaryOverall() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportWATSummaryOverall({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportWATSummaryOverall(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportWATSummaryOverall)).subscribe(state => {
       const dataList = state.ReportWATSummaryOverall
       this.startDateExport = this.options.startdate
@@ -3553,15 +3520,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportUserAccessLogs() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportUserAccessLogs({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportUserAccessLogs(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe(state => {
       const dataList = state.ReportUserAccessLogs
       this.startDateExport = this.options.startdate
@@ -3578,15 +3537,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportEL() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportEL({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportEL(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportEL)).subscribe(state => {
       const dataList = state.ReportEL
       this.startDateExport = this.options.startdate
@@ -3603,15 +3554,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportWatInRecon() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportWatInRecon({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportWatInRecon(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportWatInRecon)).subscribe(state => {
       const dataList = state.ReportWatInRecon
       this.startDateExport = this.options.startdate
@@ -3631,15 +3574,7 @@ export class ReportTableComponent implements OnInit {
   }
   getReportWatOutRecon() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportWatOutRecon({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportWatOutRecon(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportWatOutRecon)).subscribe(state => {
       const dataList = state.ReportWatOutRecon
       this.startDateExport = this.options.startdate
@@ -3660,13 +3595,7 @@ export class ReportTableComponent implements OnInit {
   getFailedTransactions() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportFailedTransactions({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportFailedTransactions(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getFailedTransactions)).subscribe(state => {
       const dataList = state.ReportFailedTransactions
@@ -3688,13 +3617,7 @@ export class ReportTableComponent implements OnInit {
   getSystemErrorsandExceptions() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportSystemErrorsandExceptions({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportSystemErrorsandExceptions(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getSystemErrorsandExceptions)).subscribe(state => {
       const dataList = state.ReportSystemErrorsandExceptions
@@ -3716,15 +3639,7 @@ export class ReportTableComponent implements OnInit {
   }
   getAuditTrailReport() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportAuditTrail({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportAuditTrail(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getReportAuditTrail)).subscribe(state => {
       const dataList = state.ReportAuditTrail
       this.startDateExport = this.options.startdate
@@ -3745,13 +3660,7 @@ export class ReportTableComponent implements OnInit {
   getExceededDailyTransferReport() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.ReportExceededDailyTransfer({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.ReportExceededDailyTransfer(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getExceededDailyTransferReport)).subscribe(state => {
       const dataList = state.ReportExceededDailyTransfer
@@ -3770,15 +3679,7 @@ export class ReportTableComponent implements OnInit {
   }
   getCashierAdjustmentReport() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.ReportCashierAdjustment({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.ReportCashierAdjustment(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getCashierAdjustmentReport)).subscribe(state => {
       const dataList = state.ReportCashierAdjustment
       this.startDateExport = this.options.startdate
@@ -3797,13 +3698,7 @@ export class ReportTableComponent implements OnInit {
   getTransactionActivityReports() {
     this.setOptions()
     this.store.dispatch(
-      new ReportActions.TransactionActivityReports({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
+      new ReportActions.TransactionActivityReports(this.reportActionPayload('html')),
     )
     this.store.pipe(select(Reducers.getTransactionActivityReport)).subscribe(state => {
       const dataList = state.TransactionActivityReport
@@ -3851,15 +3746,7 @@ export class ReportTableComponent implements OnInit {
 
   getFeeReports() {
     this.setOptions()
-    this.store.dispatch(
-      new ReportActions.FeeReport({
-        limit: this.pageSize,
-        page: this.pageIndex,
-        options: this.options,
-        sortColumn: this.sortField,
-        sortType: this.sortOrder,
-      }),
-    )
+    this.store.dispatch(new ReportActions.FeeReport(this.reportActionPayload('html')))
     this.store.pipe(select(Reducers.getFeeReport)).subscribe(state => {
       const dataList = state.FeeReports
       this.startDateExport = this.options.startdate
@@ -3877,17 +3764,17 @@ export class ReportTableComponent implements OnInit {
   }
 
   replaceTable(data) {
-    if (this.tabSelected === '1') {
+    if (this.isActiveReport(WBS_OVERALL_REPORT)) {
       this.filtered_wageringBalanceSummaryOverall = data
-    } else if (this.tabSelected === '2') {
+    } else if (this.isActiveReport(WDR_REPORT)) {
       this.filtered_wageringDetailedReport = data
-    } else if (this.tabSelected === '3') {
+    } else if (this.isActiveReport(WBS_ACCOUNT_REPORT)) {
       this.filtered_wageringBalanceSummaryAccount = data
-    } else if (this.tabSelected === '4') {
+    } else if (this.isActiveReport(PAS_REPORT)) {
       this.filtered_playerAccountSummary = data
-    } else if (this.tabSelected === '5') {
+    } else if (this.isActiveReport(PAD_REPORT)) {
       this.filtered_playerAccountDetailed = data
-    } else if (this.tabSelected === '6') {
+    } else if (this.isActiveReport(LIABILITY_OLD_REPORT)) {
       this.filtered_WATDetail = data
     }
   }
@@ -3925,7 +3812,7 @@ export class ReportTableComponent implements OnInit {
     let date_format = 'YYYY-MM-DD'
     let field = 'datecreated'
 
-    if (this.tabSelected == '2') {
+    if (this.activeReportKey == WDR_REPORT.key) {
       field = 'TRANSACTION_TIMESTAMP'
     } else {
       field = 'TRANSACTION_DATE'
@@ -3945,23 +3832,25 @@ export class ReportTableComponent implements OnInit {
         : table
 
     if (date.length == 0) {
-      this.changeTab(this.tabSelected) // to reset to original data
+      this.changeTab(this.activeReportKey) // to reset to original data
     }
     this.replaceTable(this.filteredTable)
   }
 
   JsonFields: any = []
-  JsonData: any
+  JsonData: string = ''
   JsonTable: any
-  loadingJson: boolean = false
+  // loadingJson: boolean = false
   has_gt: boolean = false
   padding: number = 0
   footerpadding: number = 0
 
-  setJson(title, pdf?) {
+  setJson(title, pdf = false) {
     this.getCutOff()
     this.has_gt = false
     this.padding = 0
+    const format = pdf ? 'html' : 'csv'
+    this.setOptions(format)
     if (this.sortField && this.sortOrder) {
       this.sortField = this.sortField.indexOf('Currency')
         ? this.sortField.replace('Currency', '')
@@ -3985,18 +3874,11 @@ export class ReportTableComponent implements OnInit {
           )
       }
     }
-    this.loadingJson = true
     this.JsonData = ''
-    if (this.tabSelected === '1') {
+    if (this.isActiveReport(WBS_OVERALL_REPORT)) {
       this.report
         .getReportWageringBalanceSummaryOverall({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4018,7 +3900,6 @@ export class ReportTableComponent implements OnInit {
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.wageringBalanceSummaryAccount.length - 1
             this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
@@ -4037,16 +3918,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '2') {
+    } else if (this.isActiveReport(WDR_REPORT)) {
       this.report
         .getReportWageringDetailedReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4077,7 +3952,6 @@ export class ReportTableComponent implements OnInit {
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.wageringDetailedReport.length - 1
             this.JsonFields = this.wageringDetailedReport.map(a => {
@@ -4096,16 +3970,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '3') {
+    } else if (this.isActiveReport(WBS_ACCOUNT_REPORT)) {
       this.report
         .getReportWageringBalanceSummaryAccount({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4126,7 +3994,6 @@ export class ReportTableComponent implements OnInit {
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.wageringBalanceSummaryAccount.length - 1
             this.JsonFields = this.wageringBalanceSummaryAccount.map(a => {
@@ -4145,16 +4012,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '4') {
+    } else if (this.isActiveReport(PAS_REPORT)) {
       this.report
         .getReportPlayerAccountSummary({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4172,7 +4033,6 @@ export class ReportTableComponent implements OnInit {
               v.ENDING_BALANCE = this.misc.transformCurrency(v.ENDING_BALANCE)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.playerAccountSummary.length - 1
             this.JsonFields = this.playerAccountSummary.map(a => {
@@ -4191,16 +4051,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '5') {
+    } else if (this.isActiveReport(PAD_REPORT)) {
       this.report
         .getReportPlayerAccountDetailed({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4217,7 +4071,6 @@ export class ReportTableComponent implements OnInit {
               v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.playerAccountDetailed.length - 1
             this.JsonFields = this.playerAccountDetailed.map(a => {
@@ -4236,16 +4089,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '6') {
+    } else if (this.isActiveReport(LIABILITY_OLD_REPORT)) {
       this.report
         .getReportLiability({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4265,7 +4112,6 @@ export class ReportTableComponent implements OnInit {
               v.endingBalance = this.misc.transformCurrency(v.endingBalance)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.liability.length - 1
             this.JsonFields = this.liability.map(a => {
@@ -4284,16 +4130,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '7') {
+    } else if (this.isActiveReport(CSD_REPORT)) {
       this.report
         .getReportCSD({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4311,7 +4151,6 @@ export class ReportTableComponent implements OnInit {
               v.transactionAmount = this.misc.transformCurrency(v.transactionAmount)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.CSD.length - 1
             this.JsonFields = this.CSD.map(a => {
@@ -4330,75 +4169,40 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '8') {
-      this.report
-        .getReportSA({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
-        })
-        .subscribe(
-          async (data: any) => {
-            this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
-              // if data retrieved is object, return to 0
-              v.systemAlterationType =
-                typeof v.systemAlterationType !== 'object' ? v.systemAlterationType : ''
-              v.systemAlterationLog =
-                typeof v.systemAlterationLog !== 'object' ? v.systemAlterationLog : ''
-              v.dataValueBeforeAlteration =
-                typeof v.dataValueBeforeAlteration !== 'object'
-                  ? v.dataValueBeforeAlteration.replace(/\n/g, '')
-                  : ''
-              v.dataValueAfterAlteration =
-                typeof v.dataValueAfterAlteration !== 'object'
-                  ? v.dataValueAfterAlteration.replace(/\n/g, '')
-                  : ''
-              v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
-              v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
-              return v
-            })
-            this.loadingJson = false
+    } else if (this.isActiveReport(SA_REPORT)) {
+      // TODO: refactor other reports;
+      // TODO: better if we remove all the redux stuff, i dont think we benefit much on using this pattern on an admin portal
+      this.actions$
+        .pipe(ofType<ReportActions.ReportSASuccess>(ReportActions.REPORT_SA_SUCCESSFUL), take(1))
+        .subscribe(action => {
+          const dataList = action.data.report
+          if (dataList && dataList.data) {
+            this.report_total = dataList.total
+            this.JsonTable = dataList.data
             this.downloading = false
             this.footerpadding = this.SA.length - 1
             this.JsonFields = this.SA.map(a => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData +=
-                element.systemAlterationLog +
-                ',' +
-                `"${element.dataValueBeforeAlteration}"` +
-                ',' +
-                `"${element.dataValueAfterAlteration}"` +
-                ',' +
-                element.logTimeStamp +
-                ',' +
-                element.alterationOwner +
-                ','
+            this.JsonTable.forEach(item => {
+              this.JsonData += [
+                item.systemAlterationLog,
+                `"${item.dataValueBeforeAlteration}"`,
+                `"${item.dataValueAfterAlteration}"`,
+                item.logTimeStamp,
+                item.alterationOwner,
+              ].join(',')
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
-          },
-          err => {
-            this.notification.warning('Download Failed', `Please try again.`)
-            this.downloading = false
-          },
-        )
-    } else if (this.tabSelected === '9') {
+          }
+        })
+
+      this.store.dispatch(new ReportActions.ReportSA(this.reportActionPayload('export', pdf)))
+    } else if (this.isActiveReport(WATD_GAMING_REPORT)) {
       this.report
         .getReportWATDetail({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4415,7 +4219,6 @@ export class ReportTableComponent implements OnInit {
               v.AMOUNT = this.misc.transformCurrency(v.AMOUNT)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.WATDetail.length - 1
             this.JsonFields = this.WATDetail.map(a => {
@@ -4434,16 +4237,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '10') {
+    } else if (this.isActiveReport(WATS_GAMING_REPORT)) {
       this.report
         .getReportWATSummaryGaming({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4459,7 +4256,6 @@ export class ReportTableComponent implements OnInit {
               v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.WATSummaryGaming.length - 1
             this.JsonFields = this.WATSummaryGaming.map(a => {
@@ -4478,16 +4274,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '11') {
+    } else if (this.isActiveReport(WATS_OVERALL_REPORT)) {
       this.report
         .getReportWATSummaryOverall({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4503,7 +4293,6 @@ export class ReportTableComponent implements OnInit {
               v.WAT_OUT = this.misc.transformCurrency(v.WAT_OUT)
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.WATSummaryOverall.length - 1
             this.JsonFields = this.WATSummaryOverall.map(a => {
@@ -4522,16 +4311,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '12') {
+    } else if (this.isActiveReport(UA_REPORT)) {
       this.report
         .getReportUserAccessLogs({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4556,7 +4339,6 @@ export class ReportTableComponent implements OnInit {
               v.accountStatus = v.accountStatus == 'A' ? 'Active' : 'Deactivated'
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.UserAccessLogs.length - 1
             this.JsonFields = this.UserAccessLogs.map(a => {
@@ -4575,16 +4357,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '13') {
+    } else if (this.isActiveReport(ER_REPORT)) {
       this.report
         .getReportEL({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -4604,7 +4380,6 @@ export class ReportTableComponent implements OnInit {
               v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
               return v
             })
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.EL.length - 1
             this.JsonFields = this.EL.map(a => {
@@ -4623,7 +4398,7 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '14') {
+    } else if (this.isActiveReport(PLAYER_ACTIVITY_REPORT)) {
       this.report
         .getPlayerActivityReport({
           payload: {
@@ -4640,6 +4415,7 @@ export class ReportTableComponent implements OnInit {
                 : this.currentTab === 3
                 ? 'DETAILED'
                 : 'CONSOLIDATED',
+            programId: this.programId,
           },
         })
         .subscribe(
@@ -4678,7 +4454,6 @@ export class ReportTableComponent implements OnInit {
               this.has_gt = true
               this.padding = 6
               this.footerpadding = this.Player_Activity.length - 1
-              this.loadingJson = false
               this.downloading = false
 
               this.JsonFields = this.Player_Activity.map(a => {
@@ -4782,7 +4557,6 @@ export class ReportTableComponent implements OnInit {
                 },
               ]
 
-              this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.reportSummary.length - 1
 
@@ -4866,7 +4640,6 @@ export class ReportTableComponent implements OnInit {
               this.padding = 11
               this.footerpadding = this.playerActivityDetailed.length - 1
 
-              this.loadingJson = false
               this.downloading = false
 
               this.JsonFields = this.playerActivityDetailed.map(a => {
@@ -4930,7 +4703,6 @@ export class ReportTableComponent implements OnInit {
               this.padding = 9
               this.footerpadding = this.playerActivityConsolidated.length - 1
 
-              this.loadingJson = false
               this.downloading = false
 
               this.JsonFields = this.playerActivityConsolidated.map(a => {
@@ -4951,7 +4723,7 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '15') {
+    } else if (this.isActiveReport(LIABILITY_REPORT)) {
       this.report
         .getReportLiabilityNew({
           payload: {
@@ -4961,6 +4733,7 @@ export class ReportTableComponent implements OnInit {
             sortColumn: this.sortField,
             sortType: this.sortOrder,
             type: this.currentTab === 1 ? 'DETAILED' : 'SUMMARY',
+            programId: this.programId,
           },
         })
         .subscribe(
@@ -4999,7 +4772,6 @@ export class ReportTableComponent implements OnInit {
               this.padding = 8
               this.footerpadding = this.liabilityNew.length - 1
 
-              this.loadingJson = false
               this.downloading = false
 
               this.JsonFields = this.liabilityNew.map(a => {
@@ -5116,7 +4888,6 @@ export class ReportTableComponent implements OnInit {
                 },
               ]
 
-              this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.reportSummary.length - 1
               this.JsonFields = this.reportSummary.map(a => {
@@ -5136,16 +4907,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '16') {
+    } else if (this.isActiveReport(WAT_IN_RECON_REPORT)) {
       this.report
         .getReportWatInRecon({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5181,7 +4946,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 1
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.WATInOutRecon.length - 1
             this.JsonFields = this.WATInOutRecon.map(a => {
@@ -5201,16 +4965,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '17') {
+    } else if (this.isActiveReport(WAT_OUT_RECON_REPORT)) {
       this.report
         .getReportWatOutRecon({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5246,7 +5004,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 1
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.WATOutRecon.length - 1
             this.JsonFields = this.WATOutRecon.map(a => {
@@ -5266,16 +5023,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '18') {
+    } else if (this.isActiveReport(FAILED_TRANSACTIONS_REPORT)) {
       this.report
         .getReportFailedTransactions({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5313,7 +5064,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 7
             this.footerpadding = this.failedTransactions.length - 1
-            this.loadingJson = false
             this.downloading = false
 
             this.JsonFields = this.failedTransactions.map(a => {
@@ -5333,16 +5083,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '19') {
+    } else if (this.isActiveReport(SYSTEM_ERRORS_REPORT)) {
       this.report
         .getReportSystemErrorsandExceptions({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5371,7 +5115,6 @@ export class ReportTableComponent implements OnInit {
             // this.has_gt = true
             this.padding = 1
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.System_Errors_Exceptions.length - 1
             this.JsonFields = this.System_Errors_Exceptions.map(a => {
@@ -5390,16 +5133,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '20') {
+    } else if (this.isActiveReport(ATR_REPORT)) {
       this.report
         .getReportAuditTrail({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5439,7 +5176,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 12
             this.footerpadding = this.AuditTrailReport.length - 1
-            this.loadingJson = false
             this.downloading = false
 
             this.JsonFields = this.AuditTrailReport.map(a => {
@@ -5459,16 +5195,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '21') {
+    } else if (this.isActiveReport(CME_REPORT)) {
       this.report
         .getReportCME({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5603,7 +5333,6 @@ export class ReportTableComponent implements OnInit {
               },
             ]
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.CashlessMonthEnd.length - 1
             this.JsonFields = this.CashlessMonthEnd.map(a => {
@@ -5622,16 +5351,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '22') {
+    } else if (this.isActiveReport(CTR_REPORT)) {
       this.report
         .getCashierTransactionReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5663,7 +5386,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 10
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.CashierTransactionReport.length - 1
             this.JsonFields = this.CashierTransactionReport.map(a => {
@@ -5683,7 +5405,7 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '23') {
+    } else if (this.isActiveReport(CSR_REPORT)) {
       this.report
         .getCashierSummaryReport({
           payload: {
@@ -5693,6 +5415,7 @@ export class ReportTableComponent implements OnInit {
             sortColumn: this.sortField,
             sortType: this.sortOrder,
             type: this.currentTab === 1 ? 'SUMMARY' : 'OVERALL',
+            programId: this.programId,
           },
         })
         .subscribe(
@@ -5710,7 +5433,6 @@ export class ReportTableComponent implements OnInit {
                 return v
               })
               this.exesrow = true
-              this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.CashierSummary.length - 1
               this.JsonFields = this.CashierSummary.map(a => {
@@ -5728,7 +5450,6 @@ export class ReportTableComponent implements OnInit {
                 return res
               })
               this.exesrow = false
-              this.loadingJson = false
               this.downloading = false
               this.footerpadding = this.CashierSummaryOverall.length - 1
               this.JsonFields = this.CashierSummaryOverall.map(a => {
@@ -5756,16 +5477,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '24') {
+    } else if (this.isActiveReport(LIMIT_ACTIVITY_REPORT)) {
       this.report
         .getLimitActivityReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5787,7 +5502,6 @@ export class ReportTableComponent implements OnInit {
             // this.has_gt = true
             this.padding = 10
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.LimitActivityReport.length - 1
             this.JsonFields = this.LimitActivityReport.map(a => {
@@ -5806,16 +5520,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '25') {
+    } else if (this.isActiveReport(PLAYER_STATUS_CHANGE_REPORT)) {
       this.report
         .getPlayerStatusReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5836,7 +5544,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = false
             this.padding = 10
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding =
               this.metadata.client != 'lnw'
@@ -5871,16 +5578,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '26') {
+    } else if (this.isActiveReport(PSR_REPORT)) {
       this.report
         .getPatronInfoReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5924,7 +5625,6 @@ export class ReportTableComponent implements OnInit {
             // if has grand total return true
             this.has_gt = false
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.patronInfo.length - 1
             this.JsonFields = this.patronInfo.map(a => {
@@ -5943,16 +5643,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '27') {
+    } else if (this.isActiveReport(EXCEEDED_DAILY_TRANSFER_REPORT)) {
       this.report
         .getExceededDailyTransferReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -5977,7 +5671,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = false
             // this.padding = 10
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding =
               this.metadata.client != 'lnw'
@@ -6013,16 +5706,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '28') {
+    } else if (this.isActiveReport(CAR_REPORT)) {
       this.report
         .getCashierAdjustmentReport({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -6049,7 +5736,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = false
             // this.padding = 10
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.CashierAdjustmentReport.length - 1
             this.JsonFields = this.CashierAdjustmentReport.map(a => {
@@ -6068,16 +5754,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '29') {
+    } else if (this.isActiveReport(TAR_REPORT)) {
       this.report
         .getTransactionActivityReports({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -6128,7 +5808,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 11
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.TransactionActivityReports.length - 1
             this.JsonFields = this.TransactionActivityReports.map(a => {
@@ -6148,16 +5827,10 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.tabSelected === '30') {
+    } else if (this.isActiveReport(FEE_REPORT)) {
       this.report
         .getFeeReports({
-          payload: {
-            limit: this.pageTotal,
-            page: 1,
-            options: this.options,
-            sortColumn: this.sortField,
-            sortType: this.sortOrder,
-          },
+          payload: this.reportActionPayload('export', pdf),
         })
         .subscribe(
           async (data: any) => {
@@ -6191,7 +5864,6 @@ export class ReportTableComponent implements OnInit {
             this.has_gt = true
             this.padding = 8
 
-            this.loadingJson = false
             this.downloading = false
             this.footerpadding = this.FeeReport.length - 1
             this.JsonFields = this.FeeReport.map(a => {
@@ -6212,14 +5884,13 @@ export class ReportTableComponent implements OnInit {
           },
         )
     } else {
-      this.loadingJson = false
       this.downloading = false
     }
     this.report_title = title
   }
   overallPMF: any
   formattedDate: any
-  JsonToCSV(title, pdf?) {
+  JsonToCSV(title, pdf = false) {
     // Get the current date
     let currentDate = new Date()
     let year = currentDate.getFullYear()
@@ -6228,9 +5899,9 @@ export class ReportTableComponent implements OnInit {
     let formattedDate = `${year}-${month}-${day}`
     this.formattedDate = formattedDate
 
-    if (this.tabSelected === '15') {
+    if (this.isActiveReport(LIABILITY_REPORT)) {
       title = this.currentTab === 1 ? 'Liability Detailed Report' : 'Liability Summary Report'
-    } else if (this.tabSelected === '14') {
+    } else if (this.isActiveReport(PLAYER_ACTIVITY_REPORT)) {
       title =
         this.currentTab === 1
           ? 'Player Activity Daily Report'
@@ -6239,7 +5910,7 @@ export class ReportTableComponent implements OnInit {
           : this.currentTab === 3
           ? 'Player Activity Detailed Report'
           : 'Player Activity Detailed Report (Consolidated)'
-    } else if (this.tabSelected === '23') {
+    } else if (this.isActiveReport(CSR_REPORT)) {
       title = this.currentTab === 1 ? 'Cashier Summary Report' : 'Cashier Summary Report (Overall)'
     }
     this.downloading = true
@@ -6293,7 +5964,7 @@ export class ReportTableComponent implements OnInit {
     })
   }
   period = ''
-  printCSV(title, pdf?) {
+  printCSV(title, pdf = false) {
     this.updateDateTime()
     let date = this.startDateExport == '1970-1-1' ? [] : [this.startDateExport, this.endDateExport]
     let date_format = 'MMMM-DD-YYYY'
@@ -6310,9 +5981,9 @@ export class ReportTableComponent implements OnInit {
         : ''
 
     if (
-      (this.tabSelected == '23' && this.currentTab == 2) ||
-      this.tabSelected == '21' ||
-      (this.tabSelected == '14' && this.currentTab == 2)
+      (this.activeReportKey == CSR_REPORT.key && this.currentTab == 2) ||
+      this.activeReportKey == CME_REPORT.key ||
+      (this.activeReportKey == PLAYER_ACTIVITY_REPORT.key && this.currentTab == 2)
     ) {
       this.period = this.period ? 'as of ' + this.period : ''
     }
@@ -6327,7 +5998,7 @@ export class ReportTableComponent implements OnInit {
     csvStr += this.JsonData
     if (this.has_gt && this.grand_total) {
       csvStr += comma.repeat(this.padding - 1)
-      if (this.tabSelected === '14' && this.currentTab === 1) {
+      if (this.isActiveReport(PLAYER_ACTIVITY_REPORT) && this.currentTab === 1) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.gt_beg_bal +
@@ -6344,7 +6015,7 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.gt_end_bal +
           '\n\n'
-      } else if (this.tabSelected === '14' && this.currentTab === 3) {
+      } else if (this.isActiveReport(PLAYER_ACTIVITY_REPORT) && this.currentTab === 3) {
         csvStr +=
           'Grand Total,' +
           ',' +
@@ -6358,7 +6029,7 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.gt_adjustment +
           '\n\n'
-      } else if (this.tabSelected === '14' && this.currentTab === 4) {
+      } else if (this.isActiveReport(PLAYER_ACTIVITY_REPORT) && this.currentTab === 4) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.gt_deposits +
@@ -6369,9 +6040,12 @@ export class ReportTableComponent implements OnInit {
           '\n' +
           '*Note: an unwagered balance should not accumulate when "pass-through" feature is enabled.' +
           '\n\n'
-      } else if (this.tabSelected === '15') {
+      } else if (this.isActiveReport(LIABILITY_REPORT)) {
         csvStr += 'Grand Total,' + this.grand_total.gt_cin + ',' + this.grand_total.gt_cout + '\n\n'
-      } else if (this.tabSelected === '16' || this.tabSelected === '17') {
+      } else if (
+        this.isActiveReport(WAT_IN_RECON_REPORT) ||
+        this.isActiveReport(WAT_OUT_RECON_REPORT)
+      ) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.total_wat_in_out_device +
@@ -6382,7 +6056,7 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.total_variancePctg +
           '\n\n'
-      } else if (this.tabSelected === '18') {
+      } else if (this.isActiveReport(FAILED_TRANSACTIONS_REPORT)) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.grandTotal_Amount +
@@ -6391,7 +6065,7 @@ export class ReportTableComponent implements OnInit {
           'Failed Transaction Count,' +
           this.grand_total.total +
           '\n\n'
-      } else if (this.tabSelected === '20') {
+      } else if (this.isActiveReport(ATR_REPORT)) {
         csvStr +=
           'Grand Total,' +
           ',' +
@@ -6403,7 +6077,7 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.finalTotal_Amount +
           '\n\n'
-      } else if (this.tabSelected === '22') {
+      } else if (this.isActiveReport(CTR_REPORT)) {
         csvStr +=
           'Grand Total,' +
           this.grand_total.debit_Total +
@@ -6412,12 +6086,12 @@ export class ReportTableComponent implements OnInit {
           ',' +
           this.grand_total.transaction_Total +
           '\n\n'
-      } else if (this.tabSelected === '29') {
+      } else if (this.isActiveReport(TAR_REPORT)) {
         csvStr += 'Total Successful,' + this.grand_total.successTotal + '\n'
         csvStr += comma.repeat(this.padding - 1)
         csvStr += 'Total Failed,' + this.grand_total.failedTotal
         '\n\n'
-      } else if (this.tabSelected === '30') {
+      } else if (this.isActiveReport(FEE_REPORT)) {
         csvStr +=
           'Grand Total,' + this.grand_total.grandTotal + ',' + this.grand_total.feeTotal + '\n\n'
       }
@@ -6610,7 +6284,7 @@ export class ReportTableComponent implements OnInit {
     this.pageSize = pageSize
 
     this.pageIndex = pageIndex
-    this.changeTab(this.tabSelected)
+    this.changeTab(this.activeReportKey)
   }
   onQueryParamsChangeSettle(params: NzTableQueryParams) {
     const { pageSize, pageIndex, sort, filter } = params
@@ -6621,7 +6295,7 @@ export class ReportTableComponent implements OnInit {
     this.sortOrderSettle = sortOrder == 'ascend' ? 'ASC' : 'DESC'
     this.pageSize = pageSize
     this.pageIndex = pageIndex
-    this.changeTab(this.tabSelected)
+    this.changeTab(this.activeReportKey)
   }
 
   currentTab = 1
@@ -6685,6 +6359,8 @@ export class ReportTableComponent implements OnInit {
     this.notification.error('Error: Missing Date', 'Please enter a date to display the data')
   }
   resetDatabyTable() {
+    this.reset$.next()
+
     this.filtered_Audit_Trail_Report = []
     this.filtered_liabilityNew = []
     this.filtered_LimitActivityReport = []
@@ -6702,7 +6378,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_ExceededDailyTransfer = []
     this.filtered_PSCR = []
     this.filtered_CashierAdjustmentReport = []
-    this.filtered_SA = []
+    // this.filtered_SA = []
     this.filtered_TransactionActivityReport = []
     this.filtered_FeeReport = []
   }
@@ -6722,5 +6398,9 @@ export class ReportTableComponent implements OnInit {
       s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
+  }
+
+  disabledFutureDate = (current: Date): boolean => {
+    return current && current > new Date()
   }
 }

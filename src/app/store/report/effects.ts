@@ -25,7 +25,7 @@ export class ReportEffects {
   reportPlayerAccountDetailed: [] = []
   reportLiability: [] = []
   reportCSD: [] = []
-  reportSA: [] = []
+  // reportSA: [] = []
   reportWATDetail: [] = []
   reportWATSummaryGaming: [] = []
   reportWATSummaryOverall: [] = []
@@ -614,15 +614,16 @@ export class ReportEffects {
     }),
   )
   @Effect()
-  getReportSA: Observable<any> = this.actions.pipe(
+  getReportSA = this.actions.pipe(
     ofType(act.REPORT_SA),
     map((action: act.ReportSA) => action),
     concatMap(action =>
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
-    switchMap(([payload, settings]) => {
-      return this.reportService.getReportSA(payload).pipe(
+    switchMap(([action, settings]) => {
+      return this.reportService.getReportSA(action.payload).pipe(
         map(res => {
+          const format = action.payload.options?.format || 'html'
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.systemAlterationType =
@@ -636,20 +637,24 @@ export class ReportEffects {
             v.logTimeStamp = typeof v.logTimeStamp !== 'object' ? v.logTimeStamp : ''
             v.alterationOwner = typeof v.alterationOwner !== 'object' ? v.alterationOwner : ''
 
-            v.transactionAmount = this.currencyPipe.transform(
-              v.transactionAmount,
-              'USD',
-              'symbol',
-              '1.2-2',
-            )
+            // field doesnt exists?
+            // v.transactionAmount = this.currencyPipe.transform(
+            //   v.transactionAmount,
+            //   'USD',
+            //   'symbol',
+            //   '1.2-2',
+            // )
 
-            v.dataValueAfterAlteration = v.dataValueAfterAlteration.replace(/\n/g, '<br>')
-            v.dataValueBeforeAlteration = v.dataValueBeforeAlteration.replace(/\n/g, '<br>')
+            if (format === 'csv') {
+              v.dataValueAfterAlteration = v.dataValueAfterAlteration.replace(/\n/g, '')
+              v.dataValueBeforeAlteration = v.dataValueBeforeAlteration.replace(/\n/g, '')
+            } else {
+              v.dataValueAfterAlteration = v.dataValueAfterAlteration.replace(/\n/g, '<br>')
+              v.dataValueBeforeAlteration = v.dataValueBeforeAlteration.replace(/\n/g, '<br>')
+            }
             return v
           })
-          this.reportSA = []
-          this.reportSA['ReportSA'] = res
-          return new act.ReportSASuccess(this.reportSA)
+          return new act.ReportSASuccess({ format, report: res })
         }),
       )
     }),
@@ -2220,7 +2225,7 @@ export class ReportEffects {
       )
     }),
   )
-  
+
   @Effect()
   getVoucherTransaction: Observable<any> = this.actions.pipe(
     ofType(act.REPORT_VOUCHER_TRANSACTION),

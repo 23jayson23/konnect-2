@@ -1,10 +1,5 @@
 @import 'src/app/components/mixins.scss';
 
-.export-btn {
-  padding: 6.4px 15px;
-  font-size: 14px;
-  font-weight: 300;
-}
 nz-table {
   tbody tr td {
     text-align: center;
@@ -42,12 +37,6 @@ button {
   }
 }
 
-.button-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .show {
   display: block !important;
 }
@@ -60,10 +49,6 @@ button {
 
 button.ant-btn-link {
   color: $primary-color !important;
-}
-
-button.btn-back {
-  color: $dark !important;
 }
 
 .hovered {

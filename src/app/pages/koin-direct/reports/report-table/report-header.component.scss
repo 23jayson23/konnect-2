@@ -1,0 +1,33 @@
+@import 'src/app/components/mixins.scss';
+
+button.btn-back {
+  color: $dark !important;
+  padding: 0;
+  margin-right: 16px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: $dark;
+}
+
+.export-btn {
+  padding: 6.4px 15px;
+  font-size: 14px;
+  font-weight: 300;
+  min-width: 150px;
+
+  .button-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .export-icon {
+    margin-bottom: 0;
+    width: 20px;
+    height: 20px;
+  }
+}

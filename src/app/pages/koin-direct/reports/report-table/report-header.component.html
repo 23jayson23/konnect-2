@@ -1,0 +1,35 @@
+<div class="row align-items-center mb-3">
+  <div class="d-flex col-md-9 col-xl-10">
+    <button nz-button nzType="link" [routerLink]="backUrl" class="btn-back">
+      <i nz-icon nzType="arrow-left" nzTheme="outline"></i>
+    </button>
+    <div class="page-title fw-500 text-dark">{{ title }}</div>
+  </div>
+  <div class="col-md-3 col-xl-2 text-right">
+    <button
+      [disabled]="isExportDisabled"
+      [nzDisabled]="isExportDisabled"
+      nz-button
+      nz-dropdown
+      nzSize="large"
+      nzType="primary"
+      class="export-btn"
+      [nzDropdownMenu]="menu"
+    >
+      <div class="button-inner">
+        Export
+        <img class="export-icon" src="/assets/icons/v3/Export.svg" />
+      </div>
+    </button>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu>
+        <li nz-menu-item (click)="onCsvClick()">
+          <a><i nz-icon nzType="file"></i> CSV</a>
+        </li>
+        <li nz-menu-item (click)="onPdfClick()" *ngIf="showPdfOption">
+          <a><i nz-icon nzType="file"></i> PDF</a>
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+</div>
