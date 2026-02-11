@@ -13,7 +13,7 @@ import { Permission } from 'src/app/services/permission/index'
 import { playerService } from 'src/app/services/player'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
-
+import { default as envConfig } from 'src/assets/config/env.json'
 interface DataItem {
   playercardnumber: string
   lastname: string
@@ -69,11 +69,14 @@ export class PlayersComponent implements OnInit {
   pdf_data: any = []
   pdf_fields: any = []
   period: any = ''
+  isKD = false
   ngOnInit(): void {
     this.metadata.dashboard.doughnut.labels.map((l, i) => {
       this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
     })
     this.getVersion()
+    this.isKD = this.inferCategoryFromUrl().includes('koin-direct')
+    this.initializeColumns()
   }
 
   getVersion() {
@@ -130,72 +133,84 @@ export class PlayersComponent implements OnInit {
       dataIndex: 'STATUS',
     },
   ]
-  listOfColumn = [
-    {
-      title: 'Player ID',
-      sortOrder: null,
-      dataIndex: 'accountNumber',
-      sortFn: (a, b) => a.accountNumber - b.accountNumber,
-      sortDirections: ['ascend', 'descend', null],
-      upload: 1,
-    },
-    {
-      title: 'First Name',
-      sortOrder: null,
-      dataIndex: 'firstName',
-      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 1,
-    },
-    {
-      title: 'Last Name',
-      sortOrder: null,
-      dataIndex: 'lastName',
-      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 1,
-    },
-    {
-      title: 'Date Of Birth',
-      sortOrder: null,
-      dataIndex: 'dob',
-      sortFn: (a, b) => a.dob.localeCompare(b.dob),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 1,
-    },
-    {
-      title: 'Enrollment Date',
-      sortOrder: null,
-      dataIndex: 'accountCreationDate',
-      sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 2,
-    },
-    {
-      title: 'Last Updated By',
-      sortOrder: null,
-      dataIndex: 'lastUpdatedBy',
-      sortFn: (a, b) => a.lastUpdatedBy.localeCompare(b.lastUpdatedBy),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 2,
-    },
-    {
-      title: 'Enrollment Status',
-      sortOrder: null,
-      dataIndex: 'enrollmentStatus',
-      sortFn: (a, b) => a.enrollmentStatus.localeCompare(b.enrollmentStatus),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 2,
-    },
-    {
-      title: 'Status',
-      sortOrder: null,
-      dataIndex: 'status',
-      sortFn: (a, b) => a.status.localeCompare(b.status),
-      sortDirections: ['ascend', 'descend', null],
-      upload: 1,
-    },
-  ]
+
+  personalInfoColumns: any[] = []
+  listOfColumn: any[] = []
+
+  private initializeColumns() {
+    this.personalInfoColumns = !this.isKD
+      ? [
+          {
+            title: 'First Name',
+            sortOrder: null,
+            dataIndex: 'firstName',
+            sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+            sortDirections: ['ascend', 'descend', null],
+            upload: 1,
+          },
+          {
+            title: 'Last Name',
+            sortOrder: null,
+            dataIndex: 'lastName',
+            sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+            sortDirections: ['ascend', 'descend', null],
+            upload: 1,
+          },
+          {
+            title: 'Date Of Birth',
+            sortOrder: null,
+            dataIndex: 'dob',
+            sortFn: (a, b) => a.dob.localeCompare(b.dob),
+            sortDirections: ['ascend', 'descend', null],
+            upload: 1,
+          },
+        ]
+      : []
+
+    this.listOfColumn = [
+      ...this.personalInfoColumns,
+      {
+        title: 'Player ID',
+        sortOrder: null,
+        dataIndex: 'accountNumber',
+        sortFn: (a, b) => a.accountNumber - b.accountNumber,
+        sortDirections: ['ascend', 'descend', null],
+        upload: 1,
+      },
+      {
+        title: 'Enrollment Date',
+        sortOrder: null,
+        dataIndex: 'accountCreationDate',
+        sortFn: (a, b) => a.accountCreationDate.localeCompare(b.accountCreationDate),
+        sortDirections: ['ascend', 'descend', null],
+        upload: 2,
+      },
+      {
+        title: 'Last Updated By',
+        sortOrder: null,
+        dataIndex: 'lastUpdatedBy',
+        sortFn: (a, b) => a.lastUpdatedBy.localeCompare(b.lastUpdatedBy),
+        sortDirections: ['ascend', 'descend', null],
+        upload: 2,
+      },
+      {
+        title: 'Enrollment Status',
+        sortOrder: null,
+        dataIndex: 'enrollmentStatus',
+        sortFn: (a, b) => a.enrollmentStatus.localeCompare(b.enrollmentStatus),
+        sortDirections: ['ascend', 'descend', null],
+        upload: 2,
+      },
+      {
+        title: 'Status',
+        sortOrder: null,
+        dataIndex: 'status',
+        sortFn: (a, b) => a.status.localeCompare(b.status),
+        sortDirections: ['ascend', 'descend', null],
+        upload: 1,
+      },
+    ]
+  }
   options: any = ''
   sortField: any
   sortOrder: any
@@ -395,23 +410,16 @@ export class PlayersComponent implements OnInit {
         this.JsonFields = this.JsonFields.map(a => a.title)
         this.JsonData = ''
         this.JsonTable.forEach(element => {
-          this.JsonData +=
-            element.accountNumber +
-            ',' +
-            element.firstName +
-            ',' +
-            element.lastName +
-            ',' +
-            element.dob +
-            ',' +
-            element.accountCreationDate +
-            ',' +
-            element.lastUpdatedBy +
-            ',' +
-            element.enrollmentStatus +
-            ',' +
-            element.status +
-            '\n'
+          const row = [
+            element.accountNumber,
+            ...(this.isKD ? [] : [element.firstName, element.lastName, element.dob]),
+            element.accountCreationDate,
+            element.lastUpdatedBy,
+            element.enrollmentStatus,
+            element.status,
+          ]
+
+          this.JsonData += row.join(',') + '\n'
         })
         this.printCSV(title, pdf)
       })

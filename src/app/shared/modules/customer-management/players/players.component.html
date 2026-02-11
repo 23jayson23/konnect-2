@@ -93,9 +93,9 @@
       <tbody>
         <tr *ngFor="let data of sortTable.data">
           <td>{{ data.accountNumber }}</td>
-          <td>{{ data.firstName }}</td>
-          <td>{{ data.lastName }}</td>
-          <td>{{ data.dob }}</td>
+          <td *ngIf="!isKD">{{ data.firstName }}</td>
+          <td *ngIf="!isKD">{{ data.lastName }}</td>
+          <td *ngIf="!isKD">{{ data.dob }}</td>
           <td>{{ data.accountCreationDate }}</td>
           <td>{{data.lastUpdatedBy}}</td>
           <td>{{data.enrollmentStatus}}</td>

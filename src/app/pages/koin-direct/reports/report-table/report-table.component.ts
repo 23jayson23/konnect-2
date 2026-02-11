@@ -406,24 +406,25 @@ export class ReportTableComponent implements OnInit {
     },
   ]
   playerStatusChange = [
+    //https://koinpayments.atlassian.net/browse/KNG-7075
     {
       title: 'Player ID',
       dataIndex: 'playerId',
       class: 'text-center',
       sortFn: (a, b) => a.playerId.localeCompare(b.playerId),
     },
-    {
-      title: 'First Name',
-      dataIndex: 'firstName',
-      class: 'text-center',
-      sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
-    },
-    {
-      title: 'Last Name',
-      dataIndex: 'lastName',
-      class: 'text-center',
-      sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
-    },
+    // {
+    //   title: 'First Name',
+    //   dataIndex: 'firstName',
+    //   class: 'text-center',
+    //   sortFn: (a, b) => a.firstName.localeCompare(b.firstName),
+    // },
+    // {
+    //   title: 'Last Name',
+    //   dataIndex: 'lastName',
+    //   class: 'text-center',
+    //   sortFn: (a, b) => a.lastName.localeCompare(b.lastName),
+    // },
     {
       title: 'Previous Player Status',
       dataIndex: 'prevStatus',
