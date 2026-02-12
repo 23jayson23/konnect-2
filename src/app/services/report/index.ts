@@ -9,8 +9,9 @@ export type ReportAPIResponse<Item> = {
   isSuccess: boolean
   message: string
   total: number
-  data: Item[]
+  data: Item
 }
+
 export type SAReportItem = {
   logId: string
   systemAlterationType: string
@@ -20,6 +21,30 @@ export type SAReportItem = {
   alterationOwner: string
   logTimeStamp: string
 }
+
+type FeeReportItem = {
+  mobileNumber: string
+  mobileDeviceId: string
+  providerTransactionId: string
+  fundingType: string
+  institutionName: string
+  wiNum: string
+  accountNum: string
+  timeStamp: string
+  internalTranId: string
+  gameTranId: string
+  amount: string
+  feeAmount: string
+  chargedTo: string
+  processedBy: string
+}
+
+type FeeReportTotal = {
+  grandTotal: number
+  feeTotal: number
+}
+
+export type FeeReportWithTotal = [...FeeReportItem[], FeeReportTotal]
 
 @Injectable()
 export class reportService {
@@ -121,7 +146,7 @@ export class reportService {
     const params = this.parseDefaultPayload(payload)
     return (this.http.getv2(`InternalReport/SystemAlterationLog`, {
       params,
-    }) as any) as Observable<ReportAPIResponse<SAReportItem>>
+    }) as any) as Observable<ReportAPIResponse<SAReportItem[]>>
   }
 
   getReportWATDetail(data?): Observable<any> {
@@ -321,11 +346,11 @@ export class reportService {
     })
   }
 
-  getFeeReports(data?): Observable<any> {
-    const params = this.parseDefaultPayload(data.payload)
+  getFeeReports(payload: ReportFilterPayload): Observable<any> {
+    const params = this.parseDefaultPayload(payload)
     return this.http.getv2(`Internalreport/FeeReport`, {
       params,
-    })
+    }) as Observable<ReportAPIResponse<FeeReportWithTotal>>
   }
 
   getPlayerVouchers(data?): Observable<any> {

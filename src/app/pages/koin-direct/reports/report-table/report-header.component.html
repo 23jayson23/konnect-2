@@ -6,16 +6,8 @@
     <div class="page-title fw-500 text-dark">{{ title }}</div>
   </div>
   <div class="col-md-3 col-xl-2 text-right">
-    <button
-      [disabled]="isExportDisabled"
-      [nzDisabled]="isExportDisabled"
-      nz-button
-      nz-dropdown
-      nzSize="large"
-      nzType="primary"
-      class="export-btn"
-      [nzDropdownMenu]="menu"
-    >
+    <button [disabled]="isExportDisabled" [nzDisabled]="isExportDisabled" nz-button nz-dropdown nzSize="large"
+      nzType="primary" class="export-btn" [nzDropdownMenu]="menu">
       <div class="button-inner">
         Export
         <img class="export-icon" src="/assets/icons/v3/Export.svg" />
@@ -31,5 +23,15 @@
         </li>
       </ul>
     </nz-dropdown-menu>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <div class="mb-3">
+      <nz-tag style="padding:6px 16px;"><img class="icon mr-2" src="/assets/icons/v3/Tag.svg" alt="Search" /><span
+          class="text-dark">{{ property.id }}</span></nz-tag>
+      <nz-tag style="padding:6px 16px;"><img class="icon mr-2" src="/assets/icons/v3/Building.svg" alt="Search" /><span
+          class="text-dark">{{ property.name }}</span></nz-tag>
+    </div>
   </div>
 </div>

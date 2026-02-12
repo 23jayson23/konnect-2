@@ -139,7 +139,6 @@ export class ReportTableComponent implements OnInit {
   filtered_ExceededDailyTransfer: any = []
   filtered_CashierAdjustmentReport: any = []
   filtered_TransactionActivityReport: any = []
-  filtered_FeeReport: any = []
   overallusedata: any = []
   newJsonTable: any = []
 
@@ -3806,23 +3805,29 @@ export class ReportTableComponent implements OnInit {
     })
   }
 
+  getFeeReport$ = this.store.pipe(
+    select(Reducers.getFeeReport),
+    tap(state => {
+      console.log(state)
+    }),
+    filter(state => state && state.report && state.report.data && state.format === 'html'),
+    tap(state => {
+      this.pageTotal = state.report.total
+      this.grand_total_display = state.report.data.slice(-1)[0]
+    }),
+    map(state => {
+      if (state.report.data.length > 1) {
+        return state.report.data.slice(0, -1)
+      }
+      return []
+    }),
+  )
+
+  feeReport$ = merge(this.getFeeReport$, this.reset$.pipe(map(() => null)))
+
   getFeeReports() {
     this.setOptions()
     this.store.dispatch(new ReportActions.FeeReport(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getFeeReport)).subscribe(state => {
-      const dataList = state.FeeReports
-      this.startDateExport = this.options.startdate
-      this.endDateExport = this.options.enddate
-      setTimeout(() => {
-        if (dataList) {
-          this.pageTotal = dataList.total
-          let dataHolder = dataList.data
-          let tmpData = dataHolder
-          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-          this.filtered_FeeReport = dataHolder.slice(0, dataHolder.length - 1)
-        }
-      }, 250)
-    })
   }
 
   replaceTable(data) {
@@ -5894,38 +5899,14 @@ export class ReportTableComponent implements OnInit {
           },
         )
     } else if (this.isActiveReport(FEE_REPORT)) {
-      this.report
-        .getFeeReports({
-          payload: this.reportActionPayload('export', pdf),
-        })
-        .subscribe(
-          async (data: any) => {
-            this.report_total = data.total
-            let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
-              v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
-              v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
-              v.providerTransactionId =
-                typeof v.providerTransactionId !== 'object'
-                  ? pdf
-                    ? v.providerTransactionId
-                    : `="${v.providerTransactionId}"`
-                  : ''
-              v.fundingType = typeof v.fundingType !== 'object' ? v.fundingType : ''
-              v.institutionName = typeof v.institutionName !== 'object' ? v.institutionName : ''
-              v.accountNum = typeof v.accountNum !== 'object' ? v.accountNum : ''
-              v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
-              v.internalTranId = typeof v.internalTranId !== 'object' ? v.internalTranId : ''
-              v.reason = typeof v.reason !== 'object' ? v.reason : ''
-              v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
-              v.chargedTo = typeof v.chargedTo !== 'object' ? v.chargedTo : ''
-              v.feeTotal = this.misc.transformCurrency(v.feeTotal)
-              v.amount = this.misc.transformCurrency(v.amount)
-              v.feeAmount = this.misc.transformCurrency(v.feeAmount)
-              v.grandTotal = this.misc.transformCurrency(v.grandTotal)
-              return v
-            })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+      this.actions$
+        .pipe(ofType<ReportActions.FeeReportSuccess>(ReportActions.FEE_REPORT_SUCCESSFUL), take(1))
+        .subscribe(action => {
+          const dataList = action.data.report
+          if (dataList && dataList.data) {
+            this.JsonTable = dataList.data
+            console.log(dataList.data.slice(-1)[0])
+            this.grand_total = dataList.data.slice(-1)[0]
             // if has grand total return true
             this.has_gt = true
             this.padding = 8
@@ -5943,16 +5924,69 @@ export class ReportTableComponent implements OnInit {
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
-          },
-          err => {
-            this.notification.warning('Download Failed', `Please try again.`)
-            this.downloading = false
-          },
-        )
+          }
+        })
+
+      this.store.dispatch(new ReportActions.FeeReport(this.reportActionPayload('export', pdf)))
+      //   this.report
+      //     .getFeeReports({
+      //       payload: this.reportActionPayload('export', pdf),
+      //     })
+      //     .subscribe(
+      //       async (data: any) => {
+      //         this.report_total = data.total
+      //         let tmpData = data.data
+      //         this.JsonTable = data.data.map(v => {
+      //           v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
+      //           v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
+      //           v.providerTransactionId =
+      //             typeof v.providerTransactionId !== 'object'
+      //               ? pdf
+      //                 ? v.providerTransactionId
+      //                 : `="${v.providerTransactionId}"`
+      //               : ''
+      //           v.fundingType = typeof v.fundingType !== 'object' ? v.fundingType : ''
+      //           v.institutionName = typeof v.institutionName !== 'object' ? v.institutionName : ''
+      //           v.accountNum = typeof v.accountNum !== 'object' ? v.accountNum : ''
+      //           v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
+      //           v.internalTranId = typeof v.internalTranId !== 'object' ? v.internalTranId : ''
+      //           v.reason = typeof v.reason !== 'object' ? v.reason : ''
+      //           v.processedBy = typeof v.processedBy !== 'object' ? v.processedBy : ''
+      //           v.chargedTo = typeof v.chargedTo !== 'object' ? v.chargedTo : ''
+      //           v.feeTotal = this.misc.transformCurrency(v.feeTotal)
+      //           v.amount = this.misc.transformCurrency(v.amount)
+      //           v.feeAmount = this.misc.transformCurrency(v.feeAmount)
+      //           v.grandTotal = this.misc.transformCurrency(v.grandTotal)
+      //           return v
+      //         })
+      //         this.grand_total = tmpData.slice(tmpData.length - 1)[0]
+      //         // if has grand total return true
+      //         this.has_gt = true
+      //         this.padding = 8
+
+      //         this.downloading = false
+      //         this.footerpadding = this.FeeReport.length - 1
+      //         this.JsonFields = this.FeeReport.map(a => {
+      //           return a.title
+      //         })
+      //         this.newJsonTable = this.JsonTable.slice(0, -1)
+      //         this.newJsonTable.forEach(element => {
+      //           this.JsonData += this.FeeReport.map(a => {
+      //             return element[a.dataIndex]
+      //           })
+      //           this.JsonData += '\n'
+      //         })
+      //         this.printCSV(title, pdf)
+      //       },
+      //       err => {
+      //         this.notification.warning('Download Failed', `Please try again.`)
+      //         this.downloading = false
+      //       },
+      //     )
     } else {
       this.downloading = false
     }
-    this.report_title = title
+    // this.report_title = title
   }
   overallPMF: any
   formattedDate: any
@@ -6468,7 +6502,7 @@ export class ReportTableComponent implements OnInit {
     this.filtered_CashierAdjustmentReport = []
     // this.filtered_SA = []
     this.filtered_TransactionActivityReport = []
-    this.filtered_FeeReport = []
+    // this.filtered_FeeReport = []
   }
   addDollar(params: any) {
     return `$${params}`

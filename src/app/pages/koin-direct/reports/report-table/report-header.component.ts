@@ -1,5 +1,5 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core'
-import { Router } from '@angular/router'
+import { Component, EventEmitter, Input, Output } from '@angular/core'
+import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
   selector: 'app-report-header',
@@ -12,6 +12,17 @@ export class ReportHeaderComponent {
   @Input() isExportDisabled: boolean = false
   @Input() showPdfOption: boolean = true
   @Output() exportReport = new EventEmitter<{ title: string; isPdf: boolean }>()
+  property: { id: string; name: string } = { id: '', name: '' }
+
+  constructor(private config: ConfigService) {
+    const metadata = this.config.getMetadataConfig()
+    // Initialize property from metadata with fallbacks
+    this.property = {
+      id: metadata?.property?.id || '',
+      name: metadata?.property?.name || '',
+    }
+  }
+
   onCsvClick() {
     this.exportReport.emit({ title: this.title, isPdf: false })
   }

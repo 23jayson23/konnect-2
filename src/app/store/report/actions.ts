@@ -1,6 +1,5 @@
-import { AuditOutline } from '@ant-design/icons-angular/icons'
 import { Action } from '@ngrx/store'
-import { ReportAPIResponse, SAReportItem } from 'src/app/services/report'
+import { FeeReportWithTotal, ReportAPIResponse, SAReportItem } from 'src/app/services/report'
 
 export const CMS_DETAILS = 'Get CMS Details'
 export const CMS_DETAILS_SUCCESSFUL = 'Get CMS Details Successful'
@@ -376,7 +375,7 @@ export class ReportSA implements Action {
 export class ReportSASuccess implements Action {
   readonly type = REPORT_SA_SUCCESSFUL
   constructor(
-    public data: { format: 'html' | 'csv' | 'pdf'; report: ReportAPIResponse<SAReportItem> },
+    public data: { format: 'html' | 'csv' | 'pdf'; report: ReportAPIResponse<SAReportItem[]> },
   ) {}
 }
 export class ReportSAUnSuccess implements Action {
@@ -635,11 +634,13 @@ export class TransactionActivityReportsUnSuccess implements Action {
 }
 export class FeeReport implements Action {
   readonly type = FEE_REPORT
-  constructor(public payload: any) {}
+  constructor(public payload: ReportFilterPayload) {}
 }
 export class FeeReportSuccess implements Action {
   readonly type = FEE_REPORT_SUCCESSFUL
-  constructor(public data: any) {}
+  constructor(
+    public data: { format: 'html' | 'csv' | 'pdf'; report: ReportAPIResponse<FeeReportWithTotal> },
+  ) {}
 }
 export class FeeReportUnSuccess implements Action {
   readonly type = FEE_REPORT_UNSUCCESSFUL

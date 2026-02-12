@@ -2420,7 +2420,7 @@
             </div>
           </div>
         </div>
-        <nz-table #sortTable class="table overflow-auto" nzShowSizeChanger [nzData]="filtered_FeeReport"
+        <nz-table #sortTable class="table overflow-auto" nzShowSizeChanger [nzData]="feeReport$ | async"
           [nzFrontPagination]="false" [nzLoading]="loading" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
           [nzPageIndex]="pageIndex" [nzPageSizeOptions]="[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
@@ -2455,7 +2455,7 @@
               <td>{{ data.processedBy}}</td>
             </tr>
             <tr *ngIf="sortTable.data.length > 0">
-              <td colspan="8"><b>Grand Total</b></td>
+              <td colspan="8" style="text-align:right;"><b>Grand Total</b></td>
               <td>{{grand_total_display.grandTotal}}</td>
               <td>{{grand_total_display.feeTotal}}</td>
               <td colspan="2"><b></b></td>

@@ -2196,8 +2196,9 @@ export class ReportEffects {
     concatMap(action =>
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
-    switchMap(([payload, settings]) => {
-      return this.reportService.getFeeReports(payload).pipe(
+    switchMap(([action, settings]) => {
+      const format = action.payload.options?.format || 'html'
+      return this.reportService.getFeeReports(action.payload).pipe(
         map(res => {
           res.data = res.data.map(v => {
             v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
@@ -2218,9 +2219,7 @@ export class ReportEffects {
             v.feeTotal = this.currencyPipe.transform(v.feeTotal, 'USD', 'symbol', '1.2-2')
             return v
           })
-          this.feeReport = []
-          this.feeReport['FeeReports'] = res
-          return new act.FeeReportSuccess(this.feeReport)
+          return new act.FeeReportSuccess({ format, report: res })
         }),
       )
     }),
