@@ -46,7 +46,7 @@ const CME_REPORT = KD_REPORTS.find(i => i.code === 'CME')
 const CTR_REPORT = KD_REPORTS.find(i => i.code === 'CTR')
 const CSR_REPORT = KD_REPORTS.find(i => i.code === 'CSR')
 const LIMIT_ACTIVITY_REPORT = KD_REPORTS.find(i => i.code === 'limit_activity')
-const PLAYER_STATUS_CHANGE_REPORT = KD_REPORTS.find(i => i.code === 'player_status_change_report')
+const PSC_REPORT = KD_REPORTS.find(i => i.code.includes('player_status_change_report'))
 const PSR_REPORT = KD_REPORTS.find(i => i.code === 'psr')
 const EXCEEDED_DAILY_TRANSFER_REPORT = KD_REPORTS.find(
   i => i.code === 'exceeded_daily_transfer_report',
@@ -133,7 +133,6 @@ export class ReportTableComponent implements OnInit {
   filtered_CashierSummary_Overall: any = []
   filtered_newCSRNewData: any = []
   filtered_latest_data: any = []
-  filtered_PSCR: any = []
   filtered_patronInfo: any = []
   filtered_transactionSession: any = []
   filtered_ExceededDailyTransfer: any = []
@@ -2490,56 +2489,6 @@ export class ReportTableComponent implements OnInit {
     },
   ]
 
-  DirectplayerStatusChange = [
-    {
-      title: 'Mobile Number',
-      dataIndex: 'mobileNumber',
-      class: 'text-center',
-      sortFn: (a, b) => a.mobileNumber.localeCompare(b.mobileNumber),
-    },
-    // {
-    //   title: 'Mobile Device ID',
-    //   dataIndex: 'mobileDeviceId',
-    //   class: 'text-center',
-    //   sortFn: (a, b) => a.mobileDeviceId.localeCompare(b.mobileDeviceId),
-    // },
-    {
-      title: 'Player Card Number',
-      dataIndex: 'playerCardNumber',
-      class: 'text-center',
-      sortFn: (a, b) => a.playerCardNumber.localeCompare(b.playerCardNumber),
-    },
-    {
-      title: 'Previous Player Status',
-      dataIndex: 'prevPlayerStatus',
-      class: 'text-center',
-      sortFn: (a, b) => a.prevPlayerStatus.localeCompare(b.prevPlayerStatus),
-    },
-    {
-      title: 'New Player Status',
-      dataIndex: 'newPlayerStatus',
-      class: 'text-center',
-      sortFn: (a, b) => a.newPlayerStatus.localeCompare(b.newPlayerStatus),
-    },
-    {
-      title: 'Type of Change',
-      dataIndex: 'changeType',
-      class: 'text-center',
-      sortFn: (a, b) => a.changeType.localeCompare(b.changeType),
-    },
-    {
-      title: 'Timestamp',
-      dataIndex: 'timeStamp',
-      class: 'text-center',
-      sortFn: (a, b) => a.timeStamp.localeCompare(b.timeStamp),
-    },
-    {
-      title: 'Processed By',
-      dataIndex: 'processedBy',
-      class: 'text-center',
-      sortFn: (a, b) => a.processedBy.localeCompare(b.processedBy),
-    },
-  ]
   wageringBalanceSummaryOverallData = []
   playerStatusChangeReportData = []
   patronInfoData = []
@@ -2747,8 +2696,7 @@ export class ReportTableComponent implements OnInit {
       this.report_fields = this.LimitActivityReport
     } else if (tab == '25') {
       this.setDateData ? this.getPlayerStatusChangeReport() : ''
-      this.report_fields =
-        this.metadata.client != 'lnw' ? this.playerStatusChange : this.DirectplayerStatusChange
+      this.report_fields = this.playerStatusChange
     } else if (tab == '26') {
       this.setDateData ? this.getPatronInfoReport() : ''
       this.report_fields = this.patronInfo
@@ -2941,19 +2889,6 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.PlayerStatusChangeReport(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getPlayerStatusChangeReport)).subscribe(state => {
-      const dataList = state.ReportPlayerStatusChangeReport
-      this.startDateExport = this.options.startdate
-      this.endDateExport = this.options.enddate
-      setTimeout(() => {
-        if (dataList) {
-          this.report_total = dataList.Totaldata
-          this.pageTotal = dataList.total
-          this.playerStatusChangeReportData = dataList.data
-          this.filtered_PSCR = this.playerStatusChangeReportData
-        }
-      }, 250)
-    })
   }
   getPatronInfoReport() {
     this.setOptions()
@@ -3441,6 +3376,26 @@ export class ReportTableComponent implements OnInit {
   saReport$ = merge(
     this.getSAReport$,
     this.reset$.pipe(map(() => null)), // When reset$ fires, emit null
+  )
+
+  getPlayerStatusChangeReport$ = this.store.pipe(
+    select(Reducers.getPlayerStatusChangeReport),
+    tap(state => {
+      console.log(state)
+    }),
+    filter(state => state && state.report && state.report.data && state.format === 'html'),
+    tap(state => {
+      this.startDateExport = this.options.startdate
+      this.endDateExport = this.options.enddate
+      this.pageTotal = state.report.total
+      this.report_total = state.report.Totaldata
+    }),
+    map(state => state.report.data),
+  )
+
+  playerStatusChangeReport$ = merge(
+    this.getPlayerStatusChangeReport$,
+    this.reset$.pipe(map(() => null)),
   )
 
   reportActionPayload(view: 'html' | 'export', pdf = false) {
@@ -5591,64 +5546,37 @@ export class ReportTableComponent implements OnInit {
             this.downloading = false
           },
         )
-    } else if (this.isActiveReport(PLAYER_STATUS_CHANGE_REPORT)) {
-      this.report
-        .getPlayerStatusReport({
-          payload: this.reportActionPayload('export', pdf),
-        })
-        .subscribe(
-          async (data: any) => {
-            this.report_total = data.total
-            let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
-              // if data retrieved is object, return to 0
-              v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
-              v.prevStatus = typeof v.prevStatus !== 'object' ? v.prevStatus : ''
-              v.newStatus = typeof v.newStatus !== 'object' ? v.newStatus : ''
-              v.changeType = typeof v.changeType !== 'object' ? v.changeType : ''
-              v.timeStamp = typeof v.timeStamp !== 'object' ? v.timeStamp : ''
-              v.updateBy = typeof v.updateBy !== 'object' ? v.updateBy : ''
-              return v
-            })
-            this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-            // if has grand total return true
-            this.has_gt = false
-            this.padding = 10
-
-            this.downloading = false
-            this.footerpadding =
-              this.metadata.client != 'lnw'
-                ? this.playerStatusChange.length - 1
-                : this.DirectplayerStatusChange.length - 1
-            if (this.metadata.client != 'lnw') {
-              this.JsonFields = this.playerStatusChange.map(a => {
-                return a.title
-              })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.playerStatusChange.map(a => {
-                  return element[a.dataIndex]
-                })
-                this.JsonData += '\n'
-              })
-              this.printCSV(title, pdf)
-            } else {
-              this.JsonFields = this.DirectplayerStatusChange.map(a => {
-                return a.title
-              })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.DirectplayerStatusChange.map(a => {
-                  return element[a.dataIndex]
-                })
-                this.JsonData += '\n'
-              })
-              this.printCSV(title, pdf)
-            }
-          },
-          err => {
-            this.notification.warning('Download Failed', `Please try again.`)
-            this.downloading = false
-          },
+    } else if (this.isActiveReport(PSC_REPORT)) {
+      this.actions$
+        .pipe(
+          ofType<ReportActions.PlayerStatusChangeReportSuccess>(
+            ReportActions.REPORT_PLAYER_STATUS_CHANGE_SUCCESSFUL,
+          ),
+          take(1),
         )
+        .subscribe(action => {
+          const dataList = action.data.report
+          if (dataList && dataList.data) {
+            this.report_total = dataList.total
+            this.JsonTable = dataList.data
+            this.downloading = false
+            this.footerpadding = this.playerStatusChange.length - 1
+            this.JsonFields = this.playerStatusChange.map(a => {
+              return a.title
+            })
+            this.JsonTable.forEach(element => {
+              this.JsonData += this.playerStatusChange.map(a => {
+                return element[a.dataIndex]
+              })
+              this.JsonData += '\n'
+            })
+            this.printCSV(title, pdf)
+          }
+        })
+
+      this.store.dispatch(
+        new ReportActions.PlayerStatusChangeReport(this.reportActionPayload('export', pdf)),
+      )
     } else if (this.isActiveReport(PSR_REPORT)) {
       this.report
         .getPatronInfoReport({
@@ -6498,11 +6426,8 @@ export class ReportTableComponent implements OnInit {
     this.filtered_CashierTransaction = []
     this.filtered_SystemErrors = []
     this.filtered_ExceededDailyTransfer = []
-    this.filtered_PSCR = []
     this.filtered_CashierAdjustmentReport = []
-    // this.filtered_SA = []
     this.filtered_TransactionActivityReport = []
-    // this.filtered_FeeReport = []
   }
   addDollar(params: any) {
     return `$${params}`

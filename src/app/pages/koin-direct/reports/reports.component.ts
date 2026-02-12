@@ -130,7 +130,7 @@ export const KD_REPORTS = [
   {
     name: 'Player Status Change Report',
     key: '25',
-    code: 'player_status_change_report',
+    code: 'player_status_change_report|PCSR',
   },
   {
     name: 'Player Session Report',

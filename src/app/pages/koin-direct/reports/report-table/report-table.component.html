@@ -2049,38 +2049,24 @@
             </div>
           </div>
         </div>
-        <nz-table #sortTable class="table overflow-auto" nzShowSizeChanger [nzData]="filtered_PSCR"
+        <nz-table #sortTable class="table overflow-auto" nzShowSizeChanger [nzData]="playerStatusChangeReport$ | async"
           [nzFrontPagination]="false" [nzLoading]="loading" [nzTotal]="pageTotal" [nzPageSize]="pageSize"
           [nzPageIndex]="pageIndex" [nzPageSizeOptions]="[10, 20, 50, 100]"
           (nzQueryParams)="onQueryParamsChange($event)">
           <thead>
             <tr>
-              <th *ngFor="let column of metadata.client != 'lnw' ? playerStatusChange : DirectplayerStatusChange"
+              <th *ngFor="let column of playerStatusChange"
                 [nzSortFn]="true" [nzColumnKey]="column.dataIndex" [class]="column.class">{{ column.title }}</th>
             </tr>
           </thead>
-          <tbody *ngIf="metadata.client != 'lnw'">
+          <tbody class="psc-report">
             <tr *ngFor="let data of sortTable.data">
               <td>{{ data.playerId}}</td>
-              <!-- <td>{{ data.firstName}}</td> -->
-              <!-- <td>{{ data.lastName}}</td> -->
-              <td>{{ data.prevStatus}}</td>
-              <td>{{ data.newStatus}}</td>
+              <td class="status {{data.prevStatus | lowercase }}">{{ data.prevStatus}}</td>
+              <td class="status {{data.newStatus | lowercase }}">{{ data.newStatus}}</td>
               <td>{{ data.changeType }}</td>
               <td>{{ data.timeStamp }}</td>
               <td>{{ data.updateBy }}</td>
-            </tr>
-          </tbody>
-          <tbody *ngIf="metadata.client == 'lnw'">
-            <tr *ngFor="let data of sortTable.data">
-              <td>{{ data.mobileNumber}}</td>
-              <!-- <td>{{ data.mobileDeviceId}}</td> -->
-              <td>{{ data.playerCardNumber}}</td>
-              <td>{{ data.prevPlayerStatus}}</td>
-              <td>{{ data.newPlayerStatus}}</td>
-              <td>{{ data.changeType }}</td>
-              <td>{{ data.timeStamp }}</td>
-              <td>{{ data.processedBy }}</td>
             </tr>
           </tbody>
         </nz-table>

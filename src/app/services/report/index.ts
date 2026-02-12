@@ -5,7 +5,9 @@ import { ReportFilterPayload } from 'src/app/store/report/actions'
 import { ConfigService } from '../config.service'
 import { CustomHttpService } from './../../services/custom-http.service'
 
-export type ReportAPIResponse<Item> = {
+type JSONValue = string | number | boolean | null | { [x: string]: JSONValue } | Array<JSONValue>
+
+export type ReportAPIResponse<Item extends JSONValue> = {
   isSuccess: boolean
   message: string
   total: number
@@ -45,6 +47,17 @@ type FeeReportTotal = {
 }
 
 export type FeeReportWithTotal = [...FeeReportItem[], FeeReportTotal]
+
+export type PSCReportItem = {
+  playerId: string
+  firstName: string
+  lastName: string
+  prevStatus: string
+  newStatus: string
+  changeType: string
+  timeStamp: string
+  updateBy: string
+}
 
 @Injectable()
 export class reportService {
@@ -257,11 +270,11 @@ export class reportService {
       params,
     })
   }
-  getPlayerStatusReport(data?): Observable<any> {
-    const params = this.parseDefaultPayload(data.payload)
+  getPlayerStatusReport(payload: ReportFilterPayload): Observable<any> {
+    const params = this.parseDefaultPayload(payload)
     return this.http.getv2(`internalReport/PlayerStatusChangeReport`, {
       params,
-    })
+    }) as Observable<ReportAPIResponse<PSCReportItem>>
   }
   getReportAuditTrail(data?): Observable<any> {
     const params = this.parseDefaultPayload(data.payload)

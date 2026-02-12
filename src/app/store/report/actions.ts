@@ -1,5 +1,10 @@
 import { Action } from '@ngrx/store'
-import { FeeReportWithTotal, ReportAPIResponse, SAReportItem } from 'src/app/services/report'
+import {
+  FeeReportWithTotal,
+  ReportAPIResponse,
+  SAReportItem,
+  PSCReportItem,
+} from 'src/app/services/report'
 
 export const CMS_DETAILS = 'Get CMS Details'
 export const CMS_DETAILS_SUCCESSFUL = 'Get CMS Details Successful'
@@ -185,11 +190,13 @@ export class LimitActivityReportUnSuccess implements Action {
 // player status change Report
 export class PlayerStatusChangeReport implements Action {
   readonly type = REPORT_PLAYER_STATUS_CHANGE
-  constructor(public payload: any) {}
+  constructor(public payload: ReportFilterPayload) {}
 }
 export class PlayerStatusChangeReportSuccess implements Action {
   readonly type = REPORT_PLAYER_STATUS_CHANGE_SUCCESSFUL
-  constructor(public data: any) {}
+  constructor(
+    public data: { format: 'html' | 'csv' | 'pdf'; report: ReportAPIResponse<PSCReportItem[]> },
+  ) {}
 }
 export class PlayerStatusChangeReportUnSuccess implements Action {
   readonly type = REPORT_PLAYER_STATUS_CHANGE_UNSUCCESSFUL

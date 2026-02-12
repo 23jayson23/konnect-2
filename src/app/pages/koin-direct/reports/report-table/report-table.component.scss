@@ -6,9 +6,11 @@ nz-table {
     max-width: 200px;
   }
 }
+
 nz-range-picker {
   padding: 10px !important;
 }
+
 button {
   &[nz-button]:not([nzType='link']) {
     height: 120px;
@@ -53,4 +55,21 @@ button.ant-btn-link {
 
 .hovered {
   background-color: var(--kit-border);
+}
+
+.psc-report {
+  .status {
+    &.active {
+      color: #29a46a;
+    }
+
+    &.banned {
+      color: #e14d4d;
+    }
+
+    &.pending,
+    &.suspended {
+      color: #d9ab21;
+    }
+  }
 }

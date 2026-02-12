@@ -1951,9 +1951,11 @@ export class ReportEffects {
     concatMap(action =>
       of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
     ),
-    switchMap(([payload, settings]) => {
-      return this.reportService.getPlayerStatusReport(payload).pipe(
+    switchMap(([action, settings]) => {
+      const format = action.payload.options?.format || 'html'
+      return this.reportService.getPlayerStatusReport(action.payload).pipe(
         map(res => {
+          console.log(res)
           res.data = res.data.map(v => {
             // if data retrieved is object, return to 0
             v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
@@ -1964,9 +1966,7 @@ export class ReportEffects {
             v.updateBy = typeof v.updateBy !== 'object' ? v.updateBy : ''
             return v
           })
-          this.playerStatusChangeReport = []
-          this.playerStatusChangeReport['ReportPlayerStatusChangeReport'] = res
-          return new act.PlayerStatusChangeReportSuccess(this.playerStatusChangeReport)
+          return new act.PlayerStatusChangeReportSuccess({ format, report: res })
         }),
       )
     }),
