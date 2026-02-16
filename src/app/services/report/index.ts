@@ -46,7 +46,7 @@ type FeeReportTotal = {
   feeTotal: number
 }
 
-export type FeeReportWithTotal = [...FeeReportItem[], FeeReportTotal]
+export type FeeReportWithTotal = (FeeReportItem | FeeReportTotal)[]
 
 export type PSCReportItem = {
   playerId: string
