@@ -1,0 +1,15 @@
+.paginate-right {
+  display: flex;
+  justify-content: end;
+}
+.status-color.Active {
+  color: #29a46a;
+}
+
+.status-color.Pending {
+  color: #d9ab21;
+}
+
+.status-color.Disabled {
+  color: #e14d4d;
+}

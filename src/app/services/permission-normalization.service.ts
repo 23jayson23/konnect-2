@@ -10,7 +10,13 @@ export class PermissionNormalizationService {
   private readonly KOIN_DIRECT = 'koin direct'
   private readonly KOIN_LIFE_PROGRAMS = ['Koin Life', 'Koin Pay']
   private readonly KOIN_DIRECT_PROGRAMS = ['Koin Direct']
-  private readonly ORG_MODULES = ['dashboard', 'user_management', 'employees', 'settings']
+  private readonly ORG_MODULES = [
+    'dashboard',
+    'user_management',
+    'employees',
+    'settings',
+    'tipping',
+  ]
 
   mergeStatus(oldStatus: ModuleStatus, newStatus: ModuleStatus): ModuleStatus {
     return oldStatus === ModuleStatus.Active

@@ -18,6 +18,12 @@ export const getMenuData: any[] = [
     url: '/organization/employees',
   },
   {
+    title: 'Manage Employee Tips',
+    key: 'organization:tipping',
+    icon: '/assets/icons/v3/Tips.svg',
+    url: '/organization/tipping',
+  },
+  {
     title: 'Settings',
     key: 'organization:settings',
     icon: '/assets/icons/v3/Gear.svg',

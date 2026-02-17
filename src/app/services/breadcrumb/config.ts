@@ -40,6 +40,11 @@ export const getBreadCrumbData: any[] = [
         ],
       },
       {
+        title: 'Manage Employee Tips',
+        key: 'organization:tipping',
+        url: '/organization/tipping',
+      },
+      {
         title: 'Settings',
         key: 'organization:settings',
         url: '/organization/settings',

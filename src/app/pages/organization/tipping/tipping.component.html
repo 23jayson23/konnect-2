@@ -1,0 +1,64 @@
+<div class="font-size-24 fw-600 mb-3 text-dark">
+    Manage Employee Tips
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-xl-4">
+                <nz-select style="width: '100%'" class="filter" [nzMaxTagCount]="2" nzMode="multiple"
+                    nzPlaceHolder="Filter by:" [(ngModel)]="filterBy" nzSize="large">
+                    <nz-option *ngFor="let item of listOfEmployee" [nzLabel]="item.title" [nzValue]="item.dataIndex">
+                    </nz-option>
+                </nz-select>
+            </div>
+            <div class="col-xl-4">
+                <nz-form-item class="table-search">
+                    <nz-input-group nzPrefixIcon="search">
+                        <input nz-input [(ngModel)]="roleFilter" [ngModelOptions]="{ standalone: true }"
+                            placeholder="Search" nzSize="large" />
+                    </nz-input-group>
+                </nz-form-item>
+            </div>
+            <div class="col-xl-4" style="display: flex; justify-content: flex-end;">
+                <button nz-button nzSize="large" nzType="primary">
+                    <span class="font-size-14">Add New Employee</span>
+                    <i nz-icon class="font-size-14" nzType="plus"></i>
+                </button>
+            </div>
+        </div>
+        <nz-table class="table" #tipping [nzData]="filteredEmployeeList" nzTableLayout="fixed"
+            [nzScroll]="{ x: '100px;' }" [nzShowPagination]="true" [nzFrontPagination]="true">
+            <thead>
+                <tr>
+                    <th *ngFor="let column of listOfEmployee" [(nzSortOrder)]="column.sortOrder"
+                        [nzSortFn]="column.sortFn" [nzWidth]="column.width">
+                        {{ column.title }}
+                    </th>
+                    <th nzWidth="100px" class="action-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of tipping.data">
+                    <td>{{ data.firstName }}</td>
+                    <td>{{ data.lastName }}</td>
+                    <td>{{data.mobileNumber}}</td>
+                    <td>{{ data.dateOfBirth }}</td>
+                    <td>{{ data.ID }}</td>
+                    <td class="status-color" [ngClass]="data.status">{{ data.status }}</td>
+                    <td>
+                        <nz-space>
+                            <a nz-button nzType="link">
+                                <img src="assets/icons/v3/Edit.svg">
+                            </a>
+                            <nz-divider nzType="vertical"></nz-divider>
+                            <a nz-button nzType="link">
+                                <img src="assets/icons/v3/Delete.svg">
+                            </a>
+                        </nz-space>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+</div>
