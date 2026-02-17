@@ -83,6 +83,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('src/app/pages/organization/settings/settings.module').then(m => m.SettingsModule),
       },
+      {
+        path: 'organization/tipping',
+        canActivate: [AuthGuard, PermissionGuard],
+        data: { permission: { module: 'organization:tipping', access: 'R' } },
+        loadChildren: () =>
+          import('src/app/pages/organization/tipping/tipping.module').then(m => m.TippingModule),
+      },
       // i think this is now obsolete since we will be having a finance portal
       {
         path: 'settlement',
