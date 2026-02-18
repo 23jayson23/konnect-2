@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
 import { TippingComponent } from './tipping.component'
+import { AddNewComponent } from './modal/add-new/add-new.component'
 
 const routes: Routes = [
   {

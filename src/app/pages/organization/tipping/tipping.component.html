@@ -21,7 +21,7 @@
                 </nz-form-item>
             </div>
             <div class="col-xl-4" style="display: flex; justify-content: flex-end;">
-                <button nz-button nzSize="large" nzType="primary">
+                <button nz-button nzSize="large" nzType="primary" (click)="showAddNew()">
                     <span class="font-size-14">Add New Employee</span>
                     <i nz-icon class="font-size-14" nzType="plus"></i>
                 </button>
@@ -48,7 +48,7 @@
                     <td class="status-color" [ngClass]="data.status">{{ data.status }}</td>
                     <td>
                         <nz-space>
-                            <a nz-button nzType="link">
+                            <a nz-button nzType="link" (click)="handleEditInformation(data)">
                                 <img src="assets/icons/v3/Edit.svg">
                             </a>
                             <nz-divider nzType="vertical"></nz-divider>

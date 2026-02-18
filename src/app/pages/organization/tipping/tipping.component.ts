@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
 import { default as TippingData } from './tipping.json'
 import { PaginatedResponse, User } from './type'
+import { ModalService } from 'src/app/services/modal.service'
+import { AddNewComponent } from './modal/add-new/add-new.component'
+import { EditComponent } from './modal/edit/edit.component'
 
 @Component({
   selector: 'app-tipping',
@@ -66,7 +69,7 @@ export class TippingComponent implements OnInit {
     },
   ]
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private modalService: ModalService) {}
 
   ngOnInit(): void {
     this.loadTippingData()
@@ -75,5 +78,12 @@ export class TippingComponent implements OnInit {
   //just Mock Up Data
   loadTippingData() {
     this.filteredEmployeeList = TippingData.data
+  }
+
+  showAddNew() {
+    this.modalService.openComponentModal(AddNewComponent, {})
+  }
+  handleEditInformation(data: User) {
+    this.modalService.openComponentModal(EditComponent, { data })
   }
 }

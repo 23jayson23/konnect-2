@@ -1,0 +1,36 @@
+<div class="header">
+    <span class="font-size-24">
+        Edit Employee
+    </span>
+    <span (click)="modal.closeAll()" role="button">
+        <img src="assets/icons/v3/Close.svg" />
+    </span>
+</div>
+<div class="modal-body">
+    <form [formGroup]="userDetails">
+        <div class="row">
+            <span class="col-sm">
+                Enable Tipping
+            </span>
+            <span class="col-sm d-flex justify-content-end">
+                <nz-switch nzSize="large"></nz-switch>
+            </span>
+        </div>
+        <input nz-input placeholder="First name" formControlName="firstName" nzSize="large" />
+        <input nz-input placeholder="Last name" formControlName="lastName" nzSize="large" />
+        <input nz-input placeholder="(000) 0000 000" formControlName="mobileNumber" nzSize="large" />
+        <nz-form-control>
+            <nz-date-picker (keydown.enter)="$event.preventDefault()" formControlName="dateOfBirth" (keyup)="misc.numbersOnly($event)"
+                nzPlaceHolder="Date of Birth" class='field-style-1' nzSize="large"></nz-date-picker>
+        </nz-form-control>
+        <input nz-input placeholder="ID Number" formControlName="ID"  nzSize="large" />
+    </form>
+    <div class="modal-footer">
+        <button class="link">
+           Delete Employee
+        </button>
+        <button class="primary">
+           Save
+        </button>
+    </div>
+</div>

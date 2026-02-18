@@ -1,0 +1,25 @@
+<div class="header">
+    <span class="font-size-24">
+        New Employee Details
+    </span>
+    <span (click)="modal.closeAll()" role="button">
+        <img src="assets/icons/v3/Close.svg" />
+    </span>
+</div>
+<div class="modal-body">
+    <form>
+        <input nz-input placeholder="First name" nzSize="large" />
+        <input nz-input placeholder="Last name" nzSize="large" />
+        <input nz-input placeholder="(000) 0000 000" nzSize="large" />
+        <nz-form-control>
+            <nz-date-picker (keydown.enter)="$event.preventDefault()" (keyup)="misc.numbersOnly($event)"
+                nzPlaceHolder="Date of Birth" class='field-style-1' nzSize="large"></nz-date-picker>
+        </nz-form-control>
+        <input nz-input placeholder="ID Number" nzSize="large" />
+    </form>
+    <div *nzModalFooter>
+        <button nz-button nzType="primary">
+            Enable Tipping
+        </button>
+    </div>
+</div>

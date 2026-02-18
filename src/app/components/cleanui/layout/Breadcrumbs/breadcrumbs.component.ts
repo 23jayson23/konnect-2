@@ -49,7 +49,6 @@ export class BreadcrumbsComponent implements OnInit, OnDestroy {
   }
 
   generateBreadcrumbs(event: any) {
-    console.log(this.breadCrumbData)
     this.breadcrumbs = this.getPath(this.breadCrumbData, event).reverse()
   }
 
