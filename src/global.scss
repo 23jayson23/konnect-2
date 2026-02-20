@@ -179,3 +179,6 @@ nz-footer {
 .ant-switch.ant-switch-checked {
   background-color: var(--kit-color-primary) !important;
 }
+
+// Active branding theme - copied by kod.js from src/branding/<CLIENT_KEY>/mixins.scss
+@import 'branding/active';

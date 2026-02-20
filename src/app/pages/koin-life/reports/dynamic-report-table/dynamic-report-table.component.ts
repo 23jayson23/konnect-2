@@ -1,7 +1,7 @@
 import { Component } from '@angular/core'
 import { ActivatedRoute, Router } from '@angular/router'
 import moment from 'moment'
-import { NzTableQueryParams } from 'ng-zorro-antd'
+import { NzTableQueryParams } from 'ng-zorro-antd/table'
 import { BreadCrumbService } from 'src/app/services/breadcrumb'
 import { ConfigService } from 'src/app/services/config.service'
 import { ReportDate } from 'src/app/services/date.service'

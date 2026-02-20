@@ -57,16 +57,7 @@ export class ConfigService {
   }
 
   loadStyle(styleName: string) {
-    const head = document.getElementsByTagName('head')[0]
-    let themeLink = document.getElementById('client-theme') as HTMLLinkElement
-    if (themeLink) {
-      themeLink.href = `${styleName}.css`
-    } else {
-      const style = document.createElement('link')
-      style.rel = 'stylesheet'
-      style.href = `${styleName}.css`
-
-      head.appendChild(style)
-    }
+    // Branding styles are now bundled directly into global.scss via src/branding/_active.scss
+    // No separate CSS file to load at runtime
   }
 }

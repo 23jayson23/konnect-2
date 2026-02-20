@@ -770,7 +770,7 @@
                       nzWidth="416px"
                       [(nzVisible)]="isidCaptureVisible"
                       (nzOnCancel)="closeModal()">
-                      <div nzModalContent>            
+                      <div *nzModalContent>            
                         <div class="text-center"
                         style="font-size: 24px; font-weight: 700;">
                           {{this.isFront ? 'ID Capture Front' : 'ID Capture Back'}}
@@ -820,7 +820,7 @@
                       <nz-modal nzWidth="380"
                       [(nzVisible)]="isSelfieVisible"
                       (nzOnCancel)="closeModal()">
-                        <div nzModalContent>            
+                        <div *nzModalContent>            
                           <div
                           style="font-size: 24px; font-weight: 700;">
                             Selfie Photo
@@ -856,7 +856,7 @@
                       <nz-modal nzWidth="490"
                       [(nzVisible)]="isSignatureVisible"
                       (nzOnCancel)="closeModal()">
-                        <div nzModalContent>            
+                        <div *nzModalContent>            
                           <div
                           style="font-size: 24px; font-weight: 700; margin-left: 20px;">
                             Player Signature
@@ -895,7 +895,7 @@
                       <nz-modal nzWidth="700"
                       [(nzVisible)]="isAgreementVisible"
                       (nzOnCancel)="closeModal()">
-                        <div nzModalContent>            
+                        <div *nzModalContent>            
                           <div
                           style="font-size: 24px; font-weight: 700; margin-left: 20px;">
                           Signed Terms and Agreement
@@ -944,7 +944,7 @@
                       nzWidth="450"
                       [(nzVisible)]="isAuthenticationVisible"
                       (nzOnCancel)="closeModal()">
-                      <div nzModalContent>            
+                      <div *nzModalContent>            
                         <div class="text-center"
                         style="font-size: 24px; font-weight: 700;">
                         Dynamic Knowledge Based Authentication
@@ -1725,7 +1725,7 @@
   class="fw-600 text-center"
   (nzOnCancel)="CancelPHistory()"
 >
-  <div nzModalContent>
+  <div *nzModalContent>
 
     <div style="font-size: 24px; font-weight: 700; text-align: center;">
       Player Activity History
@@ -1839,7 +1839,7 @@
   class="fw-600 text-center"
   (nzOnCancel)="cancelInternalAdjustment()"
 >
-  <div nzModalContent>
+  <div *nzModalContent>
 
     <div style="font-size: 24px; font-weight: 700; text-align: center;">
       Internal Adjustment
@@ -1962,7 +1962,7 @@
   class="fw-600 text-center"
   (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
 >
-  <div nzModalContent>
+  <div *nzModalContent>
 
     <div style="font-size: 24px; font-weight: 700; text-align: center;">
       Confirmation
@@ -2023,7 +2023,7 @@
 
 <nz-modal nzWidth="700" nzVisible="{{markerAdjModal}}"
   (nzOnCancel)="addAdLineCancel()" nzTitle="{{ addAdLineForm.RequestId ? 'Edit' : 'Add' }} Marker Line Adjustment">
-  <div nzModalContent>
+  <div *nzModalContent>
     <form nz-form [nzLayout]="'vertical'" role="form" >
       <div *ngIf="markerInfo.totalBalanceCredit>0">
         <b class="text-danger">Note:</b><br>
@@ -2134,7 +2134,7 @@
 
 <nz-modal nzWidth="700" nzVisible="{{notesModal==true}}"
   (nzOnCancel)="notesModal = false" nzTitle="Add a Note">
-  <div nzModalContent>
+  <div *nzModalContent>
     <form nz-form [nzLayout]="'vertical'">
       <div class="row">
          <div class="col-xl-12">
@@ -2169,7 +2169,7 @@
 
 <nz-modal nzWidth="500" nzVisible="{{printModal==true}}"
   (nzOnCancel)="printModal = false">
-  <div nzModalContent class="pt-5">
+  <div *nzModalContent class="pt-5">
     <div class="row">
       <div class="col-12 d-flex justify-content-center">
         <img src="assets/icons/printer.svg" class="mb-5 px-3" alt="printer" />
@@ -2199,7 +2199,7 @@
 
 <nz-modal nzWidth="500" [(nzVisible)]="signModal"
   (nzOnCancel)="signModal = false">
-  <div nzModalContent class="pt-5">
+  <div *nzModalContent class="pt-5">
     <div class="row">
       <div class="col-12 d-flex justify-content-center">
         <img src="assets/icons/warning.svg" class="p-2" alt="warning" />
@@ -2228,7 +2228,7 @@
 </nz-modal>
 
 <nz-modal nzWidth="700" nzVisible="{{paymentModal}}" nzTitle="Make Payment" (nzOnCancel)="paymentModal = false">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-form-item class="centered">
       <nz-form-label nzFor="amount" [nzSpan]="24" nzNoColon="true" class="text-uppercase">Enter Amount to Pay
       </nz-form-label>
@@ -2269,7 +2269,7 @@
 </nz-modal>
 
 <nz-modal nzWidth="700" nzVisible="{{cashoutModal}}" nzTitle="Cash Out" (nzOnCancel)="cashoutModal = false;">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-form-item class="centered">
       <nz-form-label nzFor="amount" [nzSpan]="24" nzNoColon="true" class="text-uppercase">Enter Amount to Cash out
       </nz-form-label>
@@ -2303,7 +2303,7 @@
   </div>
 </nz-modal>
 <nz-modal nzWidth="700" nz-row="8" nzVisible="{{cashoutPinModal}}" nzTitle="Cash Out" (nzOnCancel)="cashoutPinModal = false">
-  <div nzModalContent style="height: calc(396px - (24px * 2));" class="align-items-center d-flex">
+  <div *nzModalContent style="height: calc(396px - (24px * 2));" class="align-items-center d-flex">
     <nz-form-item class="centered">
       <nz-form-label nzFor="amount" [nzSpan]="24" nzNoColon="true" class="text-uppercase">Enter Player's Pin
       </nz-form-label>
@@ -2328,7 +2328,7 @@
 </nz-modal>
 <nz-modal nzWidth="700" nzVisible="{{internalAdjModal}}" nzTitle="Internal Adjustment"
   (nzOnCancel)="internalAdjModal = false">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-form-item class="centered">
       <nz-form-label nzFor="amount" [nzSpan]="24" nzNoColon="true" class="text-uppercase">Enter Adjustment Amount
       </nz-form-label>
@@ -2372,7 +2372,7 @@
 </nz-modal>
 <nz-modal nzWidth="700" nzVisible="{{adjustmentModal}}" nzTitle="Make Adjustment"
   (nzOnCancel)="adjustmentModal = false">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-form-item class="centered">
       <nz-form-label nzFor="amount" [nzSpan]="24" nzNoColon="true" class="text-uppercase">Enter Amount to Pay
       </nz-form-label>
@@ -2412,7 +2412,7 @@
 
 <nz-modal nzWidth="600" nzVisible="{{adjustmentSuccessModal}}" class="fw-500" nzTitle="Make Adjustment"
   (nzOnCancel)="adjustmentSuccessModal = false">
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <div class="font-size-24 text-primary">
       <div class="p-3">
         <img src="assets/icons/icon-check-circle-fill.svg" class="mb-5 px-3" alt="success" />
@@ -2429,7 +2429,7 @@
 </nz-modal>
 
 <nz-modal nzWidth="700" nzVisible="{{changeStatus}}" nzTitle="Change Status" (nzOnCancel)="changeStatus = false">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-form-item>
       <nz-form-label nzNoColon="true" class="text-uppercase">Notes</nz-form-label>
       <textarea nz-input [(ngModel)]="changeStatusNotes" placeholder="Notes" rows="5"
@@ -2450,7 +2450,7 @@
 
 <nz-modal nzWidth="700" nzVisible="{{deleteNotifModal==true}}"
   (nzOnCancel)="deleteNotifModal = false" nzTitle="">
-  <div nzModalContent>
+  <div *nzModalContent>
     <form nz-form [nzLayout]="'vertical'">
       <div class="row text-center">
         <div class="col-12">
@@ -2480,7 +2480,7 @@
 
 <nz-modal nzWidth="700" nzTitle="Event History" [nzFooter]="null"  nzVisible="{{eventHistoryModal==true}}"
   (nzOnCancel)="eventHistoryModal = false" >
-  <div nzModalContent>
+  <div *nzModalContent>
     <div *ngFor="let data of PatronNotifList">
       <p class="p-0 m-2 font-size-12 text-gray-7">
         RECEIVED BY <span class="text-dark">{{data.received_by}}</span>
@@ -2500,7 +2500,7 @@
 </nz-modal>
 
 <nz-modal nzWidth="500" nzVisible="{{isDelete}}" class="fw-500" nzClosable="false">
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <span class="text-dark">Are you sure you want to delete<br><span class="text-primary text-bold">{{limitDelete.gameType}}</span> Game?</span>
   </div>
   <div *nzModalFooter class="d-flex align-items-center justify-content-center">

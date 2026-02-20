@@ -5,7 +5,7 @@ import { Action, select, Store } from '@ngrx/store'
 import { from, Observable, of } from 'rxjs'
 import { map, switchMap, catchError, withLatestFrom, concatMap, switchMapTo } from 'rxjs/operators'
 import session from 'store'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 
 import * as Reducers from 'src/app/store/reducers'
 import * as act from './actions'

@@ -181,7 +181,7 @@
   nzTitle="{{ addUserForm.userId ? 'Edit' : 'Add New' }} User"
   (nzOnCancel)="addUserCancel()"
 >
-  <div nzModalContent>
+  <div *nzModalContent>
     <div class="font-size-16 mb-3 text-dark">
       All fields are required.
     </div>
@@ -328,7 +328,7 @@
   nzTitle="Reset Password"
   (nzOnCancel)="resetPasswordModal = false"
 >
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <div class="font-size-16 mb-3 text-dark">
       Do you want to reset this user's password?
     </div>
@@ -352,7 +352,7 @@
   nzTitle="Reset Password"
   (nzOnCancel)="resetSuccessPasswordModal = false"
 >
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <div class="font-size-16 mb-3 text-dark" [innerHTML]="resetSuccessData['message']"></div>
   </div>
   <div *nzModalFooter>
@@ -366,7 +366,7 @@
   nzTitle="New User"
   (nzOnCancel)="newAccount = false"
 >
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <div class="font-size-16 mb-3 text-dark" *ngIf="newUserData.TemporaryPassword">
       Successfully Created New User. Please provide this temporary password to
       <b>{{ addUserForm.Username }}</b

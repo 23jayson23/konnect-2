@@ -9,7 +9,7 @@ import { Router } from '@angular/router'
 import * as UserActions from 'src/app/store/user/actions'
 import * as Reducers from 'src/app/store/reducers'
 import { HttpClient } from '@angular/common/http'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 
 @Component({
   selector: 'cui-system-403',

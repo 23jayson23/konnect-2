@@ -23,9 +23,11 @@
       <div class="handler" (click)="toggleMobileMenu()">
         <div class="handlerIcon"></div>
       </div>
-      <nz-drawer [nzClosable]="false" [nzWrapClassName]="'mobileMenu'" [nzVisible]="isMobileMenuOpen" nzPlacement="left"
+      <nz-drawer [nzClosable]="false" [nzTitle]="null" [nzWrapClassName]="'mobileMenu'" [nzVisible]="isMobileMenuOpen" nzPlacement="left"
         (nzOnClose)="toggleMobileMenu()">
-        <cui-menu-left></cui-menu-left>
+        <ng-container *nzDrawerContent>
+          <cui-menu-left></cui-menu-left>
+        </ng-container>
       </nz-drawer>
     </div>
 

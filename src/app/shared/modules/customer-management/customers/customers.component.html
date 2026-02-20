@@ -132,7 +132,7 @@
   </div>
 </div>
 <nz-modal [(nzVisible)]="isVisible" nzCloseIcon="">
-  <div nzModalContent class="px-3 pt-3">
+  <div *nzModalContent class="px-3 pt-3">
     <div class="fw-600 font-size-24">Banned Patrons Bulk Upload</div>
     <label class="upload-container" [ngClass]="!uploadError ? '' : 'upload-error'">
       <input hidden type="file" (change)="getFiles($event)" onclick="this.value=null" accept=".csv,text/csv">
@@ -153,7 +153,7 @@
 </nz-modal>
 
 <nz-modal [(nzVisible)]="isTableVisible" nzCloseIcon="" nzClassName="table-modal">
-  <div nzModalContent>
+  <div *nzModalContent>
     <nz-table class="table overflow-auto" #sortTable [nzData]="dataFromCSV" [nzFrontPagination]="true" nzSize="small"
       nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageUploadTotal" [nzPageSize]="pageUploadSize"
       [nzPageIndex]="pageUploadIndex" class="mb-0">
@@ -193,7 +193,7 @@
 </nz-modal>
 
 <nz-modal [(nzVisible)]="isConfirmationVisible" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
-  <div nzModalContent class="text-center font-size-20">
+  <div *nzModalContent class="text-center font-size-20">
     <p class="mb-0">The highlighted players are <strong class="text-danger">NOT</strong> in the system. Are you sure you want to
       upload them?</p>
   </div>
@@ -205,7 +205,7 @@
   </ng-container>
 </nz-modal>
 <nz-modal [(nzVisible)]="isConfirmExist" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
-  <div nzModalContent class="text-center font-size-20">
+  <div *nzModalContent class="text-center font-size-20">
     <p class="mb-0">Player already <strong class="text-primary">exist</strong> . Current status is Banned</p>
   </div>
   <ng-container *nzModalFooter>
@@ -215,7 +215,7 @@
   </ng-container>
 </nz-modal>
 <nz-modal [(nzVisible)]="isDeleteConfirm" nzCloseIcon="">
-  <div nzModalContent class="text-center font-size-20">
+  <div *nzModalContent class="text-center font-size-20">
     <p class="mb-0">Are you sure you want to remove this player from the list?</p>
   </div>
   <ng-container *nzModalFooter>

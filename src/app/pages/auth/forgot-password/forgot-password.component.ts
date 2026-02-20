@@ -7,7 +7,7 @@ import { Router } from '@angular/router'
 import * as UserActions from 'src/app/store/user/actions'
 import * as Reducers from 'src/app/store/reducers'
 import { jwtAuthService } from 'src/app/services/jwt'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({

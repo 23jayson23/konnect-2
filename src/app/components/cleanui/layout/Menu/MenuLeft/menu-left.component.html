@@ -107,7 +107,7 @@
 <!-- Logout confirmation -->
 <nz-modal nzWidth="500" nzVisible="{{ logoutConfirmationModal }}" class="fw-600" nzTitle="Logout"
   (nzOnCancel)="logoutConfirmationModal = false">
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <div class="font-size-16 text-dark">
       Are you sure you want to exit?
     </div>

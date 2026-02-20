@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core'
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router'
 import { Store } from '@ngrx/store'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { LocalService } from 'src/app/services/local.service'
 import { Permission } from 'src/app/services/permission'
 

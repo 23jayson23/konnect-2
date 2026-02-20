@@ -6,7 +6,7 @@ import * as UserActions from 'src/app/store/user/actions'
 import * as Reducers from 'src/app/store/reducers'
 import session from 'store'
 import { Router } from '@angular/router'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { LocalService } from 'src/app/services/local.service'
 
 @Component({

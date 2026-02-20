@@ -4,7 +4,7 @@ import { LocalService } from './local.service'
 import { Injectable } from '@angular/core'
 import { Router } from '@angular/router'
 import { jwtAuthService } from './jwt'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 
 @Injectable()
 export class IdleTimeoutService {

@@ -978,7 +978,7 @@
 </div>
 <nz-modal nzWidth="500" nzVisible="{{addIPModal}}" class="fw-500"
   [nzTitle]="(ipEdit?'Edit':'New')+ ' IP Address'" (nzOnCancel)="addIPModal=false; isIpValid = false ;isIpModified = false ;newIPAddress = false; newIPDesc = false">
-  <div nzModalContent >
+  <div *nzModalContent >
     <form nz-form [nzLayout]="'vertical'" role="form">
       <nz-form-item>
         <div nz-row>
@@ -1010,7 +1010,7 @@
 </nz-modal>
 <nz-modal nzWidth="auto" nzVisible="{{viewUnderwriting}}" 
   [nzTitle]="versionData.uD_VERSION_NAME+' '+versionData.uD_DESCRIPTION" (nzOnCancel)="viewUnderwriting=false">
-  <div nzModalContent >
+  <div *nzModalContent >
     <img [src]="versionData.Base64Document"/>
   </div>
   <div *nzModalFooter>
@@ -1020,7 +1020,7 @@
 
 <nz-modal nzWidth="600" nzVisible="{{underwritingSimulator}}" class="fw-500"
   nzTitle="Underwriting Simulator" (nzOnCancel)="underwritingSimulator=false">
-  <div nzModalContent >
+  <div *nzModalContent >
     <form nz-form [nzLayout]="'vertical'" role="form">
       <div class="row pb-2">
         <div class="col-6">
@@ -1129,7 +1129,7 @@
 
 <nz-modal nzWidth="500"  nzVisible="{{underwritingSimulatorResult}}" 
   nzTitle="Underwriting Simulator Result" (nzOnCancel)="underwritingSimulatorResult=false">
-  <div nzModalContent class="font-size-20">
+  <div *nzModalContent class="font-size-20">
     <p>
       Response: <span class="font-weight-bold"> {{simulate_response.Response}}</span>
     </p>
@@ -1146,7 +1146,7 @@
 </nz-modal>
 
 <nz-modal nzWidth="500" nzVisible="{{isDelete}}" class="fw-500" nzClosable="false">
-  <div nzModalContent class="text-center">
+  <div *nzModalContent class="text-center">
     <span class="text-dark">Are you sure you want to delete<br><span class="text-primary text-bold">{{limitDelete.gameType}}</span> Game?</span>
   </div>
   <div *nzModalFooter class="d-flex align-items-center justify-content-center">

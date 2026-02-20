@@ -55,6 +55,7 @@ Thumbs.db
 
 #branding config
 #src/branding/
+/src/branding/_active.scss
 /src/favicon.png
 /src/assets/images/logo/*
 /src/assets/images/background/*

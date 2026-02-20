@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core'
 import { FormControl, FormGroup } from '@angular/forms'
 import { MiscFunctions } from 'src/app/misc'
 import { User } from '../../type'
-import { NzModalService } from 'ng-zorro-antd'
+import { NzModalService } from 'ng-zorro-antd/modal'
 
 @Component({
   selector: 'app-edit',

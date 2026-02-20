@@ -7,7 +7,7 @@ import { SharedModule } from 'src/app/shared.module'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { AddNewComponent } from './modal/add-new/add-new.component'
 import { EditComponent } from './modal/edit/edit.component'
-import { NzModalModule } from 'ng-zorro-antd'
+import { NzModalModule } from 'ng-zorro-antd/modal'
 
 @NgModule({
   declarations: [TippingComponent, AddNewComponent, EditComponent],

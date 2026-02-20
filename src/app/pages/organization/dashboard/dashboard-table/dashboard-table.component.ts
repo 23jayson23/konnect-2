@@ -13,7 +13,7 @@ import { CompassOutline } from '@ant-design/icons-angular/icons'
 import { DatePipe, CurrencyPipe } from '@angular/common'
 import session from 'store'
 import { differenceInCalendarDays, parseJSON } from 'date-fns'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
 

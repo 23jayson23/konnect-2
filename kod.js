@@ -579,7 +579,7 @@ if (env != "docker") {
 
 const actions = {
     dev: `yarn run:web`,
-    serve: `ng serve --configuration ${env}`,
+    serve: `ng serve --configuration ${env} --optimization=false`,
     build: `ng build -c=${env} --output-hashing=all`,
     sync: `aws s3 sync ./dist s3://${s3[program].url[env]} --delete --profile=koin`,
     invalidate: `aws cloudfront create-invalidation --distribution-id ${s3[program].dist_id[env]} --paths "/index.html" --profile=koin`,
@@ -609,13 +609,20 @@ else {
 
 var options = {
     encoding: 'utf8',
-    shell: true
+    shell: true,
+    env: {
+        ...process.env,
+        NODE_OPTIONS: '--openssl-legacy-provider'
+    }
 };
 var path = `src/assets/config/env.${env}.json`
 const kdList = ["kd-konami", "konami-kod2"];
 const IS_KD = kdList.includes(program);
 
-if (env && env != "docker") {
+// Create forwarding import to active branding mixins (preserves relative URL paths)
+fs.writeFileSync('src/branding/_active.scss', `@import '${program}/mixins.scss';\n`, 'utf8');
+
+if (env && env !== "docker") {
     fs.writeFileSync('.env', '', 'utf8');
     fs.appendFileSync('.env', `\nENV=${env}`);
     fs.appendFileSync('.env', `\nBASE_URL=${s3[program].api}`);

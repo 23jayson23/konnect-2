@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core'
-import { NzModalRef, NzModalService } from 'ng-zorro-antd'
+import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'
 // import { ApiService } from "../../_services/api.service";
 import { NzMessageService } from 'ng-zorro-antd/message'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms'

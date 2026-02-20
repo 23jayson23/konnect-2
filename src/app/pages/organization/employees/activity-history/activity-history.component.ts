@@ -10,7 +10,7 @@ import { Permission } from 'src/app/services/permission'
 import * as moment from 'moment'
 import { FormGroup, FormBuilder, Validators } from '@angular/forms'
 import { MiscFunctions } from 'src/app/misc/index'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { ConfigService } from 'src/app/services/config.service'
 import { reportService } from 'src/app/services/report'
 interface DataItem {

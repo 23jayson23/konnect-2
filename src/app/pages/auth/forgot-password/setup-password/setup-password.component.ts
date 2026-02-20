@@ -1,5 +1,5 @@
 import { Permission } from 'src/app/services/permission/index'
-import { NzNotificationService } from 'ng-zorro-antd'
+import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { MiscFunctions } from 'src/app/misc/index'
 import { CustomValidators } from './custom-validators'
 import { FormGroup, FormBuilder, Validators } from '@angular/forms'

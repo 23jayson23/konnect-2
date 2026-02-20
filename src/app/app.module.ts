@@ -39,7 +39,7 @@ import {
   DecimalPipe,
 } from '@angular/common'
 import { default as localeEn } from '@angular/common/locales/en'
-import { NZ_I18N, en_US as localeZorro } from 'ng-zorro-antd'
+import { NZ_I18N, en_US as localeZorro } from 'ng-zorro-antd/i18n'
 
 import { UserMenuEffects } from './store/userMenu/effects'
 import { userMenuService } from './services/userMenu'
@@ -55,6 +55,14 @@ import { NgIdleKeepaliveModule } from '@ng-idle/keepalive'
 import { HammerModule } from '@angular/platform-browser'
 import { IdleTimeoutService } from './services/idle-timeout.service'
 import { ReportDate } from './services/date.service'
+
+import { NzIconModule } from 'ng-zorro-antd/icon'
+import { NZ_ICONS } from 'ng-zorro-antd/icon'
+import { IconDefinition } from '@ant-design/icons-angular'
+import * as AllIcons from '@ant-design/icons-angular/icons'
+
+const antDesignIcons = AllIcons as { [key: string]: IconDefinition }
+const icons: IconDefinition[] = Object.keys(antDesignIcons).map(key => antDesignIcons[key])
 
 const LOCALE_PROVIDERS = [
   { provide: LOCALE_ID, useValue: 'en' },
@@ -111,6 +119,7 @@ const googleAPI = (appConfig: ConfigService) => {
     }),
     AgmDrawingModule,
     HammerModule,
+    NzIconModule,
   ],
   providers: [
     // auth services
@@ -142,6 +151,7 @@ const googleAPI = (appConfig: ConfigService) => {
 
     // locale providers
     ...LOCALE_PROVIDERS,
+    { provide: NZ_ICONS, useValue: icons },
 
     // firestore settings
     // { provide: SETTINGS, useValue: {} },
