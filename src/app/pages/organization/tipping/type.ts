@@ -15,3 +15,5 @@ export interface PaginatedResponse<T> {
   total: number
   data: T[]
 }
+
+export type Action = 'ADD' | 'EDIT' | 'DELETE'

@@ -1,0 +1,13 @@
+<div class="px-5 py-4">
+    <p class="text-center font-size-20">
+        Are you sure you want to delete <span class="text-primary">{{data.firstName}} {{data.lastName}}</span> employee
+    </p>
+    <div class="footer">
+        <button class="text-center w-100 secondary" (click)="modalRef.close()">
+            No
+        </button>
+        <button class="text-center w-100 primary" (click)="modalRef.close()">
+            Yes
+        </button>
+    </div>
+</div>

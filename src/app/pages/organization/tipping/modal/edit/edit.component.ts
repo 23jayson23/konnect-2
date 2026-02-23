@@ -20,6 +20,7 @@ export class EditComponent implements OnInit {
     dateOfBirth: new FormControl(''),
     mobileNumber: new FormControl(''),
     ID: new FormControl(''),
+    status: new FormControl(''),
   })
 
   ngOnInit(): void {

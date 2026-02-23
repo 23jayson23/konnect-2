@@ -1,0 +1,26 @@
+@import 'src/app/components/mixins.scss';
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  button {
+    font-weight: 700;
+    border-radius: 0.5rem;
+    border: none;
+    outline: none;
+    padding: 0.5rem 1rem;
+  }
+  .primary {
+    color: $light;
+    background-color: var(--kit-color-primary);
+  }
+  .secondary {
+    background: #f0edf5;
+  }
+}
+.text-primary {
+  color: var(--kit-color-primary);
+}

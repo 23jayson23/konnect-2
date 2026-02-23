@@ -1,10 +1,12 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, OnInit, Type } from '@angular/core'
 import { Router } from '@angular/router'
 import { default as TippingData } from './tipping.json'
-import { PaginatedResponse, User } from './type'
+import { Action, PaginatedResponse, User } from './type'
 import { ModalService } from 'src/app/services/modal.service'
 import { AddNewComponent } from './modal/add-new/add-new.component'
 import { EditComponent } from './modal/edit/edit.component'
+import { DialogComponent } from 'src/app/components/modals/dialog/dialog.component'
+abstract class BaseModalComponent {}
 
 @Component({
   selector: 'app-tipping',
@@ -79,11 +81,15 @@ export class TippingComponent implements OnInit {
   loadTippingData() {
     this.filteredEmployeeList = TippingData.data
   }
-
-  showAddNew() {
-    this.modalService.openComponentModal(AddNewComponent, {})
+  handleModal(type: Action, payload?: User) {
+    const component = this.modalMap[type]
+    const data = payload ?? {}
+    this.modalService.openComponentModal(component, { data })
   }
-  handleEditInformation(data: User) {
-    this.modalService.openComponentModal(EditComponent, { data })
+
+  private readonly modalMap: Record<Action, Type<BaseModalComponent>> = {
+    ADD: AddNewComponent,
+    EDIT: EditComponent,
+    DELETE: DialogComponent,
   }
 }
