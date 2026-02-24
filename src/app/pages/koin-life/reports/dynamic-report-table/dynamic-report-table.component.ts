@@ -397,7 +397,10 @@ export class DynamicReportTableComponent {
   }
 
   transformResponseWithReport(response: IReportResponse, report: IReportConfigs): IReportResponse {
-    response = this.transformResponse(response)
+    if (report.key !== '8') {
+      // TODO: transformResponse is very unreliable its inferring based on keywords on field name, for now lets exclude System Alteration Report from this logic since this report should display everything as is to show the change that occured.
+      response = this.transformResponse(response)
+    }
 
     // For report 34 (VoucherLiabilityReport), replace propertyName with property.name
     if (report.key === '34') {
