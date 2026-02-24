@@ -1,15 +1,15 @@
 {
     "mode": "dev",
     "client": "casinotrac",
-    "title": "Dashboard",
+    "title": "KOD 2.1",
     "home": {
-      "title" : "Dashboard"
+      "title" : "KOD 2.1"
     },
     "receipt": {
-      "title": "Dashboard"
+      "title": "KOD 2.1"
     },
     "footer": {
-      "copyright": "Konnect Casinotrac",
+      "copyright": "Koin Mobile LLC",
       "privacy": "https://www.koinpayments.com/privacy-policy"
     },
     "players": {

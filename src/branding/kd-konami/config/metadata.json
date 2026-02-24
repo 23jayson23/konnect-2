@@ -1,12 +1,12 @@
 {
     "mode": "dev",
     "client": "kd-konami",
-    "title": "KOD 2.0",
+    "title": "KOD 2.1",
     "home": {
-      "title" : "KOD 2.0"
+      "title" : "KOD 2.1"
     },
     "receipt": {
-      "title": "KOD 2.0"
+      "title": "KOD 2.1"
     },
     "footer": {
       "copyright": "Koin Mobile LLC",

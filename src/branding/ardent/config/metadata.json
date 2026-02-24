@@ -1,15 +1,15 @@
 {
     "mode": "dev",
     "client": "ardent",
-    "title": "Konnect Kontrol",
+    "title": "KOD 2.1",
     "home": {
-      "title" : "Konnect Kontrol"
+      "title" : "KOD 2.1"
     },
     "receipt": {
-      "title": "Konnect Kontrol"
+      "title": "KOD 2.1"
     },
     "footer": {
-      "copyright": "Copyright © 2022 Konnect Kontrol",
+      "copyright": "Koin Mobile LLC",
       "privacy": "https://www.koinpayments.com/privacy-policy"
     },
     "players": {

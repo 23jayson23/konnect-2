@@ -1,12 +1,12 @@
 {
     "mode": "dev",
     "client": "lnw-kod2",
-    "title": "Koin Direct",
+    "title": "KOD 2.1",
     "home": {
-      "title" : "Koin Direct"
+      "title" : "KOD 2.1"
     },
     "receipt": {
-      "title": "Koin Direct"
+      "title": "KOD 2.1"
     },
     "footer": {
       "copyright": "Koin Mobile LLC",

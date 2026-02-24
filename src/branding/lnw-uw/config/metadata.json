@@ -1,15 +1,15 @@
 {
     "mode": "dev",
     "client": "lnw-uw",
-    "title": "Dashboard",
+    "title": "KOD 2.1",
     "home": {
-      "title" : "Dashboard"
+      "title" : "KOD 2.1"
     },
     "receipt": {
-      "title": "Dashboard"
+      "title": "KOD 2.1"
     },
     "footer": {
-      "copyright": "Konnect LNW",
+      "copyright": "Koin Mobile LLC",
       "privacy": "https://www.koinpayments.com/privacy-policy"
     },
     "players": {

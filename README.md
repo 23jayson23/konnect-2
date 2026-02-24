@@ -1,4 +1,4 @@
-# 🎰 Konnect Kontrol Panel (KOD 2.0)
+# 🎰 Konnect Kontrol Panel (KOD 2.1)
 
 A multi-brand casino management dashboard built with Angular that supports multiple casino environments and brands.
 
@@ -198,7 +198,7 @@ yarn kod <brand> upload <environment>
   "endPoint": "https://api-example.koinpayments.com/kontrol",
   "env": "qa", 
   "program": "golden",
-  "version": "KOD 2.0 KSC v1.2.1.3 (H)",
+  "version": "KOD 2.1",
   "ENCRYPTION_ID": "...",
   "ENCRYPTION_SECRET": "...",
   "API_KEY": "..."
