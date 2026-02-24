@@ -1,17 +1,17 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
-import { PlayerDetailsComponent } from './player-details/player-details.component'
-import { PlayersComponent } from './players/players.component'
+import { CustomerComponent } from './customer/customer.component'
+import { CustomersComponent } from './customers/customers.component'
 
 const routes: Routes = [
   {
     path: '',
-    component: PlayersComponent,
+    component: CustomersComponent,
     data: { breadcrumb: 'Customers', title: 'Customers' },
   },
   {
     path: 'profile/:id',
-    component: PlayerDetailsComponent,
+    component: CustomerComponent,
     data: { breadcrumb: 'Profile', title: 'Profile' },
   },
 ]

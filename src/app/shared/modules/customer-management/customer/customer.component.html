@@ -1,51 +1,32 @@
+<div class="row py-4 d-flex justify-content-between align-items-center text-dark">
+  <div class="d-flex col-12">
+    <button nz-button nzType="link" [routerLink]="getCustomersUrl()" class="btn-back"><i nz-icon
+      nzType="arrow-left" nzTheme="outline"></i></button>
+    <div class="page-title fw-500 text-dark"></div>
+  </div>
+</div>
 <div class="card p-0">
   <div class="card-body p-0">
-    <div class="row p-4 d-flex justify-content-between align-items-center text-dark">
-      <div class="d-flex col-md-9 col-xl-10">
-        <button nz-button nzType="link" [routerLink]="getCustomersUrl()" class="btn-back"><i nz-icon
-          nzType="arrow-left" nzTheme="outline"></i></button>
-        <div class="page-title fw-500 text-dark"></div>
+    <div class="row d-flex justify-content-between align-items-center text-dark" style="padding:24px;">
+      <div class="col p-4" style="
+    border-right: 1px solid #E7E7E7;">
+    <div class="d-flex">
+      <nz-avatar class="font-size-30" [nzText]="playerIName" [nzSize]="70"></nz-avatar>
+      <div class="player-details ml-4">
+        <div class="font-weight-bold font-size-24">{{playerName}}</div>
+        <div class="badge-status font-size-10 text-capitalize" [style.background-color]="statColors[playerStatusLower]">{{playerStatus}}</div>
       </div>
-      <div *ngIf="false" class="col-md-3 col-xl-2 text-right">
-        <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-          [nzDropdownMenu]="menu">
-          <div class="button-inner">
-            Export
-            <!-- <i nz-icon nzType="export"></i> -->
-            <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-            </button>
-        <nz-dropdown-menu #menu="nzDropdownMenu">
-          <ul nz-menu>
-            <li nz-menu-item (click)="JsonToCSV('Player Details')">
-              <a><i nz-icon nzType="file"></i> CSV</a>
-            </li>
-            <li nz-menu-item (click)="JsonToCSV('Player Details',true)" *ngIf="hasPdf">
-              <a><i nz-icon nzType="file"></i> PDF</a>
-            </li>
-          </ul>
-        </nz-dropdown-menu>
+    </div>
       </div>
-      <div class="col-md-9 col-lg-9">
-        <div class="row d-flex justify-content-between align-items-center text-dark">
-          <div class="col-md-8 col-lg-9 ">
-            <div class="d-flex align-items-center">
-              <nz-avatar class="font-size-30" [nzText]="playerIName" [nzSize]="70"></nz-avatar>
-              <div class="player-details ml-4">
-                <div class="font-weight-bold font-size-24">{{playerName}}</div>
-                <div class="badge-status font-size-10 text-capitalize" [style.background-color]="statColors[playerStatusLower]">{{playerStatus}}</div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- TODO: this is not implemented, added based on the figma but we dont have requirements for this right now -->
+      <div class="col text-dark p-4" style="
+    border-right: 1px solid #E7E7E7;" *ngIf="!isAnonymous">
+        <span class="text-gray-7 font-size-12 text-uppercase"> Balance </span> <br>
+        <span class="font-weight-bold font-size-24">{{customerBalance | currency}} </span>
       </div>
-      <div class="col-md-4 col-lg-3 text-dark p-4">
+      <div class="col text-dark p-4">
         <span class="text-gray-7 font-size-12 text-uppercase"> Player Card # </span> <br>
-        <span class="font-weight-bold font-size-24">{{playerCard}} </span>
+        <span class="font-weight-bold font-size-24">{{isAnonymous?'-': playerCard}} </span>
       </div>
     </div>
   </div>
@@ -186,14 +167,14 @@
             </div>
           </div>
         </div>
-        <div *ngIf="tab.key == '2' && permission.hasAccessToMenu('patron_info','R')">
+        <div *ngIf="tab.key == '2' && permission.hasAccessToMenu('patron_info|customer_profile','R')">
           <div class="row">
             <div class="col-xl-12 col-lg-12">
               <div class="card">
                 <div class="card-body">
                   <nz-tabset class="tab-default">
-                    <nz-tab *ngIf="permission.hasAccessToMenu('personal_info', 'R')" (nzClick)="clickPersonalTab('1')" nzTitle="Personal Info">
-                      <div id="patron_info">
+                    <nz-tab *ngIf="permission.hasAccessToMenu('personal_info', 'R')" (nzClick)="clickPersonalTab('1')" nzTitle="Customer Profile">
+                      <div id="patron_info" class="patron-tab">
                         <div class="row item" *ngIf="permission.hasAccessToMenu('personal_info', 'E')">
                           <div class="col-md-12 col-lg-8">
                           </div>
@@ -222,7 +203,7 @@
                             </nz-space>
                           </div>
                         </div>
-                        <div class="row item">
+                        <div class="row item" *ngIf="!isAnonymous">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">First Name</span>
                           </div>
@@ -233,8 +214,7 @@
                             <span *ngIf="!isEdit" class="text-dark">{{playerFName}}</span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
-                        <div class="row item">
+                        <div class="row item" *ngIf="!isAnonymous">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Last Name</span>
                           </div>
@@ -245,7 +225,6 @@
                             <span *ngIf="!isEdit" class="text-dark">{{playerLName}}</span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Address</span>
@@ -257,7 +236,6 @@
                             <span *ngIf="!isEdit" class="text-dark">{{playerAddress}}</span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Status</span>
@@ -282,7 +260,6 @@
                             </span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Enrollment Status</span>
@@ -291,8 +268,7 @@
                            <div>{{playerEnrollmentStatus}}</div>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
-                        <div class="row item">
+                        <div class="row item" *ngIf="!isAnonymous">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Email</span>
                           </div>
@@ -303,7 +279,6 @@
                             <span *ngIf="!isEdit" class="text-dark">{{playerEmail}}</span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
                             <span class="text-gray-7">Mobile Number</span>
@@ -329,7 +304,7 @@
                       </div>
                     </nz-tab>
                     <nz-tab *ngIf="permission.hasAccessToMenu('patron_limits', 'R')" (nzClick)="clickPersonalTab('2'); playerModified = false" nzTitle="Limits">
-                      <div id="patron_info" >
+                      <div id="patron_limit" class="patron-tab">
                         <div class="row item py-0">
                           <div class="col-md-12 col-lg-8">
                             <span class="text-gray-7 text-uppercase text-bold"></span>
@@ -649,7 +624,7 @@
                       </div>
                     </nz-tab>
                     <nz-tab *ngIf="permission.hasAccessToMenu('patron_exclusion', 'R')" (nzClick)="clickPersonalTab('3')" nzTitle="Exclusions">
-                      <div id="patron_info">
+                      <div id="patron_exclusion" class="patron-tab">
                         <div class="row item">
                           <div class="col-md-12 col-lg-8">
                           </div>
@@ -710,7 +685,6 @@
                             <span class="ml-2 text-dark text-capitalize">{{sePatron ? 'Enabled' : 'Disabled'}}</span>
                           </div>
                         </div>
-                        <nz-divider></nz-divider>
                         <div class="row item">
                           <div class="col-md-6 col-lg-4">
                             <div class="col-lg-4"></div>
@@ -1127,82 +1101,6 @@
             </div>
           </div>
         </div>
-        <div *ngIf="tab.key == '3' && permission.hasAccessToMenu('player_activity','R')">
-          <div class="card">
-            <div class="card-body">
-              <div class="font-size-18 fw-500 text-dark mb-3">Customer Activity</div>
-              <div class="row">
-                <div class="col-xl-4">
-                  <nz-range-picker nzFormat="yyyy-MM-dd" nzSize="large" [(ngModel)]="date" (ngModelChange)="filterPlayerAct()">
-                  </nz-range-picker>
-                </div>
-                <div class="col-xl-4">
-                  <nz-form-item class="table-search">
-                    <nz-input-group nzSuffixIcon="search">
-                      <input nz-input [(ngModel)]="playerActFilter" (ngModelChange)="filterPlayerAct()"
-                        [ngModelOptions]="{standalone: true}" placeholder="Search" nzSize="large" />
-                    </nz-input-group>
-                  </nz-form-item>
-                </div>
-                <div *ngIf="permission.hasAccessToMenu('player_activity','R')" class="col-xl-4 text-right">
-                  <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn"
-                    [nzDropdownMenu]="menu">
-                    <div class="button-inner">
-                      Export
-                      <!-- <i nz-icon nzType="export"></i> -->
-                      <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </div>
-                  </button>
-                  <nz-dropdown-menu #menu="nzDropdownMenu">
-                    <ul nz-menu>
-                      <li nz-menu-item (click)="JsonToCSV('Customer Activity')">
-                        <a><i nz-icon nzType="file"></i> CSV</a>
-                      </li>
-                    </ul>
-                  </nz-dropdown-menu>
-                </div>
-              </div>
-
-              <nz-table
-                nzShowSizeChanger
-                [nzPageSizeOptions]="[10, 20, 50, 100]"
-                [nzTotal]="pageTotal"
-                [nzPageSize]="pageSize"
-                [nzPageIndex]="pageIndex"
-                [nzFrontPagination]="false"
-                class="table"
-                #sortTable
-                [nzData]="filteredplayerActList"
-                nzTableLayout="fixed"
-                (nzQueryParams)="onQueryParamsChangePlayerAct($event)">
-                <thead>
-                  <tr>
-                    <!-- [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn" -->
-                    <th *ngFor="let column of playerActivity" [class]="column.class">{{ column.title }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let data of sortTable.data">
-                    <!-- <td>{{ data.PropertyId }}</td>
-                    <td>{{ data.PropertyName }}</td> -->
-                    <td>{{ data.TRANSACTION_CREATE_DATE }}</td>
-                    <!-- <td>{{ data.modified }}</td> -->
-                    <td>{{ data.TRANSACTION_TYPE_CODE }}</td>
-                    <td class="text-success text-right" [class.text-danger]="data.amount<0">
-                      {{ data.TRANSACTION_AMOUNT }}</td>
-                    <td class="text-success text-right" [class.text-danger]="data.running_balance<0">{{ data.TRANSACTION_CURRENT_BALANCE }}</td>
-                  </tr>
-                </tbody>
-              </nz-table>
-            </div>
-          </div>
-
-        </div>
-
         <div *ngIf="tab.key == '4' && permission.hasAccessToMenu('limit_activity','R')">
           <div class="card">
             <div class="card-body">
@@ -1716,7 +1614,7 @@
             </div>
           </div>
         </div>
-        <div *ngIf="tab.key == '11' && permission.hasAccessToMenu('player_activity_history','R')">
+        <div *ngIf="tab.key == '11' && permission.hasAccessToMenu('player_activity_history|player_activity|customer_activity','R')">
           <div class="card">
             <div class="card-body">
               <div class="row gap-5" style="

@@ -452,7 +452,7 @@ input {
     background-color: transparent !important;
   }
 }
-#patron_info {
+.patron-tab {
   input {
     width: 280px !important;
     height: 35px !important;
@@ -587,7 +587,7 @@ nz-divider {
   border: 0.5px solid rgba(0, 0, 0, 0.04);
   box-shadow: 0px 3px 1px rgba(0, 0, 0, 0.04), 0px 3px 8px rgba(0, 0, 0, 0.12);
 }
-#patron_info ::ng-deep .table {
+.patron-tab ::ng-deep .table {
   .ant-table-thead > tr > th {
     background: transparent !important;
     border: none;
@@ -885,4 +885,8 @@ nz-input-group {
   &:hover {
     background-color: #f5f5f5;
   }
+}
+
+#patron_info > .row.item:nth-child(odd) {
+  background-color: #f8f8f9 !important;
 }

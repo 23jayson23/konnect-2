@@ -54,11 +54,11 @@ interface PaymentActList {
 }
 
 @Component({
-  selector: 'app-player-details',
-  templateUrl: './player-details.component.html',
-  styleUrls: ['./player-details.component.scss'],
+  selector: 'app-customer',
+  templateUrl: './customer.component.html',
+  styleUrls: ['./customer.component.scss'],
 })
-export class PlayerDetailsComponent implements OnInit {
+export class CustomerComponent implements OnInit {
   @ViewChild('makePaymentInput', { static: false })
   makePaymentInput: ElementRef
   notifType: any = ''
@@ -327,16 +327,10 @@ export class PlayerDetailsComponent implements OnInit {
     },
     {
       icon: 'icon-player-info',
-      name: 'Patron Info',
+      name: 'Customer Profile',
       code: 'patron_info',
       key: '2',
     },
-    // {
-    //   icon: 'icon-player-activity',
-    //   name: 'Player Activity',
-    //   code: 'player_activity',
-    //   key: '3',
-    // },
     {
       icon: 'icon-limit-activity',
       name: 'Line Activity',
@@ -381,7 +375,7 @@ export class PlayerDetailsComponent implements OnInit {
     },
     {
       icon: 'icon-activity',
-      name: 'Player Activity',
+      name: 'Customer Activity',
       code: 'player_activity_history',
       key: '11',
     },
@@ -932,6 +926,8 @@ export class PlayerDetailsComponent implements OnInit {
   voucherPageIndex = 1
   voucherPageSize = 6
   voucherTotal = 0
+  isAnonymous = true
+  customerBalance = 0
 
   constructor(
     private activatedRoute: ActivatedRoute,
@@ -965,6 +961,7 @@ export class PlayerDetailsComponent implements OnInit {
     })
   }
   ngOnInit(): void {
+    this.isAnonymous = this.inferCategoryFromUrl().includes('koin-direct')
     this.store.dispatch(new PlayerActions.Reset())
     this.activatedRoute.params.subscribe(params => {
       this.id = params.id
@@ -1070,8 +1067,8 @@ export class PlayerDetailsComponent implements OnInit {
     this.playerStatus = data.status
     this.playerStatusLower = this.playerStatus.toLowerCase()
     this.newPlayerStatus = this.playerStatus
-    this.playerName = data.firstName + ' ' + data.lastName
-    this.playerIName = data.firstName[0] + data.lastName[0]
+    this.playerName = this.isAnonymous ? 'Anonymous' : data.firstName + ' ' + data.lastName
+    this.playerIName = this.isAnonymous ? 'AN' : data.firstName[0] + data.lastName[0]
     this.playerFName = data.firstName
     this.playerLName = data.lastName
     this.playerEmail = data.email

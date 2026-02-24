@@ -23,11 +23,11 @@ interface DataItem {
 }
 
 @Component({
-  selector: 'app-players',
-  templateUrl: './players.component.html',
-  styleUrls: ['./players.component.scss'],
+  selector: 'app-customers',
+  templateUrl: './customers.component.html',
+  styleUrls: ['./customers.component.scss'],
 })
-export class PlayersComponent implements OnInit {
+export class CustomersComponent implements OnInit {
   metadata
   optionsFilter: any
   isVisible = false
@@ -168,7 +168,6 @@ export class PlayersComponent implements OnInit {
       : []
 
     this.listOfColumn = [
-      ...this.personalInfoColumns,
       {
         title: 'Player ID',
         sortOrder: null,
@@ -177,6 +176,7 @@ export class PlayersComponent implements OnInit {
         sortDirections: ['ascend', 'descend', null],
         upload: 1,
       },
+      ...this.personalInfoColumns,
       {
         title: 'Enrollment Date',
         sortOrder: null,
