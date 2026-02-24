@@ -3938,4 +3938,9 @@ export class CustomerComponent implements OnInit {
     )
     return segment || 'organization'
   }
+
+  getMaskedNumber(phone: string): string {
+    const digits = phone.replace(/\D/g, '')
+    return '*'.repeat(digits.length - 4) + digits.slice(-4)
+  }
 }

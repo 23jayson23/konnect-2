@@ -287,7 +287,7 @@
                             <form nz-form role="form" [formGroup]="form">
                               <nz-form-item class="mt-2">
                                 <input
-                                  *ngIf="isEdit"
+                                  *ngIf="isEdit && !isAnonymous"
                                   maxlength="14"
                                   (ngModelChange)="isModified = prevData.mobileNumber != mobile"
                                   (keyup)="misc.reformstring($event, '', form.controls['mobile'])"
@@ -298,7 +298,9 @@
                                   formControlName="mobile"/>
                               </nz-form-item>
                             </form>
-                            <span *ngIf="!isEdit" class="text-dark">{{mobileNumber}}</span>
+                            <span *ngIf="!isEdit && !isAnonymous" class="text-dark">{{mobileNumber}}</span>
+                            <span *ngIf="isAnonymous" class=" text-dark">{{getMaskedNumber(mobileNumber)}}</span>
+
                           </div>
                         </div>
                       </div>
