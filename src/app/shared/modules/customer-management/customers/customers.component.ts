@@ -11,6 +11,7 @@ import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
 import { Permission } from 'src/app/services/permission/index'
 import { playerService } from 'src/app/services/player'
+import { userManagementService } from 'src/app/services/userManagement'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import { default as envConfig } from 'src/assets/config/env.json'
@@ -50,6 +51,7 @@ export class CustomersComponent implements OnInit {
     private msg: NzMessageService,
     private notification: NzNotificationService,
     private router: Router,
+    private userManagement: userManagementService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -70,13 +72,28 @@ export class CustomersComponent implements OnInit {
   pdf_fields: any = []
   period: any = ''
   isKD = false
+  programId = ''
   ngOnInit(): void {
     this.metadata.dashboard.doughnut.labels.map((l, i) => {
       this.statColors[l.toLowerCase()] = this.metadata.dashboard.doughnut.backgroundColors[i]
     })
     this.getVersion()
     this.isKD = this.inferCategoryFromUrl().includes('koin-direct')
-    this.initializeColumns()
+
+    this.userManagement
+      .getModuleList()
+      .toPromise()
+      .then(response => {
+        this.programId =
+          response.data.find(program =>
+            (this.isKD ? ['koin direct'] : ['koin pay', 'koin life']).includes(
+              program.programName.toLowerCase(),
+            ),
+          )?.programId || ''
+      })
+      .finally(() => {
+        this.initializeColumns()
+      })
   }
 
   getVersion() {
@@ -246,6 +263,7 @@ export class CustomersComponent implements OnInit {
         options: this.options,
         sortColumn: this.sortField,
         sortType: this.sortOrder,
+        programId: this.programId,
       }),
     )
     this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
@@ -307,6 +325,10 @@ export class CustomersComponent implements OnInit {
     }, 500)
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
+    // avoid calling the api until listOfColumn is set
+    if (this.listOfColumn.length === 0) {
+      return
+    }
     const { pageSize, pageIndex, sort, filter } = params
     const currentSort = sort.find(item => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
@@ -387,6 +409,7 @@ export class CustomersComponent implements OnInit {
           options: this.options,
           sortColumn: this.sortField,
           sortType: this.sortOrder,
+          programId: this.programId,
         },
       })
       .subscribe(async (data: any) => {

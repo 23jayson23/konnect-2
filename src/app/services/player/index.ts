@@ -29,6 +29,9 @@ export class playerService {
     let sortColumn = params.data.sortColumn
     let sortType = params.data.sortType
     let parameters = `?filter=${filter}&value=${value}&startdate=${startdate}&enddate=${enddate}&page=${page}&limit=${limit}&sortColumn=${sortColumn}&sortType=${sortType}`
+    if (params.data.programId) {
+      parameters += `&programId=${params.data.programId}`
+    }
 
     return this.http.get(`Patron/PlayerList${parameters}`)
   }
