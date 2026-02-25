@@ -2366,12 +2366,12 @@
               <td>{{ data.processedBy}}</td>
             </tr>
             <tr *ngIf="sortTable.data.length > 0">
-              <td colspan="10"><b>Total Successful</b></td>
+              <td colspan="10" style="text-align: right;"><b>Total Successful</b></td>
               <td>{{grand_total_display.successTotal}}</td>
               <td colspan="3"><b></b></td>
             </tr>
             <tr *ngIf="sortTable.data.length > 0">
-              <td colspan="10"><b>Total Failed</b></td>
+              <td colspan="10" style="text-align: right;"><b>Total Failed</b></td>
               <td>{{grand_total_display.failedTotal}}</td>
               <td colspan="3"><b></b></td>
             </tr>

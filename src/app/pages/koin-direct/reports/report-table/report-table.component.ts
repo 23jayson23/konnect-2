@@ -3750,11 +3750,9 @@ export class ReportTableComponent implements OnInit {
             'symbol',
             '1.2-2',
           )
-          this.grand_total = tmpData.slice(tmpData.length - 1)[0]
-          this.grand_total.successTotal = successTransactions
-          this.grand_total.failedTotal = failedTransactions
-
-          console.log(this.grand_total)
+          this.grand_total_display = tmpData.slice(tmpData.length - 1)[0]
+          this.grand_total_display.successTotal = successTransactions
+          this.grand_total_display.failedTotal = failedTransactions
         }
       }, 250)
     })
@@ -5805,7 +5803,7 @@ export class ReportTableComponent implements OnInit {
             this.grand_total.failedTotal = failedTransactions
             // if has grand total return true
             this.has_gt = true
-            this.padding = 11
+            this.padding = 10
 
             this.downloading = false
             this.footerpadding = this.TransactionActivityReports.length - 1
@@ -6110,22 +6108,22 @@ export class ReportTableComponent implements OnInit {
           ',' +
           ',' +
           ',' +
-          this.grand_total_display.cms_deposit_prev +
+          this.grand_total.cms_deposit_prev +
           ',' +
-          this.grand_total_display.cms_deposit_adjusted +
+          this.grand_total.cms_deposit_adjusted +
           ',' +
-          this.grand_total_display.cms_deposit_final +
+          this.grand_total.cms_deposit_final +
           '\n' +
           comma.repeat(this.padding - 1) +
           'Successful CMS_Withdrawals,' +
           ',' +
           ',' +
           ',' +
-          this.grand_total_display.cms_withdrawal_prev +
+          this.grand_total.cms_withdrawal_prev +
           ',' +
-          this.grand_total_display.cms_withdrawal_adjusted +
+          this.grand_total.cms_withdrawal_adjusted +
           ',' +
-          this.grand_total_display.cms_withdrawal_final +
+          this.grand_total.cms_withdrawal_final +
           '\n\n'
       } else if (this.isActiveReport(CTR_REPORT)) {
         csvStr +=
