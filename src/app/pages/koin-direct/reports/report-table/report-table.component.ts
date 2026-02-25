@@ -5950,7 +5950,7 @@ export class ReportTableComponent implements OnInit {
 
   updateDateTime() {
     this.doc_gen = moment()
-      .format('MMMM-DD-YYYY')
+      .format('MMMM-DD-YYYY HH:mm:ss')
       .replace(/(-)/g, ' ')
   }
 
@@ -6273,7 +6273,7 @@ export class ReportTableComponent implements OnInit {
     var csvStr = ''
     const cols = this.report_fields.length - 2
     csvStr +=
-      moment(this.today).format('DD-MM-YYYY') +
+      moment(this.today).format('DD-MM-YYYY HH:mm:ss') +
       comma.repeat(cols) +
       this.metadata.title +
       this.version
