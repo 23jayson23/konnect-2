@@ -5,6 +5,7 @@
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
+    "useDefineForClassFields": false,
     "module": "es2020",
     "moduleResolution": "node",
     "emitDecoratorMetadata": true,
