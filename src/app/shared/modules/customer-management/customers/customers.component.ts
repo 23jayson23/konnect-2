@@ -12,6 +12,7 @@ import { NzUploadChangeParam } from 'ng-zorro-antd/upload'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
 import { Permission } from 'src/app/services/permission/index'
+import { PrintService } from 'src/app/services/print.service'
 import { playerService } from 'src/app/services/player'
 import { userManagementService } from 'src/app/services/userManagement'
 import * as PlayerActions from 'src/app/store/player/actions'
@@ -54,6 +55,7 @@ export class CustomersComponent implements OnInit {
     private notification: NzNotificationService,
     private router: Router,
     private userManagement: userManagementService,
+    private printService: PrintService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -489,7 +491,11 @@ export class CustomersComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'pdfexport',
+            printTitle: this.pdf_title + ' ' + this.version + ' ' + this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }

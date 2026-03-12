@@ -9,6 +9,7 @@ import { NzModalRef, NzModalService } from 'ng-zorro-antd/modal'
 import { MiscFunctions } from 'src/app/misc/index'
 import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
+import { PrintService } from 'src/app/services/print.service'
 import { Permission } from 'src/app/services/permission'
 import { userManagementService } from 'src/app/services/userManagement/index'
 import * as Reducers from 'src/app/store/reducers'
@@ -200,6 +201,7 @@ export class UsersComponent implements OnInit {
     private config: ConfigService,
     private router: Router,
     private localService: LocalService,
+    private printService: PrintService,
   ) {
     this.form = fb.group({
       username: ['', [Validators.required]],
@@ -549,7 +551,18 @@ export class UsersComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle:
+              this.report_title +
+              ' - ' +
+              this.metadata.title +
+              ' ' +
+              this.version +
+              ' ' +
+              this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }

@@ -5,6 +5,7 @@ import * as moment from 'moment'
 import { NzModalService } from 'ng-zorro-antd/modal'
 import { MiscFunctions } from 'src/app/misc/index'
 import { ConfigService } from 'src/app/services/config.service'
+import { PrintService } from 'src/app/services/print.service'
 import { Permission } from 'src/app/services/permission'
 import * as Reducers from 'src/app/store/reducers'
 import * as UserManagementActions from 'src/app/store/userManagement/actions'
@@ -150,6 +151,7 @@ export class GroupsComponent implements OnInit {
     public permission: Permission,
     private config: ConfigService,
     public misc: MiscFunctions,
+    private printService: PrintService,
   ) {
     this.metadata = this.config.getMetadataConfig()
     this.version = `${this.config.getProgramVersion()}${
@@ -449,7 +451,18 @@ export class GroupsComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle:
+              this.report_title +
+              ' - ' +
+              this.metadata.title +
+              ' ' +
+              this.version +
+              ' ' +
+              this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }

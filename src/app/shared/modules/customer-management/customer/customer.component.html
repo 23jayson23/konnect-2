@@ -32,10 +32,10 @@
   </div>
 </div>
 
-<button id='printReceiptButton' hidden printTitle="Receipt" printSectionId="receipt" ngxPrint></button>
+
 <app-receipt hidden id="receipt" dateTime="{{dateTime}}" ticket="{{ticket}}" createdby="{{createdby}}" cashier="{{userInfo.FirstName+' '+userInfo.LastName}}" patronId="{{playerCard?playerCard:''}}" markerId={{makePaymentForm.markerId}} patronFirstName="{{playerFName}}" patronLastName="{{playerLName}}" method="{{makePaymentForm.method?makePaymentForm.method:makeAdjustmentForm.method}}" amount="{{makePaymentForm.amount?makePaymentForm.amount:makeAdjustmentForm.amount}}" whole="{{makePaymentForm.whole?makePaymentForm.whole:makeAdjustmentForm.whole}}" decimal="{{makePaymentForm.decimal?makePaymentForm.decimal:makeAdjustmentForm.decimal}}"></app-receipt>
 
-<button id='printAgreementButton' hidden printTitle="Agreement" printSectionId="agreement" ngxPrint></button>
+
 <div id='agreement' hidden></div>
 
 <div class="card">
@@ -2517,4 +2517,4 @@ imageBack="{{S3ImageBack}}"
 [version_number]="version"
 >
 </app-players-pdf>
-<button id='printPDF' hidden printTitle="{{ImageTitle+' '+version+' '+formattedDate}}" useExistingCss="true" printSectionId="reportpdf" ngxPrint></button>  
+

@@ -4,7 +4,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 
 import { SharedModule } from 'src/app/shared.module'
 
-import { NgxPrintModule } from 'ngx-print'
 import { ReportDate } from 'src/app/services/date.service'
 import { ReportTableComponent } from './report-table/report-table.component'
 import { ReportHeaderComponent } from './report-table/report-header.component'
@@ -20,7 +19,6 @@ import { KdReportModule } from 'src/app/documents/kd-report/kd-report.module'
     ReportsRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxPrintModule,
     KdReportModule,
   ],
   providers: [ReportDate],

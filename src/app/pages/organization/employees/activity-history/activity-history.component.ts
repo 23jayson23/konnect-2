@@ -12,6 +12,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms'
 import { MiscFunctions } from 'src/app/misc/index'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { ConfigService } from 'src/app/services/config.service'
+import { PrintService } from 'src/app/services/print.service'
 import { reportService } from 'src/app/services/report'
 interface DataItem {
   employeeid: string
@@ -120,6 +121,7 @@ export class ActivityHistoryComponent implements OnInit {
     private notification: NzNotificationService,
     public config: ConfigService,
     private report: reportService,
+    private printService: PrintService,
   ) {
     this.getVersion()
   }
@@ -303,7 +305,11 @@ export class ActivityHistoryComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle: this.report_title + ' - ' + this.version + ' - ' + this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }

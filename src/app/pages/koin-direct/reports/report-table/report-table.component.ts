@@ -15,6 +15,7 @@ import { ConfigService } from 'src/app/services/config.service'
 import { ReportDate } from 'src/app/services/date.service'
 import { Permission } from 'src/app/services/permission/index'
 import { reportService, SAReportItem } from 'src/app/services/report'
+import { PrintService } from 'src/app/services/print.service'
 import { settingsService } from 'src/app/services/settings'
 import { userManagementService } from 'src/app/services/userManagement'
 import * as Reducers from 'src/app/store/reducers'
@@ -80,6 +81,7 @@ export class ReportTableComponent implements OnInit {
     private breadcrumbService: BreadCrumbService,
     private userManagement: userManagementService,
     private actions$: Actions,
+    private printService: PrintService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -6162,7 +6164,11 @@ export class ReportTableComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle: this.report_title + ' ' + this.version + ' ' + this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }
@@ -6298,7 +6304,11 @@ export class ReportTableComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle: this.report_title + ' ' + this.version + ' ' + this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }

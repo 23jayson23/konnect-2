@@ -45,7 +45,6 @@ import { UserMenuEffects } from './store/userMenu/effects'
 import { userMenuService } from './services/userMenu'
 import { ConfigService } from './services/config.service'
 
-import { NgxPrintModule } from 'ngx-print'
 import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
 import { Permission } from './services/permission'
 import { AgmCoreModule } from '@agm/core'
@@ -110,7 +109,6 @@ const googleAPI = (appConfig: ConfigService) => {
     }),
     NgProgressRouterModule,
     NgProgressHttpModule,
-    NgxPrintModule,
     NgxGaugeModule,
     AgmCoreModule.forRoot({
       // please get your own API key here: https://developers.google.com/maps/documentation/javascript/get-api-key?hl=en

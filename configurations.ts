@@ -60,7 +60,8 @@ async function selectEnvironment(brand: string): Promise<string> {
       const parsed = JSON.parse(content)
       version = parsed.version || 'unknown'
     } catch (err) {
-      console.warn(`⚠️ Failed to read version from ${file}: ${err.message}`)
+      const message = err instanceof Error ? err.message : String(err)
+      console.warn(`⚠️ Failed to read version from ${file}: ${message}`)
     }
 
     return { envName, version }

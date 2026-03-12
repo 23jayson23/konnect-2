@@ -66,6 +66,7 @@
               "path": "./webpack.config.js"
             }
           },
+          "defaultConfiguration": "dev",
           "configurations": {
             "dev": {
               "fileReplacements": [
@@ -216,9 +217,9 @@
         "serve": {
           "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
-            "aot": true,
             "browserTarget": "cleanui:build"
           },
+          "defaultConfiguration": "dev",
           "configurations": {
             "production": {
               "browserTarget": "cleanui:build:production"
@@ -301,18 +302,6 @@
               "src/assets"
             ]
           }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "src/tsconfig.app.json",
-              "src/tsconfig.spec.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
         }
       }
     },
@@ -332,20 +321,10 @@
               "devServerTarget": "cleanui:serve:production"
             }
           }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": "e2e/tsconfig.e2e.json",
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
         }
       }
     }
   },
-  "defaultProject": "cleanui",
   "cli": {
     "analytics": false
   }

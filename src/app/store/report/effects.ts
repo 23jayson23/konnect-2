@@ -13,7 +13,6 @@ import { reportService } from 'src/app/services/report'
 import * as moment from 'moment'
 import { CurrencyPipe, PercentPipe } from '@angular/common'
 import { MiscFunctions } from 'src/app/misc'
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast'
 
 @Injectable()
 export class ReportEffects {

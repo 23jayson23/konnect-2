@@ -13,6 +13,7 @@ import { Voucher } from 'src/app/documents/voucher/voucher.component'
 import { MiscFunctions } from 'src/app/misc/index'
 import { ConfigService } from 'src/app/services/config.service'
 import { LocalService } from 'src/app/services/local.service'
+import { PrintService } from 'src/app/services/print.service'
 import { Permission } from 'src/app/services/permission'
 import { playerService } from 'src/app/services/player'
 import { reportService } from 'src/app/services/report'
@@ -949,6 +950,7 @@ export class CustomerComponent implements OnInit {
     public decimalPipe: DecimalPipe,
     private Sanitizer: DomSanitizer,
     private router: Router,
+    private printService: PrintService,
   ) {
     this.form = fb.group({
       mobile: [''],
@@ -1507,7 +1509,7 @@ export class CustomerComponent implements OnInit {
 
             setTimeout(() => {
               if (printed) {
-                document.getElementById('printReceiptButton').click() // print receipt
+                this.printService.print({ printSectionId: 'receipt', printTitle: 'Receipt' })
                 this.makePaymentForm = {}
                 printed = false
               }
@@ -1525,7 +1527,7 @@ export class CustomerComponent implements OnInit {
             this.ticket = state.adjustmentSucess[0].casinoTransactionId
             setTimeout(() => {
               if (printed) {
-                document.getElementById('printReceiptButton').click() // print receipt
+                this.printService.print({ printSectionId: 'receipt', printTitle: 'Receipt' })
                 this.makeAdjustmentForm = {}
                 printed = false
               }
@@ -1542,7 +1544,7 @@ export class CustomerComponent implements OnInit {
             this.ticket = state.internalAdjustmentSucess[0].casinoTransactionId
             setTimeout(() => {
               if (printed) {
-                document.getElementById('printReceiptButton').click() // print receipt
+                this.printService.print({ printSectionId: 'receipt', printTitle: 'Receipt' })
                 this.makePaymentForm = {}
                 printed = false
               }
@@ -1560,7 +1562,7 @@ export class CustomerComponent implements OnInit {
             this.ticket = state.cashoutSuccess[0].casinoTransactionId
             setTimeout(() => {
               if (printed) {
-                document.getElementById('printReceiptButton').click() // print receipt
+                this.printService.print({ printSectionId: 'receipt', printTitle: 'Receipt' })
                 this.makePaymentForm = {}
                 printed = false
               }
@@ -2161,7 +2163,7 @@ export class CustomerComponent implements OnInit {
       setTimeout(() => {
         if (state.AgreementData != undefined && printedAgreement == false) {
           document.getElementById('agreement').innerHTML = state.AgreementData
-          document.getElementById('printAgreementButton').click() // print agreement
+          this.printService.print({ printSectionId: 'agreement', printTitle: 'Agreement' })
           document.getElementById('cancelPrint').click()
           // this.printModal = false
           this.newSigned = true
@@ -2179,7 +2181,7 @@ export class CustomerComponent implements OnInit {
       setTimeout(() => {
         if (state.PreviewAgreement != undefined && printed == false) {
           document.getElementById('agreement').innerHTML = state.PreviewAgreement
-          document.getElementById('printAgreementButton').click() // print agreement
+          this.printService.print({ printSectionId: 'agreement', printTitle: 'Agreement' })
           printed = true
         }
       }, 1000)
@@ -2223,7 +2225,7 @@ export class CustomerComponent implements OnInit {
       this.makePaymentForm.whole = data.amount
     }
     setTimeout(() => {
-      document.getElementById('printReceiptButton').click() // print receipt
+      this.printService.print({ printSectionId: 'receipt', printTitle: 'Receipt' })
       this.makePaymentForm = {}
     }, 1000)
   }
@@ -3418,7 +3420,11 @@ export class CustomerComponent implements OnInit {
       const style = document.createElement('style')
       style.innerHTML = `@media print { @page { size: portrait; margin: 0.2in 0.5in 0.5in 0.5in; } }`
       document.head.appendChild(style)
-      document.getElementById('printPDF').click()
+      this.printService.print({
+        printSectionId: 'reportpdf',
+        printTitle: this.ImageTitle + ' ' + this.version + ' ' + this.formattedDate,
+        useExistingCss: true,
+      })
     }, 500)
   }
   convertToBase64(data: any, mimeType: any) {

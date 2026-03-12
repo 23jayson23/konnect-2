@@ -4,6 +4,7 @@ import moment from 'moment'
 import { NzTableQueryParams } from 'ng-zorro-antd/table'
 import { BreadCrumbService } from 'src/app/services/breadcrumb'
 import { ConfigService } from 'src/app/services/config.service'
+import { PrintService } from 'src/app/services/print.service'
 import { ReportDate } from 'src/app/services/date.service'
 import { Permission } from 'src/app/services/permission'
 import { settingsService } from 'src/app/services/settings'
@@ -88,6 +89,7 @@ export class DynamicReportTableComponent {
     private settingsService: settingsService,
     private breadcrumbService: BreadCrumbService,
     private userManagement: userManagementService,
+    private printService: PrintService,
   ) {
     this.activatedRoute.params.subscribe(_params => {
       this.key = _params.id
@@ -947,7 +949,11 @@ export class DynamicReportTableComponent {
           }
         `
         document.head.appendChild(style)
-        document.getElementById('printPDF')?.click()
+        this.printService.print({
+          printSectionId: 'reportpdf',
+          printTitle: this.printReportTitle + ' ' + this.printVersion,
+          useExistingCss: true,
+        })
       }, 500)
     }
   }

@@ -6,7 +6,6 @@ import { CustomersComponent } from './customers/customers.component'
 import { SharedModule } from 'src/app/shared.module'
 import { CustomerManagementRoutingModule } from './customer-management-routing.module'
 import { CustomerComponent } from './customer/customer.component'
-import { NgxPrintModule } from 'ngx-print'
 import { ReceiptComponent } from 'src/app/documents/receipt/receipt.component'
 import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
 import { PlayersPDFComponent } from 'src/app/documents/players/players.component'
@@ -28,7 +27,6 @@ import { VoucherDetailModalComponent } from 'src/app/documents/voucher-detail-mo
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxPrintModule,
     NgxGaugeModule,
     PdfViewerModule,
   ],

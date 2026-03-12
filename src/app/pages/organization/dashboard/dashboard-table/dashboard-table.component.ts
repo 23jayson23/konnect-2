@@ -16,6 +16,7 @@ import { differenceInCalendarDays, parseJSON } from 'date-fns'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { MiscFunctions } from 'src/app/misc'
 import { ConfigService } from 'src/app/services/config.service'
+import { PrintService } from 'src/app/services/print.service'
 
 import { Chart, ChartType, registerables } from 'chart.js'
 Chart.register(...registerables)
@@ -46,6 +47,7 @@ export class DashboardTableComponent implements OnInit {
     private notification: NzNotificationService,
     public misc: MiscFunctions,
     public config: ConfigService,
+    private printService: PrintService,
   ) {
     this.metadata = this.config.getMetadataConfig()
   }
@@ -499,7 +501,18 @@ export class DashboardTableComponent implements OnInit {
           const style = document.createElement('style')
           style.innerHTML = `@media print { @page { size: landscape; margin: 0.2in 0.5in 0.5in 0.5in; } }`
           document.head.appendChild(style)
-          document.getElementById('printPDF').click()
+          this.printService.print({
+            printSectionId: 'reportpdf',
+            printTitle:
+              this.report_title +
+              ' - ' +
+              this.metadata.title +
+              ' ' +
+              this.version +
+              ' ' +
+              this.formattedDate,
+            useExistingCss: true,
+          })
         }
       }, 500)
     }
