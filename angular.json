@@ -64,8 +64,8 @@
             "dev": {
               "fileReplacements": [
                 {
-                  "replace": "src/assets/config/env.json",
-                  "with": "src/assets/config/env.dev.json"
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
                 }
               ]
             },

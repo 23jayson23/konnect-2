@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/github-workflow.json
+
+name: Konnect-KOD2
+
+on:
+  # Trigger a new workflow on push events
+  push:
+
+  # Allow triggers manually
+  workflow_dispatch:
+
+  pull_request:
+    branches:
+      - main
+      - inodev
+      - opsdev
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build_and_deploy:
+    uses: Euronet-Koin/github-workflows/.github/workflows/koin_container_angular.yaml@main
+    with:
+      app_short_name: konnect-kod2
+      submodules: false
+      sonarscanfail: false
+      sonarscanskip: false
+      xrayscanskip: false
+      record_build: false
+      build_name_prefix: KOD2
+      build_test_enabled: true
+    secrets: inherit
