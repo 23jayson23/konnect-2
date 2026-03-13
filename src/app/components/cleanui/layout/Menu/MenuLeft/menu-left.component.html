@@ -105,7 +105,7 @@
 </nz-sider>
 
 <!-- Logout confirmation -->
-<nz-modal nzWidth="500" nzVisible="{{ logoutConfirmationModal }}" class="fw-600" nzTitle="Logout"
+<nz-modal [nzWidth]="420" [nzVisible]="logoutConfirmationModal" [nzCentered]="true" class="fw-600" nzTitle="Logout"
   (nzOnCancel)="logoutConfirmationModal = false">
   <div *nzModalContent class="text-center">
     <div class="font-size-16 text-dark">

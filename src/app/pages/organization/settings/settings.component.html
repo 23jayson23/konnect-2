@@ -379,7 +379,7 @@
             <label nz-checkbox [ngModelOptions]="{standalone: true}" [disabled]="!permission.hasAccessToMenu('geofence','E')" (ngModelChange)="updateGeo()" [ngModel]="enableGeo" >Enable Geo Fence</label>
           </div>
           <div class="mb-1 d-flex align-items-center">
-            <agm-map id="map" [zoom]="zoom" [latitude]="lat" [longitude]="long" (mapReady)="onMapReady($event)"></agm-map>
+            <google-map id="map" [zoom]="zoom" [center]="{lat: lat, lng: long}" (mapInitialized)="onMapReady($event)" width="100%" height="400px"></google-map>
           </div>
           <div class="btn-group ">
             <button nz-button nzSize="large" [disabled]="!permission.hasAccessToMenu('geofence','E')" nzType="primary" class="mr-2" (click)="savePointList()">Save</button>

@@ -5,21 +5,22 @@
         <div class="page-title fw-500 text-dark">Customers</div>
       </div>
       <div class="col-md-5 col-xl-4 text-right">
-        <button *ngIf="permission.hasAccessToMenu('player_list','E')" nz-button nzSize="large" nzType="primary" class="export-btn mr-2 btn-outline" (click)="upload()">
+        <button *ngIf="permission.hasAccessToMenu('player_list','E')" nz-button nzSize="large" nzType="primary"
+                class="export-btn mr-2 btn-outline" (click)="upload()">
           <div class="button-inner">
             Upload
             <svg style="margin-left: 10px" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
+                 xmlns="http://www.w3.org/2000/svg">
               <g clip-path="url(#clip0_1637_3225)">
                 <path
                   d="M18.75 21H5.25C5.05109 21 4.86032 20.921 4.71967 20.7803C4.57902 20.6397 4.5 20.4489 4.5 20.25V3.75C4.5 3.55109 4.57902 3.36032 4.71967 3.21967C4.86032 3.07902 5.05109 3 5.25 3H14.25L19.5 8.25V20.25C19.5 20.4489 19.421 20.6397 19.2803 20.7803C19.1397 20.921 18.9489 21 18.75 21Z"
                   stroke="#543D8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M14.25 3V8.25H19.5" stroke="#543D8A" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
+                      stroke-linejoin="round" />
                 <path d="M9.75 13.5L12 11.25L14.25 13.5" stroke="#543D8A" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
+                      stroke-linejoin="round" />
                 <path d="M12 17.25V11.25" stroke="#543D8A" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
+                      stroke-linejoin="round" />
               </g>
               <defs>
                 <clipPath id="clip0_1637_3225">
@@ -33,9 +34,9 @@
           <div class="button-inner">
             Export
             <svg width="16" height="16" style="margin-left: 10px" viewBox="0 0 24 24" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
+                 xmlns="http://www.w3.org/2000/svg">
               <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
+                    stroke-linejoin="round" />
               <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               <path
                 d="M16.5 9H18.75C18.9489 9 19.1397 9.07902 19.2803 9.21967C19.421 9.36032 19.5 9.55109 19.5 9.75V19.5C19.5 19.6989 19.421 19.8897 19.2803 20.0303C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.05109 20.25 4.86032 20.171 4.71967 20.0303C4.57902 19.8897 4.5 19.6989 4.5 19.5V9.75C4.5 9.55109 4.57902 9.36032 4.71967 9.21967C4.86032 9.07902 5.05109 9 5.25 9H7.5"
@@ -59,70 +60,74 @@
     <div class="row">
       <div class="col-xl-3">
         <nz-select
-          style="width: '100%'"
+          style="width: 100%"
           [nzMaxTagCount]="2"
           nzMode="multiple"
           nzPlaceHolder="Filter by:"
           [(ngModel)]="keyword"
           nzSize="large"
         >
-          <nz-option *ngFor="let item of listOfColumnFilter" [nzLabel]="item.title" [nzValue]="item.dataIndex"></nz-option>
+          <nz-option *ngFor="let item of listOfColumnFilter" [nzLabel]="item.title"
+                     [nzValue]="item.dataIndex"></nz-option>
         </nz-select>
       </div>
       <div class="col-xl-3">
         <nz-form-item>
           <nz-input-group nzPrefixIcon="search">
             <input nz-input [(ngModel)]="playerFilter" [ngModelOptions]="{standalone: true}" placeholder="Search"
-              (ngModelChange)="filterPlayer()" nzSize="large" />
+                   (ngModelChange)="filterPlayer()" nzSize="large" />
           </nz-input-group>
         </nz-form-item>
       </div>
 
     </div>
-    <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false" nzSize="small"
-      nzShowSizeChanger="true" (nzQueryParams)="onQueryParamsChange($event)">
+    <nz-table class="table overflow-auto" #sortTable [nzData]="filteredPlayerList" [nzFrontPagination]="false"
+              nzSize="small"
+              nzShowSizeChanger="true" (nzQueryParams)="onQueryParamsChange($event)">
       <thead>
-        <tr>
-          <ng-container *ngFor="let column of listOfColumn">
-            <th *ngIf="column.upload == 1 || column.upload == 2" style="font-weight: bold" [class]="column.class" [nzColumnKey]="column.dataIndex"
-              [nzSortFn]="true">{{ column.title }}</th>
-          </ng-container>
-          <th>Action</th>
-        </tr>
+      <tr>
+        <ng-container *ngFor="let column of listOfColumn">
+          <th *ngIf="column.upload == 1 || column.upload == 2" style="font-weight: bold" [class]="column.class"
+              [nzColumnKey]="column.dataIndex"
+              [nzSortFn]="true">{{ column.title }}
+          </th>
+        </ng-container>
+        <th>Action</th>
+      </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of sortTable.data">
-          <td>{{ data.accountNumber }}</td>
-          <td *ngIf="!isKD">{{ data.firstName }}</td>
-          <td *ngIf="!isKD">{{ data.lastName }}</td>
-          <td *ngIf="!isKD">{{ data.dob }}</td>
-          <td>{{ data.accountCreationDate }}</td>
-          <td>{{data.lastUpdatedBy}}</td>
-          <td>{{data.enrollmentStatus}}</td>
-          <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
-          <td>
-            <nz-space *ngIf="data.enrollmentStatus == 'Enrolled'">
-              <a nz-button nzType="link" class="text-dark"
-                [routerLink]="getCustomerDetailsUrl(data.accountNumber)"><i nz-icon nzType="eye"
-                  nzTheme="outline"></i></a>
-            </nz-space>
-            <nz-space *ngIf="data.enrollmentStatus != 'Enrolled'">
-              <a nz-button
-              nzType="link"
-              class="text-danger"
-              (click)="isDeleteConfirmModal(data)"
-              [disabled]="data.enrollmentStatus === 'Enrolled'"
-              ><i nz-icon nzType="delete" nzTheme="outline"></i
+      <tr *ngFor="let data of sortTable.data">
+        <td>{{ data.accountNumber }}</td>
+        <td *ngIf="!isKD">{{ data.firstName }}</td>
+        <td *ngIf="!isKD">{{ data.lastName }}</td>
+        <td *ngIf="!isKD">{{ data.dob }}</td>
+        <td>{{ data.accountCreationDate }}</td>
+        <td>{{ data.lastUpdatedBy }}</td>
+        <td>{{ data.enrollmentStatus }}</td>
+        <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
+        <td>
+          <nz-space *ngIf="data.enrollmentStatus == 'Enrolled'">
+            <a nz-button nzType="link" class="text-dark"
+               [routerLink]="getCustomerDetailsUrl(data.accountNumber)"><i nz-icon nzType="eye"
+                                                                           nzTheme="outline"></i></a>
+          </nz-space>
+          <nz-space *ngIf="data.enrollmentStatus != 'Enrolled'">
+            <a nz-button
+               nzType="link"
+               class="text-danger"
+               (click)="isDeleteConfirmModal(data)"
+               [disabled]="data.enrollmentStatus === 'Enrolled'"
+            ><i nz-icon nzType="delete" nzTheme="outline"></i
             ></a>
-            </nz-space>
-          </td>
-        </tr>
+          </nz-space>
+        </td>
+      </tr>
       </tbody>
     </nz-table>
     <nz-pagination
       class="paginate-right"
       nzShowSizeChanger
-      [nzPageSizeOptions] = "[10, 20, 50, 100]"
+      [nzPageSizeOptions]="[10, 20, 50, 100]"
       [nzPageIndex]="pageIndex"
       [nzPageSize]="pageSize"
       [nzTotal]="pageTotal"
@@ -140,14 +145,17 @@
         {{ fileName ? fileName : !uploadError ? 'UPLOAD' : 'REUPLOAD' }}
         <img [src]="!uploadError ? './assets/icons/icon-FileArrowUp.svg' : './assets/icons/icon-FileArrowUpError.svg'">
       </p>
-      <p class="ant-upload-text m-0">{{!uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.'}}</p>
+      <p
+        class="ant-upload-text m-0">{{ !uploadError ? 'File Type: .csv' : 'Please provide a *.csv with only Player\'s IDs, First Name, Last Name, DOB and Statuses.' }}</p>
     </label>
   </div>
 
   <ng-container *nzModalFooter>
     <div class="text-center">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" nz-button [nzLoading]="isLoading" [disabled]="uploadError || errorFromApi || csvData.length == 0" (click)="submitCSV()">Upload</button>
+      <button class="ant-btn ant-btn-primary" nz-button [nzLoading]="isLoading"
+              [disabled]="uploadError || errorFromApi || csvData.length == 0" (click)="submitCSV()">Upload
+      </button>
     </div>
   </ng-container>
 </nz-modal>
@@ -155,46 +163,56 @@
 <nz-modal [(nzVisible)]="isTableVisible" nzCloseIcon="" nzClassName="table-modal">
   <div *nzModalContent>
     <nz-table class="table overflow-auto" #sortTable [nzData]="dataFromCSV" [nzFrontPagination]="true" nzSize="small"
-      nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageUploadTotal" [nzPageSize]="pageUploadSize"
-      [nzPageIndex]="pageUploadIndex" class="mb-0">
+              nzShowSizeChanger="true" [nzPageSizeOptions]="[10, 20, 50, 100]" [nzTotal]="pageUploadTotal"
+              [nzPageSize]="pageUploadSize"
+              [nzPageIndex]="pageUploadIndex" class="mb-0">
       <thead>
-        <tr style="font-size: 12px">
-          <ng-container *ngFor="let column of listOfColumn">
-            <!-- [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn" -->
-            <th *ngIf="column.upload == 1 || column.upload == 3" style="font-weight: bold" [class]="column.class">{{ column.title }}</th>
-          </ng-container>
-        </tr>
+      <tr style="font-size: 12px">
+        <ng-container *ngFor="let column of listOfColumn">
+          <!-- [(nzSortOrder)]="column.sortOrder" [nzSortFn]="column.sortFn" -->
+          <th *ngIf="column.upload == 1 || column.upload == 3" style="font-weight: bold"
+              [class]="column.class">{{ column.title }}
+          </th>
+        </ng-container>
+      </tr>
       </thead>
       <tbody>
-        <ng-container *ngFor="let data of sortTable.data">
-          <tr style="font-size: 12px;" [ngClass]="{'highlighted': !data.existing}">
-            <td>{{ data.playerId }}</td>
-            <td>{{ data.firstName }}</td>
-            <td>{{ data.lastName }}</td>
-            <td>{{ data.dob }}</td>
-            <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status ? data.status.toUpperCase() : '' }}</td>
-          </tr>
-        </ng-container>
+      <ng-container *ngFor="let data of sortTable.data">
+        <tr style="font-size: 12px;" [ngClass]="{'highlighted': !data.existing}">
+          <td>{{ data.playerId }}</td>
+          <td>{{ data.firstName }}</td>
+          <td>{{ data.lastName }}</td>
+          <td>{{ data.dob }}</td>
+          <td class="status"
+              [style.color]="statColors[data.status | lowercase]">{{ data.status ? data.status.toUpperCase() : '' }}
+          </td>
+        </tr>
+      </ng-container>
       </tbody>
     </nz-table>
-    <div *ngIf="errorValidation" >
-      <p class="text-danger text-center">Warning: Player’s First and Last Name is required for upload. Please correct your file and try again.</p>
+    <div *ngIf="errorValidation">
+      <p class="text-danger text-center">Warning: Player’s First and Last Name is required for upload. Please correct
+        your file and try again.</p>
     </div>
-    <div *ngIf="errorDOB" >
-      <p class="text-danger text-center">A date of birth format is invalid on one or more players.<br>Please enter a date in the format YYYY-MM-DD and try again.</p>
+    <div *ngIf="errorDOB">
+      <p class="text-danger text-center">A date of birth format is invalid on one or more players.<br>Please enter a
+        date in the format YYYY-MM-DD and try again.</p>
     </div>
   </div>
   <ng-container *nzModalFooter>
     <div style="text-align: center;">
       <button class="ant-btn" (click)="handleCancel()">Cancel</button>
-      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()" [disabled]="(errorValidation) || (errorDOB) || (playerOnlyError)">Upload</button>
+      <button class="ant-btn ant-btn-primary" (click)="uploadCSV()"
+              [disabled]="(errorValidation) || (errorDOB) || (playerOnlyError)">Upload
+      </button>
     </div>
   </ng-container>
 </nz-modal>
 
 <nz-modal [(nzVisible)]="isConfirmationVisible" nzCloseIcon="" [nzStyle]="{ top: '75%' }">
   <div *nzModalContent class="text-center font-size-20">
-    <p class="mb-0">The highlighted players are <strong class="text-danger">NOT</strong> in the system. Are you sure you want to
+    <p class="mb-0">The highlighted players are <strong class="text-danger">NOT</strong> in the system. Are you sure you
+      want to
       upload them?</p>
   </div>
   <ng-container *nzModalFooter>

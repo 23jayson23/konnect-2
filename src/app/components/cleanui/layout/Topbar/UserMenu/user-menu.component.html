@@ -42,8 +42,8 @@
 
 <!-- Logout confirmation -->
 <nz-modal
-  nzWidth="500"
-  nzVisible="{{ logoutConfirmationModal }}"
+  [nzWidth]="500"
+  [nzVisible]="logoutConfirmationModal"
   class="fw-600"
   nzTitle="Logout"
   (nzOnCancel)="logoutConfirmationModal = false"

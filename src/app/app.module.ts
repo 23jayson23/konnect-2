@@ -47,8 +47,7 @@ import { ConfigService } from './services/config.service'
 
 import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
 import { Permission } from './services/permission'
-import { AgmCoreModule } from '@agm/core'
-import { AgmDrawingModule } from '@agm/drawing'
+import { GoogleMapsModule } from '@angular/google-maps'
 import { NgIdleKeepaliveModule } from '@ng-idle/keepalive'
 
 import { HammerModule } from '@angular/platform-browser'
@@ -73,9 +72,6 @@ const appInitializerFn = (appConfig: ConfigService) => {
   return () => {
     return appConfig.loadAppConfig()
   }
-}
-const googleAPI = (appConfig: ConfigService) => {
-  return appConfig.getConfig().googleAPI
 }
 
 @NgModule({
@@ -110,12 +106,7 @@ const googleAPI = (appConfig: ConfigService) => {
     NgProgressRouterModule,
     NgProgressHttpModule,
     NgxGaugeModule,
-    AgmCoreModule.forRoot({
-      // please get your own API key here: https://developers.google.com/maps/documentation/javascript/get-api-key?hl=en
-      apiKey: 'AIzaSyCa3C3pbW3uREaP5UW-mP8QbEZ9ZON9hOA',
-      libraries: ['places', 'drawing', 'geometry'],
-    }),
-    AgmDrawingModule,
+    GoogleMapsModule,
     HammerModule,
     NzIconModule,
   ],

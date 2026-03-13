@@ -43,9 +43,7 @@
               {
                 "glob": "**/*",
                 "input": "src/assets/",
-                "ignore": [
-                  "**/styles/**/*"
-                ],
+                "ignore": ["**/styles/**/*"],
                 "output": "/assets/"
               }
             ],
@@ -56,9 +54,7 @@
               "./node_modules/c3/c3.min.css",
               "src/global.scss"
             ],
-            "scripts": [
-              "./node_modules/c3/c3.min.js"
-            ],
+            "scripts": ["./node_modules/c3/c3.min.js"],
             "customWebpackConfig": {
               "path": "./webpack.config.js"
             }
@@ -287,22 +283,19 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "src/tsconfig.spec.json",
             "karmaConfig": "src/karma.conf.js",
-            "styles": [
-              "src/styles.scss"
-            ],
+            "styles": ["src/styles.scss"],
             "scripts": [],
             "customWebpackConfig": {
               "path": "./webpack.config.js"
             },
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
-            ]
+            "assets": ["src/favicon.ico", "src/assets"]
           }
         }
       }
-    },
+    }
+  },
   "cli": {
     "analytics": false
   }
 }
+

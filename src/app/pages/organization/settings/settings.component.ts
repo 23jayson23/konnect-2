@@ -1,4 +1,3 @@
-import { MapsAPILoader } from '@agm/core'
 import { CurrencyPipe } from '@angular/common'
 import { Component, OnInit } from '@angular/core'
 import Fuse from 'fuse.js'
@@ -331,7 +330,6 @@ export class SettingsComponent implements OnInit {
     private modal: NzModalService,
     public permission: Permission,
     public misc: MiscFunctions,
-    private loader: MapsAPILoader,
     private config: ConfigService,
     private localService: LocalService,
     private idleService: IdleTimeoutService,

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar'
+import { PerfectScrollbarModule } from 'src/app/shared/directives/perfect-scrollbar.module'
 import { SharedModule } from 'src/app/shared.module'
 import { WidgetsComponentsModule } from 'src/app/components/kit/widgets/widgets-components.module'
 
