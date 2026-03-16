@@ -78,10 +78,14 @@ export class AppComponent implements OnInit {
   ) {
     // this.getCssStyles()
     ;(<any>window).onmessage = this.messageHandler.bind(this)
-    let meta = () => {
-      this.metadata = this.config.getAppMetadata()
+
+    // Set data-brand attribute from config for CSS theming.
+    // In Docker, entrypoint.sh pre-sets this in index.html before page load.
+    // This also handles local dev where the placeholder isn't replaced.
+    const program = this.config.getConfig()?.program
+    if (program) {
+      document.documentElement.setAttribute('data-brand', program)
     }
-    meta()
 
     Object.keys(locales).forEach(locale => {
       translate.setTranslation(locale, locales[locale])
@@ -109,6 +113,8 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     // this.getCssStyles()
+    this.metadata = this.config.getAppMetadata()
+
     this.settings = JSON.parse(this.localService.getJsonValue('settings'))
     if (!this.settings) {
       this.router.navigate(['/auth/login'])

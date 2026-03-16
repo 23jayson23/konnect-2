@@ -566,7 +566,7 @@ const s3 = {
     }
 }
 
-if (env != "docker") {
+if (env !== "docker") {
     if (env) {
         if (typeof s3[program] == "undefined") {
             return console.error('Program not defined.')
@@ -592,14 +592,14 @@ if (typeof actions[action] == "undefined") {
 }
 let buildConf = (_options) => { }
 
-if (action == 'sync') {
+if (action === 'sync') {
     // "ng build -c=dev && aws s3 sync ./dist s3://ellisdashboard-dev.markertrax.io && aws cloudfront create-invalidation --distribution-id ERCI4CJ5U5UIO --paths /*"
     action = `yarn kod ${program} build ${env} && ${actions[action]}` + (s3[program].dist_id ? ` && yarn kod ${program} invalidate ${env}` : ``)
 }
-else if (action == 'upload') {
+else if (action === 'upload') {
     action = `yarn kod ${program} zip ${env} && ${actions[action]}`
 }
-else if (action == 'zip') {
+else if (action === 'zip') {
     action = `yarn kod ${program} build ${env} && ${actions[action]}`
 }
 else {
@@ -651,9 +651,6 @@ if (env && env !== "docker") {
                 return;
             }
         });
-        fs.writeFile(`src/assets/config/env.${env}.json`, JSON.stringify(environment, null, 2), err => {
-            if (err) console.log("Error writing file:", err);
-        });
         fs.writeFile(`src/assets/config/env.json`, JSON.stringify(environment, null, 2), err => {
             if (err) console.log("Error writing file:", err);
         });
@@ -665,8 +662,6 @@ if (env && env !== "docker") {
     fse.copySync(`src/branding/${program}/images/`, `src/assets/images`, { overwrite: true }, (err) => {
         if (err) throw err;
     });
-
-
 }
 buildConf(options);
 var cmd = `${action}`

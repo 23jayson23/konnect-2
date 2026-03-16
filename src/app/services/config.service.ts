@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { default as envConfig } from 'src/assets/config/env.json'
-import { default as metaConfig } from 'src/assets/config/metadata.json'
 import { reportConfig } from '../pages/koin-life/reports/reports-config'
 
 @Injectable()
@@ -17,9 +16,9 @@ export class ConfigService {
     return this.reportList
   }
 
-  loadAppConfig() {
+  loadAppConfig(): Promise<void> {
     this.appConfig = envConfig
-    this.loadAppMetadata()
+    return this.loadAppMetadata()
   }
 
   getProgramVersion() {
@@ -35,7 +34,7 @@ export class ConfigService {
   }
 
   getAppMetadata() {
-    return metaConfig
+    return this.metaConfig
   }
 
   getCMS() {
@@ -48,10 +47,28 @@ export class ConfigService {
     )
   }
 
-  loadAppMetadata() {
-    this.metaConfig = metaConfig
-    this.loadStyle(this.metaConfig.client)
+  loadAppMetadata(): Promise<void> {
+    const program = this.appConfig?.program || 'konnect-kontrol'
+    const metadataUrl = `assets/branding/${program}/config/metadata.json`
+
+    return this.http
+      .get(metadataUrl)
+      .toPromise()
+      .then((data: any) => {
+        this.metaConfig = data
+      })
+      .catch(err => {
+        console.warn(`Failed to load metadata from ${metadataUrl}, using fallback.`, err)
+        this.metaConfig = {
+          client: program,
+          title: '',
+          home: { title: '' },
+          receipt: { title: '' },
+          footer: { copyright: '', privacy: '' },
+        }
+      })
   }
+
   getMetadataConfig() {
     return this.metaConfig ? this.metaConfig : ''
   }

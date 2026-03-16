@@ -3,14 +3,15 @@
   "version": "24.2.24305",
   "private": true,
   "engines": {
-    "node": ">=20",
+    "node": "20.20.1",
     "yarn": "1.22.22"
   },
   "scripts": {
     "ng": "ng",
     "start": "yarn configurations",
     "configurations": "tsc -p tsconfig.node.json && node compiler/configurations.js",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider ng build",
+    "prebuild": "node scripts/ensure-config.js && node scripts/generate-all-brands.js",
+    "build": "ng build",
     "test": "ng test",
     "lint-staged": "lint-staged",
     "prettier": "prettier --write \"src/**/*.{ts,scss,less}\"",

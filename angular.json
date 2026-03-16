@@ -45,6 +45,12 @@
                 "input": "src/assets/",
                 "ignore": ["**/styles/**/*"],
                 "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/branding/",
+                "ignore": ["**/*.scss"],
+                "output": "/assets/branding/"
               }
             ],
             "styles": [
@@ -64,10 +70,15 @@
             "dev": {
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev.ts"
+                  "replace": "src/assets/config/env.json",
+                  "with": "src/assets/config/env.dev.json"
                 }
-              ]
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true
             },
             "qa": {
               "fileReplacements": [
