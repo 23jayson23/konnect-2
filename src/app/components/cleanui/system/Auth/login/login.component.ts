@@ -86,21 +86,14 @@ export class LoginComponent implements OnInit {
     this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.loading = state.loading
     })
-    const remember = this.localService.getJsonValue('remember')
-      ? JSON.parse(this.localService.getJsonValue('remember'))
-      : ''
-    if (remember) {
+    const rememberedEmail = localStorage.getItem('rememberedEmail') || ''
+    if (rememberedEmail) {
       this.isRemember = true
-      this.form = fb.group({
-        email: [remember.email, [Validators.required]],
-        password: [remember.password, [Validators.required]],
-      })
-    } else {
-      this.form = fb.group({
-        email: ['', [Validators.required]],
-        password: ['', [Validators.required]],
-      })
     }
+    this.form = fb.group({
+      email: [rememberedEmail, [Validators.required]],
+      password: ['', [Validators.required]],
+    })
     if (localStorage.getItem('timeout') == 'true') {
       this.notification.warning(
         'Timeout',
@@ -217,7 +210,9 @@ export class LoginComponent implements OnInit {
 
         this.localService.setJsonValue('userEmail', this.email.value)
         if (this.isRemember) {
-          this.localService.setJsonValue('remember', JSON.stringify(payload))
+          localStorage.setItem('rememberedEmail', this.email.value)
+        } else {
+          localStorage.removeItem('rememberedEmail')
         }
 
         const permissions = this.permissionNormalization.getNormalizedPermissions(

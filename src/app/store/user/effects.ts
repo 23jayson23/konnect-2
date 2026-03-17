@@ -167,10 +167,18 @@ export class UserEffects implements OnInitEffects {
         // jwt logout
         return this.jwtAuthService.logout().pipe(
           map((res) => {
+            // Preserve the "remember me" email before clearing storage.
+            const rememberedEmail = localStorage.getItem('rememberedEmail')
+
             // Clear all encrypted localStorage while the key is still active,
             // then wipe the in-memory key so it cannot be reused.
             this.localService.clearToken()
             this.storageService.wipeKey()
+
+            // Restore the remembered email so it survives logout.
+            if (rememberedEmail) {
+              localStorage.setItem('rememberedEmail', rememberedEmail)
+            }
             this.router.navigate(['/auth/login'])
             this.notification.success('Logged Out', ``)
             return new UserActions.LogoutSuccessful('')
