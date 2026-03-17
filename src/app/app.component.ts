@@ -38,7 +38,7 @@ const locales = {
 @Component({
   selector: 'app-root',
   template: `
-    <ng-progress></ng-progress>
+    <ng-progress ngProgressRouter ngProgressHttp></ng-progress>
     <router-outlet></router-outlet>
   `,
 })

@@ -6,11 +6,16 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { NgModule, LOCALE_ID, APP_INITIALIZER } from '@angular/core'
 import { TranslateModule } from '@ngx-translate/core'
 import { FormsModule } from '@angular/forms'
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http'
+import {
+  provideHttpClient,
+  withInterceptors,
+  withInterceptorsFromDi,
+  HTTP_INTERCEPTORS,
+} from '@angular/common/http'
 
-import { NgProgressModule } from 'ngx-progressbar'
-import { NgProgressRouterModule } from 'ngx-progressbar/router'
-import { NgProgressHttpModule } from 'ngx-progressbar/http'
+import { NgProgressbar, provideNgProgressOptions } from 'ngx-progressbar'
+import { NgProgressRouter } from 'ngx-progressbar/router'
+import { NgProgressHttp, progressInterceptor } from 'ngx-progressbar/http'
 
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
@@ -77,7 +82,6 @@ const appInitializerFn = (appConfig: ConfigService) => {
 @NgModule({
   declarations: [AppComponent],
   imports: [
-    HttpClientModule,
     BrowserModule,
     BrowserAnimationsModule,
     FormsModule,
@@ -98,19 +102,19 @@ const appInitializerFn = (appConfig: ConfigService) => {
     StoreRouterConnectingModule.forRoot(),
 
     // nprogress
-    NgProgressModule.withConfig({
-      thick: true,
-      spinner: false,
-      color: '#0190fe',
-    }),
-    NgProgressRouterModule,
-    NgProgressHttpModule,
+    NgProgressbar,
+    NgProgressRouter,
+    NgProgressHttp,
     NgxGaugeModule,
     GoogleMapsModule,
     HammerModule,
     NzIconModule,
   ],
   providers: [
+    // http client with progress bar interceptor + legacy DI interceptors
+    provideHttpClient(withInterceptors([progressInterceptor]), withInterceptorsFromDi()),
+    provideNgProgressOptions({ spinner: false }),
+
     // auth services
     jwtAuthService,
     userManagementService,
