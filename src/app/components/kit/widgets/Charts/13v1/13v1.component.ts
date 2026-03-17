@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core'
-import ChartistTooltip from 'chartist-plugin-tooltips-updated'
-import Chartist from 'chartist'
+import { Interpolation } from 'chartist'
 declare var require: any
 const data: any = require('./data.json')
 
@@ -11,7 +10,7 @@ const data: any = require('./data.json')
 export class CuiChart13v1Component implements OnInit {
   chartData = data
   chartOptions = {
-    lineSmooth: Chartist.Interpolation.none({
+    lineSmooth: Interpolation.none({
       fillHoles: false,
     }),
     showPoint: true,
@@ -31,13 +30,6 @@ export class CuiChart13v1Component implements OnInit {
     },
     chartPadding: 0,
     low: 0,
-    plugins: [
-      ChartistTooltip({
-        anchorToPoint: false,
-        appendToBody: true,
-        seriesName: false,
-      }),
-    ],
   }
   constructor() {}
   ngOnInit() {}

@@ -15,6 +15,7 @@ import { Permission } from 'src/app/services/permission/index'
 import { PrintService } from 'src/app/services/print.service'
 import { playerService } from 'src/app/services/player'
 import { userManagementService } from 'src/app/services/userManagement'
+import { firstValueFrom } from 'rxjs'
 import * as PlayerActions from 'src/app/store/player/actions'
 import * as Reducers from 'src/app/store/reducers'
 import { default as envConfig } from 'src/assets/config/env.json'
@@ -84,12 +85,10 @@ export class CustomersComponent implements OnInit {
     this.getVersion()
     this.isKD = this.inferCategoryFromUrl().includes('koin-direct')
 
-    this.userManagement
-      .getModuleList()
-      .toPromise()
-      .then(response => {
+    firstValueFrom(this.userManagement.getModuleList())
+      .then((response) => {
         this.programId =
-          response.data.find(program =>
+          response.data.find((program) =>
             (this.isKD ? ['koin direct'] : ['koin pay', 'koin life']).includes(
               program.programName.toLowerCase(),
             ),
@@ -120,7 +119,7 @@ export class CustomersComponent implements OnInit {
     const url = this.router.url
     const urlSegments = url.split('/')
     const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+      (s) => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
   }
@@ -270,7 +269,7 @@ export class CustomersComponent implements OnInit {
         programId: this.programId,
       }),
     )
-    this.store.pipe(select(Reducers.getPlayerList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerList)).subscribe((state) => {
       setTimeout(() => {
         this.playerList = state.PlayerList.data
         this.filteredPlayerList = state.PlayerList.data
@@ -320,7 +319,7 @@ export class CustomersComponent implements OnInit {
 
       this.filteredPlayerList = []
       this.filteredPlayerList = this.playerFilter
-        ? fuse.search(this.playerFilter).map(item => {
+        ? fuse.search(this.playerFilter).map((item) => {
             return item.item
           })
         : lists
@@ -334,7 +333,7 @@ export class CustomersComponent implements OnInit {
       return
     }
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
     this.sortField = sortField == null ? 'accountCreationDate' : sortField
@@ -368,9 +367,7 @@ export class CustomersComponent implements OnInit {
   }
   doc_gen = ''
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   JsonFields: any = []
@@ -418,7 +415,7 @@ export class CustomersComponent implements OnInit {
       })
       .subscribe(async (data: any) => {
         this.pageTotal = data.total
-        this.JsonTable = data.data.map(v => {
+        this.JsonTable = data.data.map((v) => {
           v.accountCreationDate =
             typeof v.accountCreationDate !== 'object' ? v.accountCreationDate : ''
           v.accountNumber = typeof v.accountNumber !== 'object' ? v.accountNumber : ''
@@ -430,13 +427,13 @@ export class CustomersComponent implements OnInit {
           v.status = v.status.toUpperCase()
           return v
         })
-        this.JsonFields = this.listOfColumn.filter(a => {
+        this.JsonFields = this.listOfColumn.filter((a) => {
           return a.upload == 1 || a.upload == 2
         })
         this.pdf_fields = this.JsonFields
-        this.JsonFields = this.JsonFields.map(a => a.title)
+        this.JsonFields = this.JsonFields.map((a) => a.title)
         this.JsonData = ''
-        this.JsonTable.forEach(element => {
+        this.JsonTable.forEach((element) => {
           const row = [
             element.accountNumber,
             ...(this.isKD ? [] : [element.firstName, element.lastName, element.dob]),
@@ -504,8 +501,8 @@ export class CustomersComponent implements OnInit {
     this.pageUploadTotal = this.csvData.length
     this.isVisible = false
     this.isTableVisible = true
-    let error = this.dataFromCSV.filter(x => !x.firstName || !x.lastName)
-    let errordob = this.dataFromCSV.filter(x => !this.misc.formatDate(x.dob))
+    let error = this.dataFromCSV.filter((x) => !x.firstName || !x.lastName)
+    let errordob = this.dataFromCSV.filter((x) => !this.misc.formatDate(x.dob))
 
     if (errordob.length > 0) {
       this.errorDOB = true
@@ -532,29 +529,24 @@ export class CustomersComponent implements OnInit {
   }
   yes() {
     // let data = this.dataFromCSV.filter(a => a.existing)
-    let list = this.dataFromCSV.map(l => {
+    let list = this.dataFromCSV.map((l) => {
       return {
         playerId: l.playerId,
         firstName: l.firstName,
         lastName: l.lastName,
         dob: l.dob,
-        status: l.status = l.status
-          ? l.status
-              .split('')[0]
-              .toUpperCase()
-              .toString()
-          : '',
+        status: (l.status = l.status ? l.status.split('')[0].toUpperCase().toString() : ''),
       }
     })
     this.fileName = ''
     return this.playerService.bulkBanned({ list }).subscribe(
-      async upload => {
+      async (upload) => {
         this.getPlayerList()
         this.isTableVisible = false
         this.isConfirmationVisible = false
         this.notification.success('Success', `${upload.message}`)
       },
-      error => {
+      (error) => {
         this.isTableVisible = false
         this.isConfirmationVisible = false
         this.notification.error('Error', `${error.error.message}`)
@@ -562,31 +554,26 @@ export class CustomersComponent implements OnInit {
     )
   }
   insertbanned() {
-    let data = this.dataFromCSV.filter(a => !a.existing)
-    let list = data.map(l => {
+    let data = this.dataFromCSV.filter((a) => !a.existing)
+    let list = data.map((l) => {
       return {
         playerId: l.playerId,
         firstName: l.firstName,
         lastName: l.lastName,
         dob: l.dob,
-        status: l.status = l.status
-          ? l.status
-              .split('')[0]
-              .toUpperCase()
-              .toString()
-          : '',
+        status: (l.status = l.status ? l.status.split('')[0].toUpperCase().toString() : ''),
       }
     })
     this.fileName = ''
     return this.playerService.insertbulkBanned(list).subscribe(
-      async upload => {
+      async (upload) => {
         this.getPlayerList()
         this.isTableVisible = false
         this.isConfirmationVisible = false
         // this.notification.success('Success', `${upload.message}`)
         return this.yes()
       },
-      error => {
+      (error) => {
         this.isTableVisible = false
         this.isConfirmationVisible = false
         // this.notification.error('Error', `${error.error.message}`)
@@ -638,7 +625,7 @@ export class CustomersComponent implements OnInit {
       let isCSV = this.checkIfCSV(file)
       if (isCSV) {
         let fileReader = new FileReader()
-        fileReader.onload = e => {
+        fileReader.onload = (e) => {
           let data = e.target.result.toString().split('\r\n')
           let header = data[0].split(',')
 
@@ -668,18 +655,18 @@ export class CustomersComponent implements OnInit {
   }
 
   checkPatronExisting() {
-    this.csvData = this.csvData.map(a => {
+    this.csvData = this.csvData.map((a) => {
       a.firstName = a.firstName != undefined || '' ? a.firstName : ''
       a.lastName = a.lastName != undefined || '' ? a.lastName : ''
       a.status = a.status != undefined || '' ? a.status : ''
       a.dob = a.dob != undefined || '' ? a.dob : ''
       return a
     })
-    let list = this.csvData.filter(x => {
+    let list = this.csvData.filter((x) => {
       return x.firstName != '' || x.lastName != '' || x.dob != '' || x.status != '' || x.existing
     })
     return this.playerService.getPatronExisting({ list }).subscribe(
-      async existing => {
+      async (existing) => {
         this.dataFromCSV = existing.data.map((e, index) => {
           e.firstName = list[index].firstName
           e.lastName = list[index].lastName
@@ -693,7 +680,7 @@ export class CustomersComponent implements OnInit {
 
         this.isLoading = false
       },
-      error => {
+      (error) => {
         this.errorFromApi = true
         this.isLoading = false
       },
@@ -766,12 +753,12 @@ export class CustomersComponent implements OnInit {
       dob: this.deleteDOB,
     }
     return this.playerService.deleteBannedPlayer(data).subscribe(
-      async data => {
+      async (data) => {
         this.getPlayerList()
         this.isDeleteConfirm = false
         this.notification.success('Success', `Player has been successfully removed from the list.`)
       },
-      error => {
+      (error) => {
         this.isDeleteConfirm = false
         console.log(error.error.message)
         this.notification.error('Error', error.error.message)

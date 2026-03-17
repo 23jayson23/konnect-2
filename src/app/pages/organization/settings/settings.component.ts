@@ -13,6 +13,7 @@ import { LocalService } from 'src/app/services/local.service'
 import { Permission } from 'src/app/services/permission/index'
 import { IAuthSettings, ILoginSettings } from 'src/app/services/settings/interface'
 import { settingsService } from 'src/app/services/settings/index'
+import { firstValueFrom } from 'rxjs'
 
 declare const google
 @Component({
@@ -458,7 +459,7 @@ export class SettingsComponent implements OnInit {
         async (data: any) => {
           this.notification.success('Success', data.message)
         },
-        err => {
+        (err) => {
           this.notification.success('Error', err.message)
         },
       )
@@ -639,7 +640,7 @@ export class SettingsComponent implements OnInit {
     const lists = this.ipAddress
     const fuse = new Fuse(lists, options)
     this.filteredIpAddress = this.keyword
-      ? fuse.search(this.keyword).map(item => {
+      ? fuse.search(this.keyword).map((item) => {
           return item.item
         })
       : lists
@@ -670,7 +671,7 @@ export class SettingsComponent implements OnInit {
       const lists = this.versionList
       const fuse = new Fuse(lists, options)
       this.filtered_version = this.keyword
-        ? fuse.search(this.keyword).map(item => {
+        ? fuse.search(this.keyword).map((item) => {
             return item.item
           })
         : lists
@@ -681,7 +682,7 @@ export class SettingsComponent implements OnInit {
     this.filtered_uwg_fields = []
     return this.settings.getUnderwritingFields(data).subscribe(async (data: any) => {
       let fields = data.Data
-      fields.map(d => {
+      fields.map((d) => {
         this.filtered_uwg_fields.push(d.ParameterName)
       })
     })
@@ -726,7 +727,7 @@ export class SettingsComponent implements OnInit {
 
   getIPAddress() {
     return this.settings.getIPAddress().subscribe(async (data: any) => {
-      this.ipAddress = data.data.map(v => {
+      this.ipAddress = data.data.map((v) => {
         v.CreateDate = v.transactioN_DATE
         v.status = v.status == 'A' ? 'Active' : 'Inactive'
         return v
@@ -757,7 +758,7 @@ export class SettingsComponent implements OnInit {
             this.newIPAddress = ''
             this.newIPDesc = ''
           },
-          error => {
+          (error) => {
             this.notification.error('Error', `${error.error.message}`)
           },
         )
@@ -766,10 +767,7 @@ export class SettingsComponent implements OnInit {
         .addIPAddress({
           ip: this.newIPAddress,
           desc: this.newIPDesc,
-          date: new Date()
-            .toLocaleString()
-            .split(',')
-            .join(''),
+          date: new Date().toLocaleString().split(',').join(''),
           processed_by: JSON.parse(this.localService.getJsonValue('userInfo')).data.username,
         })
         .subscribe(
@@ -780,7 +778,7 @@ export class SettingsComponent implements OnInit {
             this.newIPAddress = ''
             this.newIPDesc = ''
           },
-          error => {
+          (error) => {
             let err = error.error.message
             err =
               err == 'IPAddress already exist.' ? 'IP Address already exist.' : error.error.message
@@ -799,7 +797,7 @@ export class SettingsComponent implements OnInit {
 
   getNotificationSettings() {
     return this.settings.getNotificationSettings().subscribe(async (data: any) => {
-      data.data.map(val => {
+      data.data.map((val) => {
         this.notifSettings[val['settinG_CODE']] = val['settinG_VALUE']
       })
     })
@@ -815,11 +813,9 @@ export class SettingsComponent implements OnInit {
   }
 
   getAuthSettings() {
-    this.settings
-      .getLoginType()
-      .toPromise()
+    firstValueFrom(this.settings.getLoginType())
       .then((resp: ILoginSettings) => {
-        resp.data.forEach(d => {
+        resp.data.forEach((d) => {
           if (d['pas_code'] == 'LOGIN') {
             this.authSettings.LoginType = d.pas_value
           }
@@ -827,11 +823,9 @@ export class SettingsComponent implements OnInit {
       })
       .catch(() => (this.authSettings.LoginType = this.localService.getJsonValue('login_type')))
 
-    this.settings
-      .getAuthSettings()
-      .toPromise()
+    firstValueFrom(this.settings.getAuthSettings())
       .then((resp: IAuthSettings) => {
-        resp.data.forEach(d => {
+        resp.data.forEach((d) => {
           this.authSettings[d.lS_CODE] = d.lS_VALUE
           if (this.authSettings.LoginType == d.lS_LOGIN_TYPE)
             this.authSettings[d.lS_CODE] = d.lS_VALUE
@@ -953,7 +947,7 @@ export class SettingsComponent implements OnInit {
     this.selectedArea = google.maps.geometry.spherical.computeArea(path)
     let newPoint = []
     newPoint = this.pointList
-    this.pointList = newPoint.map(item => {
+    this.pointList = newPoint.map((item) => {
       item.lat = item.lat.toString()
       item.long = item.lng.toString()
       item.coordinates = item.coordinates
@@ -967,7 +961,7 @@ export class SettingsComponent implements OnInit {
       async (data: any) => {
         this.notification.success('Success', `${data.message}`)
       },
-      error => {
+      (error) => {
         if (error) {
           let err_msg = error.error ? error.error : error.errors.title
           this.notification.warning('Error', `${err_msg}`)
@@ -1007,7 +1001,7 @@ export class SettingsComponent implements OnInit {
     }
     this.drawingManager = new google.maps.drawing.DrawingManager(options)
     this.drawingManager.setMap(map)
-    google.maps.event.addListener(this.drawingManager, 'overlaycomplete', event => {
+    google.maps.event.addListener(this.drawingManager, 'overlaycomplete', (event) => {
       if (event.type === google.maps.drawing.OverlayType.POLYGON) {
         this.all_overlays.push(event)
         this._myPolygon = event.overlay
@@ -1048,11 +1042,11 @@ export class SettingsComponent implements OnInit {
             }
           }
           this.all_overlays = []
-          this.current_overlays.map(item => {
+          this.current_overlays.map((item) => {
             item.setMap(null)
           })
         },
-        error => {
+        (error) => {
           if (error) {
             let err_msg = error.error ? error.error : error.errors.title
             this.notification.warning('Error', `${err_msg}`)
@@ -1077,7 +1071,7 @@ export class SettingsComponent implements OnInit {
             e ? 'IP Address successfully whitelisted' : 'IP Address successfully blocked ',
           )
         },
-        error => {
+        (error) => {
           if (error) {
             let err_msg = error.error ? error.error.message : error.errors.title
             this.notification.warning('Error', `${err_msg}`)
@@ -1128,7 +1122,7 @@ export class SettingsComponent implements OnInit {
       async (event: any) => {
         this.checkpayment_stat = event.isSuccess
       },
-      err => {
+      (err) => {
         this.checkpayment_stat = err.error.isSuccess
       },
     )
@@ -1149,7 +1143,7 @@ export class SettingsComponent implements OnInit {
         this.simulate_response.RuleName = data.RuleName
         this.simulate_response.message = data.message
       },
-      err => {
+      (err) => {
         let data = err.error
         this.underwritingSimulator = false
         this.underwritingSimulatorResult = true
@@ -1181,7 +1175,7 @@ export class SettingsComponent implements OnInit {
   validateSimulator() {
     let required = []
     if (this.uwg) {
-      this.filtered_uwg_fields.map(a => {
+      this.filtered_uwg_fields.map((a) => {
         required.push(!this.uwg[a])
       })
     }
@@ -1216,9 +1210,9 @@ export class SettingsComponent implements OnInit {
   }
   getReportingTime() {
     return this.settings.getReportTime().subscribe(async (data: any) => {
-      data.data.map(report => {
+      data.data.map((report) => {
         let list = this.config.getReportList()
-        let filt = list.filter(l => {
+        let filt = list.filter((l) => {
           return l.reportingTime == report.reportName
         })
         report.reportLabel = filt[0] ? filt[0].name : '-1'
@@ -1239,7 +1233,7 @@ export class SettingsComponent implements OnInit {
         async (data: any) => {
           // this.notification.success('Success', data.message)
         },
-        err => {
+        (err) => {
           this.notification.success('Error', err.message)
         },
       )
@@ -1248,7 +1242,8 @@ export class SettingsComponent implements OnInit {
   isIpValid = false
   isIpModified = false
   onIpChange() {
-    let ipCheck = /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
+    let ipCheck =
+      /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/
     this.isIpValid = this.newIPAddress.match(ipCheck)
   }
 
@@ -1293,9 +1288,9 @@ export class SettingsComponent implements OnInit {
   getLimits() {
     return this.settings.getLimits().subscribe(
       async (data: any) => {
-        this.limits = data.data.filter(limit => limit.gameTypeId != '3')
+        this.limits = data.data.filter((limit) => limit.gameTypeId != '3')
         this.limitsType = []
-        this.limits.map(limit => {
+        this.limits.map((limit) => {
           limit.dailyMaxAmount = this.currencyPipe
             .transform(limit.dailyMaxAmount, 'USD', '', '1.2-2')
             .replace(',', '')
@@ -1379,7 +1374,7 @@ export class SettingsComponent implements OnInit {
         //   return limit
         // })
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
@@ -1387,15 +1382,12 @@ export class SettingsComponent implements OnInit {
 
   resetLimitsDefault() {
     for (let i = 0; i < this.limitsType.length; i++) {
-      this.limitsEdit[this.limitsType[i]].dailyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].dailyMaxAmount
-      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].weeklyMaxAmount
-      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].monthlyMaxAmount
+      this.limitsEdit[this.limitsType[i]].dailyMaxAmount =
+        this.limitsClean[this.limitsType[i]].dailyMaxAmount
+      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount =
+        this.limitsClean[this.limitsType[i]].weeklyMaxAmount
+      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount =
+        this.limitsClean[this.limitsType[i]].monthlyMaxAmount
     }
 
     this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
@@ -1457,12 +1449,12 @@ export class SettingsComponent implements OnInit {
         return this.settings
           .updateLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
-            async data => {
+            async (data) => {
               this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
               this.limitGameTypeCounter++
               this.updateLimits()
             },
-            error => {
+            (error) => {
               return this.notification.error('Error', error.error.message)
             },
           )
@@ -1586,11 +1578,11 @@ export class SettingsComponent implements OnInit {
     }
 
     this.settings.updateLimits(this.aggregateEdit).subscribe(
-      async data => {
+      async (data) => {
         this.notification.success('Aggregate', data.message)
         return this.updateLimits()
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
@@ -1670,7 +1662,7 @@ export class SettingsComponent implements OnInit {
   }
 
   checkInList(limit) {
-    let inList = this.newLimitsList.filter(l => {
+    let inList = this.newLimitsList.filter((l) => {
       return l.gameType == limit.gameType
     })
     if (inList.length > 0) {
@@ -1706,12 +1698,12 @@ export class SettingsComponent implements OnInit {
   addNewLimit() {
     if (this.newLimitCounter < this.newLimitsList.length) {
       this.settings.addNewLimit(this.newLimitsList[this.newLimitCounter]).subscribe(
-        async data => {
+        async (data) => {
           this.notification.success('Success', data.message)
           this.newLimitCounter++
           this.addNewLimit()
         },
-        error => {
+        (error) => {
           this.notification.error('Error', error.error.message)
           this.newLimitCounter++
           this.addNewLimit()
@@ -1737,7 +1729,7 @@ export class SettingsComponent implements OnInit {
   }
 
   deleteLimit() {
-    return this.settings.deleteLimit(this.limitDelete).subscribe(async data => {
+    return this.settings.deleteLimit(this.limitDelete).subscribe(async (data) => {
       this.notification.success('Success', data.message)
       this.getLimits()
       this.isDelete = false
@@ -1745,8 +1737,8 @@ export class SettingsComponent implements OnInit {
   }
 
   getExclusion() {
-    return this.settings.getExclusion().subscribe(async data => {
-      let exclusion = data.data.filter(e => {
+    return this.settings.getExclusion().subscribe(async (data) => {
+      let exclusion = data.data.filter((e) => {
         if (e.settingCode == 'SELF_EXCLUSION') {
           return e
         }
@@ -1762,12 +1754,12 @@ export class SettingsComponent implements OnInit {
       code: 'SELF_EXCLUSION',
     }
     return this.settings.updateExclusion(data).subscribe(
-      async e => {
+      async (e) => {
         this.getExclusion()
         this.isEdit = false
         this.notification.success('Success', `${e.message}`)
       },
-      error => {
+      (error) => {
         this.notification.error('Error', `${error.error.message}`)
       },
     )
@@ -1828,18 +1820,18 @@ export class SettingsComponent implements OnInit {
           return (this.limitChangeRestriction = true)
         }
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
   }
   getAllowDecreaseLimit() {
     return this.settings.getAllowDecreaseLimit().subscribe(
-      async data => {
+      async (data) => {
         this.sDayAllowDecrease = data.data
         return this.getLimitChangeRestriction()
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error)
       },
     )
@@ -1849,27 +1841,27 @@ export class SettingsComponent implements OnInit {
       async (data: any) => {
         return (this.sDayAllowIncrease = data.data)
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
   }
   getLimitChangeEffectivity() {
     return this.settings.getLimitChangeEffectivity().subscribe(
-      async data => {
+      async (data) => {
         return (this.limitChangeEffectivity = data.data)
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
   }
   getSameDaySettings() {
     return this.settings.getSameDaySettings().subscribe(
-      async sameDay => {
+      async (sameDay) => {
         return (this.sDaySettings = sameDay.data === 'true' ? true : false)
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )
@@ -1903,7 +1895,7 @@ export class SettingsComponent implements OnInit {
           : ''
         return this.getLimitChangeEffectivity()
       },
-      err => {
+      (err) => {
         return this.notification.error('Error', err.error.message)
       },
     )
@@ -1918,7 +1910,7 @@ export class SettingsComponent implements OnInit {
         this.isEdit = false
         return this.getLimitChangeRestriction()
       },
-      err => {
+      (err) => {
         this.isEdit = false
         this.limitChangeRestriction = false
         return this.notification.error('Error', err.error.message)
@@ -1932,7 +1924,7 @@ export class SettingsComponent implements OnInit {
         !this.hasError ? this.notification.success('Success', 'Update SameDay Settings') : ''
         return this.getSameDaySettings()
       },
-      err => {
+      (err) => {
         this.hasError = true
         this.isEdit = false
         return this.notification.error('Error', err.error.message)
@@ -1946,7 +1938,7 @@ export class SettingsComponent implements OnInit {
         !this.hasError ? this.notification.success('Success', 'Update Allow Increase Limit') : ''
         return this.updateAllowDecreaseLimit()
       },
-      err => {
+      (err) => {
         this.hasError = true
         this.isEdit = false
         return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
@@ -1959,7 +1951,7 @@ export class SettingsComponent implements OnInit {
         !this.hasError ? this.notification.success('Success', 'Update Allow Decrease Limit') : ''
         return this.getAllowDecreaseLimit()
       },
-      err => {
+      (err) => {
         this.hasError = true
         this.isEdit = false
         return this.sDaySettings ? this.notification.error('Error', err.error.message) : ''
@@ -2067,15 +2059,15 @@ export class SettingsComponent implements OnInit {
     return this.settings.getKYCDocuments().subscribe(
       async (data: any) => {
         this.kycDocumentsAPI = data.data
-        this.kycDocuments.map(x => {
-          let filtered = this.kycDocumentsAPI.filter(y => {
+        this.kycDocuments.map((x) => {
+          let filtered = this.kycDocumentsAPI.filter((y) => {
             return y.playerDocTypeCode == x.playerDocType
           })
           x.isRequired = filtered.length > 0 ? filtered[0].isRequired : 'NO'
           return x
         })
       },
-      err => {
+      (err) => {
         console.log(err)
       },
     )
@@ -2093,15 +2085,15 @@ export class SettingsComponent implements OnInit {
           this.notification.success('Success', data.message)
         }, 500)
       },
-      err => {
+      (err) => {
         this.notification.error('Error', err.error.message)
       },
     )
   }
 
   getPaymentType() {
-    return this.settings.getPaymentType().subscribe(async res => {
-      this.getPaymentTypeArray = res.data.map(x => {
+    return this.settings.getPaymentType().subscribe(async (res) => {
+      this.getPaymentTypeArray = res.data.map((x) => {
         x.label = this.misc.capitalizeFirstLetter(x.paymentType.split('_')[0].toLowerCase())
         x.isEnabled = x.isEnabled === 'true' ? true : false
         x.paymentType = x.paymentType
@@ -2112,7 +2104,7 @@ export class SettingsComponent implements OnInit {
 
   getPaymentValue(x: any, y: any) {
     let arrayData = [y]
-    arrayData.map(data => {
+    arrayData.map((data) => {
       data.isEnabled = x
       this.getpaymentPayload.push(data)
       return data
@@ -2120,7 +2112,7 @@ export class SettingsComponent implements OnInit {
   }
   transactDisabled = false
   checkDisabled() {
-    let disb = this.getPaymentTypeArray.filter(box => {
+    let disb = this.getPaymentTypeArray.filter((box) => {
       return box.isEnabled == false
     })
 
@@ -2130,18 +2122,18 @@ export class SettingsComponent implements OnInit {
     let data = this.getpaymentPayload.filter((item, index) => {
       return this.getpaymentPayload.indexOf(item) === index
     })
-    let list = data.map(x => {
+    let list = data.map((x) => {
       return {
         paymentType: x.paymentType,
         isEnabled: x.isEnabled.toString(),
       }
     })
     return this.settings.updatePaymentType(list).subscribe(
-      async res => {
+      async (res) => {
         this.getPaymentType()
         return this.notification.success('Success', res.message)
       },
-      error => {
+      (error) => {
         return this.notification.error('Error', error.error.message)
       },
     )

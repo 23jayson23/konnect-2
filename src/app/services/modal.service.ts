@@ -13,7 +13,7 @@ export class ModalService {
   ): NzModalRef<T> {
     return this.modal.create<T>({
       nzContent: component,
-      nzComponentParams: params,
+      nzData: params,
       nzFooter: null,
       nzMaskClosable: false,
       nzClosable: false,

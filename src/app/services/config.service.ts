@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
+import { firstValueFrom } from 'rxjs'
 import { default as envConfig } from 'src/assets/config/env.json'
 import { reportConfig } from '../pages/koin-life/reports/reports-config'
 
@@ -51,13 +52,11 @@ export class ConfigService {
     const program = this.appConfig?.program || 'konnect-kontrol'
     const metadataUrl = `assets/branding/${program}/config/metadata.json`
 
-    return this.http
-      .get(metadataUrl)
-      .toPromise()
+    return firstValueFrom(this.http.get(metadataUrl))
       .then((data: any) => {
         this.metaConfig = data
       })
-      .catch(err => {
+      .catch((err) => {
         console.warn(`Failed to load metadata from ${metadataUrl}, using fallback.`, err)
         this.metaConfig = {
           client: program,

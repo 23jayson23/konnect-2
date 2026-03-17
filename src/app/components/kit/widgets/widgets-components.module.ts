@@ -1,11 +1,10 @@
-import { NgModule } from '@angular/core'
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { CommonModule } from '@angular/common'
 import { SharedModule } from 'src/app/shared.module'
 import { PerfectScrollbarModule } from 'src/app/shared/directives/perfect-scrollbar.module'
 import { ChartistModule } from 'ng-chartist'
-import { ChartModule } from 'angular2-chartjs'
-import { UsMapModule } from 'angular-us-map'
+import { NgChartsModule } from 'ng2-charts'
 
 import { CuiGeneral1Component } from './General/1/1.component'
 import { CuiGeneral1v1Component } from './General/1v1/1v1.component'
@@ -223,11 +222,11 @@ const COMPONENTS = [
     ReactiveFormsModule,
     PerfectScrollbarModule,
     ChartistModule,
-    ChartModule,
+    NgChartsModule,
     CommonModule,
-    UsMapModule,
   ],
   declarations: [...COMPONENTS],
   exports: [...COMPONENTS],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class WidgetsComponentsModule {}

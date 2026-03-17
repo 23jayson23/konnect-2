@@ -21,40 +21,40 @@ import { userManagementService } from 'src/app/services/userManagement'
 import * as Reducers from 'src/app/store/reducers'
 import * as ReportActions from 'src/app/store/report/actions'
 import { KD_REPORTS } from '../reports.component'
-import { merge, Subject } from 'rxjs'
+import { firstValueFrom, merge, Subject } from 'rxjs'
 
-const WBS_OVERALL_REPORT = KD_REPORTS.find(i => i.code === 'wbs_overall')
-const WDR_REPORT = KD_REPORTS.find(i => i.code === 'wdr')
-const WBS_ACCOUNT_REPORT = KD_REPORTS.find(i => i.code === 'wbs_account')
-const PAS_REPORT = KD_REPORTS.find(i => i.code === 'pas')
-const PAD_REPORT = KD_REPORTS.find(i => i.code === 'pad')
-const LIABILITY_OLD_REPORT = KD_REPORTS.find(i => i.code === 'liability_old')
-const CSD_REPORT = KD_REPORTS.find(i => i.code === 'csd')
-const SA_REPORT = KD_REPORTS.find(i => i.code.includes('system_alteration_report'))
-const WATD_GAMING_REPORT = KD_REPORTS.find(i => i.code === 'watd_gaming')
-const WATS_GAMING_REPORT = KD_REPORTS.find(i => i.code === 'wats_gaming')
-const WATS_OVERALL_REPORT = KD_REPORTS.find(i => i.code === 'wats_overall')
-const UA_REPORT = KD_REPORTS.find(i => i.code === 'ua')
-const ER_REPORT = KD_REPORTS.find(i => i.code === 'er')
-const PLAYER_ACTIVITY_REPORT = KD_REPORTS.find(i => i.code === 'player_activity')
-const LIABILITY_REPORT = KD_REPORTS.find(i => i.code === 'liability')
-const WAT_IN_RECON_REPORT = KD_REPORTS.find(i => i.code === 'wat_in_recon')
-const WAT_OUT_RECON_REPORT = KD_REPORTS.find(i => i.code === 'wat_out_recon')
-const FAILED_TRANSACTIONS_REPORT = KD_REPORTS.find(i => i.code === 'failed_transactions')
-const SYSTEM_ERRORS_REPORT = KD_REPORTS.find(i => i.code === 'system_errors')
-const ATR_REPORT = KD_REPORTS.find(i => i.code === 'ATR')
-const CME_REPORT = KD_REPORTS.find(i => i.code === 'CME')
-const CTR_REPORT = KD_REPORTS.find(i => i.code === 'CTR')
-const CSR_REPORT = KD_REPORTS.find(i => i.code === 'CSR')
-const LIMIT_ACTIVITY_REPORT = KD_REPORTS.find(i => i.code === 'limit_activity')
-const PSC_REPORT = KD_REPORTS.find(i => i.code.includes('player_status_change_report'))
-const PSR_REPORT = KD_REPORTS.find(i => i.code === 'psr')
+const WBS_OVERALL_REPORT = KD_REPORTS.find((i) => i.code === 'wbs_overall')
+const WDR_REPORT = KD_REPORTS.find((i) => i.code === 'wdr')
+const WBS_ACCOUNT_REPORT = KD_REPORTS.find((i) => i.code === 'wbs_account')
+const PAS_REPORT = KD_REPORTS.find((i) => i.code === 'pas')
+const PAD_REPORT = KD_REPORTS.find((i) => i.code === 'pad')
+const LIABILITY_OLD_REPORT = KD_REPORTS.find((i) => i.code === 'liability_old')
+const CSD_REPORT = KD_REPORTS.find((i) => i.code === 'csd')
+const SA_REPORT = KD_REPORTS.find((i) => i.code.includes('system_alteration_report'))
+const WATD_GAMING_REPORT = KD_REPORTS.find((i) => i.code === 'watd_gaming')
+const WATS_GAMING_REPORT = KD_REPORTS.find((i) => i.code === 'wats_gaming')
+const WATS_OVERALL_REPORT = KD_REPORTS.find((i) => i.code === 'wats_overall')
+const UA_REPORT = KD_REPORTS.find((i) => i.code === 'ua')
+const ER_REPORT = KD_REPORTS.find((i) => i.code === 'er')
+const PLAYER_ACTIVITY_REPORT = KD_REPORTS.find((i) => i.code === 'player_activity')
+const LIABILITY_REPORT = KD_REPORTS.find((i) => i.code === 'liability')
+const WAT_IN_RECON_REPORT = KD_REPORTS.find((i) => i.code === 'wat_in_recon')
+const WAT_OUT_RECON_REPORT = KD_REPORTS.find((i) => i.code === 'wat_out_recon')
+const FAILED_TRANSACTIONS_REPORT = KD_REPORTS.find((i) => i.code === 'failed_transactions')
+const SYSTEM_ERRORS_REPORT = KD_REPORTS.find((i) => i.code === 'system_errors')
+const ATR_REPORT = KD_REPORTS.find((i) => i.code === 'ATR')
+const CME_REPORT = KD_REPORTS.find((i) => i.code === 'CME')
+const CTR_REPORT = KD_REPORTS.find((i) => i.code === 'CTR')
+const CSR_REPORT = KD_REPORTS.find((i) => i.code === 'CSR')
+const LIMIT_ACTIVITY_REPORT = KD_REPORTS.find((i) => i.code === 'limit_activity')
+const PSC_REPORT = KD_REPORTS.find((i) => i.code.includes('player_status_change_report'))
+const PSR_REPORT = KD_REPORTS.find((i) => i.code === 'psr')
 const EXCEEDED_DAILY_TRANSFER_REPORT = KD_REPORTS.find(
-  i => i.code === 'exceeded_daily_transfer_report',
+  (i) => i.code === 'exceeded_daily_transfer_report',
 )
-const CAR_REPORT = KD_REPORTS.find(i => i.code === 'CAR')
-const TAR_REPORT = KD_REPORTS.find(i => i.code === 'transaction_activity_report')
-const FEE_REPORT = KD_REPORTS.find(i => i.code === 'fee_report')
+const CAR_REPORT = KD_REPORTS.find((i) => i.code === 'CAR')
+const TAR_REPORT = KD_REPORTS.find((i) => i.code === 'transaction_activity_report')
+const FEE_REPORT = KD_REPORTS.find((i) => i.code === 'fee_report')
 
 @Component({
   selector: 'app-report-table',
@@ -149,7 +149,7 @@ export class ReportTableComponent implements OnInit {
   table: any = []
   filteredTable: any = []
   playerFilter: any
-  activeReportKey: typeof KD_REPORTS[number]['key']
+  activeReportKey: (typeof KD_REPORTS)[number]['key']
   aging_data: any = []
   aging_overview: any = {
     TotalAmount: [],
@@ -2533,19 +2533,16 @@ export class ReportTableComponent implements OnInit {
   ngOnInit(): void {
     this.yesterday.setDate(this.yesterday.getDate() - 1)
     this.agingDate = this.yesterday
-    this.activatedRoute.params.subscribe(params => {
+    this.activatedRoute.params.subscribe((params) => {
       this.changeTab(params.id)
     })
 
     this.getVersion()
-    this.userManagement
-      .getModuleList()
-      .toPromise()
-      .then(response => {
-        this.programId =
-          response.data.find(program => ['koin direct'].includes(program.programName.toLowerCase()))
-            ?.programId || ''
-      })
+    firstValueFrom(this.userManagement.getModuleList()).then((response) => {
+      this.programId =
+        response.data.find((program) => ['koin direct'].includes(program.programName.toLowerCase()))
+          ?.programId || ''
+    })
   }
 
   getVersion() {
@@ -2725,7 +2722,7 @@ export class ReportTableComponent implements OnInit {
     this.currentIndex = this.pageIndex
     if (this.report_fields) {
       this.defFilterBy = []
-      this.report_fields.map(e => {
+      this.report_fields.map((e) => {
         let data = e.dataIndex.replace(/currency/gi, '')
         this.defFilterBy.push(data)
       })
@@ -2744,7 +2741,7 @@ export class ReportTableComponent implements OnInit {
     }
     if (this.report_fields) {
       this.defFilterBy = []
-      this.report_fields.map(e => {
+      this.report_fields.map((e) => {
         let data = e.dataIndex.replace(/currency/gi, '')
         this.defFilterBy.push(data)
       })
@@ -2762,30 +2759,20 @@ export class ReportTableComponent implements OnInit {
     let date = this.dateRange
     let date_format = 'YYYY-MM-DD'
 
-    end = moment(this.misc.defaultReportEndDate)
-      .add(1, 'days')
-      .format(date_format)
+    end = moment(this.misc.defaultReportEndDate).add(1, 'days').format(date_format)
 
     start = this.dateSet
       ? moment(this.dateSet).format(date_format)
       : this.activeReportKey == PLAYER_ACTIVITY_REPORT.key && this.currentTab === 2
-      ? moment(new Date()).format(date_format)
-      : this.misc.defaultReportStartDate
+        ? moment(new Date()).format(date_format)
+        : this.misc.defaultReportStartDate
     this.selected_day = start
     if (date[0] && date[1]) {
       startNewDate = moment(date[0]).format(date_format)
       endNewDate = moment(date[1]).format(date_format)
       if (startNewDate.split(' ')[1] == '12:00:00' && endNewDate.split(' ')[1] == '12:00:00') {
-        start = moment(date[0])
-          .set('h', 0)
-          .set('m', 0)
-          .set('s', 0)
-          .format(date_format)
-        end = moment(date[1])
-          .set('h', 23)
-          .set('m', 59)
-          .set('s', 59)
-          .format(date_format)
+        start = moment(date[0]).set('h', 0).set('m', 0).set('s', 0).format(date_format)
+        end = moment(date[1]).set('h', 23).set('m', 59).set('s', 59).format(date_format)
       } else {
         start = moment(date[0]).format(date_format)
         end = moment(date[1]).format(date_format)
@@ -2862,7 +2849,7 @@ export class ReportTableComponent implements OnInit {
     }
   }
 
-  isActiveReport(report: typeof KD_REPORTS[number]): boolean {
+  isActiveReport(report: (typeof KD_REPORTS)[number]): boolean {
     return this.activeReportKey === report.key
   }
 
@@ -2872,7 +2859,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportWageringBalanceSummaryOverall(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryOverall)).subscribe((state) => {
       const dataList = state.ReportWageringBalanceSummaryOverall
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -2895,7 +2882,7 @@ export class ReportTableComponent implements OnInit {
   getPatronInfoReport() {
     this.setOptions()
     this.store.dispatch(new ReportActions.PatronInfoReport(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getPatronInfoReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPatronInfoReport)).subscribe((state) => {
       const dataList = state.ReportPatronInfoReport
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -2922,7 +2909,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.TransactionSessionReport(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getTransactionSessionReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getTransactionSessionReport)).subscribe((state) => {
       const dataList = state.ReportTransactionSession
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -2933,7 +2920,7 @@ export class ReportTableComponent implements OnInit {
           this.accountIdsCount = []
           let count = 1
 
-          dataList.data.map(data => {
+          dataList.data.map((data) => {
             if (this.accountIds.indexOf(data.accountId) == -1) {
               count = 1
               this.accountIds.push(data.accountId)
@@ -2954,7 +2941,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportWageringDetailedReport(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWageringDetailedReport)).subscribe((state) => {
       const dataList = state.ReportWageringDetailedReport
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -2980,7 +2967,7 @@ export class ReportTableComponent implements OnInit {
         type,
       }),
     )
-    this.store.pipe(select(Reducers.getPlayerActivityReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerActivityReport)).subscribe((state) => {
       const dataList = state.PlayerActivity
       this.startDateExport = this.selected_day
       setTimeout(() => {
@@ -3031,7 +3018,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportWageringBalanceSummaryAccount(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWageringBalanceSummaryAccount)).subscribe((state) => {
       const dataList = state.ReportWageringBalanceSummaryAccount
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3051,7 +3038,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportCashlessMonthEndRecon(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportCME)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportCME)).subscribe((state) => {
       const dataList = state.ReportCashlessMonthEndRecon
       this.startDateExport = this.selected_day
       this.endDateExport = this.selected_day
@@ -3070,7 +3057,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportPlayerAccountSummary(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportPlayerAccountSummary)).subscribe((state) => {
       const dataList = state.ReportPlayerAccountSummary
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3089,7 +3076,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportPlayerAccountDetailed(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportPlayerAccountDetailed)).subscribe((state) => {
       const dataList = state.ReportPlayerAccountDetailed
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3106,7 +3093,7 @@ export class ReportTableComponent implements OnInit {
   getReportLiability() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportLiability(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportLiability)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportLiability)).subscribe((state) => {
       const dataList = state.ReportLiability['Old']
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3132,7 +3119,7 @@ export class ReportTableComponent implements OnInit {
         type,
       }),
     )
-    this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportLiabilityNew)).subscribe((state) => {
       const dataList = state.ReportLiability
       this.startDateExport = this.options.startdate
       setTimeout(() => {
@@ -3170,7 +3157,7 @@ export class ReportTableComponent implements OnInit {
         type,
       }),
     )
-    this.store.pipe(select(Reducers.getCashierSummaryReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getCashierSummaryReport)).subscribe((state) => {
       const dataList = state.ReportCashierSummary
       this.startDateExport = this.options.startdate
       setTimeout(() => {
@@ -3190,7 +3177,7 @@ export class ReportTableComponent implements OnInit {
             this.filtered_CashierSummary_Overall = this.CSROverallData
             let x = [this.filtered_CashierSummary_Overall]
 
-            let y = x.map(res => {
+            let y = x.map((res) => {
               res.data = [
                 {
                   CATEGORY: 'Total Debit',
@@ -3308,7 +3295,7 @@ export class ReportTableComponent implements OnInit {
   getReportCSD() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportCSD(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportCSD)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportCSD)).subscribe((state) => {
       const dataList = state.ReportCSD
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3327,7 +3314,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportCashierTransactions(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getCashierTransactionReport)).subscribe((state) => {
       const dataList = state.ReportCashierTransaction
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3347,7 +3334,7 @@ export class ReportTableComponent implements OnInit {
   getLimitActivityReport() {
     this.setOptions()
     this.store.dispatch(new ReportActions.LimitActivityReport(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getLimitActivityReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getLimitActivityReport)).subscribe((state) => {
       const dataList = state.ReportLimitActivity
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3365,14 +3352,14 @@ export class ReportTableComponent implements OnInit {
 
   getSAReport$ = this.store.pipe(
     select(Reducers.getReportSA),
-    tap(state => {
+    tap((state) => {
       console.log(state)
     }),
-    filter(state => state && state.report && state.report.data && state.format === 'html'),
-    tap(state => {
+    filter((state) => state && state.report && state.report.data && state.format === 'html'),
+    tap((state) => {
       this.pageTotal = state.report.total
     }),
-    map(state => state.report.data),
+    map((state) => state.report.data),
   )
 
   saReport$ = merge(
@@ -3382,17 +3369,17 @@ export class ReportTableComponent implements OnInit {
 
   getPlayerStatusChangeReport$ = this.store.pipe(
     select(Reducers.getPlayerStatusChangeReport),
-    tap(state => {
+    tap((state) => {
       console.log(state)
     }),
-    filter(state => state && state.report && state.report.data && state.format === 'html'),
-    tap(state => {
+    filter((state) => state && state.report && state.report.data && state.format === 'html'),
+    tap((state) => {
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
       this.pageTotal = state.report.total
       this.report_total = state.report.Totaldata
     }),
-    map(state => state.report.data),
+    map((state) => state.report.data),
   )
 
   playerStatusChangeReport$ = merge(
@@ -3427,7 +3414,7 @@ export class ReportTableComponent implements OnInit {
   getReportWATDetail() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportWATDetail(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportWATDetail)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWATDetail)).subscribe((state) => {
       const dataList = state.ReportWATDetail
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3444,7 +3431,7 @@ export class ReportTableComponent implements OnInit {
   getReportWATSummaryGaming() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportWATSummaryGaming(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWATSummaryGaming)).subscribe((state) => {
       const dataList = state.ReportWATSummaryGaming
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3461,7 +3448,7 @@ export class ReportTableComponent implements OnInit {
   getReportWATSummaryOverall() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportWATSummaryOverall(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportWATSummaryOverall)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWATSummaryOverall)).subscribe((state) => {
       const dataList = state.ReportWATSummaryOverall
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3478,7 +3465,7 @@ export class ReportTableComponent implements OnInit {
   getReportUserAccessLogs() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportUserAccessLogs(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportUserAccessLogs)).subscribe((state) => {
       const dataList = state.ReportUserAccessLogs
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3495,7 +3482,7 @@ export class ReportTableComponent implements OnInit {
   getReportEL() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportEL(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportEL)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportEL)).subscribe((state) => {
       const dataList = state.ReportEL
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3512,7 +3499,7 @@ export class ReportTableComponent implements OnInit {
   getReportWatInRecon() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportWatInRecon(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportWatInRecon)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWatInRecon)).subscribe((state) => {
       const dataList = state.ReportWatInRecon
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3532,7 +3519,7 @@ export class ReportTableComponent implements OnInit {
   getReportWatOutRecon() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportWatOutRecon(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportWatOutRecon)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportWatOutRecon)).subscribe((state) => {
       const dataList = state.ReportWatOutRecon
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3554,7 +3541,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportFailedTransactions(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getFailedTransactions)).subscribe(state => {
+    this.store.pipe(select(Reducers.getFailedTransactions)).subscribe((state) => {
       const dataList = state.ReportFailedTransactions
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3576,7 +3563,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportSystemErrorsandExceptions(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getSystemErrorsandExceptions)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSystemErrorsandExceptions)).subscribe((state) => {
       const dataList = state.ReportSystemErrorsandExceptions
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3597,7 +3584,7 @@ export class ReportTableComponent implements OnInit {
   getAuditTrailReport() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportAuditTrail(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getReportAuditTrail)).subscribe(state => {
+    this.store.pipe(select(Reducers.getReportAuditTrail)).subscribe((state) => {
       const dataList = state.ReportAuditTrail
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3651,7 +3638,7 @@ export class ReportTableComponent implements OnInit {
     let depositAdjusted = 0
     let depositFinal = 0
 
-    data.forEach(item => {
+    data.forEach((item) => {
       const isSuccessful =
         item.transactionStatus && item.transactionStatus.toLowerCase() === 'successful'
       if (isSuccessful) {
@@ -3680,7 +3667,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.ReportExceededDailyTransfer(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getExceededDailyTransferReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getExceededDailyTransferReport)).subscribe((state) => {
       const dataList = state.ReportExceededDailyTransfer
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3698,7 +3685,7 @@ export class ReportTableComponent implements OnInit {
   getCashierAdjustmentReport() {
     this.setOptions()
     this.store.dispatch(new ReportActions.ReportCashierAdjustment(this.reportActionPayload('html')))
-    this.store.pipe(select(Reducers.getCashierAdjustmentReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getCashierAdjustmentReport)).subscribe((state) => {
       const dataList = state.ReportCashierAdjustment
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3718,7 +3705,7 @@ export class ReportTableComponent implements OnInit {
     this.store.dispatch(
       new ReportActions.TransactionActivityReports(this.reportActionPayload('html')),
     )
-    this.store.pipe(select(Reducers.getTransactionActivityReport)).subscribe(state => {
+    this.store.pipe(select(Reducers.getTransactionActivityReport)).subscribe((state) => {
       const dataList = state.TransactionActivityReport
       this.startDateExport = this.options.startdate
       this.endDateExport = this.options.enddate
@@ -3762,15 +3749,15 @@ export class ReportTableComponent implements OnInit {
 
   getFeeReport$ = this.store.pipe(
     select(Reducers.getFeeReport),
-    tap(state => {
+    tap((state) => {
       console.log(state)
     }),
-    filter(state => state && state.report && state.report.data && state.format === 'html'),
-    tap(state => {
+    filter((state) => state && state.report && state.report.data && state.format === 'html'),
+    tap((state) => {
       this.pageTotal = state.report.total
       this.grand_total_display = state.report.data.slice(-1)[0]
     }),
-    map(state => {
+    map((state) => {
       if (state.report.data.length > 1) {
         return state.report.data.slice(0, -1)
       }
@@ -3818,7 +3805,7 @@ export class ReportTableComponent implements OnInit {
     const fuse = new Fuse(lists, options)
     this.filteredTable = lists
     this.filteredTable = this.keyword
-      ? fuse.search(this.keyword).map(item => {
+      ? fuse.search(this.keyword).map((item) => {
           return item.item
         })
       : lists
@@ -3845,7 +3832,7 @@ export class ReportTableComponent implements OnInit {
 
     this.filteredTable =
       date.length > 0
-        ? table.filter(a => {
+        ? table.filter((a) => {
             return (
               moment(a[field]).format(date_format) >= moment(start).format(date_format) &&
               moment(a[field]).format(date_format) <= moment(end).format(date_format)
@@ -3905,7 +3892,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.BEGINNING_BALANCE =
                 typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
@@ -3924,18 +3911,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.wageringBalanceSummaryAccount.length - 1
-            this.JsonFields = this.wageringBalanceSummaryOverall.map(a => {
+            this.JsonFields = this.wageringBalanceSummaryOverall.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.wageringBalanceSummaryOverall.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.wageringBalanceSummaryOverall.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -3948,7 +3935,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
@@ -3976,18 +3963,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.wageringDetailedReport.length - 1
-            this.JsonFields = this.wageringDetailedReport.map(a => {
+            this.JsonFields = this.wageringDetailedReport.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.wageringDetailedReport.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.wageringDetailedReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4000,7 +3987,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.BEGINNING_BALANCE =
@@ -4018,18 +4005,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.wageringBalanceSummaryAccount.length - 1
-            this.JsonFields = this.wageringBalanceSummaryAccount.map(a => {
+            this.JsonFields = this.wageringBalanceSummaryAccount.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.wageringBalanceSummaryAccount.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.wageringBalanceSummaryAccount.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4042,7 +4029,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.BEGINNING_BALANCE =
@@ -4057,18 +4044,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.playerAccountSummary.length - 1
-            this.JsonFields = this.playerAccountSummary.map(a => {
+            this.JsonFields = this.playerAccountSummary.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.playerAccountSummary.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.playerAccountSummary.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4081,7 +4068,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.GAMING_MACHINE_NUMBER =
@@ -4095,18 +4082,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.playerAccountDetailed.length - 1
-            this.JsonFields = this.playerAccountDetailed.map(a => {
+            this.JsonFields = this.playerAccountDetailed.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.playerAccountDetailed.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.playerAccountDetailed.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4119,7 +4106,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
               v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
               v.transactionType = typeof v.transactionType !== 'object' ? v.transactionType : ''
@@ -4136,18 +4123,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.liability.length - 1
-            this.JsonFields = this.liability.map(a => {
+            this.JsonFields = this.liability.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.liability.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.liability.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4160,7 +4147,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.employeeId = typeof v.employeeId !== 'object' ? v.employeeId : ''
               v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
@@ -4175,18 +4162,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.CSD.length - 1
-            this.JsonFields = this.CSD.map(a => {
+            this.JsonFields = this.CSD.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.CSD.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.CSD.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4196,17 +4183,17 @@ export class ReportTableComponent implements OnInit {
       // TODO: better if we remove all the redux stuff, i dont think we benefit much on using this pattern on an admin portal
       this.actions$
         .pipe(ofType<ReportActions.ReportSASuccess>(ReportActions.REPORT_SA_SUCCESSFUL), take(1))
-        .subscribe(action => {
+        .subscribe((action) => {
           const dataList = action.data.report
           if (dataList && dataList.data) {
             this.report_total = dataList.total
             this.JsonTable = dataList.data
             this.downloading = false
             this.footerpadding = this.SA.length - 1
-            this.JsonFields = this.SA.map(a => {
+            this.JsonFields = this.SA.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(item => {
+            this.JsonTable.forEach((item) => {
               this.JsonData += [
                 item.systemAlterationLog,
                 `"${item.dataValueBeforeAlteration}"`,
@@ -4229,7 +4216,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
@@ -4243,18 +4230,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.WATDetail.length - 1
-            this.JsonFields = this.WATDetail.map(a => {
+            this.JsonFields = this.WATDetail.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.WATDetail.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.WATDetail.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4267,7 +4254,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
@@ -4280,18 +4267,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.WATSummaryGaming.length - 1
-            this.JsonFields = this.WATSummaryGaming.map(a => {
+            this.JsonFields = this.WATSummaryGaming.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.WATSummaryGaming.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.WATSummaryGaming.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4304,7 +4291,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
@@ -4317,18 +4304,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.WATSummaryOverall.length - 1
-            this.JsonFields = this.WATSummaryOverall.map(a => {
+            this.JsonFields = this.WATSummaryOverall.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.WATSummaryOverall.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.WATSummaryOverall.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4341,7 +4328,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
               v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
@@ -4363,18 +4350,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.UserAccessLogs.length - 1
-            this.JsonFields = this.UserAccessLogs.map(a => {
+            this.JsonFields = this.UserAccessLogs.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.UserAccessLogs.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.UserAccessLogs.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4387,7 +4374,7 @@ export class ReportTableComponent implements OnInit {
         .subscribe(
           async (data: any) => {
             this.report_total = data.total
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.alterationUserId = typeof v.alterationUserId !== 'object' ? v.alterationUserId : ''
               v.dataAlterationType =
@@ -4404,18 +4391,18 @@ export class ReportTableComponent implements OnInit {
             })
             this.downloading = false
             this.footerpadding = this.EL.length - 1
-            this.JsonFields = this.EL.map(a => {
+            this.JsonFields = this.EL.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.EL.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.EL.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4433,10 +4420,10 @@ export class ReportTableComponent implements OnInit {
               this.currentTab === 1
                 ? 'DAILY_REPORT'
                 : this.currentTab === 2
-                ? 'SUMMARY'
-                : this.currentTab === 3
-                ? 'DETAILED'
-                : 'CONSOLIDATED',
+                  ? 'SUMMARY'
+                  : this.currentTab === 3
+                    ? 'DETAILED'
+                    : 'CONSOLIDATED',
             programId: this.programId,
           },
         })
@@ -4445,7 +4432,7 @@ export class ReportTableComponent implements OnInit {
             this.report_total = data.total
             if (this.currentTab === 1) {
               let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
+              this.JsonTable = data.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -4478,12 +4465,12 @@ export class ReportTableComponent implements OnInit {
               this.footerpadding = this.Player_Activity.length - 1
               this.downloading = false
 
-              this.JsonFields = this.Player_Activity.map(a => {
+              this.JsonFields = this.Player_Activity.map((a) => {
                 return a.title
               })
               this.newJsonTable = this.JsonTable.slice(0, -1)
-              this.newJsonTable.forEach(element => {
-                this.JsonData += this.Player_Activity.map(a => {
+              this.newJsonTable.forEach((element) => {
+                this.JsonData += this.Player_Activity.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4582,11 +4569,11 @@ export class ReportTableComponent implements OnInit {
               this.downloading = false
               this.footerpadding = this.reportSummary.length - 1
 
-              this.JsonFields = this.reportSummary.map(a => {
+              this.JsonFields = this.reportSummary.map((a) => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.reportSummary.map(a => {
+              this.JsonTable.forEach((element) => {
+                this.JsonData += this.reportSummary.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4594,7 +4581,7 @@ export class ReportTableComponent implements OnInit {
             } else if (this.currentTab === 3) {
               this.report_id = '14.3'
               let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
+              this.JsonTable = data.data.map((v) => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
                 v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
@@ -4664,12 +4651,12 @@ export class ReportTableComponent implements OnInit {
 
               this.downloading = false
 
-              this.JsonFields = this.playerActivityDetailed.map(a => {
+              this.JsonFields = this.playerActivityDetailed.map((a) => {
                 return a.title
               })
               this.newJsonTable = this.JsonTable.slice(0, -1)
-              this.newJsonTable.forEach(element => {
-                this.JsonData += this.playerActivityDetailed.map(a => {
+              this.newJsonTable.forEach((element) => {
+                this.JsonData += this.playerActivityDetailed.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4677,7 +4664,7 @@ export class ReportTableComponent implements OnInit {
             } else if (this.currentTab === 4) {
               this.report_id = '14.4'
               let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
+              this.JsonTable = data.data.map((v) => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
                 v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
@@ -4727,12 +4714,12 @@ export class ReportTableComponent implements OnInit {
 
               this.downloading = false
 
-              this.JsonFields = this.playerActivityConsolidated.map(a => {
+              this.JsonFields = this.playerActivityConsolidated.map((a) => {
                 return a.title
               })
               this.newJsonTable = this.JsonTable.slice(0, -1)
-              this.newJsonTable.forEach(element => {
-                this.JsonData += this.playerActivityConsolidated.map(a => {
+              this.newJsonTable.forEach((element) => {
+                this.JsonData += this.playerActivityConsolidated.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4740,7 +4727,7 @@ export class ReportTableComponent implements OnInit {
             }
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4763,7 +4750,7 @@ export class ReportTableComponent implements OnInit {
             this.report_total = data.total
             if (this.currentTab === 1) {
               let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
+              this.JsonTable = data.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -4796,12 +4783,12 @@ export class ReportTableComponent implements OnInit {
 
               this.downloading = false
 
-              this.JsonFields = this.liabilityNew.map(a => {
+              this.JsonFields = this.liabilityNew.map((a) => {
                 return a.title
               })
               this.newJsonTable = this.JsonTable.slice(0, -1)
-              this.newJsonTable.forEach(element => {
-                this.JsonData += this.liabilityNew.map(a => {
+              this.newJsonTable.forEach((element) => {
+                this.JsonData += this.liabilityNew.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4912,11 +4899,11 @@ export class ReportTableComponent implements OnInit {
 
               this.downloading = false
               this.footerpadding = this.reportSummary.length - 1
-              this.JsonFields = this.reportSummary.map(a => {
+              this.JsonFields = this.reportSummary.map((a) => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.reportSummary.map(a => {
+              this.JsonTable.forEach((element) => {
+                this.JsonData += this.reportSummary.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -4924,7 +4911,7 @@ export class ReportTableComponent implements OnInit {
             }
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4938,7 +4925,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
               v.wat_out_device = typeof v.wat_out_device !== 'object' ? v.wat_out_device : 0
@@ -4970,19 +4957,19 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.WATInOutRecon.length - 1
-            this.JsonFields = this.WATInOutRecon.map(a => {
+            this.JsonFields = this.WATInOutRecon.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.WATInOutRecon.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.WATInOutRecon.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -4996,7 +4983,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
               v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
@@ -5028,19 +5015,19 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.WATOutRecon.length - 1
-            this.JsonFields = this.WATOutRecon.map(a => {
+            this.JsonFields = this.WATOutRecon.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.WATOutRecon.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.WATOutRecon.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5054,7 +5041,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -5088,19 +5075,19 @@ export class ReportTableComponent implements OnInit {
             this.footerpadding = this.failedTransactions.length - 1
             this.downloading = false
 
-            this.JsonFields = this.failedTransactions.map(a => {
+            this.JsonFields = this.failedTransactions.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.failedTransactions.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.failedTransactions.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5114,7 +5101,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -5139,18 +5126,18 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.System_Errors_Exceptions.length - 1
-            this.JsonFields = this.System_Errors_Exceptions.map(a => {
+            this.JsonFields = this.System_Errors_Exceptions.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.System_Errors_Exceptions.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.System_Errors_Exceptions.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5164,7 +5151,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -5204,19 +5191,19 @@ export class ReportTableComponent implements OnInit {
             const auditTrailData = this.JsonTable.slice(0, -1)
             this.calculateCMSTransactionTotals(auditTrailData, true)
 
-            this.JsonFields = this.AuditTrailReport.map(a => {
+            this.JsonFields = this.AuditTrailReport.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.AuditTrailReport.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.AuditTrailReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5361,18 +5348,18 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.CashlessMonthEnd.length - 1
-            this.JsonFields = this.CashlessMonthEnd.map(a => {
+            this.JsonFields = this.CashlessMonthEnd.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.CashlessMonthEnd.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.CashlessMonthEnd.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5386,7 +5373,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -5414,19 +5401,19 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.CashierTransactionReport.length - 1
-            this.JsonFields = this.CashierTransactionReport.map(a => {
+            this.JsonFields = this.CashierTransactionReport.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.CashierTransactionReport.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.CashierTransactionReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5449,7 +5436,7 @@ export class ReportTableComponent implements OnInit {
             this.report_total = data.total
             if (this.currentTab === 1) {
               let tmpData = data.data
-              this.JsonTable = data.data.map(v => {
+              this.JsonTable = data.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
                 v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
@@ -5461,27 +5448,27 @@ export class ReportTableComponent implements OnInit {
               this.exesrow = true
               this.downloading = false
               this.footerpadding = this.CashierSummary.length - 1
-              this.JsonFields = this.CashierSummary.map(a => {
+              this.JsonFields = this.CashierSummary.map((a) => {
                 return a.title
               })
               this.newJsonTable = this.JsonTable.slice(0, -1)
-              this.newJsonTable.forEach(element => {
-                this.JsonData += this.CashierSummary.map(a => {
+              this.newJsonTable.forEach((element) => {
+                this.JsonData += this.CashierSummary.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
               })
             } else if (this.currentTab === 2) {
-              this.JsonTable = this.filtered_latest_data.data.map(res => {
+              this.JsonTable = this.filtered_latest_data.data.map((res) => {
                 return res
               })
               this.exesrow = false
               this.downloading = false
               this.footerpadding = this.CashierSummaryOverall.length - 1
-              this.JsonFields = this.CashierSummaryOverall.map(a => {
+              this.JsonFields = this.CashierSummaryOverall.map((a) => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
+              this.JsonTable.forEach((element) => {
                 this.JsonData +=
                   element.CATEGORY +
                   ',' +
@@ -5498,7 +5485,7 @@ export class ReportTableComponent implements OnInit {
             }
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5512,7 +5499,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
               v.prevDaily = this.misc.transformCurrency(v.prevDaily)
@@ -5530,18 +5517,18 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.LimitActivityReport.length - 1
-            this.JsonFields = this.LimitActivityReport.map(a => {
+            this.JsonFields = this.LimitActivityReport.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.LimitActivityReport.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.LimitActivityReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5554,18 +5541,18 @@ export class ReportTableComponent implements OnInit {
           ),
           take(1),
         )
-        .subscribe(action => {
+        .subscribe((action) => {
           const dataList = action.data.report
           if (dataList && dataList.data) {
             this.report_total = dataList.total
             this.JsonTable = dataList.data
             this.downloading = false
             this.footerpadding = this.playerStatusChange.length - 1
-            this.JsonFields = this.playerStatusChange.map(a => {
+            this.JsonFields = this.playerStatusChange.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.playerStatusChange.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.playerStatusChange.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
@@ -5590,7 +5577,7 @@ export class ReportTableComponent implements OnInit {
             this.report_id = '26.2'
             let count = 1
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
@@ -5626,18 +5613,18 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.patronInfo.length - 1
-            this.JsonFields = this.patronInfo.map(a => {
+            this.JsonFields = this.patronInfo.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.patronInfo.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.patronInfo.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5651,7 +5638,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
@@ -5677,22 +5664,22 @@ export class ReportTableComponent implements OnInit {
                 : this.DirectExceededDailyTransferReport.length - 1
 
             if (this.metadata.client != 'lnw') {
-              this.JsonFields = this.ExceededDailyTransferReport.map(a => {
+              this.JsonFields = this.ExceededDailyTransferReport.map((a) => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.ExceededDailyTransferReport.map(a => {
+              this.JsonTable.forEach((element) => {
+                this.JsonData += this.ExceededDailyTransferReport.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
               })
               this.printCSV(title, pdf)
             } else {
-              this.JsonFields = this.DirectExceededDailyTransferReport.map(a => {
+              this.JsonFields = this.DirectExceededDailyTransferReport.map((a) => {
                 return a.title
               })
-              this.JsonTable.forEach(element => {
-                this.JsonData += this.DirectExceededDailyTransferReport.map(a => {
+              this.JsonTable.forEach((element) => {
+                this.JsonData += this.DirectExceededDailyTransferReport.map((a) => {
                   return element[a.dataIndex]
                 })
                 this.JsonData += '\n'
@@ -5700,7 +5687,7 @@ export class ReportTableComponent implements OnInit {
               this.printCSV(title, pdf)
             }
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5714,7 +5701,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
@@ -5737,18 +5724,18 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.CashierAdjustmentReport.length - 1
-            this.JsonFields = this.CashierAdjustmentReport.map(a => {
+            this.JsonFields = this.CashierAdjustmentReport.map((a) => {
               return a.title
             })
-            this.JsonTable.forEach(element => {
-              this.JsonData += this.CashierAdjustmentReport.map(a => {
+            this.JsonTable.forEach((element) => {
+              this.JsonData += this.CashierAdjustmentReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5762,7 +5749,7 @@ export class ReportTableComponent implements OnInit {
           async (data: any) => {
             this.report_total = data.total
             let tmpData = data.data
-            this.JsonTable = data.data.map(v => {
+            this.JsonTable = data.data.map((v) => {
               v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
               v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
               v.providerTransactionId =
@@ -5809,19 +5796,19 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.TransactionActivityReports.length - 1
-            this.JsonFields = this.TransactionActivityReports.map(a => {
+            this.JsonFields = this.TransactionActivityReports.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.TransactionActivityReports.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.TransactionActivityReports.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
             })
             this.printCSV(title, pdf)
           },
-          err => {
+          (err) => {
             this.notification.warning('Download Failed', `Please try again.`)
             this.downloading = false
           },
@@ -5829,7 +5816,7 @@ export class ReportTableComponent implements OnInit {
     } else if (this.isActiveReport(FEE_REPORT)) {
       this.actions$
         .pipe(ofType<ReportActions.FeeReportSuccess>(ReportActions.FEE_REPORT_SUCCESSFUL), take(1))
-        .subscribe(action => {
+        .subscribe((action) => {
           const dataList = action.data.report
           if (dataList && dataList.data) {
             this.JsonTable = dataList.data
@@ -5841,12 +5828,12 @@ export class ReportTableComponent implements OnInit {
 
             this.downloading = false
             this.footerpadding = this.FeeReport.length - 1
-            this.JsonFields = this.FeeReport.map(a => {
+            this.JsonFields = this.FeeReport.map((a) => {
               return a.title
             })
             this.newJsonTable = this.JsonTable.slice(0, -1)
-            this.newJsonTable.forEach(element => {
-              this.JsonData += this.FeeReport.map(a => {
+            this.newJsonTable.forEach((element) => {
+              this.JsonData += this.FeeReport.map((a) => {
                 return element[a.dataIndex]
               })
               this.JsonData += '\n'
@@ -5934,10 +5921,10 @@ export class ReportTableComponent implements OnInit {
         this.currentTab === 1
           ? 'Player Activity Daily Report'
           : this.currentTab === 2
-          ? 'Player Activity Summary Report'
-          : this.currentTab === 3
-          ? 'Player Activity Detailed Report'
-          : 'Player Activity Detailed Report (Consolidated)'
+            ? 'Player Activity Summary Report'
+            : this.currentTab === 3
+              ? 'Player Activity Detailed Report'
+              : 'Player Activity Detailed Report (Consolidated)'
     } else if (this.isActiveReport(CSR_REPORT)) {
       title = this.currentTab === 1 ? 'Cashier Summary Report' : 'Cashier Summary Report (Overall)'
     }
@@ -5949,13 +5936,11 @@ export class ReportTableComponent implements OnInit {
   doc_gen = ''
 
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   getCutOff() {
-    this.settingService.getLoginType().subscribe(async state => {
+    this.settingService.getLoginType().subscribe(async (state) => {
       let data = state.data
       if (data) {
         let cutoff = data
@@ -6005,8 +5990,8 @@ export class ReportTableComponent implements OnInit {
       date.length == 0
         ? ''
         : startBase && endBase
-        ? startBase.replace(/(-)/g, ' ') + ' to ' + endBase.replace(/(-)/g, ' ')
-        : ''
+          ? startBase.replace(/(-)/g, ' ') + ' to ' + endBase.replace(/(-)/g, ' ')
+          : ''
 
     if (
       (this.activeReportKey == CSR_REPORT.key && this.currentTab == 2) ||
@@ -6140,7 +6125,7 @@ export class ReportTableComponent implements OnInit {
         csvStr += 'Total Successful,' + this.grand_total.successTotal + '\n'
         csvStr += comma.repeat(this.padding - 1)
         csvStr += 'Total Failed,' + this.grand_total.failedTotal
-        '\n\n'
+        ;('\n\n')
       } else if (this.isActiveReport(FEE_REPORT)) {
         csvStr +=
           'Grand Total,' + this.grand_total.grandTotal + ',' + this.grand_total.feeTotal + '\n\n'
@@ -6209,7 +6194,7 @@ export class ReportTableComponent implements OnInit {
         : this.sortField
 
       const newdataNumbers = []
-      let isNumber = newdataNumbers.find(element => element == this.sortField) ? true : false
+      let isNumber = newdataNumbers.find((element) => element == this.sortField) ? true : false
       if (isNumber) {
         this.filtered_aging_data = this.filtered_aging_data
           .slice()
@@ -6253,23 +6238,23 @@ export class ReportTableComponent implements OnInit {
     this.JsonData += '\n'
 
     this.JsonData += '\n'
-    this.filtered_aging_data.forEach(element => {
-      h2others.map(h => {
+    this.filtered_aging_data.forEach((element) => {
+      h2others.map((h) => {
         this.JsonData += element[h] + ','
       })
-      currencies2.map(h => {
+      currencies2.map((h) => {
         this.JsonData += (element[`${h}_C`] ? element[`${h}_C`].replace(/,/g, '') : '') + ','
       })
       this.JsonData += '\n'
     })
     const fheader = []
-    this.agingHeader.map(a => {
+    this.agingHeader.map((a) => {
       fheader.push(a.replace('-', ' to '))
     })
     this.agingFHeader = fheader
 
     this.report_title = 'Aging Report'
-    this.report_fields = this.report_fields.filter(x => x.title !== 'Detail - CSV')
+    this.report_fields = this.report_fields.filter((x) => x.title !== 'Detail - CSV')
     this.report_data = this.filtered_aging_data
     this.report_total = null
     const date = this.agingDate ? moment(this.agingDate).format('DD-MM-YYYY') : ''
@@ -6324,7 +6309,7 @@ export class ReportTableComponent implements OnInit {
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     if (currentSort) this.currentSort = currentSort
     const sortField = this.currentSort.key
     const sortOrder = this.currentSort.value
@@ -6346,7 +6331,7 @@ export class ReportTableComponent implements OnInit {
   }
   onQueryParamsChangeSettle(params: NzTableQueryParams) {
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
     this.sortFieldSettle = sortField ? sortField : ''
@@ -6450,7 +6435,7 @@ export class ReportTableComponent implements OnInit {
     const url = this.router.url
     const urlSegments = url.split('/')
     const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+      (s) => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
   }

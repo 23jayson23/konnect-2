@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core'
-import ChartistTooltip from 'chartist-plugin-tooltips-updated'
 declare var require: any
 const data: any = require('./data.json')
 
@@ -37,13 +36,6 @@ export class CuiChart8Component implements OnInit {
       offset: 0,
     },
     showArea: false,
-    plugins: [
-      ChartistTooltip({
-        anchorToPoint: false,
-        appendToBody: true,
-        seriesName: false,
-      }),
-    ],
   }
 
   currentPageDataChange($event): void {
@@ -53,18 +45,18 @@ export class CuiChart8Component implements OnInit {
 
   refreshStatus(): void {
     this.isAllDisplayDataChecked = this.listOfDisplayData
-      .filter(item => !item.disabled)
-      .every(item => this.mapOfCheckedId[item.id])
+      .filter((item) => !item.disabled)
+      .every((item) => this.mapOfCheckedId[item.id])
     this.isIndeterminate =
       this.listOfDisplayData
-        .filter(item => !item.disabled)
-        .some(item => this.mapOfCheckedId[item.id]) && !this.isAllDisplayDataChecked
+        .filter((item) => !item.disabled)
+        .some((item) => this.mapOfCheckedId[item.id]) && !this.isAllDisplayDataChecked
   }
 
   checkAll(value): void {
     this.listOfDisplayData
-      .filter(item => !item.disabled)
-      .forEach(item => (this.mapOfCheckedId[item.id] = value))
+      .filter((item) => !item.disabled)
+      .forEach((item) => (this.mapOfCheckedId[item.id] = value))
     this.refreshStatus()
   }
   constructor() {}

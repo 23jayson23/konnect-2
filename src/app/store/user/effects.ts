@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core'
 import { Router, ActivatedRoute } from '@angular/router'
 import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects'
 import { Action, select, Store } from '@ngrx/store'
-import { Observable, of, empty, from } from 'rxjs'
+import { Observable, of, EMPTY, from } from 'rxjs'
 import { map, switchMap, catchError, withLatestFrom, concatMap } from 'rxjs/operators'
 import store from 'store'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
@@ -42,14 +42,14 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.LOGIN),
       map((action: UserActions.Login) => action.payload),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         // jwt login
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).pipe(
-            map(response => {
+            map((response) => {
               this.localService.setJsonValue('login_time', moment(new Date()))
               this.localService.setJsonValue('userInfo', JSON.stringify(response))
               this.localService.setJsonValue('sessionId', response.SessionId)
@@ -69,7 +69,7 @@ export class UserEffects implements OnInitEffects {
 
               return new UserActions.LoginSuccessful('') // success login even if failed to fetch user data..
             }),
-            catchError(err => {
+            catchError((err) => {
               const max_attempt = this.settings['MAX_ATTEMP']
               const timeout = this.settings['USER_LOCK_TIMEOUT']
               const dailyReset = this.settings['DAILY_LIMIT_PASSWORD']
@@ -100,14 +100,14 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.REGISTER),
       map((action: UserActions.Register) => action.payload),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         // jwt register
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.register(payload.email, payload.password, payload.name).pipe(
-            map(response => {
+            map((response) => {
               if (response && response.id) {
                 if (response.accessToken) {
                   store.set('accessToken', response.accessToken)
@@ -128,7 +128,7 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.LOAD_CURRENT_ACCOUNT),
       map((action: UserActions.LoadCurrentAccount) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([action, settings]) => {
@@ -137,10 +137,10 @@ export class UserEffects implements OnInitEffects {
           return this.jwtAuthService
             .currentAccount(this.localService.getJsonValue('userInfo'))
             .pipe(
-              map(response => {
+              map((response) => {
                 return new UserActions.LoadCurrentAccountSuccessful(response) // success login even if failed to fetch user data..
               }),
-              catchError(error => {
+              catchError((error) => {
                 return from([{ type: UserActions.LOAD_CURRENT_ACCOUNT_UNSUCCESSFUL }])
               }),
             )
@@ -155,13 +155,13 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.LOGOUT),
       map((action: UserActions.Logout) => true),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([, settings]) => {
         // jwt logout
         return this.jwtAuthService.logout().pipe(
-          map(res => {
+          map((res) => {
             // not success
             this.router.navigate(['/auth/login'])
             this.localService.setJsonValue('userInfo', '')
@@ -169,7 +169,7 @@ export class UserEffects implements OnInitEffects {
             this.notification.success('Logged Out', ``)
             return new UserActions.LogoutSuccessful('')
           }),
-          catchError(error => {
+          catchError((error) => {
             return from([{ type: UserActions.LOGOUT_UNSUCCESSFUL }])
           }),
         )
@@ -181,18 +181,18 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.FORGOT_PASSWORD),
       map((action: UserActions.ForgotPassword) => action.payload),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.forgotPassword(payload.email).pipe(
-            map(response => {
+            map((response) => {
               this.notification.success('Success', response.message)
               this.router.navigate(['/auth/login'])
               return new UserActions.ForgotPasswordSuccessful(response)
             }),
-            catchError(err => {
+            catchError((err) => {
               let error = err.error.message
               this.notification.warning('Error', error)
               return from([{ type: UserActions.SET_PASSWORD_UNSUCCESSFUL }])
@@ -206,13 +206,13 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.SET_PASSWORD),
       map((action: UserActions.SetPassword) => action.payload),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.setPassword(payload).pipe(
-            map(response => {
+            map((response) => {
               let message = response.message
               if (message === 'Successfully Update Password.')
                 message = `Successfully Updated ${this.settings['PASSWORD_LABEL']}`
@@ -220,7 +220,7 @@ export class UserEffects implements OnInitEffects {
               this.router.navigate(['/auth/forgot-password/success'])
               return new UserActions.SetPasswordSuccessful(response)
             }),
-            catchError(err => {
+            catchError((err) => {
               let error = err.error.message
               this.notification.warning('Error', error)
               return from([{ type: UserActions.SET_PASSWORD_UNSUCCESSFUL }])
@@ -234,16 +234,16 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.LOGIN_SETTINGS),
       map((action: UserActions.LoginSettings) => true),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.jwtAuthService.getLoginSettings().pipe(
-          map(res => {
+          map((res) => {
             res.LoginSettings = res.Data
             return new UserActions.LoginSettingsSuccessful(res)
           }),
-          catchError(error => {
+          catchError((error) => {
             // let err = error.error
             // this.notification.warning('Error', `${err.message}`)
             return from([{ type: UserActions.LOGIN_SETTINGS_UNSUCCESSFUL }])
@@ -256,18 +256,18 @@ export class UserEffects implements OnInitEffects {
     this.actions.pipe(
       ofType(UserActions.SET_IPADDRESS),
       map((action: UserActions.SetIPAddress) => action.payload),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.setIPAddress(payload).pipe(
-            map(response => {
+            map((response) => {
               this.notification.success('Success', response.message)
               this.router.navigate(['/auth/forgot-password/success'])
               return new UserActions.SetIPAddressSuccessful(response)
             }),
-            catchError(err => {
+            catchError((err) => {
               let error = err.error.message
               this.notification.warning('Error', error)
               return from([{ type: UserActions.SET_PASSWORD_UNSUCCESSFUL }])

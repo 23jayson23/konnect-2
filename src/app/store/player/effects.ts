@@ -3,7 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects'
 import { Action, select, Store } from '@ngrx/store'
 import { from, Observable, of } from 'rxjs'
-import { map, switchMap, catchError, withLatestFrom, concatMap, switchMapTo } from 'rxjs/operators'
+import { map, switchMap, catchError, withLatestFrom, concatMap } from 'rxjs/operators'
 import session from 'store'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 
@@ -53,13 +53,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PLAYER_LIST),
       map((action: act.PlayerList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.playerService.getPlayerList(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               v.status = v.status.toLowerCase()
               v.dob = v.dob.split(' ')[0]
               return v
@@ -77,13 +77,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PLAYER_DETAILS),
       map((action: act.PlayerDetails) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([playerData, settings]) => {
         return this.playerService.getPlayerDetails(playerData).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               return v
             })
             this.playerDetails = []
@@ -111,13 +111,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PLAYER_LIMITS),
       map((action: act.PlayerLimits) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([playerData, settings]) => {
         return this.playerService.getPlayerLimits(playerData).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               return v
             })
             this.playerLimits = []
@@ -133,12 +133,12 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PLAYER_FEE_INFO),
       map((action: act.PlayerFeeInfo) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([playerFee, settings]) => {
         return this.playerService.getPlayerFeeInfo(playerFee).pipe(
-          map(res => {
+          map((res) => {
             res.PatronFee = res.data
             return new act.PlayerFeeInfoSuccess(res)
           }),
@@ -193,18 +193,18 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.MAKE_PAYMENT),
       map((action: act.MakePayment) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.makePayment(data).pipe(
-          map(res => {
+          map((res) => {
             res.paymentSuccess = res.data
             this.notification.success('Success', `Payment Successful`)
             return new act.MakePaymentSuccess(res)
             // return new act.PlayerMarkerInfo(data.data.playerCardNumber)
           }),
-          catchError(error => {
+          catchError((error) => {
             let err_msg = error.error.message
             this.notification.warning('Error', `${err_msg}`)
             return from([{ type: act.MAKE_PAYMENT_UNSUCCESSFUL }])
@@ -218,18 +218,18 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.MAKE_ADJUSTMENT),
       map((action: act.MakeAdjustment) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.makeAdjustment(data).pipe(
-          map(res => {
+          map((res) => {
             res.adjustmentSucess = res
             this.notification.success('Success', `Payment Successful`)
             // return new act.MakeAdjustmentSuccess(res)
             return new act.PlayerMarkerInfo(data.data.playerCardNumber)
           }),
-          catchError(error => {
+          catchError((error) => {
             let err_msg = error.error.message
             this.notification.warning('Error', `${err_msg}`)
             return from([{ type: act.MAKE_ADJUSTMENT_UNSUCCESSFUL }])
@@ -245,13 +245,13 @@ export class PlayertEffects {
       map((action: act.PlayerActList) => {
         return action
       }),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getPlayerAct(data).pipe(
-          map(res => {
-            res.playerActList = res.data.map(v => {
+          map((res) => {
+            res.playerActList = res.data.map((v) => {
               v.TRANSACTION_CURRENT_BALANCE = this.misc.transformCurrency(
                 v.TRANSACTION_CURRENT_BALANCE,
               )
@@ -273,13 +273,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.LIMIT_ACT_LIST),
       map((action: act.LimitActList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getLimitAct(data).pipe(
-          map(res => {
-            res.limitActList = res.data.map(v => {
+          map((res) => {
+            res.limitActList = res.data.map((v) => {
               v.DateCreated = moment(v.DateCreated).format('YYYY-MM-DD hh:mm:ss A')
               v.ApprovedAmountCurrency = this.misc.transformCurrency(v.ApprovedAmount)
               v.RequestedAmountCurrency = this.misc.transformCurrency(v.RequestedAmount)
@@ -298,15 +298,15 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.FEE_ACT_LIST),
       map((action: act.FeeActList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getFeeAct(data).pipe(
-          map(res => {
+          map((res) => {
             res.feeActList = res.data
-              .filter(x => x.FeeType !== 'Scoring fee assessed to casino')
-              .map(v => {
+              .filter((x) => x.FeeType !== 'Scoring fee assessed to casino')
+              .map((v) => {
                 v.Date = moment(v.Date).format('YYYY-MM-DD hh:mm:ss A')
                 v.BaseAmountCurrency = this.currencyPipe.transform(
                   v.BaseAmount,
@@ -334,13 +334,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PAYMENT_ACT_LIST),
       map((action: act.PaymentActList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getPaymentAct(data).pipe(
-          map(res => {
-            res.paymentActList = res.data.map(v => {
+          map((res) => {
+            res.paymentActList = res.data.map((v) => {
               v.datetime = moment(v.created).format('YYYY-MM-DD hh:mm:ss A')
               v.created = moment(v.created).format('YYYY-MM-DD hh:mm:ss A')
               v.modified = moment(v.modified).format('YYYY-MM-DD hh:mm A')
@@ -360,13 +360,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.STATEMENT),
       map((action: act.StatementList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getStatementList(data).pipe(
-          map(res => {
-            res.statement = res.data.map(v => {
+          map((res) => {
+            res.statement = res.data.map((v) => {
               v.PS_START_DATE = moment(v.PS_START_DATE).format('YYYY-MM-DD hh:mm A')
               v.PS_END_DATE = moment(v.PS_END_DATE).format('YYYY-MM-DD hh:mm A')
               v.PS_DUE_DATE = moment(v.PS_DUE_DATE).format('YYYY-MM-DD hh:mm A')
@@ -384,17 +384,17 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PLAYER_AGREEMENT),
       map((action: act.PlayerAgreement) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.playerAgreement(data).pipe(
-          map(res => {
+          map((res) => {
             res.PlayerAgreement = res
             this.notification.success('Marker Agreement', `${res.message}`)
             return new act.PlayerMarkerInfo(data.data.playerCardNumber)
           }),
-          catchError(error => {
+          catchError((error) => {
             this.notification.warning('Error', `${error.errors.message}`)
             return from([{ type: act.PLAYER_AGREEMENT_UNSUCCESSFUL }])
           }),
@@ -406,16 +406,16 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.GENERATE_AGREEMENT),
       map((action: act.GenerateAgreement) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.generateAgreement(data).pipe(
-          map(res => {
+          map((res) => {
             res.AgreementData = res.data[0].Agreement
             return new act.GenerateAgreementSuccess(res)
           }),
-          catchError(error => {
+          catchError((error) => {
             this.notification.warning('Error', `${error}`)
             return from([{ type: act.GENERATE_AGREEMENT_UNSUCCESSFUL }])
           }),
@@ -427,16 +427,16 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.GENERATE_STATEMENT),
       map((action: act.GenerateAgreement) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.generateStatement(data).pipe(
-          map(res => {
+          map((res) => {
             res.StatementData = res
             return new act.GenerateStatementSuccess(res)
           }),
-          catchError(error => {
+          catchError((error) => {
             return from([{ type: act.GENERATE_AGREEMENT_UNSUCCESSFUL }])
           }),
         )
@@ -447,16 +447,16 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PREVIEW_AGREEMENT),
       map((action: act.PreviewAgreement) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.previewAgreement(data).pipe(
-          map(res => {
+          map((res) => {
             res.PreviewAgreement = res.data[0].Agreement
             return new act.PreviewAgreementSuccess(res)
           }),
-          catchError(error => {
+          catchError((error) => {
             this.notification.warning('Error', 'Something went wrong')
             return from([{ type: act.PREVIEW_AGREEMENT_UNSUCCESSFUL }])
           }),
@@ -469,14 +469,14 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.CREDIT_FACTOR),
       map((action: act.CreditFactor) => action.data),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([playerCardNumber, settings]) => {
         return this.playerService.getCreditFactor(playerCardNumber).pipe(
-          map(res => {
+          map((res) => {
             if (res.data) {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 v.CreditFactorCreateDate = moment(v.CreditFactorCreateDate).format(
                   'YYYY-MM-DD hh:mm A',
                 )
@@ -490,7 +490,7 @@ export class PlayertEffects {
             this.creditFactor['creditFactor'] = res.data ? res.data.reverse() : []
             return new act.CreditFactorSuccess(this.creditFactor, '')
           }),
-          catchError(error => {
+          catchError((error) => {
             if (error.error.message) {
               let err = error.error
               this.notification.warning('Auth Failed', `${err.message}`)
@@ -508,18 +508,18 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.CASHOUT),
       map((action: act.CashOut) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.cashOut(data).pipe(
-          map(res => {
+          map((res) => {
             res.cashoutSuccess = res.data
             this.notification.success('Success', res.message)
             return new act.CashOutSuccess(res)
             // return new act.PlayerMarkerInfo(data.data.playerCardNumber)
           }),
-          catchError(error => {
+          catchError((error) => {
             if (error) {
               let err_msg = error.error.message
               this.notification.warning('Error', `${err_msg}`)
@@ -535,17 +535,17 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.INTERNAL_ADJUSTMENT),
       map((action: act.InternalAdjustment) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.internalAdjustment(data).pipe(
-          map(res => {
+          map((res) => {
             res.internalAdjustmentSucess = res.data
             this.notification.success('Success', res.message)
             return new act.InternalAdjustmentSuccess(res)
           }),
-          catchError(error => {
+          catchError((error) => {
             let err_msg = error.error.message
             this.notification.warning('Error', `${err_msg}`)
             return from([{ type: act.INTERNAL_ADJUSTMENT_UNSUCCESSFUL }])
@@ -558,13 +558,13 @@ export class PlayertEffects {
     this.actions.pipe(
       ofType(act.PATRON_NOTIF_LIST),
       map((action: act.PatronNotifList) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([data, settings]) => {
         return this.playerService.getPatronNotif(data).pipe(
-          map(res => {
-            res.PatronNotifList = res.Data.map(v => {
+          map((res) => {
+            res.PatronNotifList = res.Data.map((v) => {
               v.date = moment(v.date).format('YYYY-MM-DD hh:mm:ss A')
 
               return v

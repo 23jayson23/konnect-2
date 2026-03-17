@@ -3,7 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router'
 import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects'
 import { Action, select, Store } from '@ngrx/store'
 import { from, Observable, of } from 'rxjs'
-import { map, switchMap, catchError, withLatestFrom, concatMap, switchMapTo } from 'rxjs/operators'
+import { map, switchMap, catchError, withLatestFrom, concatMap } from 'rxjs/operators'
 import store from 'store'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 
@@ -74,13 +74,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.CMS_DETAILS),
       map((action: act.CMSDetails) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.CMSDetails(payload).pipe(
-          map(res => {
-            res.data[0].cmsDetails.cmsTransactionsList.map(v => {
+          map((res) => {
+            res.data[0].cmsDetails.cmsTransactionsList.map((v) => {
               v.FIRST_NAME = typeof v.FIRST_NAME != 'object' ? v.FIRST_NAME : ''
               v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
               v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
@@ -105,13 +105,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAGERING_BALANCE_SUMMARY_OVERALL),
       map((action: act.ReportWageringBalanceSummaryOverall) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWageringBalanceSummaryOverall(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.BEGINNING_BALANCE =
                 typeof v.BEGINNING_BALANCE !== 'object' ? v.BEGINNING_BALANCE : 0
@@ -152,13 +152,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAGERING_DETAILED_REPORT),
       map((action: act.ReportWageringDetailedReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWageringDetailedReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
@@ -206,13 +206,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAGERING_BALANCE_SUMMARY_ACCOUNT),
       map((action: act.ReportWageringBalanceSummaryAccount) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWageringBalanceSummaryAccount(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.BEGINNING_BALANCE =
@@ -252,13 +252,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_PLAYER_ACCOUNT_SUMMARY),
       map((action: act.ReportPlayerAccountSummary) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportPlayerAccountSummary(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.BEGINNING_BALANCE =
@@ -294,13 +294,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_PLAYER_ACCOUNT_DETAILED),
       map((action: act.ReportPlayerAccountDetailed) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportPlayerAccountDetailed(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
               v.FIRST_NAME = typeof v.FIRST_NAME !== 'object' ? v.FIRST_NAME : ''
@@ -326,13 +326,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_LIABILITY),
       map((action: act.ReportLiability) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportLiability(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
               v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
@@ -384,12 +384,12 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_LIABILITY_NEW),
       map((action: act.ReportLiabilityNew) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportLiabilityNew(payload).pipe(
-          map(res => {
+          map((res) => {
             this.tabType = payload.payload.type
             if (this.tabType == 'SUMMARY') {
               res.data = [
@@ -547,7 +547,7 @@ export class ReportEffects {
                 },
               ]
             } else {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
                 v.walletType = typeof v.walletType !== 'object' ? v.walletType : ''
@@ -598,13 +598,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_CSD),
       map((action: act.ReportCSD) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportCSD(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.employeeId = typeof v.employeeId !== 'object' ? v.employeeId : ''
               v.patronId = typeof v.patronId !== 'object' ? v.patronId : ''
@@ -635,14 +635,14 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_SA),
       map((action: act.ReportSA) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([action, settings]) => {
         return this.reportService.getReportSA(action.payload).pipe(
-          map(res => {
+          map((res) => {
             const format = action.payload.options?.format || 'html'
-            res.data = res.data.map(v => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.systemAlterationType =
                 typeof v.systemAlterationType !== 'object' ? v.systemAlterationType : ''
@@ -682,13 +682,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAT_DETAIL),
       map((action: act.ReportWATDetail) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWATDetail(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.ACCOUNT_NUMBER = typeof v.ACCOUNT_NUMBER !== 'object' ? v.ACCOUNT_NUMBER : ''
@@ -713,13 +713,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAT_SUMMARY_GAMING),
       map((action: act.ReportWATSummaryGaming) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWATSummaryGaming(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
@@ -742,13 +742,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAT_SUMMARY_OVERALL),
       map((action: act.ReportWATSummaryOverall) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWATSummaryOverall(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.GAMING_AREA = typeof v.GAMING_AREA !== 'object' ? v.GAMING_AREA : ''
               v.WAT_IN = typeof v.WAT_IN !== 'object' ? v.WAT_IN : 0
@@ -771,13 +771,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_USER_ACCESS_LOGS),
       map((action: act.ReportUserAccessLogs) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportUserAccessLogs(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
               v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''
@@ -809,12 +809,12 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_PLAYER_ACTIVITY),
       map((action: act.ReportPlayerActivity) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getPlayerActivityReport(payload).pipe(
-          map(res => {
+          map((res) => {
             this.tabType = payload.payload.type
             if (this.tabType == 'SUMMARY') {
               res.data = [
@@ -995,7 +995,7 @@ export class ReportEffects {
                 },
               ]
             } else if (this.tabType == 'DETAILED') {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.transactionId = typeof v.transactionId !== 'object' ? v.transactionId : ''
                 v.fundingSource = typeof v.fundingSource !== 'object' ? v.fundingSource : ''
@@ -1108,7 +1108,7 @@ export class ReportEffects {
                 return v
               })
             } else if (this.tabType == 'CONSOLIDATED') {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
                 v.internalTransactionId =
                   typeof v.internalTransactionId !== 'object' ? v.internalTransactionId : ''
@@ -1205,7 +1205,7 @@ export class ReportEffects {
                 return v
               })
             } else {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.adjustments = typeof v.adjustments !== 'object' ? v.adjustments : 0
                 v.beginningBalance = typeof v.beginningBalance !== 'object' ? v.beginningBalance : 0
@@ -1297,13 +1297,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_EL),
       map((action: act.ReportEL) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportEL(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.alterationUserId = typeof v.alterationUserId !== 'object' ? v.alterationUserId : ''
               v.dataAlterationType =
@@ -1344,17 +1344,17 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_PATRON_INFO),
       map((action: act.PatronInfoReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getPatronInfoReport(payload).pipe(
-          map(res => {
+          map((res) => {
             let accountIds = []
             let accountIdsCount = []
             let count = 1
             if (res.data != null) {
-              res.data = res.data.map(v => {
+              res.data = res.data.map((v) => {
                 // if data retrieved is object, return to 0
                 v.accountId = typeof v.accountId !== 'object' ? v.accountId : ''
                 v.playerCardNumber =
@@ -1410,13 +1410,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_TRANSACTION_SESSION),
       map((action: act.TransactionSessionReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getTransactionSessionReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.cashTransactionAmount = this.currencyPipe.transform(
                 v.cashTransactionAmount,
@@ -1444,13 +1444,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAT_IN_RECON),
       map((action: act.ReportWatInRecon) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWatInRecon(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
               v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
@@ -1505,13 +1505,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_WAT_OUT_RECON),
       map((action: act.ReportWatOutRecon) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportWatOutRecon(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.deviceID = typeof v.deviceID !== 'object' ? v.deviceID : ''
               v.wat_in_device = typeof v.wat_in_device !== 'object' ? v.wat_in_device : 0
@@ -1566,13 +1566,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_FAILED_TRANSACTIONS),
       map((action: act.ReportFailedTransactions) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportFailedTransactions(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -1616,13 +1616,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_SYSTEM_ERRORS_EXCEPTIONS),
       map((action: act.ReportSystemErrorsandExceptions) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportSystemErrorsandExceptions(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -1654,12 +1654,12 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_CME),
       map((action: act.ReportCashlessMonthEndRecon) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportCME(payload).pipe(
-          map(res => {
+          map((res) => {
             res.data = [
               {
                 CATEGORY: 'Previous Month Liability Balance',
@@ -1873,13 +1873,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_ATR),
       map((action: act.ReportAuditTrail) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getReportAuditTrail(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -1950,13 +1950,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_CASHIER_TRANSACTION),
       map((action: act.ReportCashierTransactions) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getCashierTransactionReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -1998,13 +1998,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_LIMIT_ACTIVITY),
       map((action: act.LimitActivityReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getLimitActivityReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
               v.prevDaily = this.currencyPipe.transform(v.prevDaily, 'USD', 'symbol', '1.2-2')
@@ -2027,15 +2027,15 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_PLAYER_STATUS_CHANGE),
       map((action: act.PlayerStatusChangeReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([action, settings]) => {
         const format = action.payload.options?.format || 'html'
         return this.reportService.getPlayerStatusReport(action.payload).pipe(
-          map(res => {
+          map((res) => {
             console.log(res)
-            res.data = res.data.map(v => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerId = typeof v.playerId !== 'object' ? v.playerId : ''
               v.prevStatus = typeof v.prevStatus !== 'object' ? v.prevStatus : ''
@@ -2055,13 +2055,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_CASHIER_SUMMARY),
       map((action: act.ReportCashierSummary) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getCashierSummaryReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.cashierId = typeof v.cashierId !== 'object' ? v.cashierId : ''
               v.cashierName = typeof v.cashierName !== 'object' ? v.cashierName : ''
@@ -2097,13 +2097,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_EXCEEDED_DAILY_TRANSFER),
       map((action: act.ReportExceededDailyTransfer) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getExceededDailyTransferReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
@@ -2133,13 +2133,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_CASHIER_ADJUSTMENT),
       map((action: act.ReportCashierAdjustment) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getCashierAdjustmentReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -2169,13 +2169,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_KOD_CUSTOMER_ACTIVITY),
       map((action: act.ReportKODCustomerActivity) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getKODCustomerActivityReport(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
@@ -2204,13 +2204,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.PLAYER_ACTIVITY_HISTORY),
       map((action: act.PlayerActivityHistory) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getPlayerActivityHistory(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               // if data retrieved is object, return to 0
               v.propertyId = typeof v.propertyId !== 'object' ? v.propertyId : ''
               v.propertyName = typeof v.propertyName !== 'object' ? v.propertyName : ''
@@ -2240,13 +2240,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.TRANSACTION_ACTIVITY_REPORT),
       map((action: act.TransactionActivityReports) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getTransactionActivityReports(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
               v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
               v.providerTransactionId =
@@ -2279,14 +2279,14 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.FEE_REPORT),
       map((action: act.FeeReport) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([action, settings]) => {
         const format = action.payload.options?.format || 'html'
         return this.reportService.getFeeReports(action.payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               v.mobileNumber = typeof v.mobileNumber !== 'object' ? v.mobileNumber : ''
               v.mobileDeviceId = typeof v.mobileDeviceId !== 'object' ? v.mobileDeviceId : ''
               v.providerTransactionId =
@@ -2316,13 +2316,13 @@ export class ReportEffects {
     this.actions.pipe(
       ofType(act.REPORT_VOUCHER_TRANSACTION),
       map((action: act.VoucherTransaction) => action),
-      concatMap(action =>
+      concatMap((action) =>
         of(action).pipe(withLatestFrom(this.rxStore.pipe(select(Reducers.getSettings)))),
       ),
       switchMap(([payload, settings]) => {
         return this.reportService.getVoucherTransaction(payload).pipe(
-          map(res => {
-            res.data = res.data.map(v => {
+          map((res) => {
+            res.data = res.data.map((v) => {
               v.playerCardNumber = typeof v.playerCardNumber !== 'object' ? v.playerCardNumber : ''
               v.firstName = typeof v.firstName !== 'object' ? v.firstName : ''
               v.lastName = typeof v.lastName !== 'object' ? v.lastName : ''

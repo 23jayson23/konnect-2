@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core'
-import ChartistTooltip from 'chartist-plugin-tooltips-updated'
 declare var require: any
 const data: any = require('./data.json')
 
@@ -30,13 +29,6 @@ export class CuiChart4v3Component implements OnInit {
       offset: 20,
     },
     showArea: false,
-    plugins: [
-      ChartistTooltip({
-        anchorToPoint: false,
-        appendToBody: true,
-        seriesName: false,
-      }),
-    ],
   }
   constructor() {}
   ngOnInit() {}

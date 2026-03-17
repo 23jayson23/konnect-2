@@ -18,6 +18,7 @@ import {
   reportConfig,
 } from '../reports-config'
 import { userManagementService } from 'src/app/services/userManagement'
+import { firstValueFrom } from 'rxjs'
 
 @Component({
   selector: 'app-dynamic-report-table',
@@ -91,7 +92,7 @@ export class DynamicReportTableComponent {
     private userManagement: userManagementService,
     private printService: PrintService,
   ) {
-    this.activatedRoute.params.subscribe(_params => {
+    this.activatedRoute.params.subscribe((_params) => {
       this.key = _params.id
     })
   }
@@ -111,16 +112,13 @@ export class DynamicReportTableComponent {
     if (!this.report) this.router.navigate(['../'])
     this.visible = this.reportAccess(this.report.code)
     if (!this.visible) this.router.navigate(['../'])
-    this.userManagement
-      .getModuleList()
-      .toPromise()
-      .then(response => {
-        this.programId = response.data.find(program =>
-          ['koin life', 'koin pay', 'koinlife', 'koinpay'].includes(
-            program.programName.toLowerCase(),
-          ),
-        ).programId
-      })
+    firstValueFrom(this.userManagement.getModuleList()).then((response) => {
+      this.programId = response.data.find((program) =>
+        ['koin life', 'koin pay', 'koinlife', 'koinpay'].includes(
+          program.programName.toLowerCase(),
+        ),
+      ).programId
+    })
     // Update breadcrumb with the actual report name
     const currentUrl = this.router.url.split('?')[0]
     this.breadcrumbService.updateBreadcrumbTitle(currentUrl, this.report.name)
@@ -131,10 +129,10 @@ export class DynamicReportTableComponent {
     this.activeTabKey = this.report.key
     this.getState(this.report)
 
-    this.settingsService.getReportTime().subscribe(data => {
+    this.settingsService.getReportTime().subscribe((data) => {
       const list = this.config.getReportList()
-      const currentReport = list.find(l => l.key === this.key)
-      const matched = data.data.find(r => r.reportName === currentReport?.reportingTime)
+      const currentReport = list.find((l) => l.key === this.key)
+      const matched = data.data.find((r) => r.reportName === currentReport?.reportingTime)
       this.reportTime = matched?.reportTime || 'CalendarDay'
     })
   }
@@ -150,7 +148,7 @@ export class DynamicReportTableComponent {
 
     // Apply to sub-reports if they exist
     if (report.sub && report.sub.length > 0) {
-      report.sub.forEach(sub => {
+      report.sub.forEach((sub) => {
         sub.columns = getReportColumns(sub.key, this.clientType)
       })
     }
@@ -303,8 +301,8 @@ export class DynamicReportTableComponent {
         filter = 'keyword'
         value = state.keyword
       }
-      return (await this.reports
-        .apiCall(report.api, {
+      return (await firstValueFrom(
+        this.reports.apiCall(report.api, {
           limit: state.limit,
           page: state.page,
           filter,
@@ -315,8 +313,8 @@ export class DynamicReportTableComponent {
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
           programId: this.programId,
-        })
-        .toPromise()) as IReportResponse
+        }),
+      )) as IReportResponse
     } catch (err) {
       console.error(`Error loading data for report ${report.key}`, err)
       return { data: [], total: 0 } as IReportResponse
@@ -340,7 +338,7 @@ export class DynamicReportTableComponent {
   onQueryParamsChange(params: NzTableQueryParams, report: IReportConfigs): void {
     const state = this.getState(report)
     const { pageSize, pageIndex, sort } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
 
     if (currentSort) {
       state.sortColumn = currentSort.key
@@ -365,10 +363,10 @@ export class DynamicReportTableComponent {
   transformResponse(response: IReportResponse): IReportResponse {
     if (!response?.data) return response
 
-    response.data = response.data.map(row => {
+    response.data = response.data.map((row) => {
       const transformed: Record<string, string> = { ...row }
 
-      Object.keys(transformed).forEach(key => {
+      Object.keys(transformed).forEach((key) => {
         const value = transformed[key]
 
         if (value === null || typeof value === 'object') {
@@ -406,7 +404,7 @@ export class DynamicReportTableComponent {
 
     // For report 34 (VoucherLiabilityReport), replace propertyName with property.name
     if (report.key === '34') {
-      response.data = response.data.map(row => ({
+      response.data = response.data.map((row) => ({
         ...row,
         propertyName: this.property.name,
       }))
@@ -424,7 +422,7 @@ export class DynamicReportTableComponent {
     let successTotal = 0
     let failedTotal = 0
 
-    data.forEach(row => {
+    data.forEach((row) => {
       const status = row.status?.toLowerCase() || ''
       const amount = parseFloat(String(row.amount || 0).replace(/[$,]/g, ''))
 
@@ -463,8 +461,8 @@ export class DynamicReportTableComponent {
     }
 
     const rows = Object.keys(mapping)
-      .filter(key => !!item[key])
-      .map(key => {
+      .filter((key) => !!item[key])
+      .map((key) => {
         const value = item[key] || {}
 
         return {
@@ -527,7 +525,7 @@ export class DynamicReportTableComponent {
   }
 
   getReportConfig(key: string) {
-    return reportConfig.find(_config => _config.key == key)
+    return reportConfig.find((_config) => _config.key == key)
   }
 
   reportAccess(code: string): boolean {
@@ -546,7 +544,7 @@ export class DynamicReportTableComponent {
     }
 
     const lastRow = data[data.length - 1]
-    const hasTotalRow = Object.keys(lastRow).some(k =>
+    const hasTotalRow = Object.keys(lastRow).some((k) =>
       /(grandtotal_|total_|prevtotal_|adjustedtotal_|finaltotal_)/i.test(k),
     )
 
@@ -554,7 +552,7 @@ export class DynamicReportTableComponent {
       return data
     }
 
-    const sampleRow = data.find(r => r && typeof r === 'object') || {}
+    const sampleRow = data.find((r) => r && typeof r === 'object') || {}
     const sampleKeys = Object.keys(sampleRow)
     const _customMap: Record<string, string> = customMap(Object.keys(lastRow), sampleKeys)
 
@@ -575,8 +573,8 @@ export class DynamicReportTableComponent {
         _customMap[normalize(key)] || _customMap[normalize(rawKey)] || _customMap[normalized]
 
       if (!finalKey) {
-        let match = sampleKeys.find(k => normalize(k).includes(normalized))
-        if (!match) match = sampleKeys.find(k => normalized.includes(normalize(k)))
+        let match = sampleKeys.find((k) => normalize(k).includes(normalized))
+        if (!match) match = sampleKeys.find((k) => normalized.includes(normalize(k)))
         finalKey = match || rawKey
       }
 
@@ -640,7 +638,7 @@ export class DynamicReportTableComponent {
     let depositAdjusted = 0
     let depositFinal = 0
 
-    data.forEach(item => {
+    data.forEach((item) => {
       const isSuccessful =
         item.transactionStatus && item.transactionStatus.toLowerCase() === 'successful'
       if (isSuccessful) {
@@ -688,7 +686,7 @@ export class DynamicReportTableComponent {
   }
 
   async exportReport(pdf?: boolean) {
-    const activeSub = this.report?.sub?.find(sub => sub.key === this.activeTabKey)
+    const activeSub = this.report?.sub?.find((sub) => sub.key === this.activeTabKey)
     const reportToExport = activeSub || this.report
     const title = this.report.name.replace(
       'Report',
@@ -710,8 +708,8 @@ export class DynamicReportTableComponent {
       this.downloading = true
 
       const dateParams = this.getDateParams(reportToExport, state)
-      const response = (await this.reports
-        .apiCall(reportToExport.api, {
+      const response = (await firstValueFrom(
+        this.reports.apiCall(reportToExport.api, {
           limit: state.total,
           page: 1,
           filter: state.keyword ? 'keyword' : '',
@@ -722,8 +720,8 @@ export class DynamicReportTableComponent {
           sortColumn: state.sortColumn || '',
           sortType: state.sortType || 'DESC',
           programId: this.programId,
-        })
-        .toPromise()) as IReportResponse
+        }),
+      )) as IReportResponse
 
       let data = response?.data || []
       if (!data.length) {
@@ -758,7 +756,7 @@ export class DynamicReportTableComponent {
 
       this.printReportId = reportToExport.key
       this.printHasGrandTotal = reportToExport.grandTotal
-      this.printReportFields = columns.map(c => ({ title: c.header, dataIndex: c.data }))
+      this.printReportFields = columns.map((c) => ({ title: c.header, dataIndex: c.data }))
 
       this.printCSV(reportToExport, title, data, exportState, {
         version: this.config.getProgramVersion(),
@@ -829,21 +827,21 @@ export class DynamicReportTableComponent {
         start && end
           ? `Date/Time Period: ${start} to ${end}`
           : start
-          ? `Date/Time Period: ${start}`
-          : '',
+            ? `Date/Time Period: ${start}`
+            : '',
       )
       headerSection.push(`Document Generated: ${now}`)
       headerSection.push('')
       headerSection.push(`"${title}"`)
       headerSection.push('')
 
-      const headers = columns.map(col => col.header)
-      const keys = columns.map(col => col.data)
-      headerSection.push(headers.map(h => `"${h}"`).join(','))
+      const headers = columns.map((col) => col.header)
+      const keys = columns.map((col) => col.data)
+      headerSection.push(headers.map((h) => `"${h}"`).join(','))
 
-      const rows = data.map(row =>
+      const rows = data.map((row) =>
         keys
-          .map(k => {
+          .map((k) => {
             const val = row[k]
             return val == null ? '' : `"${String(val).replace(/"/g, '""')}"`
           })
@@ -851,12 +849,12 @@ export class DynamicReportTableComponent {
       )
 
       if (state?.grandTotal && Object.keys(state.grandTotal).length > 0) {
-        const totalRow = keys.map(k => {
+        const totalRow = keys.map((k) => {
           const val = state.grandTotal[k]
           return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
         })
 
-        const firstValueIndex = totalRow.findIndex(v => v !== '')
+        const firstValueIndex = totalRow.findIndex((v) => v !== '')
         const emptyCells = Array(Math.max(firstValueIndex - 1, 0))
           .fill('""')
           .join(',')
@@ -891,7 +889,7 @@ export class DynamicReportTableComponent {
           // Add CMS transaction totals for audit trail reports
           if (report.key === '23') {
             if (state?.cmsDepositTotals && Object.keys(state.cmsDepositTotals).length > 0) {
-              const cmsDepositRow = keys.map(k => {
+              const cmsDepositRow = keys.map((k) => {
                 const val = state.cmsDepositTotals[k]
                 return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
               })
@@ -908,7 +906,7 @@ export class DynamicReportTableComponent {
             }
 
             if (state?.cmsWithdrawalTotals && Object.keys(state.cmsWithdrawalTotals).length > 0) {
-              const cmsWithdrawalRow = keys.map(k => {
+              const cmsWithdrawalRow = keys.map((k) => {
                 const val = state.cmsWithdrawalTotals[k]
                 return val !== undefined ? `"${String(val).replace(/"/g, '""')}"` : ''
               })
@@ -971,7 +969,7 @@ export class DynamicReportTableComponent {
     const url = this.router.url
     const urlSegments = url.split('/')
     const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+      (s) => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
   }

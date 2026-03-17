@@ -1,18 +1,10 @@
 import { ConfigService } from './config.service'
 import { HttpClient, HttpHeaders, HttpParams, HttpErrorResponse } from '@angular/common/http'
 import { Injectable } from '@angular/core'
-import { from, Observable } from 'rxjs'
+import { firstValueFrom, from, Observable } from 'rxjs'
 import { LocalService } from './local.service'
 import { MtCrypto } from './mt-crypto'
-import {
-  map,
-  switchMap,
-  catchError,
-  withLatestFrom,
-  concatMap,
-  switchMapTo,
-  timeout,
-} from 'rxjs/operators'
+import { map, switchMap, catchError, withLatestFrom, concatMap, timeout } from 'rxjs/operators'
 import { Router } from '@angular/router'
 
 declare type Headers = { [k: string]: string | number }
@@ -139,17 +131,17 @@ export class CustomHttpService {
     let headers = {
       ...data,
     }
-    iv_token = await this.http
-      .get(url, {
-        ...options,
-        headers: headers,
-        params: new HttpParams({ fromObject: params }),
-      })
-      .pipe(timeout(TIMEOUT))
-      .toPromise()
-      .then((response: any) => {
-        return response.Data
-      })
+    iv_token = await firstValueFrom(
+      this.http
+        .get(url, {
+          ...options,
+          headers: headers,
+          params: new HttpParams({ fromObject: params }),
+        })
+        .pipe(timeout(TIMEOUT)),
+    ).then((response: any) => {
+      return response.Data
+    })
     this.localService.setJsonValue('iv_token', iv_token)
     return iv_token
   }
@@ -190,14 +182,15 @@ export class CustomHttpService {
         }
 
         const endpoint = `${this.config.getConfig().endPoint}/${url}`
-        let request: Promise<any> = this.http
-          .get(endpoint, {
-            ...options,
-            headers: headers,
-            params: new HttpParams({ fromObject: params }),
-          })
-          .pipe(timeout(TIMEOUT))
-          .toPromise()
+        let request: Promise<any> = firstValueFrom(
+          this.http
+            .get(endpoint, {
+              ...options,
+              headers: headers,
+              params: new HttpParams({ fromObject: params }),
+            })
+            .pipe(timeout(TIMEOUT)),
+        )
           .then(async (response: string) => {
             let data: any
             if (this.pentest) {
@@ -227,7 +220,7 @@ export class CustomHttpService {
             }
             return data
           })
-          .catch(async request => {
+          .catch(async (request) => {
             let errmsg = this.isJsonString(request.error)
               ? JSON.parse(request.error)
               : request.error

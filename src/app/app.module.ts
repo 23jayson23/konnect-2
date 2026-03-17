@@ -8,9 +8,9 @@ import { TranslateModule } from '@ngx-translate/core'
 import { FormsModule } from '@angular/forms'
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http'
 
-import { NgProgressModule } from '@ngx-progressbar/core'
-import { NgProgressRouterModule } from '@ngx-progressbar/router'
-import { NgProgressHttpModule } from '@ngx-progressbar/http'
+import { NgProgressModule } from 'ngx-progressbar'
+import { NgProgressRouterModule } from 'ngx-progressbar/router'
+import { NgProgressHttpModule } from 'ngx-progressbar/http'
 
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
@@ -45,7 +45,7 @@ import { UserMenuEffects } from './store/userMenu/effects'
 import { userMenuService } from './services/userMenu'
 import { ConfigService } from './services/config.service'
 
-import { NgxGaugeModule } from '@poldiwa/ngx-gauge'
+import { NgxGaugeModule } from 'ngx-gauge'
 import { Permission } from './services/permission'
 import { GoogleMapsModule } from '@angular/google-maps'
 import { NgIdleKeepaliveModule } from '@ng-idle/keepalive'
@@ -60,7 +60,7 @@ import { IconDefinition } from '@ant-design/icons-angular'
 import * as AllIcons from '@ant-design/icons-angular/icons'
 
 const antDesignIcons = AllIcons as { [key: string]: IconDefinition }
-const icons: IconDefinition[] = Object.keys(antDesignIcons).map(key => antDesignIcons[key])
+const icons: IconDefinition[] = Object.keys(antDesignIcons).map((key) => antDesignIcons[key])
 
 const LOCALE_PROVIDERS = [
   { provide: LOCALE_ID, useValue: 'en' },
