@@ -87,13 +87,13 @@ export class AppComponent implements OnInit {
       document.documentElement.setAttribute('data-brand', program)
     }
 
-    Object.keys(locales).forEach(locale => {
+    Object.keys(locales).forEach((locale) => {
       translate.setTranslation(locale, locales[locale])
     })
     translate.setDefaultLang('en-US')
 
     // localization && theme listener
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       if (this._locale !== state.locale) {
         translate.use(state.locale)
       }
@@ -123,41 +123,43 @@ export class AppComponent implements OnInit {
       this.localService.clearLoginCache()
       this.localService.removeJsonValue('iv_token')
     }
-    if (this.settings['SESSION_TIMEOUT']) {
+    if (this.settings && this.settings['SESSION_TIMEOUT']) {
       this.idleService.setIdle(this.settings['SESSION_TIMEOUT'])
     }
 
     this.router.events
       .pipe(
-        filter(event => event instanceof NavigationEnd),
+        filter((event) => event instanceof NavigationEnd),
         map(() => this.activatedRoute),
-        map(route => {
+        map((route) => {
           while (route.firstChild) {
             route = route.firstChild
           }
           return route
         }),
-        map(route => {
+        map((route) => {
           while (route.firstChild) {
             route = route.firstChild
           }
           return route
         }),
-        filter(route => route.outlet === 'primary'),
-        mergeMap(route => route.data),
+        filter((route) => route.outlet === 'primary'),
+        mergeMap((route) => route.data),
       )
-      .subscribe(event => this.titleService.setTitle(`${this.metadata.title} | ${event['title']}`))
+      .subscribe((event) =>
+        this.titleService.setTitle(`${this.metadata.title} | ${event['title']}`),
+      )
 
     // listen url query params and set them to ngrx store
     this.router.events
-      .pipe(filter(event => event instanceof NavigationStart))
+      .pipe(filter((event) => event instanceof NavigationStart))
       .subscribe((event: NavigationStart) => {
         const queryString = event.url.match(/\?(.*)/)
         if (queryString) {
           const queryParams = qs.parse(queryString[1])
           const keys = Object.keys(queryParams)
           if (keys.length) {
-            keys.forEach(key => {
+            keys.forEach((key) => {
               let value
               switch (queryParams[key]) {
                 case 'false':
@@ -247,7 +249,7 @@ export class AppComponent implements OnInit {
     primaryColor()
   }
 
-  setTheme = theme => {
+  setTheme = (theme) => {
     document.querySelector('html').setAttribute('data-kit-theme', theme)
     if (theme === 'default') {
       this.store.dispatch(
@@ -287,7 +289,7 @@ export class AppComponent implements OnInit {
         style.innerHTML = this.CSS_STYLE
         head.appendChild(style)
       },
-      err => {},
+      (err) => {},
     )
   }
 }

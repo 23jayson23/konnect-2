@@ -14,6 +14,7 @@ import { jwtAuthService } from 'src/app/services/jwt'
 import { Console } from 'console'
 import * as moment from 'moment'
 import { LocalService } from 'src/app/services/local.service'
+import { StorageService } from 'src/app/services/storage.service'
 import { MiscFunctions } from 'src/app/misc'
 
 @Injectable()
@@ -27,6 +28,7 @@ export class UserEffects implements OnInitEffects {
     private notification: NzNotificationService,
     private permission: Permission,
     private localService: LocalService,
+    private storageService: StorageService,
     private misc: MiscFunctions,
   ) {}
   settings = {}
@@ -50,6 +52,9 @@ export class UserEffects implements OnInitEffects {
         if (settings.authProvider === 'jwt') {
           return this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).pipe(
             map((response) => {
+              // Derive the in-memory AES key from the plaintext password before
+              // writing any encrypted values to localStorage.
+              this.storageService.initializeKey(payload.password)
               this.localService.setJsonValue('login_time', moment(new Date()))
               this.localService.setJsonValue('userInfo', JSON.stringify(response))
               this.localService.setJsonValue('sessionId', response.SessionId)
@@ -162,10 +167,11 @@ export class UserEffects implements OnInitEffects {
         // jwt logout
         return this.jwtAuthService.logout().pipe(
           map((res) => {
-            // not success
+            // Clear all encrypted localStorage while the key is still active,
+            // then wipe the in-memory key so it cannot be reused.
+            this.localService.clearToken()
+            this.storageService.wipeKey()
             this.router.navigate(['/auth/login'])
-            this.localService.setJsonValue('userInfo', '')
-            this.localService.setJsonValue('sessionId', '')
             this.notification.success('Logged Out', ``)
             return new UserActions.LogoutSuccessful('')
           }),

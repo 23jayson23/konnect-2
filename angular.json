@@ -19,12 +19,10 @@
           "options": {
             "allowedCommonJsDependencies": [
               "lodash",
-              "angular2-chartjs",
               "@ant-design/colors",
               "@ant-design/icons-angular",
               "@ant-design/icons-angular/icons",
               "src/app/pages/dashboard/dashboard.component",
-              "crypto-js",
               "secure-web-storage",
               "moment-timezone",
               "@toast-ui/editor",

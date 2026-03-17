@@ -12,6 +12,7 @@ import { jwtAuthService } from 'src/app/services/jwt'
 import { LocalService } from 'src/app/services/local.service'
 import { PermissionNormalizationService } from 'src/app/services/permission-normalization.service'
 import { Permission } from 'src/app/services/permission/index'
+import { StorageService } from 'src/app/services/storage.service'
 import * as Reducers from 'src/app/store/reducers'
 import * as SettingsActions from 'src/app/store/settings/actions'
 import store from 'store'
@@ -76,12 +77,13 @@ export class LoginComponent implements OnInit {
     private route: ActivatedRoute,
     private idle: IdleTimeoutService,
     private permissionNormalization: PermissionNormalizationService,
+    private storageService: StorageService,
   ) {
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.logo = state.logo
       // this.authProvider = state.authProvider
     })
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.loading = state.loading
     })
     const remember = this.localService.getJsonValue('remember')
@@ -142,7 +144,7 @@ export class LoginComponent implements OnInit {
         async (data: any) => {
           this.form_loading = false
         },
-        err => {
+        (err) => {
           if (err.error.message == 'IP is not allowed to access') {
             this.router.navigate(['/auth/401'])
           }
@@ -206,16 +208,18 @@ export class LoginComponent implements OnInit {
       password: this.password.value,
       ipAddress: this.ipAddress,
     }
-    this.localService.setJsonValue('userEmail', this.email.value)
-
-    if (this.isRemember) {
-      this.localService.setJsonValue('remember', JSON.stringify(payload))
-    } else {
-      this.localService.clearToken()
-    }
 
     this.jwtAuthService.login(payload.email, payload.password, payload.ipAddress).subscribe(
-      async response => {
+      async (response) => {
+        // Derive the in-memory AES key from the plaintext password before
+        // writing any encrypted values to localStorage.
+        this.storageService.initializeKey(payload.password)
+
+        this.localService.setJsonValue('userEmail', this.email.value)
+        if (this.isRemember) {
+          this.localService.setJsonValue('remember', JSON.stringify(payload))
+        }
+
         const permissions = this.permissionNormalization.getNormalizedPermissions(
           response.data.programsPermissions,
         )
@@ -246,7 +250,7 @@ export class LoginComponent implements OnInit {
         }
         store.remove(`failed_${this.localService.getJsonValue('userEmail')}`)
       },
-      err => {
+      (err) => {
         const error = err.error
         if (error.data.isUserLocked == '1') {
           console.log(error.data)
