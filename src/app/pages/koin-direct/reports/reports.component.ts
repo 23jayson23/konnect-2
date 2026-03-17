@@ -159,6 +159,7 @@ export const KD_REPORTS = [
   },
 ] as const
 @Component({
+  standalone: false,
   selector: 'app-reports',
   templateUrl: './reports.component.html',
   styleUrls: ['./reports.component.scss'],
@@ -213,7 +214,7 @@ export class KDReportsComponent implements OnInit {
       const fuse = new Fuse(lists, options)
       this.filteredTable = lists
       this.filteredTable = this.keyword
-        ? fuse.search(this.keyword).map(item => {
+        ? fuse.search(this.keyword).map((item) => {
             return item.item
           })
         : lists

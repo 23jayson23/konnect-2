@@ -22,6 +22,7 @@ interface DataItem {
   ActionDate: string
 }
 @Component({
+  standalone: false,
   selector: 'app-activity-history',
   templateUrl: './activity-history.component.html',
   styleUrls: ['./activity-history.component.scss'],
@@ -129,7 +130,7 @@ export class ActivityHistoryComponent implements OnInit {
   ngOnInit(): void {
     this.dateRange = []
     this.store.dispatch(new UserManagementActions.Reset())
-    this.activatedRoute.params.subscribe(params => {
+    this.activatedRoute.params.subscribe((params) => {
       this.id = params.id
       this.getEventLogList(params.id)
     })
@@ -150,7 +151,7 @@ export class ActivityHistoryComponent implements OnInit {
   onCalendarChange(result: Array<Date | null>): void {}
   getEventLogList(id) {
     this.store.dispatch(new UserManagementActions.EventLogList(id))
-    this.store.pipe(select(Reducers.getEventLogList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getEventLogList)).subscribe((state) => {
       if (state.EventLog) {
         this.eventLogList = state.EventLog.userActivityLog
         this.filteredEventLogList = this.eventLogList
@@ -185,7 +186,7 @@ export class ActivityHistoryComponent implements OnInit {
       const lists = this.filteredEventLogList
       const fuse = new Fuse(lists, options)
       this.filteredEventLogList = this.eventFilter
-        ? fuse.search(this.eventFilter).map(item => {
+        ? fuse.search(this.eventFilter).map((item) => {
             return item.item
           })
         : lists
@@ -218,7 +219,7 @@ export class ActivityHistoryComponent implements OnInit {
     let field = 'transactionDate'
     this.filteredTable =
       result.length > 0
-        ? table.filter(a => {
+        ? table.filter((a) => {
             return (
               moment(a[field]).format(date_format) >= moment(start).format(date_format) &&
               moment(a[field]).format(date_format) <= moment(end).format(date_format)
@@ -237,12 +238,12 @@ export class ActivityHistoryComponent implements OnInit {
     this.formattedDate = currentDate.toISOString().slice(0, 10) // Format: YYYY-MM-DD
 
     this.downloading = false
-    this.JsonFields = this.activityCols.map(a => {
+    this.JsonFields = this.activityCols.map((a) => {
       return a.title
     })
     this.JsonData = ''
-    this.filteredEventLogList.forEach(element => {
-      this.JsonData += this.activityCols.map(a => {
+    this.filteredEventLogList.forEach((element) => {
+      this.JsonData += this.activityCols.map((a) => {
         return element[a.dataIndex] ? element[a.dataIndex].replace(/\n/gm, ' ') : ''
       })
       this.JsonData += '\n'
@@ -254,9 +255,7 @@ export class ActivityHistoryComponent implements OnInit {
   }
   doc_gen = ''
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
   period = ''
   printCSV(title, pdf?) {
@@ -269,18 +268,12 @@ export class ActivityHistoryComponent implements OnInit {
     let splitDays = this.selected_day.split(';')
     this.period =
       splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays)
-            .format(date_format)
-            .replace(/(-)/g, ' ')
+        ? moment(splitDays).format(date_format).replace(/(-)/g, ' ')
         : start && end
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ') +
-          ' - ' +
-          moment(splitDays[1])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
-        : ''
+          ? moment(splitDays[0]).format(date_format).replace(/(-)/g, ' ') +
+            ' - ' +
+            moment(splitDays[1]).format(date_format).replace(/(-)/g, ' ')
+          : ''
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''

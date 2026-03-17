@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'kit-general-18v1',
   templateUrl: './18v1.component.html',
 })

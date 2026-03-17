@@ -21,6 +21,7 @@ import { userManagementService } from 'src/app/services/userManagement'
 import { firstValueFrom } from 'rxjs'
 
 @Component({
+  standalone: false,
   selector: 'app-dynamic-report-table',
   templateUrl: './dynamic-report-table.component.html',
   styleUrls: ['./dynamic-report-table.component.scss'],

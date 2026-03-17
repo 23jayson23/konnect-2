@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-players-pdf',
   templateUrl: './players.component.html',
   styleUrls: ['./players.component.scss'],

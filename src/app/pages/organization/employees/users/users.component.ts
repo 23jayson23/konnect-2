@@ -29,6 +29,7 @@ interface UserDataItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-users',
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.scss'],
@@ -256,17 +257,18 @@ export class UsersComponent implements OnInit {
     const fuse = new Fuse(lists, options)
     const startIndex = (this.pageIndex - 1) * this.pageSize
     const endIndex = startIndex + this.pageSize
-    this.filteredUserList = (this.userFilter
-      ? fuse.search(this.userFilter).map(item => {
-          return item.item
-        })
-      : lists
+    this.filteredUserList = (
+      this.userFilter
+        ? fuse.search(this.userFilter).map((item) => {
+            return item.item
+          })
+        : lists
     ).slice(startIndex, endIndex)
   }
 
   getUserList() {
     this.store.dispatch(new UserManagementActions.UserList())
-    this.store.pipe(select(Reducers.getUserList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUserList)).subscribe((state) => {
       this.userList = state.Users
       setTimeout(() => {
         if (this.userList) {
@@ -279,7 +281,7 @@ export class UsersComponent implements OnInit {
 
   getCurrRoleList() {
     this.store.dispatch(new UserManagementActions.RoleList())
-    this.store.pipe(select(Reducers.getRoleList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getRoleList)).subscribe((state) => {
       this.roleList = state.Roles
     })
   }
@@ -338,7 +340,7 @@ export class UsersComponent implements OnInit {
             this.getUserList()
           }
         },
-        error => {
+        (error) => {
           this.addUserForm = {}
           let err = error.error
           this.notification.warning('Error', `${err.message}`)
@@ -372,7 +374,7 @@ export class UsersComponent implements OnInit {
         this.resetPasswordModal = false
         this.resetSuccessPasswordModal = true
       },
-      error => {
+      (error) => {
         this.resetPasswordModal = false
         let err = error.error
         this.notification.warning('Error', `${err.message}`)
@@ -477,12 +479,12 @@ export class UsersComponent implements OnInit {
       this.loadingJson = false
       this.downloading = false
 
-      this.JsonFields = this.listOfColumnUser.map(a => {
+      this.JsonFields = this.listOfColumnUser.map((a) => {
         return a.title
       })
-      this.JsonTable.forEach(element => {
+      this.JsonTable.forEach((element) => {
         this.JsonData += this.listOfColumnUser
-          .map(a => {
+          .map((a) => {
             return element[a.dataIndex]
           })
           .join(',')
@@ -495,9 +497,7 @@ export class UsersComponent implements OnInit {
   }
 
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   printCSV(title, pdf?) {
@@ -515,18 +515,12 @@ export class UsersComponent implements OnInit {
     let splitDays = this.selected_day.split(';')
     this.period =
       splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays)
-            .format(date_format)
-            .replace(/(-)/g, ' ')
+        ? moment(splitDays).format(date_format).replace(/(-)/g, ' ')
         : start && end
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ') +
-          ' - ' +
-          moment(splitDays[1])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
-        : ''
+          ? moment(splitDays[0]).format(date_format).replace(/(-)/g, ' ') +
+            ' - ' +
+            moment(splitDays[1]).format(date_format).replace(/(-)/g, ' ')
+          : ''
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''

@@ -32,6 +32,7 @@ interface ModulePermissions {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-roles',
   templateUrl: './roles.component.html',
   styleUrls: ['./roles.component.scss'],
@@ -158,11 +159,11 @@ export class RolesComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.permission.hasAccessToMenu('groups', 'R')) {
-      this.listOfColumnRole = this.listOfColumnRole.filter(x => x.title !== 'Group Name')
+      this.listOfColumnRole = this.listOfColumnRole.filter((x) => x.title !== 'Group Name')
     }
     this.getRoleList()
     this.getModuleList()
-    this.store.pipe(select(Reducers.getGroupList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getGroupList)).subscribe((state) => {
       this.groupList = state.GroupList
     })
   }
@@ -185,7 +186,7 @@ export class RolesComponent implements OnInit {
     }
     const lists = this.roleList
     const fuse = new Fuse(lists, options)
-    const filtered = this.roleFilter ? fuse.search(this.roleFilter).map(item => item.item) : lists
+    const filtered = this.roleFilter ? fuse.search(this.roleFilter).map((item) => item.item) : lists
     const startIndex = (this.pageIndex - 1) * this.pageSize
     const endIndex = startIndex + this.pageSize
     this.filteredRoleList = filtered.slice(startIndex, endIndex)
@@ -206,7 +207,9 @@ export class RolesComponent implements OnInit {
       this.addRoleForm.GroupId = roleData.rolesGroupId
 
       const processModule = (module: any) => {
-        const permissionData = roleData.modulePermissions.find(p => p.moduleId === module.moduleId)
+        const permissionData = roleData.modulePermissions.find(
+          (p) => p.moduleId === module.moduleId,
+        )
 
         if (permissionData) {
           if (!this.permissionForm[module.moduleId]) {
@@ -214,10 +217,10 @@ export class RolesComponent implements OnInit {
           }
 
           let a = permissionData.rolePermissions.split('*')
-          a.map(perm => {
+          a.map((perm) => {
             if (perm.includes('~')) {
               let b = perm.split('~')
-              b.map(type => {
+              b.map((type) => {
                 if (module.moduleAllowedPermission.includes(type)) {
                   this.permissionForm[module.moduleId][type] = true
                   // this.allowedPermissions.push({
@@ -271,7 +274,7 @@ export class RolesComponent implements OnInit {
   initializePermissionForm(): void {
     this.permissionForm = {}
     const initModules = (modules: any[]) => {
-      modules.forEach(module => {
+      modules.forEach((module) => {
         if (module.status === 'A') {
           this.permissionForm[module.moduleId] = {
             R: false,
@@ -295,14 +298,14 @@ export class RolesComponent implements OnInit {
     const modulePermissions: { [key: string]: string[] } = {}
 
     // Build permissions from permissionForm
-    Object.keys(this.permissionForm).forEach(moduleId => {
+    Object.keys(this.permissionForm).forEach((moduleId) => {
       const perms = this.permissionForm[moduleId]
 
       if (moduleId && typeof perms === 'object' && perms !== null) {
         const permArray: string[] = []
         // Only process known permission types
         const permTypes = ['R', 'E', 'A', 'D', 'P']
-        permTypes.forEach(perm => {
+        permTypes.forEach((perm) => {
           if (perms[perm] === true) {
             permArray.push(perm)
           }
@@ -363,7 +366,7 @@ export class RolesComponent implements OnInit {
 
   getRoleList(): void {
     this.store.dispatch(new UserManagementActions.RoleList())
-    this.store.pipe(select(Reducers.getRoleList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getRoleList)).subscribe((state) => {
       this.roleList = state.Roles
       setTimeout(() => {
         if (this.roleList) {
@@ -376,12 +379,12 @@ export class RolesComponent implements OnInit {
 
   getModuleList() {
     this.store.dispatch(new UserManagementActions.ModuleList())
-    this.store.pipe(select(Reducers.getModuleList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getModuleList)).subscribe((state) => {
       let data = state.ModuleList
       if (data) {
         this.moduleList = []
         let modules = data
-        modules.filter(a => {
+        modules.filter((a) => {
           if (a['status'] == 'A') {
             if (a['moduleName'] == 'report') {
               a['subModules'].sort((a, b) => {
@@ -497,8 +500,8 @@ export class RolesComponent implements OnInit {
           const result: any[] = []
 
           modules
-            .filter(m => m.status == 'A')
-            .forEach(module => {
+            .filter((m) => m.status == 'A')
+            .forEach((module) => {
               const currentPath = parentPath
                 ? `${parentPath} > ${module.moduleDescription || module.moduleName}`
                 : module.moduleDescription || module.moduleName
@@ -628,9 +631,7 @@ export class RolesComponent implements OnInit {
   }
 
   updateDateTime(): void {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   printCSV(title: string, pdf?: boolean): void {
@@ -648,18 +649,12 @@ export class RolesComponent implements OnInit {
     let splitDays = this.selected_day.split(';')
     this.period =
       splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays)
-            .format(date_format)
-            .replace(/(-)/g, ' ')
+        ? moment(splitDays).format(date_format).replace(/(-)/g, ' ')
         : start && end
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ') +
-          ' - ' +
-          moment(splitDays[1])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
-        : ''
+          ? moment(splitDays[0]).format(date_format).replace(/(-)/g, ' ') +
+            ' - ' +
+            moment(splitDays[1]).format(date_format).replace(/(-)/g, ' ')
+          : ''
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''
@@ -741,11 +736,13 @@ export class RolesComponent implements OnInit {
 
   getPermissionCheckState(module: any): boolean | null {
     const permissions = ['R', 'E', 'A', 'D', 'P']
-    const allowedPerms = permissions.filter(p => module.moduleAllowedPermission?.includes(p))
+    const allowedPerms = permissions.filter((p) => module.moduleAllowedPermission?.includes(p))
 
     if (allowedPerms.length === 0) return false
 
-    const checkedCount = allowedPerms.filter(p => this.permissionForm[module.moduleId]?.[p]).length
+    const checkedCount = allowedPerms.filter(
+      (p) => this.permissionForm[module.moduleId]?.[p],
+    ).length
 
     // Return true if all checked, false if none checked, null if some checked (indeterminate)
     if (checkedCount === allowedPerms.length) return true
@@ -761,7 +758,7 @@ export class RolesComponent implements OnInit {
     const currentState = this.getPermissionCheckState(module)
     const shouldCheck = currentState !== true
 
-    permissions.forEach(perm => {
+    permissions.forEach((perm) => {
       if (module.moduleAllowedPermission?.includes(perm)) {
         this.permissionForm[module.moduleId][perm] = shouldCheck
       }
@@ -787,7 +784,7 @@ export class RolesComponent implements OnInit {
   }
 
   uncheckChildPermissions(subModules: any[]): void {
-    subModules.forEach(subModule => {
+    subModules.forEach((subModule) => {
       if (this.permissionForm[subModule.moduleId]) {
         this.permissionForm[subModule.moduleId]['R'] = false
         this.permissionForm[subModule.moduleId]['E'] = false
@@ -802,7 +799,7 @@ export class RolesComponent implements OnInit {
   }
 
   uncheckChildPermissionType(subModules: any[], perm: string): void {
-    subModules.forEach(subModule => {
+    subModules.forEach((subModule) => {
       if (this.permissionForm[subModule.moduleId]) {
         this.permissionForm[subModule.moduleId][perm] = false
       }

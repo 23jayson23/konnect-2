@@ -3,6 +3,7 @@ declare var require: any
 const data: any = require('./data.json')
 
 @Component({
+  standalone: false,
   selector: 'kit-table-8',
   templateUrl: './8.component.html',
 })
@@ -20,18 +21,18 @@ export class CuiTable8Component implements OnInit {
 
   refreshStatus(): void {
     this.isAllDisplayDataChecked = this.listOfDisplayData
-      .filter(item => !item.disabled)
-      .every(item => this.mapOfCheckedId[item.id])
+      .filter((item) => !item.disabled)
+      .every((item) => this.mapOfCheckedId[item.id])
     this.isIndeterminate =
       this.listOfDisplayData
-        .filter(item => !item.disabled)
-        .some(item => this.mapOfCheckedId[item.id]) && !this.isAllDisplayDataChecked
+        .filter((item) => !item.disabled)
+        .some((item) => this.mapOfCheckedId[item.id]) && !this.isAllDisplayDataChecked
   }
 
   checkAll(value): void {
     this.listOfDisplayData
-      .filter(item => !item.disabled)
-      .forEach(item => (this.mapOfCheckedId[item.id] = value))
+      .filter((item) => !item.disabled)
+      .forEach((item) => (this.mapOfCheckedId[item.id] = value))
     this.refreshStatus()
   }
 

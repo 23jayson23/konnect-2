@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-settlement',
   templateUrl: './settlement.component.html',
   styleUrls: ['./settlement.component.scss'],

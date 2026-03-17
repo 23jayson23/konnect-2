@@ -16,6 +16,7 @@ interface DataItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'cui-topbar-search',
   templateUrl: './search.component.html',
   styleUrls: ['./search.component.scss'],
@@ -41,7 +42,7 @@ export class TopbarSearchComponent implements OnInit {
     private router: Router,
   ) {
     document.addEventListener('keydown', this.handleKeyDown.bind(this), false)
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.showSearch = state.isLiveSearchVisible
     })
   }
@@ -52,12 +53,12 @@ export class TopbarSearchComponent implements OnInit {
 
   private loadModulesPerProgram(): void {
     this.userManagementService.getModuleList().subscribe(
-      res => {
+      (res) => {
         if (res.data && Array.isArray(res.data)) {
           this.modulesPerProgram = res.data
         }
       },
-      error => {
+      (error) => {
         console.error('Error loading modules per program:', error)
       },
     )
@@ -107,10 +108,10 @@ export class TopbarSearchComponent implements OnInit {
         sortType: 'DESC',
       },
     }
-    return this.playerService.getPlayerList(params).subscribe(res => {
+    return this.playerService.getPlayerList(params).subscribe((res) => {
       this.pageTotal = res.total
-      res.data = res.data.filter(x => x.Status !== 'New Patron' && x.Status !== 'For Migration')
-      res.data = res.data.map(v => {
+      res.data = res.data.filter((x) => x.Status !== 'New Patron' && x.Status !== 'For Migration')
+      res.data = res.data.map((v) => {
         v.Status = v.Status == 'P' ? 'Pending' : v.Status == 'A' ? 'Active' : 'Deleted'
         return v
       })
@@ -147,7 +148,7 @@ export class TopbarSearchComponent implements OnInit {
 
         this.filteredPlayerList = []
         this.filteredPlayerList = this.searchText
-          ? fuse.search(this.searchText).map(item => {
+          ? fuse.search(this.searchText).map((item) => {
               return item.item
             })
           : lists
@@ -166,7 +167,7 @@ export class TopbarSearchComponent implements OnInit {
       return 'organization'
     }
 
-    const program = this.modulesPerProgram.find(p => p.programId === programId)
+    const program = this.modulesPerProgram.find((p) => p.programId === programId)
     if (!program) {
       return 'organization'
     }

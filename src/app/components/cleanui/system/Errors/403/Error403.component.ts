@@ -12,6 +12,7 @@ import { HttpClient } from '@angular/common/http'
 import { NzNotificationService } from 'ng-zorro-antd/notification'
 
 @Component({
+  standalone: false,
   selector: 'cui-system-403',
   templateUrl: './Error403.component.html',
   styleUrls: ['./Error403.component.scss'],
@@ -51,7 +52,7 @@ export class Error403Component implements OnInit {
         [Validators.required, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')],
       ], //  Validators.minLength(4)
     })
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.loading = state.loading
     })
   }
@@ -66,7 +67,7 @@ export class Error403Component implements OnInit {
         async (data: any) => {
           this.router.navigate(['/auth/login'])
         },
-        err => {
+        (err) => {
           this.ip = res.ipString
         },
       )
@@ -92,7 +93,7 @@ export class Error403Component implements OnInit {
         this.verifyCode = true
         this.loading = false
       },
-      err => {
+      (err) => {
         this.notification.error('Error', 'Invalid email address.')
         this.loading = false
       },
@@ -111,7 +112,7 @@ export class Error403Component implements OnInit {
         this.loading = false
         this.router.navigate(['/auth/login'])
       },
-      err => {
+      (err) => {
         this.notification.error('Error', err.error.message)
         this.loading = false
       },

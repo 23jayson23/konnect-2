@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-activity-log',
   templateUrl: './activity-log.component.html',
   styleUrls: ['./activity-log.component.scss'],

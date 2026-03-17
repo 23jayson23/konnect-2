@@ -6,6 +6,7 @@ import * as UserActions from 'src/app/store/user/actions'
 import * as SettingsActions from 'src/app/store/settings/actions'
 
 @Component({
+  standalone: false,
   selector: 'cui-system-register',
   templateUrl: './register.component.html',
   styleUrls: ['../style.component.scss'],
@@ -14,13 +15,16 @@ export class RegisterComponent {
   form: FormGroup
   loading: boolean = false
 
-  constructor(private fb: FormBuilder, private store: Store<any>) {
+  constructor(
+    private fb: FormBuilder,
+    private store: Store<any>,
+  ) {
     this.form = fb.group({
       email: [, [Validators.required, Validators.minLength(4)]],
       password: [, [Validators.required]],
       name: [, [Validators.required]],
     })
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.loading = state.loading
     })
   }

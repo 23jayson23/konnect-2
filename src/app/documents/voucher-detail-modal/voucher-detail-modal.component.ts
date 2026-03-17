@@ -2,6 +2,7 @@ import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/cor
 import { Voucher } from '../voucher/voucher.component'
 
 @Component({
+  standalone: false,
   selector: 'app-voucher-detail-modal',
   templateUrl: './voucher-detail-modal.component.html',
   styleUrls: ['./voucher-detail-modal.component.scss'],

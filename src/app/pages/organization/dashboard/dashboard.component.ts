@@ -19,6 +19,7 @@ import {
 Chart.register(...registerables)
 
 @Component({
+  standalone: false,
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
@@ -180,20 +181,20 @@ export class DashboardComponent implements OnInit {
   graphCMSDisplay() {
     let data = []
     const CMSLabel = this.CMSStatus
-    CMSLabel.map(a => {
+    CMSLabel.map((a) => {
       if (this.graphList.CMS[a.code] > 0) data.push(this.graphList.CMS[a.code])
       else data.push(0)
     })
     let CMSLabels = []
-    this.CMSStatus.map(a => CMSLabels.push(a.desc))
+    this.CMSStatus.map((a) => CMSLabels.push(a.desc))
 
     this.total = data.reduce((a, b) => a + b, 0)
 
-    const getOrCreateTooltip = chart => {
+    const getOrCreateTooltip = (chart) => {
       return this.tooltipElement(chart)
     }
 
-    const externalTooltipHandler = context => {
+    const externalTooltipHandler = (context) => {
       // Tooltip Element
       const { chart, tooltip } = context
       const tooltipEl = getOrCreateTooltip(chart)
@@ -208,10 +209,10 @@ export class DashboardComponent implements OnInit {
       // Set Text
       if (tooltip.body) {
         const titleLines = tooltip.title || []
-        const bodyLines = tooltip.body.map(b => b.lines[0])
+        const bodyLines = tooltip.body.map((b) => b.lines[0])
         const activeData = tooltip.dataPoints[0]
 
-        titleLines.forEach(title => {
+        titleLines.forEach((title) => {
           //you can set dynamic values here
         })
 
@@ -223,9 +224,9 @@ export class DashboardComponent implements OnInit {
           },
         }
 
-        this.CMSTooltip.map(t => {
+        this.CMSTooltip.map((t) => {
           if (t.transaction == activeData.label) {
-            t.data.map(c => {
+            t.data.map((c) => {
               c.percent = ((parseInt(c.count) / activeData.raw) * 100).toFixed(0)
               c.percent = !isNaN(c.percent) ? c.percent : 0
             })
@@ -304,20 +305,20 @@ export class DashboardComponent implements OnInit {
   graphWalletDisplay() {
     let data = []
     const WalletLabel = this.WalletStatus
-    WalletLabel.map(a => {
+    WalletLabel.map((a) => {
       if (this.graphList.Wallet[a.code] > 0) data.push(this.graphList.Wallet[a.code])
       else data.push(0)
     })
     let WalletLabels = []
-    this.WalletStatus.map(a => WalletLabels.push(a.desc))
+    this.WalletStatus.map((a) => WalletLabels.push(a.desc))
 
     this.total = data.reduce((a, b) => a + b, 0)
 
-    const getOrCreateTooltip = chart => {
+    const getOrCreateTooltip = (chart) => {
       return this.tooltipElement(chart)
     }
 
-    const externalTooltipHandler = context => {
+    const externalTooltipHandler = (context) => {
       // Tooltip Element
       const { chart, tooltip } = context
       const tooltipEl = getOrCreateTooltip(chart)
@@ -332,10 +333,10 @@ export class DashboardComponent implements OnInit {
       // Set Text
       if (tooltip.body) {
         const titleLines = tooltip.title || []
-        const bodyLines = tooltip.body.map(b => b.lines[0])
+        const bodyLines = tooltip.body.map((b) => b.lines[0])
         const activeData = tooltip.dataPoints[0]
 
-        titleLines.forEach(title => {
+        titleLines.forEach((title) => {
           //you can set dynamic values here
         })
 
@@ -347,7 +348,7 @@ export class DashboardComponent implements OnInit {
           },
         }
 
-        this.WalletTooltip.filter(t => {
+        this.WalletTooltip.filter((t) => {
           if (t.propertyName == activeData.label.toUpperCase()) {
             t.percent = ((parseInt(t.count) / this.WalletData.total) * 100).toFixed(0)
             t.percent = !isNaN(t.percent) ? t.percent : 0
@@ -396,7 +397,7 @@ export class DashboardComponent implements OnInit {
         labels: WalletLabels,
         datasets: [
           {
-            data: this.graphList.Wallet.map(w => w.count),
+            data: this.graphList.Wallet.map((w) => w.count),
             backgroundColor: ['#543D8A', '#A182ED'],
             rotation: 90,
             borderWidth: 0,
@@ -482,7 +483,7 @@ export class DashboardComponent implements OnInit {
         total: wallet.walletTrans.total,
       }
 
-      wallet.walletTrans.cmsList.map(w => {
+      wallet.walletTrans.cmsList.map((w) => {
         this.graphList.Wallet.push({
           code: w.propertyName,
           count: w.count,

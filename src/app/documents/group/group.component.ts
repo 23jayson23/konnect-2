@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-group',
   templateUrl: './group.component.html',
   styleUrls: ['./group.component.scss'],
@@ -16,7 +17,7 @@ export class GroupComponent implements OnInit {
   @Input('doc_gen') doc_gen: any = ''
   @Input('selected_day') selected_day: any = ''
   @Input('period') period: any = ''
-  
+
   constructor() {}
 
   ngOnInit(): void {}

@@ -25,6 +25,7 @@ export interface Voucher {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-voucher',
   templateUrl: './voucher.component.html',
   styleUrls: ['./voucher.component.scss'],
@@ -40,7 +41,10 @@ export class VoucherComponent {
   @Input() voucher: Voucher
   @Output() voucherClick = new EventEmitter<Voucher>()
 
-  constructor(public misc: MiscFunctions, private config: ConfigService) {}
+  constructor(
+    public misc: MiscFunctions,
+    private config: ConfigService,
+  ) {}
 
   onVoucherClick(): void {
     this.voucherClick.emit(this.voucher)

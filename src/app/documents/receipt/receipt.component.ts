@@ -3,6 +3,7 @@ import { MiscFunctions } from 'src/app/misc/index'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
+  standalone: false,
   selector: 'app-receipt',
   templateUrl: './receipt.component.html',
   styleUrls: ['./receipt.component.scss'],
@@ -22,7 +23,10 @@ export class ReceiptComponent implements OnInit {
   @Input('markerId') markerId
   metadata
   has_new_format: boolean = false
-  constructor(public misc: MiscFunctions, private config: ConfigService) {
+  constructor(
+    public misc: MiscFunctions,
+    private config: ConfigService,
+  ) {
     this.metadata = this.config.getMetadataConfig()
   }
   ngOnInit(): void {

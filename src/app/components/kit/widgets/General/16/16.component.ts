@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'kit-general-16',
   templateUrl: './16.component.html',
   styleUrls: ['./16.component.scss'],

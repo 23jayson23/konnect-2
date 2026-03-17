@@ -10,6 +10,7 @@ import { LocalService } from 'src/app/services/local.service'
 import { userMenuService } from 'src/app/services/userMenu'
 
 @Component({
+  standalone: false,
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
   styleUrls: ['./change-password.component.scss'],
@@ -123,7 +124,7 @@ export class ChangePasswordComponent implements OnInit {
     } else {
       // this.store.dispatch(new UserMenuActions.UpdatePassword(this.passwordInfo))
       this.userMenuService.updatePassword(this.passwordInfo).subscribe(
-        async res => {
+        async (res) => {
           if (!res.isSuccess) {
             if (res.message === 'The password is not correct.') {
               res.message = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`
@@ -148,10 +149,10 @@ export class ChangePasswordComponent implements OnInit {
             }
           }
         },
-        error => {
+        (error) => {
           let msg = error.error.message
           if (msg === 'The password is not correct.') {
-            ;(msg = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`), (this.error.field = [1])
+            ;((msg = `Incorrect old ${this.settings['PASSWORD_LABEL']}.`), (this.error.field = [1]))
           } else if (msg === 'Unable to Change Password, Please Check Parameters.') {
             msg = `Incorrect ${this.settings['PASSWORD_LABEL']}.`
             this.error.field = [1]
@@ -161,7 +162,7 @@ export class ChangePasswordComponent implements OnInit {
             this.error.field = [1, 2, 3]
           }
 
-          ;(this.error.show = 'error'), (this.error.message = msg)
+          ;((this.error.show = 'error'), (this.error.message = msg))
         },
       )
       this.passwordCondition = {

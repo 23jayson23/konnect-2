@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core'
 import { Router } from '@angular/router'
 
 @Component({
+  standalone: false,
   selector: 'app-verification-code',
   templateUrl: './verification-code.component.html',
   styleUrls: ['./verification-code.component.scss'],

@@ -13,6 +13,7 @@ import { jwtAuthService } from 'src/app/services/jwt'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
+  standalone: false,
   selector: 'app-setup-password',
   templateUrl: './setup-password.component.html',
   styleUrls: ['../forgot-password.component.scss'],
@@ -54,7 +55,7 @@ export class SetupPasswordComponent implements OnInit {
   passwordPassed: boolean = false
 
   ngOnInit(): void {
-    this.activatedRoute.queryParams.subscribe(params => {
+    this.activatedRoute.queryParams.subscribe((params) => {
       this.id = params['linkedid']
       this.checkIfLinkIsValid(this.id)
     })
@@ -135,7 +136,7 @@ export class SetupPasswordComponent implements OnInit {
     if (id != '0') {
       this.jwtAuthService.checkUrlExpired(id).subscribe(
         async (data: any) => {},
-        err => {
+        (err) => {
           this.router.navigate(['/auth/404'])
         },
       )

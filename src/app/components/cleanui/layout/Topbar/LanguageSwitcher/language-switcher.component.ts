@@ -5,6 +5,7 @@ import * as SettingsActions from 'src/app/store/settings/actions'
 import * as Reducers from 'src/app/store/reducers'
 
 @Component({
+  standalone: false,
   selector: 'cui-topbar-language-switcher',
   templateUrl: './language-switcher.component.html',
   styleUrls: ['./language-switcher.component.scss'],
@@ -12,8 +13,11 @@ import * as Reducers from 'src/app/store/reducers'
 export class TopbarLanguageSwitcherComponent {
   language: string
 
-  constructor(private translate: TranslateService, private store: Store<any>) {
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+  constructor(
+    private translate: TranslateService,
+    private store: Store<any>,
+  ) {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.language = state.locale.substr(0, 2)
     })
   }

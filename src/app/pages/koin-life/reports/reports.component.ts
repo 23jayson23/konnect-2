@@ -10,6 +10,7 @@ import { reportService } from 'src/app/services/report'
 import { IReportConfigs, reportConfig } from './reports-config'
 
 @Component({
+  standalone: false,
   selector: 'app-reports',
   templateUrl: './reports.component.html',
   styleUrls: ['./reports.component.scss'],
@@ -66,7 +67,7 @@ export class ReportsComponent implements OnInit {
       const fuse = new Fuse(lists, options)
       this.filteredTable = lists
       this.filteredTable = this.keyword
-        ? fuse.search(this.keyword).map(item => {
+        ? fuse.search(this.keyword).map((item) => {
             return item.item
           })
         : lists

@@ -19,6 +19,7 @@ interface RoleDataItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-profile',
   templateUrl: './edit-profile.component.html',
   styleUrls: ['./edit-profile.component.scss'],
@@ -123,7 +124,7 @@ export class EditProfileComponent implements OnInit {
 
   getRoleList() {
     this.ngstore.dispatch(new UserManagementActions.RoleList())
-    this.ngstore.pipe(select(Reducers.getRoleList)).subscribe(state => {
+    this.ngstore.pipe(select(Reducers.getRoleList)).subscribe((state) => {
       this.roleList = state.Roles
     })
   }

@@ -28,6 +28,7 @@ interface DataItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-customers',
   templateUrl: './customers.component.html',
   styleUrls: ['./customers.component.scss'],

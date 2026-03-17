@@ -14,6 +14,7 @@ import * as SettingsActions from 'src/app/store/settings/actions'
 import * as UserActions from 'src/app/store/user/actions'
 
 @Component({
+  standalone: false,
   selector: 'cui-menu-left',
   templateUrl: './menu-left.component.html',
   styleUrls: ['./menu-left.component.scss'],
@@ -55,11 +56,11 @@ export class MenuLeftComponent implements OnInit {
     //   }
     // }, 1000)
 
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.role = state.role
     })
-    this.menuService.getMenuData().subscribe(menuData => (this.menuData = menuData))
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.menuService.getMenuData().subscribe((menuData) => (this.menuData = menuData))
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.menuColor = state.menuColor
       this.isMenuShadow = state.isMenuShadow
       this.isMenuUnfixed = state.isMenuUnfixed
@@ -81,7 +82,7 @@ export class MenuLeftComponent implements OnInit {
     // console.log(this.permission.getMenuAccess())
     this.activateMenu(this.router.url)
     this.router.events
-      .pipe(filter(event => event instanceof NavigationStart))
+      .pipe(filter((event) => event instanceof NavigationStart))
       .subscribe((event: NavigationStart) => {
         this.activateMenu(event.url ? event.url : null)
       })
@@ -134,7 +135,7 @@ export class MenuLeftComponent implements OnInit {
   }
 
   assignCategoriesToItems(menuData: any[], currentCategory: any = null) {
-    menuData.forEach(item => {
+    menuData.forEach((item) => {
       if (item.category) {
         currentCategory = item
       } else {
@@ -239,7 +240,7 @@ export class MenuLeftComponent implements OnInit {
     // Check if this category has any accessible menu items
     if (!this.menuDataActivated) return false
 
-    return this.menuDataActivated.some(item => {
+    return this.menuDataActivated.some((item) => {
       // Skip categories and find items that belong to this category
       if (!item.category && item._category === category) {
         // Check if the item is accessible
@@ -270,7 +271,7 @@ export class MenuLeftComponent implements OnInit {
       filteredCategories.add('organization')
     }
 
-    return this.menuData.filter(item => {
+    return this.menuData.filter((item) => {
       if (item.category) {
         return filteredCategories.has(item.key)
       }

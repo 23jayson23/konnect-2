@@ -43,6 +43,7 @@ interface ColumnItem {
   sortDirections: NzTableSortOrder[]
 }
 @Component({
+  standalone: false,
   selector: 'app-notifications',
   templateUrl: './notifications.component.html',
   styleUrls: ['./notifications.component.scss'],

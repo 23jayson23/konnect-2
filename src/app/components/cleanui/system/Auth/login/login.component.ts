@@ -19,6 +19,7 @@ import store from 'store'
 import { settingsService } from './../../../../../services/settings/index'
 
 @Component({
+  standalone: false,
   selector: 'cui-system-login',
   templateUrl: './login.component.html',
   styleUrls: ['../style.component.scss'],

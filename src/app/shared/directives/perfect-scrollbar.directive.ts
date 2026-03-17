@@ -1,6 +1,7 @@
 import { Directive, ElementRef, OnInit } from '@angular/core'
 
 @Directive({
+  standalone: false,
   selector: 'perfect-scrollbar',
 })
 export class PerfectScrollbarDirective implements OnInit {

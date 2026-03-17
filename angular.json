@@ -219,70 +219,70 @@
         "serve": {
           "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
-            "browserTarget": "cleanui:build"
+            "buildTarget": "cleanui:build"
           },
           "defaultConfiguration": "dev",
           "configurations": {
             "production": {
-              "browserTarget": "cleanui:build:production"
+              "buildTarget": "cleanui:build:production"
             },
             "dev": {
-              "browserTarget": "cleanui:build:dev"
+              "buildTarget": "cleanui:build:dev"
             },
             "qa": {
-              "browserTarget": "cleanui:build:qa"
+              "buildTarget": "cleanui:build:qa"
             },
             "uat": {
-              "browserTarget": "cleanui:build:uat"
+              "buildTarget": "cleanui:build:uat"
             },
             "demo": {
-              "browserTarget": "cleanui:build:demo"
+              "buildTarget": "cleanui:build:demo"
             },
             "rc": {
-              "browserTarget": "cleanui:build:rc"
+              "buildTarget": "cleanui:build:rc"
             },
             "prod": {
-              "browserTarget": "cleanui:build:prod"
+              "buildTarget": "cleanui:build:prod"
             },
             "local": {
-              "browserTarget": "cleanui:build:local"
+              "buildTarget": "cleanui:build:local"
             },
             "cert": {
-              "browserTarget": "cleanui:build:cert"
+              "buildTarget": "cleanui:build:cert"
             },
             "acsc": {
-              "browserTarget": "cleanui:build:acsc"
+              "buildTarget": "cleanui:build:acsc"
             },
             "itl": {
-              "browserTarget": "cleanui:build:itl"
+              "buildTarget": "cleanui:build:itl"
             },
             "sds": {
-              "browserTarget": "cleanui:build:sds"
+              "buildTarget": "cleanui:build:sds"
             },
             "uw": {
-              "browserTarget": "cleanui:build:uw"
+              "buildTarget": "cleanui:build:uw"
             },
             "macau": {
-              "browserTarget": "cleanui:build:macau"
+              "buildTarget": "cleanui:build:macau"
             },
             "g2e": {
-              "browserTarget": "cleanui:build:g2e"
+              "buildTarget": "cleanui:build:g2e"
             },
             "fra": {
-              "browserTarget": "cleanui:build:fra"
+              "buildTarget": "cleanui:build:fra"
             },
             "aus": {
-              "browserTarget": "cleanui:build:aus"
+              "buildTarget": "cleanui:build:aus"
             },
             "rsa": {
-              "browserTarget": "cleanui:build:rsa"
+              "buildTarget": "cleanui:build:rsa"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-builders/custom-webpack:extract-i18n",
           "options": {
-            "browserTarget": "cleanui:build"
+            "buildTarget": "cleanui:build"
           }
         },
         "test": {

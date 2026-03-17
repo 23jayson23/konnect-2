@@ -7,6 +7,7 @@ import * as Reducers from 'src/app/store/reducers'
 import { slideFadeinUp, slideFadeinRight, zoomFadein, fadein } from '../router-animations'
 
 @Component({
+  standalone: false,
   selector: 'layout-main',
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss'],
@@ -34,7 +35,7 @@ export class LayoutMainComponent implements OnInit {
   touchStartLocked: Boolean = false
 
   constructor(private store: Store<any>) {
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.isContentMaxWidth = state.isContentMaxWidth
       this.isAppMaxWidth = state.isAppMaxWidth
       this.isGrayBackground = state.isGrayBackground
@@ -88,12 +89,12 @@ export class LayoutMainComponent implements OnInit {
 
   bindMobileSlide() {
     // mobile menu touch slide opener
-    const unify = e => {
+    const unify = (e) => {
       return e.changedTouches ? e.changedTouches[0] : e
     }
     document.addEventListener(
       'touchstart',
-      e => {
+      (e) => {
         const x = unify(e).clientX
         this.touchStartPrev = x
         this.touchStartLocked = x > 70 ? true : false
@@ -102,7 +103,7 @@ export class LayoutMainComponent implements OnInit {
     )
     document.addEventListener(
       'touchmove',
-      e => {
+      (e) => {
         const x = unify(e).clientX
         const prev = this.touchStartPrev
         if (x - <any>prev > 50 && !this.touchStartLocked) {

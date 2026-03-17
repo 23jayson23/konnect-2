@@ -22,6 +22,7 @@ import { Chart, ChartType, registerables } from 'chart.js'
 Chart.register(...registerables)
 
 @Component({
+  standalone: false,
   selector: 'app-dashboard-table',
   templateUrl: './dashboard-table.component.html',
   styleUrls: ['./dashboard-table.component.scss'],
@@ -184,7 +185,7 @@ export class DashboardTableComponent implements OnInit {
   selectedCategory: any = 'Active'
   ngOnInit(): void {
     this.metadata = this.config.getMetadataConfig()
-    this.activatedRoute.params.subscribe(params => {
+    this.activatedRoute.params.subscribe((params) => {
       this.changeTab(params.id)
     })
 
@@ -211,9 +212,7 @@ export class DashboardTableComponent implements OnInit {
 
   doc_gen = ''
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   changeTab(tab) {
@@ -238,7 +237,7 @@ export class DashboardTableComponent implements OnInit {
     }
     if (this.report_fields) {
       this.defFilterBy = []
-      this.report_fields.map(e => {
+      this.report_fields.map((e) => {
         let data = e.dataIndex.replace(/currency/gi, '')
         this.defFilterBy.push(data)
       })
@@ -285,7 +284,7 @@ export class DashboardTableComponent implements OnInit {
         sortType: this.sortOrder,
       }),
     )
-    this.store.pipe(select(Reducers.CMSDetails)).subscribe(state => {
+    this.store.pipe(select(Reducers.CMSDetails)).subscribe((state) => {
       const dataList = state.CMSDetails
       setTimeout(() => {
         if (dataList) {
@@ -331,7 +330,7 @@ export class DashboardTableComponent implements OnInit {
     const fuse = new Fuse(lists, options)
     this.filteredTable = lists
     this.filteredTable = this.keyword
-      ? fuse.search(this.keyword).map(item => {
+      ? fuse.search(this.keyword).map((item) => {
           return item.item
         })
       : lists
@@ -358,7 +357,7 @@ export class DashboardTableComponent implements OnInit {
 
     this.filteredTable =
       date.length > 0
-        ? table.filter(a => {
+        ? table.filter((a) => {
             return (
               moment(a[field]).format(date_format) >= moment(start).format(date_format) &&
               moment(a[field]).format(date_format) <= moment(end).format(date_format)
@@ -382,7 +381,7 @@ export class DashboardTableComponent implements OnInit {
       this.sortField = this.sortField.indexOf('Currency')
         ? this.sortField.replace('Currency', '')
         : this.sortField
-      let isNumber = this.dataNumbers.find(element => element == this.sortField) ? true : false
+      let isNumber = this.dataNumbers.find((element) => element == this.sortField) ? true : false
       if (isNumber) {
         this.filteredTable = this.filteredTable
           .slice()
@@ -415,7 +414,7 @@ export class DashboardTableComponent implements OnInit {
         async (data: any) => {
           let list = data.data[0].cmsDetails.cmsTransactionsList
           this.report_total = list.length
-          this.JsonTable = list.map(v => {
+          this.JsonTable = list.map((v) => {
             v.FIRST_NAME = typeof v.FIRST_NAME != 'object' ? v.FIRST_NAME : ''
             v.LAST_NAME = typeof v.LAST_NAME != 'object' ? v.LAST_NAME : ''
             v.TRANSACTION_TYPE = typeof v.TYPE != 'object' ? v.TYPE.replace('_', ' ') : ''
@@ -434,18 +433,18 @@ export class DashboardTableComponent implements OnInit {
           this.loadingJson = false
           this.downloading = false
 
-          this.JsonFields = this.CMSDetailsColumn.map(a => {
+          this.JsonFields = this.CMSDetailsColumn.map((a) => {
             return a.title
           })
-          this.JsonTable.forEach(element => {
-            this.JsonData += this.CMSDetailsColumn.map(a => {
+          this.JsonTable.forEach((element) => {
+            this.JsonData += this.CMSDetailsColumn.map((a) => {
               return element[a.dataIndex]
             })
             this.JsonData += '\n'
           })
           this.printCSV(title, pdf)
         },
-        err => {
+        (err) => {
           this.notification.warning('Download Failed', `Please try again.`)
           this.downloading = false
         },
@@ -523,7 +522,7 @@ export class DashboardTableComponent implements OnInit {
 
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
     this.sortField = sortField
@@ -539,12 +538,12 @@ export class DashboardTableComponent implements OnInit {
     let data = []
     // const label = this.metadata.dashboard.doughnut.labels
     const label = this.status
-    label.map(a => {
+    label.map((a) => {
       if (this.graphList.PatronReport[a.code] > 0) data.push(this.graphList.PatronReport[a.code])
       else data.push(0)
     })
     let nlabels = []
-    this.status.map(a => {
+    this.status.map((a) => {
       nlabels.push(a.desc)
     })
     this.total = data.reduce((a, b) => a + b, 0)

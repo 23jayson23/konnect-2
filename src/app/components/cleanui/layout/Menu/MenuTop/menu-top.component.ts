@@ -8,6 +8,7 @@ import * as SettingsActions from 'src/app/store/settings/actions'
 import * as Reducers from 'src/app/store/reducers'
 
 @Component({
+  standalone: false,
   selector: 'cui-menu-top',
   templateUrl: './menu-top.component.html',
   styleUrls: ['./menu-top.component.scss'],
@@ -19,12 +20,16 @@ export class MenuTopComponent implements OnInit {
   menuDataActivated: any[]
   role: String
 
-  constructor(private menuService: MenuService, private store: Store<any>, private router: Router) {
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+  constructor(
+    private menuService: MenuService,
+    private store: Store<any>,
+    private router: Router,
+  ) {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.role = state.role
     })
-    this.menuService.getMenuData().subscribe(menuData => (this.menuData = menuData))
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.menuService.getMenuData().subscribe((menuData) => (this.menuData = menuData))
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.logo = state.logo
       this.menuColor = state.menuColor
     })
@@ -33,7 +38,7 @@ export class MenuTopComponent implements OnInit {
   ngOnInit() {
     this.activateMenu(this.router.url)
     this.router.events
-      .pipe(filter(event => event instanceof NavigationStart))
+      .pipe(filter((event) => event instanceof NavigationStart))
       .subscribe((event: NavigationStart) => {
         this.activateMenu(event.url ? event.url : null)
       })

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-dashboard-pdf',
   templateUrl: './dashboard-pdf.component.html',
   styleUrls: ['./dashboard-pdf.component.scss'],

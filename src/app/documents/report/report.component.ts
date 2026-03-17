@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'app-report',
   templateUrl: './report.component.html',
   styleUrls: ['./report.component.scss'],
@@ -34,14 +35,14 @@ export class ReportComponent implements OnInit {
   getGrandTotalRow(): any[] {
     if (!this.gt_data || !this.report_fields) return []
 
-    return this.report_fields.map(f => this.gt_data[f.dataIndex || f.data] || '')
+    return this.report_fields.map((f) => this.gt_data[f.dataIndex || f.data] || '')
   }
 
   getGrandTotalColspan(): number {
     if (!this.gt_data || !this.report_fields) return this.report_fields?.length || 0
 
     const totalRow = this.getGrandTotalRow()
-    const firstValIndex = totalRow.findIndex(v => v !== '')
+    const firstValIndex = totalRow.findIndex((v) => v !== '')
     return firstValIndex > 0 ? firstValIndex : this.report_fields.length
   }
 
@@ -49,7 +50,7 @@ export class ReportComponent implements OnInit {
     if (!this.gt_data || !this.report_fields) return []
 
     const totalRow = this.getGrandTotalRow()
-    const firstValIndex = totalRow.findIndex(v => v !== '')
+    const firstValIndex = totalRow.findIndex((v) => v !== '')
     return totalRow.slice(firstValIndex)
   }
 

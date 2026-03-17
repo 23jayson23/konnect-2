@@ -4,6 +4,7 @@ import { Permission } from 'src/app/services/permission'
 import { filter } from 'rxjs/operators'
 
 @Component({
+  standalone: false,
   selector: 'app-employees',
   templateUrl: './employees.component.html',
   styleUrls: ['./employees.component.scss'],
@@ -33,23 +34,26 @@ export class EmployeesComponent implements OnInit {
   tabsWithPermissions: any[] = []
   selectedTabIndex = 0
 
-  constructor(private router: Router, public permission: Permission) {}
+  constructor(
+    private router: Router,
+    public permission: Permission,
+  ) {}
 
   ngOnInit(): void {
     this.getReadAccess()
     this.syncTabWithRoute()
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(() => {
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
       this.syncTabWithRoute()
     })
   }
 
   getReadAccess(): void {
-    this.tabsWithPermissions = this.tabs.filter(x => this.permission.hasAccessToMenu(x.code, 'R'))
+    this.tabsWithPermissions = this.tabs.filter((x) => this.permission.hasAccessToMenu(x.code, 'R'))
   }
 
   syncTabWithRoute(): void {
     const currentRoute = this.router.url.split('/').pop()
-    const tabIndex = this.tabsWithPermissions.findIndex(tab => tab.route === currentRoute)
+    const tabIndex = this.tabsWithPermissions.findIndex((tab) => tab.route === currentRoute)
     this.selectedTabIndex = tabIndex >= 0 ? tabIndex : 0
   }
 

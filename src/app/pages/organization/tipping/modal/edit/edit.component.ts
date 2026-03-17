@@ -5,6 +5,7 @@ import { User } from '../../type'
 import { NzModalService } from 'ng-zorro-antd/modal'
 
 @Component({
+  standalone: false,
   selector: 'app-edit',
   templateUrl: './edit.component.html',
   styleUrls: ['./edit.component.scss'],
@@ -12,7 +13,10 @@ import { NzModalService } from 'ng-zorro-antd/modal'
 export class EditComponent implements OnInit {
   data: User
 
-  constructor(public misc: MiscFunctions, public modal: NzModalService) {}
+  constructor(
+    public misc: MiscFunctions,
+    public modal: NzModalService,
+  ) {}
 
   userDetails = new FormGroup({
     firstName: new FormControl(''),

@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
+  standalone: false,
   selector: 'app-report-header',
   templateUrl: './report-header.component.html',
   styleUrls: ['./report-header.component.scss'],

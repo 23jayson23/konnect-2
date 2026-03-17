@@ -9,6 +9,7 @@ import { DialogComponent } from 'src/app/components/modals/dialog/dialog.compone
 abstract class BaseModalComponent {}
 
 @Component({
+  standalone: false,
   selector: 'app-tipping',
   templateUrl: './tipping.component.html',
   styleUrls: ['./tipping.component.scss'],
@@ -71,7 +72,10 @@ export class TippingComponent implements OnInit {
     },
   ]
 
-  constructor(private router: Router, private modalService: ModalService) {}
+  constructor(
+    private router: Router,
+    private modalService: ModalService,
+  ) {}
 
   ngOnInit(): void {
     this.loadTippingData()

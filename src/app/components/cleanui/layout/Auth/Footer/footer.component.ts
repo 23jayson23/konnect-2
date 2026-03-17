@@ -2,6 +2,7 @@ import { Component } from '@angular/core'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
+  standalone: false,
   selector: 'cui-auth-footer',
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss'],

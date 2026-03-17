@@ -1,6 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core'
 import { formatCurrency, getCurrencySymbol } from '@angular/common'
 @Pipe({
+  standalone: false,
   name: 'currency',
 })
 export class MycurrencyPipe implements PipeTransform {

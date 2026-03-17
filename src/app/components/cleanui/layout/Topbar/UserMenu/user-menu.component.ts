@@ -10,6 +10,7 @@ import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { LocalService } from 'src/app/services/local.service'
 
 @Component({
+  standalone: false,
   selector: 'cui-topbar-user-menu',
   templateUrl: './user-menu.component.html',
   styleUrls: ['./user-menu.component.scss'],
@@ -37,7 +38,7 @@ export class TopbarUserMenuComponent {
     this.userInfo = this.localService.getJsonValue('userInfo')
       ? JSON.parse(this.localService.getJsonValue('userInfo'))
       : ''
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.name = state.firstName ? state.firstName : this.userInfo['data']['firstName']
       this.role = state.userType ? state.userType : this.userInfo['data']['roleName']
     })

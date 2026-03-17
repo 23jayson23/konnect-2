@@ -11,6 +11,7 @@ import { NzNotificationService } from 'ng-zorro-antd/notification'
 import { ConfigService } from 'src/app/services/config.service'
 
 @Component({
+  standalone: false,
   selector: 'app-forgot-password-page',
   templateUrl: './forgot-password.component.html',
   styleUrls: ['./forgot-password.component.scss'],
@@ -39,7 +40,7 @@ export class ForgotPasswordPage {
         // [Validators.required, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')],
       ], //  Validators.minLength(4)
     })
-    this.store.pipe(select(Reducers.getUser)).subscribe(state => {
+    this.store.pipe(select(Reducers.getUser)).subscribe((state) => {
       this.loading = state.loading
     })
   }
@@ -58,7 +59,7 @@ export class ForgotPasswordPage {
     const payload = this.email.value
 
     this.jwtAuthService.forgotPassword(payload).subscribe(
-      async response => {
+      async (response) => {
         let message = response.message
         if (message.toLowerCase().includes('password')) {
           message = message.toLowerCase().replace('password', this.settings['PASSWORD_LABEL'])
@@ -70,7 +71,7 @@ export class ForgotPasswordPage {
           message: '',
         }
       },
-      err => {
+      (err) => {
         this.error = {
           show: 'error',
           message: `Invalid ${this.settings['USERNAME_LABEL']}`,

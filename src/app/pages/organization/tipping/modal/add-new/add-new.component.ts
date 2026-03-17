@@ -4,6 +4,7 @@ import { AntdModule } from 'src/app/antd.module'
 import { MiscFunctions } from 'src/app/misc'
 
 @Component({
+  standalone: false,
   selector: 'app-add-new',
   templateUrl: './add-new.component.html',
   styleUrls: ['./add-new.component.scss'],
@@ -11,7 +12,10 @@ import { MiscFunctions } from 'src/app/misc'
 })
 export class AddNewComponent implements OnInit {
   roleFilter = ''
-  constructor(public misc: MiscFunctions, public modal: NzModalService) {}
+  constructor(
+    public misc: MiscFunctions,
+    public modal: NzModalService,
+  ) {}
 
   ngOnInit(): void {}
 }

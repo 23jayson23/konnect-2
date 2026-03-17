@@ -57,6 +57,7 @@ const TAR_REPORT = KD_REPORTS.find((i) => i.code === 'transaction_activity_repor
 const FEE_REPORT = KD_REPORTS.find((i) => i.code === 'fee_report')
 
 @Component({
+  standalone: false,
   selector: 'app-report-table',
   templateUrl: './report-table.component.html',
   styleUrls: ['./report-table.component.scss'],

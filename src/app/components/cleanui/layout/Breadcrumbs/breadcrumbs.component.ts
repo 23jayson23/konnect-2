@@ -7,6 +7,7 @@ import { filter, takeUntil, tap, withLatestFrom } from 'rxjs/operators'
 import { BreadCrumbService } from 'src/app/services/breadcrumb'
 
 @Component({
+  standalone: false,
   selector: 'cui-breadcrumbs',
   templateUrl: './breadcrumbs.component.html',
   styleUrls: ['./breadcrumbs.component.scss'],
@@ -24,23 +25,21 @@ export class BreadcrumbsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     const menuData$ = this.breadcrumbService.getMenuData().pipe(
-      tap(breadCrumbData => {
+      tap((breadCrumbData) => {
         this.breadCrumbData = breadCrumbData
         this.generateBreadcrumbs(this.router.url)
       }),
     )
 
     const navigation$ = this.router.events.pipe(
-      filter(event => event instanceof NavigationStart),
+      filter((event) => event instanceof NavigationStart),
       withLatestFrom(menuData$),
       tap(([event]: [NavigationStart, any]) => {
         this.generateBreadcrumbs(event.url ? event.url : null)
       }),
     )
 
-    merge(menuData$, navigation$)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe()
+    merge(menuData$, navigation$).pipe(takeUntil(this.destroy$)).subscribe()
   }
 
   ngOnDestroy() {

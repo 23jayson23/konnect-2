@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'kit-list-10',
   templateUrl: './10.component.html',
   styleUrls: ['./10.component.scss'],

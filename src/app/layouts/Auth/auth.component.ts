@@ -5,6 +5,7 @@ import * as Reducers from 'src/app/store/reducers'
 import { slideFadeinUp, slideFadeinRight, zoomFadein, fadein } from '../router-animations'
 
 @Component({
+  standalone: false,
   selector: 'layout-auth',
   templateUrl: './auth.component.html',
   styleUrls: ['./auth.component.scss'],
@@ -20,7 +21,7 @@ export class LayoutAuthComponent {
   routerAnimation: String
 
   constructor(private store: Store<any>) {
-    this.store.pipe(select(Reducers.getSettings)).subscribe(state => {
+    this.store.pipe(select(Reducers.getSettings)).subscribe((state) => {
       this.logo = state.logo
       this.isGrayTopbar = state.isGrayTopbar
       this.isCardShadow = state.isCardShadow

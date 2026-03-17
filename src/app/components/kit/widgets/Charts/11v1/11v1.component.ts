@@ -3,6 +3,7 @@ declare var require: any
 const data: any = require('./data.json')
 
 @Component({
+  standalone: false,
   selector: 'kit-chart-11v1',
   templateUrl: './11v1.component.html',
   styleUrls: ['./11v1.component.scss'],

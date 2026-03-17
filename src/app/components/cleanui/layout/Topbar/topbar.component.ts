@@ -2,6 +2,7 @@ import { ConfigService } from './../../../../services/config.service'
 import { Component, OnInit } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'cui-topbar',
   templateUrl: './topbar.component.html',
   styleUrls: ['./topbar.component.scss'],

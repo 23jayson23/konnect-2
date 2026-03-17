@@ -57,6 +57,7 @@ interface PaymentActList {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-customer',
   templateUrl: './customer.component.html',
   styleUrls: ['./customer.component.scss'],
@@ -967,7 +968,7 @@ export class CustomerComponent implements OnInit {
   ngOnInit(): void {
     this.isAnonymous = this.inferCategoryFromUrl().includes('koin-direct')
     this.store.dispatch(new PlayerActions.Reset())
-    this.activatedRoute.params.subscribe(params => {
+    this.activatedRoute.params.subscribe((params) => {
       this.id = params.id
       this.makePaymentForm.employee = params.id
       this.getPlayerDetails()
@@ -992,8 +993,8 @@ export class CustomerComponent implements OnInit {
 
   getReadAccess() {
     this.tabsWithPermissions = this.tabs
-      .filter(x => this.permission.hasAccessToMenu(x.code, 'R'))
-      .map(tab => {
+      .filter((x) => this.permission.hasAccessToMenu(x.code, 'R'))
+      .map((tab) => {
         return tab
       })
   }
@@ -1009,7 +1010,7 @@ export class CustomerComponent implements OnInit {
   getPlayerDetails(): void {
     this.thresholdConfig = {}
     this.store.dispatch(new PlayerActions.PlayerDetails(this.id))
-    this.store.pipe(select(Reducers.getPlayerDetails)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerDetails)).subscribe((state) => {
       this.playerData = state.PlayerDetails
       this.currentid = this.id
       setTimeout(() => {
@@ -1029,14 +1030,14 @@ export class CustomerComponent implements OnInit {
       async (data: any) => {
         this.userLimits = data.isSuccess
       },
-      err => {
+      (err) => {
         this.userLimits = false
       },
     )
   }
   getPlayerLimits(): void {
     this.store.dispatch(new PlayerActions.PlayerLimits(this.id))
-    this.store.pipe(select(Reducers.getPlayerLimits)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerLimits)).subscribe((state) => {
       this.playerLimits = state.PlayerLimits
       setTimeout(() => {
         if (this.playerLimits && this.playerLimits['data'][0]) {
@@ -1062,7 +1063,7 @@ export class CustomerComponent implements OnInit {
   ssn
 
   patronInfo() {
-    let data = this.playerData['data'].find(k => {
+    let data = this.playerData['data'].find((k) => {
       this.bannedPatron = k.status == 'BANNED'
       this.bannedPatronHolder = k.status == 'BANNED'
       return k.accountNumber == this.currentid
@@ -1092,12 +1093,12 @@ export class CustomerComponent implements OnInit {
 
   getAvailableLimits() {
     this.settings.getLimits().subscribe(
-      async globalData => {
-        this.availableGames = globalData.data.filter(limit => {
+      async (globalData) => {
+        this.availableGames = globalData.data.filter((limit) => {
           return !this.limitsType.includes(limit.gameType) && limit.gameTypeId != '3'
         })
       },
-      err => {
+      (err) => {
         this.notification.error('Error', 'Cannot get global limits')
         this.availableGames = []
       },
@@ -1108,14 +1109,14 @@ export class CustomerComponent implements OnInit {
   getGlobalDayLimit() {
     this.dayLimits = ['0', '30', '90', '180', '365']
     this.settings.getExclusion().subscribe(
-      async globalData => {
-        let days = globalData.data.filter(gd => {
+      async (globalData) => {
+        let days = globalData.data.filter((gd) => {
           return gd.settingCode == 'SELF_EXCLUSION'
         })
         this.globalExclusionDay = days[0].settingValue
         this.dayLimits.splice(0, this.dayLimits.indexOf(this.globalExclusionDay))
       },
-      err => {
+      (err) => {
         this.notification.error('Error', 'Cannot get global self-exclusion day limit')
         this.globalExclusionDay = '0'
       },
@@ -1125,13 +1126,13 @@ export class CustomerComponent implements OnInit {
   SetDataValue(x) {
     this.Duration = x
     // this.patronLimits()
-    this.limits.map(limit => {
+    this.limits.map((limit) => {
       this.limitsEdit[limit.gameType]['limitDuration'] = x
       this.limitsClean[limit.gameType]['limitDuration'] = x
     })
   }
   userLimitsBtn(x) {
-    this.limits.map(limit => {
+    this.limits.map((limit) => {
       this.limitsEdit[limit.gameType]['limitEnabled'] = x
       this.limitsClean[limit.gameType]['limitEnabled'] = x
     })
@@ -1139,9 +1140,9 @@ export class CustomerComponent implements OnInit {
   globalLimits = []
   patronLimits() {
     let data = this.playerLimits['data']
-    this.limits = data.filter(limit => limit.gameTypeId != '3')
+    this.limits = data.filter((limit) => limit.gameTypeId != '3')
     this.limitsType = []
-    this.limits.map(limit => {
+    this.limits.map((limit) => {
       limit.dailyMaxAmount = this.currencyPipe
         .transform(limit.dailyMaxAmount.replace(/[$]/g, ''), 'USD', '', '1.2-2')
         .replace(',', '')
@@ -1245,15 +1246,12 @@ export class CustomerComponent implements OnInit {
 
   resetLimitsDefault() {
     for (let i = 0; i < this.limitsType.length; i++) {
-      this.limitsEdit[this.limitsType[i]].dailyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].dailyMaxAmount
-      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].weeklyMaxAmount
-      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount = this.limitsClean[
-        this.limitsType[i]
-      ].monthlyMaxAmount
+      this.limitsEdit[this.limitsType[i]].dailyMaxAmount =
+        this.limitsClean[this.limitsType[i]].dailyMaxAmount
+      this.limitsEdit[this.limitsType[i]].weeklyMaxAmount =
+        this.limitsClean[this.limitsType[i]].weeklyMaxAmount
+      this.limitsEdit[this.limitsType[i]].monthlyMaxAmount =
+        this.limitsClean[this.limitsType[i]].monthlyMaxAmount
     }
     this.aggregateEdit.dailyMaxAmount = this.aggregateClean.dailyMaxAmount
     this.aggregateEdit.weeklyMaxAmount = this.aggregateClean.weeklyMaxAmount
@@ -1269,10 +1267,10 @@ export class CustomerComponent implements OnInit {
     this.thresholdConfig = {}
     this.store.dispatch(new PlayerActions.PlayerFeeInfo(this.playerCard))
     setTimeout(() => {
-      this.store.pipe(select(Reducers.getPlayerFeeInfo)).subscribe(state => {
+      this.store.pipe(select(Reducers.getPlayerFeeInfo)).subscribe((state) => {
         if (state.PatronFee) {
           let totalFees = 0
-          state.PatronFee.filter(x => !x.deleted).forEach(item => {
+          state.PatronFee.filter((x) => !x.deleted).forEach((item) => {
             totalFees += +item.hwmFee
           })
           // setMarkerInfoFee(totalFees)
@@ -1315,7 +1313,7 @@ export class CustomerComponent implements OnInit {
           this.changeStatus = false
           this.notification.success('Success', `${data.message}`)
         },
-        error => {
+        (error) => {
           this.changeStatus = false
           this.notification.error('Error', `${error.error.message}`)
         },
@@ -1327,9 +1325,9 @@ export class CustomerComponent implements OnInit {
     this.store.dispatch(new PlayerActions.PlayerMarkerInfo(this.playerCard))
     setTimeout(() => {
       this.thresholdConfig = {}
-      this.store.pipe(select(Reducers.getPlayerMarkerInfo)).subscribe(state => {
+      this.store.pipe(select(Reducers.getPlayerMarkerInfo)).subscribe((state) => {
         if (state) {
-          const waitingForVerify = state.filter(x => x.status === 'Pending Verification')
+          const waitingForVerify = state.filter((x) => x.status === 'Pending Verification')
           if (waitingForVerify && waitingForVerify[0]) {
             this.setMarkerLimitStatus('Pending Verification')
           }
@@ -1378,7 +1376,7 @@ export class CustomerComponent implements OnInit {
 
     this.filteredTable =
       result.length > 0
-        ? table.filter(a => {
+        ? table.filter((a) => {
             return (
               moment(a[field]).format(date_format) >= moment(start).format(date_format) &&
               moment(a[field]).format(date_format) <= moment(end).format(date_format)
@@ -1503,7 +1501,7 @@ export class CustomerComponent implements OnInit {
         this.makePaymentForm.playerCardNumber = this.playerCard
         this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
         this.store.dispatch(new PlayerActions.MakePayment(this.makePaymentForm))
-        this.store.pipe(select(Reducers.makePaymentResult)).subscribe(state => {
+        this.store.pipe(select(Reducers.makePaymentResult)).subscribe((state) => {
           if (state.paymentSuccess && this.makePaymentForm.amount) {
             this.ticket = state.paymentSuccess[0].casinoTransactionId
 
@@ -1522,7 +1520,7 @@ export class CustomerComponent implements OnInit {
         this.makeAdjustmentForm.playerCardNumber = this.playerCard
         this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
         this.store.dispatch(new PlayerActions.MakeAdjustment(this.makeAdjustmentForm))
-        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe(state => {
+        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe((state) => {
           if (state.adjustmentSucess && this.makeAdjustmentForm.amount) {
             this.ticket = state.adjustmentSucess[0].casinoTransactionId
             setTimeout(() => {
@@ -1539,7 +1537,7 @@ export class CustomerComponent implements OnInit {
         this.makePaymentForm.playerCardNumber = this.playerCard
         this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
         this.store.dispatch(new PlayerActions.InternalAdjustment(this.makePaymentForm))
-        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe(state => {
+        this.store.pipe(select(Reducers.makeAdjustmentResult)).subscribe((state) => {
           if (state.internalAdjustmentSucess && this.makePaymentForm.amount) {
             this.ticket = state.internalAdjustmentSucess[0].casinoTransactionId
             setTimeout(() => {
@@ -1557,7 +1555,7 @@ export class CustomerComponent implements OnInit {
         this.makePaymentForm.method = 'CASHOUT'
         this.makePaymentForm.amount = this.makePaymentForm.amount.replace(/,/gi, '')
         this.store.dispatch(new PlayerActions.CashOut(this.makePaymentForm))
-        this.store.pipe(select(Reducers.cashOutResult)).subscribe(state => {
+        this.store.pipe(select(Reducers.cashOutResult)).subscribe((state) => {
           if (state.cashoutSuccess && this.makePaymentForm.amount) {
             this.ticket = state.cashoutSuccess[0].casinoTransactionId
             setTimeout(() => {
@@ -1740,7 +1738,7 @@ export class CustomerComponent implements OnInit {
 
   getCreditFactor() {
     this.store.dispatch(new PlayerActions.CreditFactor(this.playerCard))
-    this.store.pipe(select(Reducers.getCreditFactor)).subscribe(state => {
+    this.store.pipe(select(Reducers.getCreditFactor)).subscribe((state) => {
       if (state && state[0]) {
         let percent = 0
         if (state[0].VANTAGE_SCORE) {
@@ -1802,7 +1800,7 @@ export class CustomerComponent implements OnInit {
               this.paymentModal1 = false
               this.changePaymentTab(this.selectedStat)
             },
-            err => {
+            (err) => {
               this.notification.error('Error', err.error.message ? err.error.message : err.error)
             },
           )
@@ -1831,7 +1829,7 @@ export class CustomerComponent implements OnInit {
               this.paymentModal1 = false
               this.changePaymentTab(this.selectedStat)
             },
-            err => {
+            (err) => {
               this.notification.error('Error', err.error.message ? err.error.message : err.error)
             },
           )
@@ -1859,7 +1857,7 @@ export class CustomerComponent implements OnInit {
     }
 
     this.store.dispatch(new PlayerActions.PlayerActList(searchBy, params))
-    this.store.pipe(select(Reducers.getPlayerActList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerActList)).subscribe((state) => {
       if (state.playerActList) {
         this.pageTotal = this.date ? 1 : state.total
         this.playerActList = state.playerActList
@@ -1884,7 +1882,7 @@ export class CustomerComponent implements OnInit {
         const fuse = new Fuse(lists, options)
 
         this.filteredplayerActList = this.playerActFilter
-          ? fuse.search(this.playerActFilter).map(item => {
+          ? fuse.search(this.playerActFilter).map((item) => {
               return item.item
             })
           : this.playerActList
@@ -1894,7 +1892,7 @@ export class CustomerComponent implements OnInit {
 
   getLimitActList() {
     this.store.dispatch(new PlayerActions.LimitActList(this.playerCard))
-    this.store.pipe(select(Reducers.getLimitActList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getLimitActList)).subscribe((state) => {
       if (state.limitActList) {
         this.limitActList = state.limitActList
         this.filteredlimitActList = this.limitActList
@@ -1904,7 +1902,7 @@ export class CustomerComponent implements OnInit {
 
   getFeeActList() {
     this.store.dispatch(new PlayerActions.FeeActList(this.playerCard))
-    this.store.pipe(select(Reducers.getFeeActList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getFeeActList)).subscribe((state) => {
       if (state.feeActList) {
         this.feeActList = state.feeActList
         this.filteredfeeActList = this.feeActList
@@ -1914,7 +1912,7 @@ export class CustomerComponent implements OnInit {
 
   getPaymentActList(api?) {
     this.store.dispatch(new PlayerActions.PaymentActList({ card: this.playerCard, api: api }))
-    this.store.pipe(select(Reducers.getPaymentActList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPaymentActList)).subscribe((state) => {
       if (state.paymentActList) {
         this.paymentActList = state.paymentActList
         this.filteredpaymentActList = this.paymentActList
@@ -1923,7 +1921,7 @@ export class CustomerComponent implements OnInit {
   }
   getStatementList() {
     this.store.dispatch(new PlayerActions.StatementList(this.playerCard))
-    this.store.pipe(select(Reducers.getStatement)).subscribe(state => {
+    this.store.pipe(select(Reducers.getStatement)).subscribe((state) => {
       if (state.statement) {
         this.statementList = state.statement.reverse()
         this.filteredStatementList = this.statementList
@@ -1952,7 +1950,7 @@ export class CustomerComponent implements OnInit {
       const lists = this.filteredStatementList
       const fuse = new Fuse(lists, options)
       this.filteredStatementList = this.statementFilter
-        ? fuse.search(this.statementFilter).map(item => {
+        ? fuse.search(this.statementFilter).map((item) => {
             return item.item
           })
         : lists
@@ -2000,7 +1998,7 @@ export class CustomerComponent implements OnInit {
       const lists = this.filteredlimitActList
       const fuse = new Fuse(lists, options)
       this.filteredlimitActList = this.limitActFilter
-        ? fuse.search(this.limitActFilter).map(item => {
+        ? fuse.search(this.limitActFilter).map((item) => {
             return item.item
           })
         : lists
@@ -2043,7 +2041,7 @@ export class CustomerComponent implements OnInit {
       const lists = this.filteredfeeActList
       const fuse = new Fuse(lists, options)
       this.filteredfeeActList = this.feeActFilter
-        ? fuse.search(this.feeActFilter).map(item => {
+        ? fuse.search(this.feeActFilter).map((item) => {
             return item.item
           })
         : lists
@@ -2078,7 +2076,7 @@ export class CustomerComponent implements OnInit {
       const lists = this.filteredpaymentActList
       const fuse = new Fuse(lists, options)
       this.filteredpaymentActList = this.paymentActFilter
-        ? fuse.search(this.paymentActFilter).map(item => {
+        ? fuse.search(this.paymentActFilter).map((item) => {
             return item.item
           })
         : lists
@@ -2095,7 +2093,7 @@ export class CustomerComponent implements OnInit {
   JsonFields = []
   setJson() {
     this.JsonData = ''
-    this.playerActivity.map(e => {
+    this.playerActivity.map((e) => {
       this.JsonFields.push(e.title)
     })
 
@@ -2159,7 +2157,7 @@ export class CustomerComponent implements OnInit {
         playerCardNumber: this.playerCard,
       }),
     )
-    this.store.pipe(select(Reducers.generateAgreement)).subscribe(state => {
+    this.store.pipe(select(Reducers.generateAgreement)).subscribe((state) => {
       setTimeout(() => {
         if (state.AgreementData != undefined && printedAgreement == false) {
           document.getElementById('agreement').innerHTML = state.AgreementData
@@ -2177,7 +2175,7 @@ export class CustomerComponent implements OnInit {
   viewAgreement() {
     let printed = false
     this.store.dispatch(new PlayerActions.PreviewAgreement(this.id))
-    this.store.pipe(select(Reducers.previewAgreement)).subscribe(state => {
+    this.store.pipe(select(Reducers.previewAgreement)).subscribe((state) => {
       setTimeout(() => {
         if (state.PreviewAgreement != undefined && printed == false) {
           document.getElementById('agreement').innerHTML = state.PreviewAgreement
@@ -2195,7 +2193,7 @@ export class CustomerComponent implements OnInit {
     let printedStatement = false
     event.preventDefault()
     this.store.dispatch(new PlayerActions.GenerateStatement(id))
-    this.store.pipe(select(Reducers.generateStatement)).subscribe(state => {
+    this.store.pipe(select(Reducers.generateStatement)).subscribe((state) => {
       if (state.StatementData && printedStatement == false) {
         const fileUrl = URL.createObjectURL(state.StatementData)
         window.open(fileUrl, '_blank')
@@ -2326,7 +2324,7 @@ export class CustomerComponent implements OnInit {
         this.pageTotal = parseInt(data.total)
         this.filterNotes = this.notes
       },
-      err => {
+      (err) => {
         this.notes = []
       },
     )
@@ -2380,7 +2378,7 @@ export class CustomerComponent implements OnInit {
           this.notification.success('Success', `${data.message}`)
           this.getLimitActList()
         },
-        error => {
+        (error) => {
           this.addAdLineForm = {}
           let err = error.error
           this.notification.error('Error', `${err.message}`)
@@ -2417,7 +2415,7 @@ export class CustomerComponent implements OnInit {
           this.notification.success('Success', `${data.message}`)
           this.getLimitActList()
         },
-        error => {
+        (error) => {
           this.addAdLineForm = {}
           let err = error.error
           this.notification.error('Error', `${err.message}`)
@@ -2440,7 +2438,7 @@ export class CustomerComponent implements OnInit {
           this.notification.success('Success', `${data.message}`)
           this.getPlayerNotes()
         },
-        err => {
+        (err) => {
           this.notification.error('Error', `${err.message}`)
         },
       )
@@ -2451,7 +2449,7 @@ export class CustomerComponent implements OnInit {
         this.notification.success('Success', `${data.message}`)
         this.getPlayerNotes()
       },
-      err => {
+      (err) => {
         this.notification.error('Error', `${err.message}`)
       },
     )
@@ -2462,7 +2460,7 @@ export class CustomerComponent implements OnInit {
         this.notification.success('Success', `${data.Message}`)
         this.getPlayerNotes()
       },
-      err => {
+      (err) => {
         this.notification.error('Error', `${err.Message}`)
       },
     )
@@ -2488,7 +2486,7 @@ export class CustomerComponent implements OnInit {
       const lists = this.filterNotes
       const fuse = new Fuse(lists, options)
       this.filterNotes = this.notesFilter
-        ? fuse.search(this.notesFilter).map(item => {
+        ? fuse.search(this.notesFilter).map((item) => {
             return item.item
           })
         : lists
@@ -2500,7 +2498,7 @@ export class CustomerComponent implements OnInit {
   }
   filterNotifType() {
     if (this.notifType) {
-      this.filterNotes = this.notes.filter(z => z.NotificationType === this.notifType)
+      this.filterNotes = this.notes.filter((z) => z.NotificationType === this.notifType)
     }
   }
   patronHistory(LOG_ID) {
@@ -2509,7 +2507,7 @@ export class CustomerComponent implements OnInit {
   }
   getPatronNotifHistory(LOG_ID) {
     this.store.dispatch(new PlayerActions.PatronNotifList(LOG_ID))
-    this.store.pipe(select(Reducers.getPatronNotifHistory)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPatronNotifHistory)).subscribe((state) => {
       if (state.PatronNotifList) {
         this.PatronNotifList = state.PatronNotifList
       }
@@ -2527,13 +2525,13 @@ export class CustomerComponent implements OnInit {
       status: this.newPlayerStatus,
     }
     return this.playerService.updatePlayerDetails(data).subscribe(
-      async e => {
+      async (e) => {
         this.getPlayerDetails()
         this.isEdit = false
         this.isModified = false
         this.notification.success('Success', `${e.message}`)
       },
-      error => {
+      (error) => {
         this.notification.error('Error', `${error.error.message}`)
       },
     )
@@ -2545,10 +2543,10 @@ export class CustomerComponent implements OnInit {
       lastName: this.lastName,
     }
     return this.playerService.deleteBannedPlayer(data).subscribe(
-      async data => {
+      async (data) => {
         this.notification.success('Success', `${data.data.message}`)
       },
-      error => {
+      (error) => {
         console.log(error.error.message)
       },
     )
@@ -2560,7 +2558,7 @@ export class CustomerComponent implements OnInit {
   limitGameType = 'TABLE'
   updatePlayerLimits() {
     if (this.limitGameTypeCounter < this.limitsType.length) {
-      let aggregate = this.globalLimits.filter(limit => {
+      let aggregate = this.globalLimits.filter((limit) => {
         return (
           limit.gameTypeId == this.limitsEdit[this.limitsType[this.limitGameTypeCounter]].gameTypeId
         )
@@ -2588,13 +2586,13 @@ export class CustomerComponent implements OnInit {
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
-            async data => {
+            async (data) => {
               this.playerModified = false
               this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
               this.limitGameTypeCounter++
               this.updatePlayerLimits()
             },
-            error => {
+            (error) => {
               this.playerModified = false
               this.isEdit = false
               return this.notification.error('Error', error.error.message)
@@ -2641,13 +2639,13 @@ export class CustomerComponent implements OnInit {
         return this.playerService
           .updatePlayerLimits(this.limitsEdit[this.limitsType[this.limitGameTypeCounter]])
           .subscribe(
-            async data => {
+            async (data) => {
               this.playerModified = false
               this.notification.success(this.limitsType[this.limitGameTypeCounter], data.message)
               this.limitGameTypeCounter++
               this.updatePlayerLimits()
             },
-            error => {
+            (error) => {
               this.playerModified = false
               this.isEdit = false
               return this.notification.error('Error', error.error.message)
@@ -2665,10 +2663,10 @@ export class CustomerComponent implements OnInit {
 
   getGlobalLimits() {
     return this.settings.getLimits().subscribe(
-      async limits => {
+      async (limits) => {
         this.globalLimits = limits.data
       },
-      error => {
+      (error) => {
         this.notification.error('Error', error.error.message)
       },
     )
@@ -2681,7 +2679,7 @@ export class CustomerComponent implements OnInit {
       limitEnabled: this.userLimits,
     }
     if (this.globalLimits) {
-      let aggregate = this.globalLimits.filter(limit => {
+      let aggregate = this.globalLimits.filter((limit) => {
         return limit.gameTypeId == '3'
       })
       if (
@@ -2722,12 +2720,12 @@ export class CustomerComponent implements OnInit {
         )
       } else if (this.Aggregation[0].limitDuration != this.Duration && this.selfLimitOnly) {
         return this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-          async data => {
+          async (data) => {
             this.notification.success('Success', 'Self-Limit Settings Updated')
             this.hasAggre ? this.notification.success('Aggregate', data.message) : ''
             return this.updatePlayerLimits()
           },
-          error => {
+          (error) => {
             this.isEdit = false
             this.playerModified = false
             this.notification.error('Error', error.error.message)
@@ -2763,11 +2761,11 @@ export class CustomerComponent implements OnInit {
           )
         } else {
           this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-            async data => {
+            async (data) => {
               this.notification.success('Aggregate', data.message)
               return this.updatePlayerLimits()
             },
-            error => {
+            (error) => {
               this.isEdit = false
               return this.notification.error('Aggregate', error.error.message)
             },
@@ -2775,12 +2773,12 @@ export class CustomerComponent implements OnInit {
         }
       } else {
         this.playerService.updatePlayerLimits(this.aggregateEdit).subscribe(
-          async data => {
+          async (data) => {
             this.playerModified = false
             this.notification.success('Aggregate', data.message)
             return this.updatePlayerLimits()
           },
-          error => {
+          (error) => {
             this.isEdit = false
             this.playerModified = false
             this.notification.error('Aggregate', error.error.message)
@@ -2794,7 +2792,7 @@ export class CustomerComponent implements OnInit {
   newLimitsList = []
 
   addToList() {
-    let hasGameType = this.availableGames.filter(ag => ag.gameType == this.newLimit.gameType)
+    let hasGameType = this.availableGames.filter((ag) => ag.gameType == this.newLimit.gameType)
     this.newLimit.gameTypeId = hasGameType.length > 0 ? hasGameType[0].gameTypeId : null
     if (
       this.newLimit.gameType &&
@@ -2868,7 +2866,7 @@ export class CustomerComponent implements OnInit {
   }
 
   checkInList(limit) {
-    let inList = this.newLimitsList.filter(l => {
+    let inList = this.newLimitsList.filter((l) => {
       return l.gameType == limit.gameType
     })
     if (inList.length > 0) {
@@ -2918,12 +2916,12 @@ export class CustomerComponent implements OnInit {
     // }
     if (this.newLimitCounter < this.newLimitsList.length) {
       this.playerService.addNewLimit(this.id, this.newLimitsList[this.newLimitCounter]).subscribe(
-        async data => {
+        async (data) => {
           this.notification.success('Success', data.message)
           this.newLimitCounter++
           this.addNewLimit()
         },
-        error => {
+        (error) => {
           this.notification.error('Error', error.error.message)
           this.newLimitCounter++
           this.addNewLimit()
@@ -2948,7 +2946,7 @@ export class CustomerComponent implements OnInit {
   }
 
   deleteLimit() {
-    return this.playerService.deleteLimit(this.id, this.limitDelete).subscribe(async data => {
+    return this.playerService.deleteLimit(this.id, this.limitDelete).subscribe(async (data) => {
       this.notification.success('Success', 'Successfully deleted Individual Property Limits.')
       this.newLimit = {
         gameType: '',
@@ -2975,14 +2973,14 @@ export class CustomerComponent implements OnInit {
       status: this.bannedPatron ? 'BANNED' : this.sePatron ? 'SUSPENDED' : 'ACTIVE',
     }
     return this.playerService.updatePatronStatus(data).subscribe(
-      async e => {
+      async (e) => {
         this.getPlayerDetails()
         this.getPatronSelfExclusion()
         this.isEdit = false
         this.patronModified = false
         this.notification.success('Success', `${e.message}`)
       },
-      error => {
+      (error) => {
         this.patronModified = false
         this.bannedPatron = this.bannedPatronHolder
         this.notification.error('Error', `${error.error.message}`)
@@ -2993,8 +2991,8 @@ export class CustomerComponent implements OnInit {
   globalExclusion
   exclusionSwitch(on) {
     if (on) {
-      this.settings.getExclusion().subscribe(async e => {
-        let exclusion = e.data.filter(ex => {
+      this.settings.getExclusion().subscribe(async (e) => {
+        let exclusion = e.data.filter((ex) => {
           return ex.settingCode == 'SELF_EXCLUSION'
         })
         this.globalExclusion = exclusion[0].settingValue
@@ -3035,7 +3033,7 @@ export class CustomerComponent implements OnInit {
       selfExclusionStatus: this.sePatron.toString(),
     }
     return this.playerService.updatePatronExclusion(data).subscribe(
-      async e => {
+      async (e) => {
         this.notification.success('Success', `${e.message}`)
         this.getPlayerDetails()
         this.getPatronSelfExclusion()
@@ -3044,7 +3042,7 @@ export class CustomerComponent implements OnInit {
         // this.bannedPatron ? this.updatePatronStatus() : ''
         // !this.bannedPatron ? this.getPatronSelfExclusion() : ''
       },
-      error => {
+      (error) => {
         this.sePatron = this.sePatronHolder
         this.seDayLimit = this.seDayLimitHolder
         if (error.error.message != 'The self exclusion inputs has not been changed.') {
@@ -3062,7 +3060,7 @@ export class CustomerComponent implements OnInit {
       playerId: this.id,
     }
     return this.playerService.getPatronSelfExclusion(data).subscribe(
-      async e => {
+      async (e) => {
         this.newPatron = false
         this.getPrevPatron(e)
         this.sePatron = e.data[0].patronExclusion
@@ -3070,7 +3068,7 @@ export class CustomerComponent implements OnInit {
         this.seDayLimit = e.data[0].numberOfDays
         this.seDayLimitHolder = e.data[0].numberOfDays
       },
-      error => {
+      (error) => {
         this.newPatron = true
         if (error.error.message == 'No data found.') {
           this.sePatron = false
@@ -3097,7 +3095,7 @@ export class CustomerComponent implements OnInit {
   }
   onQueryParamsChange(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     if (currentSort) this.currentSort = currentSort
     const sortField = this.currentSort.key
     const sortOrder = this.currentSort.value
@@ -3131,7 +3129,7 @@ export class CustomerComponent implements OnInit {
 
   onQueryParamsChangePlayerAct(params: NzTableQueryParams): void {
     const { pageSize, pageIndex, sort, filter } = params
-    const currentSort = sort.find(item => item.value !== null)
+    const currentSort = sort.find((item) => item.value !== null)
     const sortField = (currentSort && currentSort.key) || null
     const sortOrder = (currentSort && currentSort.value) || null
     this.pageSize = pageSize
@@ -3165,32 +3163,32 @@ export class CustomerComponent implements OnInit {
   newKYCDocuments = []
   getS3ImageById() {
     return this.playerService.getS3Image(this.id).subscribe(
-      async data => {
+      async (data) => {
         this.base64Image = data.data
         // let kyc = this.kycChecker(this.base64Image.playerDocType)
         this.base64Image.map((x, y) => {
           let check = this.kycChecker(x.playerDocType)
           let awsS3 = x.imageURL.split('/')
-          ;(x.status = check.docStatus),
+          ;((x.status = check.docStatus),
             (x.modalId = check.modalId),
             (x.icon = check.icon),
             (x.name = check.name),
             (x.sizeImage =
               awsS3[0] === 'https:'
                 ? this.convertKb(parseInt(x.contentLength))
-                : this.computeFileSize(x.imageURL))
+                : this.computeFileSize(x.imageURL)))
         })
-        this.FRONTID = this.base64Image.filter(x => x.playerDocType === 'ID_FRONT')
-        this.BACKID = this.base64Image.filter(x => x.playerDocType === 'ID_BACK')
-        this.SELFIE = this.base64Image.filter(x => x.playerDocType === 'SELFIE')
-        this.SIGNATURE = this.base64Image.filter(x => x.playerDocType === 'SIGNATURE')
-        this.TERMS = this.base64Image.filter(x => x.playerDocType === 'TERMS')
-        this.oow = this.base64Image.filter(x => x.playerDocType === 'OOW')
-        this.AGREEMENT = this.base64Image.filter(x => x.playerDocType === 'AGREEMENT')
+        this.FRONTID = this.base64Image.filter((x) => x.playerDocType === 'ID_FRONT')
+        this.BACKID = this.base64Image.filter((x) => x.playerDocType === 'ID_BACK')
+        this.SELFIE = this.base64Image.filter((x) => x.playerDocType === 'SELFIE')
+        this.SIGNATURE = this.base64Image.filter((x) => x.playerDocType === 'SIGNATURE')
+        this.TERMS = this.base64Image.filter((x) => x.playerDocType === 'TERMS')
+        this.oow = this.base64Image.filter((x) => x.playerDocType === 'OOW')
+        this.AGREEMENT = this.base64Image.filter((x) => x.playerDocType === 'AGREEMENT')
         // this.FRONTBACK = this.FRONTID.concat(this.BACKID)
         // this.getImageInfo()
       },
-      err => {
+      (err) => {
         if (err.error.message == 'No data returned!') {
           this.No_image = false
         } else {
@@ -3392,7 +3390,7 @@ export class CustomerComponent implements OnInit {
     // Filter by search text (voucher number or amount) - client-side only
     if (this.voucherSearchText) {
       const searchLower = this.voucherSearchText.toLowerCase()
-      filtered = filtered.filter(voucher =>
+      filtered = filtered.filter((voucher) =>
         voucher.voucherNumber?.toLowerCase().includes(searchLower),
       )
     }
@@ -3483,12 +3481,12 @@ export class CustomerComponent implements OnInit {
           x.isEnabled = data.data[i].isEnabled
           return x
         })
-        this.newPatron_Payment = this.newPatron_Payment.filter(y => {
+        this.newPatron_Payment = this.newPatron_Payment.filter((y) => {
           return y.isEnabled === 'true' ? y : ''
         })
         this.InternalAdjustmentModal = true
       },
-      err => {
+      (err) => {
         console.log(err)
       },
     )
@@ -3512,7 +3510,7 @@ export class CustomerComponent implements OnInit {
         this.patronSelectedValue = []
         return this.notification.success('Success', res.message)
       },
-      error => {
+      (error) => {
         this.patronSelectedValue = []
         this.InternalAdjustmentConfirmationModal = false
         return this.notification.error('Error', error.error.message)
@@ -3579,7 +3577,7 @@ export class CustomerComponent implements OnInit {
         // Remove formatting on focus to allow plain number editing
         inputElement.value =
           this.limits
-            .find(limit => limit.gameType === gameType)
+            .find((limit) => limit.gameType === gameType)
             ?.dailyMaxAmount.replace(/[^0-9.]/g, '') || ''
         break
 
@@ -3600,7 +3598,7 @@ export class CustomerComponent implements OnInit {
         }
 
         // Update the value in `limits` array
-        const limit = this.limits.find(limit => limit.gameType === gameType)
+        const limit = this.limits.find((limit) => limit.gameType === gameType)
         if (limit) {
           limit.dailyMaxAmount = formattedValue // Assign formatted value to the specific limit
         }
@@ -3643,7 +3641,7 @@ export class CustomerComponent implements OnInit {
         sortType: this.sortOrder,
       }),
     )
-    this.store.pipe(select(Reducers.getPlayerActivityHistory)).subscribe(state => {
+    this.store.pipe(select(Reducers.getPlayerActivityHistory)).subscribe((state) => {
       let dataHolder = state.playerActivityHistory.data
       setTimeout(() => {
         // this.filteredPlayerList = state.PlayerList.data
@@ -3702,7 +3700,7 @@ export class CustomerComponent implements OnInit {
       (response: any) => {
         if (response && response.data) {
           this.voucherTotal = response.total || 0
-          this.vouchers = response.data.map(voucher => {
+          this.vouchers = response.data.map((voucher) => {
             return {
               // Display fields
               transactionType: 'Gaming Voucher',
@@ -3733,7 +3731,7 @@ export class CustomerComponent implements OnInit {
           this.voucherTotal = 0
         }
       },
-      error => {
+      (error) => {
         this.notification.error('Error', 'Failed to load vouchers')
         this.voucherTotal = 0
       },
@@ -3852,7 +3850,7 @@ export class CustomerComponent implements OnInit {
   }
   getPDFReceipt(id: any) {
     return this.playerService.getPDFReceipt(id).subscribe(
-      async res => {
+      async (res) => {
         let dataslice = res.data[0].imageURL.split('/')
 
         if (dataslice[0] === 'https:') {
@@ -3870,7 +3868,7 @@ export class CustomerComponent implements OnInit {
           )
         }
       },
-      error => {
+      (error) => {
         // return this.notification.error('Error', error.error.message)
         console.log(error.error.message)
       },
@@ -3888,8 +3886,8 @@ export class CustomerComponent implements OnInit {
       data.transactionType === 'CMS_WITHDRAWAL'
         ? data.withdrawalsToFundingSource
         : data.transactionType === 'CMS_DEPOSIT'
-        ? data.depositToGamingActivity
-        : data.adjustments
+          ? data.depositToGamingActivity
+          : data.adjustments
     this.processBy = data.processedBy
     this.patronStatus = data.transactionStatus
     this.reason = data.reason
@@ -3942,7 +3940,7 @@ export class CustomerComponent implements OnInit {
     const url = this.router.url
     const urlSegments = url.split('/')
     const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+      (s) => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
   }

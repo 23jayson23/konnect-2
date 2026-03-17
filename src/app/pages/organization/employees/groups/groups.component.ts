@@ -20,6 +20,7 @@ interface GroupDataItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-groups',
   templateUrl: './groups.component.html',
   styleUrls: ['./groups.component.scss'],
@@ -192,12 +193,12 @@ export class GroupsComponent implements OnInit {
     const lists = this.groupList
     const fuse = new Fuse(lists, options)
     this.filteredGroupList = this.groupFilter
-      ? fuse.search(this.groupFilter).map(item => {
+      ? fuse.search(this.groupFilter).map((item) => {
           return item.item
         })
       : lists
     if (date) {
-      this.filteredGroupList = this.filteredGroupList.filter(f => {
+      this.filteredGroupList = this.filteredGroupList.filter((f) => {
         let ret = false
         let startdate = new Date(
           date[0].getFullYear() +
@@ -225,7 +226,7 @@ export class GroupsComponent implements OnInit {
 
   getGroupList() {
     this.store.dispatch(new UserManagementActions.GroupList())
-    this.store.pipe(select(Reducers.getGroupList)).subscribe(state => {
+    this.store.pipe(select(Reducers.getGroupList)).subscribe((state) => {
       this.groupList = state.GroupList
       setTimeout(() => {
         if (this.groupList) {
@@ -377,12 +378,12 @@ export class GroupsComponent implements OnInit {
       this.loadingJson = false
       this.downloading = false
 
-      this.JsonFields = this.listOfColumnGroup.map(a => {
+      this.JsonFields = this.listOfColumnGroup.map((a) => {
         return a.title
       })
-      this.JsonTable.forEach(element => {
+      this.JsonTable.forEach((element) => {
         this.JsonData += this.listOfColumnGroup
-          .map(a => {
+          .map((a) => {
             return element[a.dataIndex]
           })
           .join(',')
@@ -395,9 +396,7 @@ export class GroupsComponent implements OnInit {
   }
 
   updateDateTime() {
-    this.doc_gen = moment()
-      .format('MMMM-DD-YYYY HH:mm:ss')
-      .replace(/(-)/g, ' ')
+    this.doc_gen = moment().format('MMMM-DD-YYYY HH:mm:ss').replace(/(-)/g, ' ')
   }
 
   printCSV(title, pdf?) {
@@ -415,18 +414,12 @@ export class GroupsComponent implements OnInit {
     let splitDays = this.selected_day.split(';')
     this.period =
       splitDays.length == 1 && splitDays[0]
-        ? moment(splitDays)
-            .format(date_format)
-            .replace(/(-)/g, ' ')
+        ? moment(splitDays).format(date_format).replace(/(-)/g, ' ')
         : start && end
-        ? moment(splitDays[0])
-            .format(date_format)
-            .replace(/(-)/g, ' ') +
-          ' - ' +
-          moment(splitDays[1])
-            .format(date_format)
-            .replace(/(-)/g, ' ')
-        : ''
+          ? moment(splitDays[0]).format(date_format).replace(/(-)/g, ' ') +
+            ' - ' +
+            moment(splitDays[1]).format(date_format).replace(/(-)/g, ' ')
+          : ''
     var csvStr = ''
     csvStr += 'Version Number: ' + this.version + '\n'
     csvStr += this.period ? 'Date/Time Period: ' + this.period + '\n' : ''

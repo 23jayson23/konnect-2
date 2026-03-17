@@ -1,6 +1,7 @@
 import { Component } from '@angular/core'
 
 @Component({
+  standalone: false,
   selector: 'cui-system-500',
   templateUrl: './500.component.html',
 })

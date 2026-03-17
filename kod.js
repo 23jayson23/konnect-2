@@ -612,7 +612,6 @@ var options = {
     shell: true,
     env: {
         ...process.env,
-        NODE_OPTIONS: '--openssl-legacy-provider'
     }
 };
 var path = `src/assets/config/env.${env}.json`
