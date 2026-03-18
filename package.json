@@ -3,7 +3,7 @@
   "version": "24.2.24305",
   "private": true,
   "engines": {
-    "node": "22.x",
+    "node": "22.22.1",
     "yarn": "1.22.22"
   },
   "scripts": {

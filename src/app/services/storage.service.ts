@@ -2,11 +2,13 @@ import { Injectable } from '@angular/core'
 import SecureStorage from 'secure-web-storage'
 import { SHA256, AES, Utf8, PBKDF2, Hex } from 'crypto-es'
 
-// SALT_KEY stores a random per-installation salt in plain localStorage (public by design —
-// a salt is not a secret; it only ensures the derived key is unique per installation).
 const SALT_KEY = '_ls_salt'
 const PBKDF2_ITERATIONS = 310_000
 const KEY_SIZE = 8 // 8 × 32-bit words = 256 bits
+
+// The derived key is cached in sessionStorage so it survives page reloads
+// (including dev hot-reloads) but is automatically wiped when the tab closes.
+const SESSION_KEY = '_dk'
 
 @Injectable({
   providedIn: 'root',
@@ -15,25 +17,24 @@ export class StorageService {
   private _derivedKey: string | null = null
 
   constructor() {
-    // Wipe the in-memory key whenever the tab closes or the page is refreshed.
-    // After a reload the user must log in again to reinitialize the key.
-    window.addEventListener('beforeunload', () => this.wipeKey())
+    // Restore the derived key from sessionStorage if available (e.g. after a
+    // page reload or dev hot-reload). sessionStorage is scoped to the tab and
+    // cleared automatically when the tab/browser closes.
+    const cached = sessionStorage.getItem(SESSION_KEY)
+    if (cached) {
+      this._derivedKey = cached
+    }
   }
 
-  /**
-   * Derive and cache the AES key from the user's plaintext password.
-   * Must be called once immediately after a successful login, before any
-   * setJsonValue/getJsonValue calls are made.
-   *
-   * The random salt is generated on first use and stored in plain localStorage
-   * (salts are public by design). On subsequent logins the same salt is reused
-   * so existing encrypted values remain readable.
-   */
   initializeKey(password: string): void {
+    // Skip the expensive PBKDF2 derivation if the key is already initialized
+    if (this._derivedKey) {
+      return
+    }
+
     let saltHex = localStorage.getItem(SALT_KEY)
 
     if (!saltHex) {
-      // Generate a cryptographically random 128-bit salt and persist it.
       const saltBytes = new Uint8Array(16)
       crypto.getRandomValues(saltBytes)
       saltHex = Array.from(saltBytes, (b) => b.toString(16).padStart(2, '0')).join('')
@@ -45,11 +46,16 @@ export class StorageService {
       keySize: KEY_SIZE,
       iterations: PBKDF2_ITERATIONS,
     }).toString()
+
+    // Persist in sessionStorage so the key survives page reloads within
+    // the same tab. Automatically cleared when the tab closes.
+    sessionStorage.setItem(SESSION_KEY, this._derivedKey)
   }
 
-  /** Wipe the in-memory key. Call on logout and it is called automatically on tab close. */
+  /** Wipe the in-memory key and its sessionStorage cache. Call on logout. */
   wipeKey(): void {
     this._derivedKey = null
+    sessionStorage.removeItem(SESSION_KEY)
   }
 
   get isKeyInitialized(): boolean {
