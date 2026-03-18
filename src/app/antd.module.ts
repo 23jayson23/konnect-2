@@ -53,9 +53,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip'
 import { NzTreeModule } from 'ng-zorro-antd/tree'
 import { NzAlertModule } from 'ng-zorro-antd/alert'
 import { NzDrawerModule } from 'ng-zorro-antd/drawer'
-import { NzMessageModule } from 'ng-zorro-antd/message'
 import { NzModalModule } from 'ng-zorro-antd/modal'
-import { NzNotificationModule } from 'ng-zorro-antd/notification'
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm'
 import { NzProgressModule } from 'ng-zorro-antd/progress'
 import { NzResultModule } from 'ng-zorro-antd/result'
@@ -119,9 +117,7 @@ const MODULES = [
   NzTreeModule,
   NzAlertModule,
   NzDrawerModule,
-  NzMessageModule,
   NzModalModule,
-  NzNotificationModule,
   NzPopconfirmModule,
   NzProgressModule,
   NzResultModule,
@@ -138,7 +134,7 @@ const MODULES = [
 const antDesignIcons = AllIcons as {
   [key: string]: IconDefinition
 }
-const icons: IconDefinition[] = Object.keys(antDesignIcons).map(key => antDesignIcons[key])
+const icons: IconDefinition[] = Object.keys(antDesignIcons).map((key) => antDesignIcons[key])
 
 @NgModule({
   imports: [...MODULES],

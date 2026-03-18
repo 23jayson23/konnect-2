@@ -3,7 +3,7 @@
   "version": "24.2.24305",
   "private": true,
   "engines": {
-    "node": "20.20.1",
+    "node": "22.x",
     "yarn": "1.22.22"
   },
   "scripts": {
@@ -25,24 +25,24 @@
     ]
   },
   "dependencies": {
-    "@angular/animations": "~19.2.0",
-    "@angular/cdk": "~19.2.0",
-    "@angular/common": "~19.2.0",
-    "@angular/compiler": "~19.2.0",
-    "@angular/core": "~19.2.0",
-    "@angular/forms": "~19.2.0",
-    "@angular/google-maps": "~19.2.0",
-    "@angular/localize": "~19.2.0",
-    "@angular/platform-browser": "~19.2.0",
-    "@angular/platform-browser-dynamic": "~19.2.0",
-    "@angular/router": "~19.2.0",
-    "@ant-design/icons-angular": "^19.0.0",
+    "@angular/animations": "~20.3.0",
+    "@angular/cdk": "~20.0.0",
+    "@angular/common": "~20.3.0",
+    "@angular/compiler": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/forms": "~20.3.0",
+    "@angular/google-maps": "~20.0.0",
+    "@angular/localize": "~20.3.0",
+    "@angular/platform-browser": "~20.3.0",
+    "@angular/platform-browser-dynamic": "~20.3.0",
+    "@angular/router": "~20.3.0",
+    "@ant-design/icons-angular": "^20.0.0",
     "@ctrl/tinycolor": "^3.6.1",
     "@ng-idle/core": "~15.0.0",
     "@ng-idle/keepalive": "~15.0.0",
-    "@ngrx/effects": "~19.0.0",
-    "@ngrx/router-store": "~19.0.0",
-    "@ngrx/store": "~19.0.0",
+    "@ngrx/effects": "~20.0.0",
+    "@ngrx/router-store": "~20.0.0",
+    "@ngrx/store": "~20.0.0",
     "@ngx-translate/core": "~15.0.0",
     "@toast-ui/editor": "^2.5.2",
     "bootstrap": "4.6.2",
@@ -60,7 +60,7 @@
     "moment": "^2.30.1",
     "moment-timezone": "^0.5.45",
     "ng-chartist": "~8.3.2",
-    "ng-zorro-antd": "~19.0.0",
+    "ng-zorro-antd": "~20.0.0",
     "ng2-charts": "~5.0.0",
     "ng2-pdf-viewer": "~10.4.0",
     "ngx-gauge": "~8.0.0",
@@ -74,11 +74,11 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-builders/custom-webpack": "~19.0.0",
-    "@angular-devkit/build-angular": "~19.2.0",
-    "@angular/cli": "~19.2.0",
-    "@angular/compiler-cli": "~19.2.0",
-    "@angular/language-service": "~19.2.0",
+    "@angular-builders/custom-webpack": "~20.0.0",
+    "@angular-devkit/build-angular": "~20.3.0",
+    "@angular/cli": "~20.3.0",
+    "@angular/compiler-cli": "~20.3.0",
+    "@angular/language-service": "~20.3.0",
     "@types/cross-spawn": "^6.0.6",
     "@types/inquirer": "^9.0.9",
     "@types/jasmine": "~5.1.0",
@@ -99,6 +99,6 @@
     "stylelint": "^16.6.0",
     "stylelint-config-standard-scss": "^13.1.0",
     "ts-node": "~10.9.0",
-    "typescript": "~5.7.2"
+    "typescript": "~5.8.2"
   }
 }
