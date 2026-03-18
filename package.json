@@ -47,7 +47,6 @@
     "@toast-ui/editor": "^2.5.2",
     "bootstrap": "4.6.2",
     "buffer": "^6.0.3",
-    "c3": "^0.7.20",
     "chart.js": "^4.4.7",
     "chartist": "^1.3.0",
     "core-js": "^3.37.0",

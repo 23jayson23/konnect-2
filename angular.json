@@ -55,10 +55,9 @@
               "./node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
               "./node_modules/bootstrap/dist/css/bootstrap.min.css",
               "./node_modules/chartist/dist/index.css",
-              "./node_modules/c3/c3.min.css",
               "src/global.scss"
             ],
-            "scripts": ["./node_modules/c3/c3.min.js"],
+            "scripts": [],
             "customWebpackConfig": {
               "path": "./webpack.config.js"
             }
