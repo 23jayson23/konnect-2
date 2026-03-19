@@ -1,5 +1,16 @@
 import { IReportColumns, reportColumns, reportColumnVariants } from './reports-columns'
 
+/** Named constants for report keys — use these instead of raw string literals */
+export const REPORT_KEY = {
+  SYSTEM_ALTERATION: '8',
+  PLAYER_ACTIVITY_SUMMARY: '15',
+  FAILED_TRANSACTIONS: '21',
+  AUDIT_TRAIL: '23',
+  VOUCHER_LIABILITY: '34',
+  VOUCHER: '33',
+} as const
+export type ReportKey = (typeof REPORT_KEY)[keyof typeof REPORT_KEY]
+
 export interface IReportConfigs {
   name: string
   key: string
@@ -76,7 +87,7 @@ export const customMap = (totalKeys: string[], sampleKeys: string[]): Record<str
     {
       test: /wat(in|out)/,
       map: (() => {
-        const hasOut = lowerSampleKeys.some(k => k.includes('watout'))
+        const hasOut = lowerSampleKeys.some((k) => k.includes('watout'))
         return {
           totalwatinoutdevice: hasOut ? 'wat_out_device' : 'wat_in_device',
           totalwatinoutsystem: hasOut ? 'wat_out_system' : 'wat_in_system',
@@ -96,7 +107,7 @@ export const customMap = (totalKeys: string[], sampleKeys: string[]): Record<str
   ]
 
   for (const p of patterns) {
-    if (lowerTotalKeys.some(k => p.test.test(k))) {
+    if (lowerTotalKeys.some((k) => p.test.test(k))) {
       return p.map
     }
   }
@@ -604,11 +615,11 @@ const baseReports = [
   // },
 ]
 
-export const reportConfig: IReportConfigs[] = baseReports.map(r => ({
+export const reportConfig: IReportConfigs[] = baseReports.map((r) => ({
   ...r,
   columns: reportColumns[r.key] || [],
   sortOrder: null,
-  sub: (r.sub || []).map(sub => ({
+  sub: (r.sub || []).map((sub) => ({
     ...sub,
     columns: reportColumns[sub.key] || [],
     sortOrder: null,

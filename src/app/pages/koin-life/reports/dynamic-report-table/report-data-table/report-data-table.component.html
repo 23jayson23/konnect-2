@@ -1,0 +1,98 @@
+<nz-table
+  #reportTable
+  class="table overflow-auto"
+  nzShowSizeChanger
+  [nzData]="state().response.data"
+  [nzFrontPagination]="false"
+  (nzQueryParams)="queryParamsChange.emit($event)">
+  <thead>
+    <tr>
+      @for (column of report().columns; track column.data) {
+        <th
+          [nzSortFn]="true"
+          [nzColumnKey]="column.data"
+          [nzSortOrder]="
+            state().sortColumn === column.data
+              ? (state().sortType === 'ASC' ? 'ascend' : state().sortType === 'DESC' ? 'descend' : null)
+              : null
+          "
+          (nzSortOrderChange)="sortOrderChange.emit({ order: $event, key: column.data })"
+          class="text-center">
+          {{ column.header }}
+        </th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of state().response.data; track $index) {
+      <tr>
+        @for (col of report().columns; track col.data) {
+          <td>
+            @if (col.data === 'status') {
+              <span [ngClass]="statusClass[(row[col.data] || '').toLowerCase()]">
+                {{ row[col.data] }}
+              </span>
+            } @else {
+              {{ row[col.data] }}
+            }
+          </td>
+        }
+      </tr>
+    }
+    <!-- Grand Total row -->
+    @if (state().grandTotal) {
+      <tr>
+        <td [attr.colspan]="countGrandTotalCols(state().grandTotal, report().columns)" style="text-align: right;">
+          <b>{{ report().key === REPORT_KEY.FAILED_TRANSACTIONS ? 'Failed Transaction Total Amount' : 'Grand Total' }}</b>
+        </td>
+        @for (col of report().columns.slice(countGrandTotalCols(state().grandTotal, report().columns)); track col.data) {
+          <td>{{ state().grandTotal[col.data] || '' }}</td>
+        }
+      </tr>
+    }
+    <!-- Failed Transaction Count row -->
+    @if (state().grandTotal && report().key === REPORT_KEY.FAILED_TRANSACTIONS) {
+      <tr>
+        <td [attr.colspan]="countGrandTotalCols(state().grandTotal, report().columns)" style="text-align: right;">
+          <b>Failed Transaction Count</b>
+        </td>
+        @for (col of report().columns.slice(countGrandTotalCols(state().grandTotal, report().columns)); track col.data) {
+          <td>{{ state().grandTotal[col.data] ? state().total : '' }}</td>
+        }
+      </tr>
+    }
+    <!-- CMS Deposit totals (Audit Trail) -->
+    @if (state().cmsDepositTotals && report().key === REPORT_KEY.AUDIT_TRAIL) {
+      <tr>
+        <td [attr.colspan]="countGrandTotalCols(state().grandTotal, report().columns)" style="text-align: right;">
+          <b>Successful CMS_Deposits</b>
+        </td>
+        @for (col of report().columns.slice(countGrandTotalCols(state().grandTotal, report().columns)); track col.data) {
+          <td>{{ state().cmsDepositTotals[col.data] || '' }}</td>
+        }
+      </tr>
+    }
+    <!-- CMS Withdrawal totals (Audit Trail) -->
+    @if (state().cmsWithdrawalTotals && report().key === REPORT_KEY.AUDIT_TRAIL) {
+      <tr>
+        <td [attr.colspan]="countGrandTotalCols(state().grandTotal, report().columns)" style="text-align: right;">
+          <b>Successful CMS_Withdrawals</b>
+        </td>
+        @for (col of report().columns.slice(countGrandTotalCols(state().grandTotal, report().columns)); track col.data) {
+          <td>{{ state().cmsWithdrawalTotals[col.data] || '' }}</td>
+        }
+      </tr>
+    }
+  </tbody>
+</nz-table>
+<nz-pagination
+  class="paginate-right mt-3"
+  nzShowSizeChanger
+  [nzPageSizeOptions]="[10, 20, 50, 100]"
+  [nzPageIndex]="state().page"
+  [nzPageSize]="state().limit"
+  [nzTotal]="state().total"
+  (nzPageIndexChange)="pageIndexChange.emit($event)"
+  (nzPageSizeChange)="pageSizeChange.emit($event)">
+</nz-pagination>
+

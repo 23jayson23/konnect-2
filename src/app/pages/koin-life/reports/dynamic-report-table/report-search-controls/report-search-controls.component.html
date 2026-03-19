@@ -1,0 +1,60 @@
+<div class="row justify-content-between mb-3">
+  @if (report().key === REPORT_KEY.VOUCHER) {
+    <div class="col-12 col-xl-3">
+      <nz-select
+        class="w-100 filter"
+        nzSize="large"
+        [ngModel]="state().status"
+        (ngModelChange)="onStatusChange($event)"
+        [ngModelOptions]="{ standalone: true }"
+        nzPlaceHolder="Select Status">
+        <nz-option nzValue="" nzLabel="All Statuses"></nz-option>
+        <nz-option nzValue="Available" nzLabel="Available"></nz-option>
+        <nz-option nzValue="Redeemed" nzLabel="Redeemed"></nz-option>
+        <nz-option nzValue="Expired" nzLabel="Expired"></nz-option>
+        <nz-option nzValue="Cancelled" nzLabel="Cancelled"></nz-option>
+      </nz-select>
+    </div>
+  }
+  <div class="col-12 col-md-5 col-xl-4">
+    @if (report().dateType === 'range') {
+      <nz-range-picker
+        class="w-100"
+        nzFormat="yyyy-MM-dd"
+        nzSize="large"
+        [ngModel]="state().dateRange"
+        (ngModelChange)="onDateRangeChange($event)"
+        [ngModelOptions]="{ standalone: true }"
+        [nzDisabledDate]="disabledFutureDate">
+      </nz-range-picker>
+    }
+    @if (report().dateType === 'single') {
+      <nz-date-picker
+        class="w-100"
+        nzFormat="yyyy-MM-dd"
+        nzSize="large"
+        [ngModel]="state().dateSingle"
+        (ngModelChange)="onDateSingleChange($event)"
+        [ngModelOptions]="{ standalone: true }"
+        [nzDisabledDate]="disabledFutureDate">
+      </nz-date-picker>
+    }
+  </div>
+  <div class="col-12 col-xl-5 flex-end">
+    <div class="row justify-content-end">
+      <div class="col-6">
+        <button nz-button nzSize="large" nzType="primary" class="mr-0 w-100" (click)="search.emit()">
+          Go
+        </button>
+      </div>
+      @if (showReset) {
+        <div class="col-6">
+          <button nz-button nzSize="large" nzType="default" class="mr-0 w-100" (click)="reset.emit()">
+            Reset
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+

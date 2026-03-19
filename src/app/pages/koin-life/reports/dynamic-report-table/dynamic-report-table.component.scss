@@ -1,138 +1,17 @@
 @import 'src/app/components/mixins.scss';
 
-.export-btn {
-  padding: 6.4px 15px;
-  font-size: 14px;
-  font-weight: 300;
-}
-
-nz-table {
-  tbody tr td {
-    text-align: center;
-    max-width: 200px;
-  }
-}
-
 nz-range-picker {
   padding: 10px !important;
-}
-
-button {
-  &[nz-button]:not([nzType='link']) {
-    height: 120px;
-    width: 100%;
-    border-radius: 6px !important;
-
-    &:hover {
-      border-color: $primary-color;
-
-      span {
-        color: $primary-color;
-      }
-    }
-
-    img {
-      height: 30px;
-      margin-bottom: 14px;
-    }
-
-    span {
-      display: block;
-      color: $dark;
-      font-weight: 500;
-      font-size: 13px;
-    }
-  }
-}
-
-.button-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .show {
   display: block !important;
 }
 
-.table {
-  th {
-    vertical-align: middle;
-  }
-}
-
-button.ant-btn-link {
-  color: $primary-color !important;
-}
-
-button.btn-back {
-  color: $dark !important;
-}
-
 .hovered {
   background-color: var(--kit-border);
 }
 
-.paginate-right {
-  display: flex;
-  justify-content: end;
-}
-
 .border-bottom {
   border-bottom: black 1px solid;
-}
-
-.stats-card {
-  display: flex;
-  justify-content: space-between;
-  padding: 16px 24px;
-  border-radius: 16px;
-  border: 1px solid #e5e5e5;
-  background: #fff;
-}
-
-.stat {
-  flex: 1;
-}
-
-.divider {
-  width: 1px;
-  background: #e5e5e5;
-  margin: 0 1rem;
-}
-
-.value {
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.label {
-  color: #777;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.dot {
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 6px;
-}
-
-.success {
-  background-color: #4caf50;
-}
-
-.failed {
-  background-color: #f44336;
-}
-
-.text-primary {
-  color: var(--kit-color-blue) !important;
-}
-
-.ant-tag {
-  background-color: #f0edf5;
-  color: #7e7d80;
 }
