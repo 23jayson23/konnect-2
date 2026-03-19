@@ -17,127 +17,174 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'organization/dashboard',
+        redirectTo: 'koin-life/reports',
         pathMatch: 'full',
       },
+
+      // ── Organization ──────────────────────────────────────────────
       {
-        path: 'organization/dashboard',
+        path: 'organization',
+        children: [
+          {
+            path: '',
+            redirectTo: 'dashboard',
+            pathMatch: 'full',
+          },
+          {
+            path: 'dashboard',
+            canActivate: [AuthGuard],
+            loadChildren: () =>
+              import('src/app/pages/organization/dashboard/dashboard.module').then(
+                (m) => m.DashboardModule,
+              ),
+          },
+          {
+            path: 'employees',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'organization:employees', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/pages/organization/employees/employees.module').then(
+                (m) => m.EmployeesModule,
+              ),
+          },
+          {
+            path: 'settings',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'organization:settings', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/pages/organization/settings/settings.module').then(
+                (m) => m.SettingsModule,
+              ),
+          },
+          {
+            path: 'tipping',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'organization:tipping', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/pages/organization/tipping/tipping.module').then(
+                (m) => m.TippingModule,
+              ),
+          },
+        ],
+      },
+
+      // ── Account ───────────────────────────────────────────────────
+      {
+        path: 'account',
         canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/organization/dashboard/dashboard.module').then(
-            m => m.DashboardModule,
-          ),
+        children: [
+          {
+            path: '',
+            redirectTo: 'profile',
+            pathMatch: 'full',
+          },
+          {
+            path: 'edit-profile',
+            loadChildren: () =>
+              import('src/app/pages/account/profile/edit-profile/edit-profile.module').then(
+                (m) => m.EditProfileModule,
+              ),
+          },
+          {
+            path: 'profile',
+            loadChildren: () =>
+              import('src/app/pages/account/profile/profile.module').then((m) => m.ProfileModule),
+          },
+          {
+            path: 'change-password',
+            loadChildren: () =>
+              import('src/app/pages/account/change-password/change-password.module').then(
+                (m) => m.ChangePasswordModule,
+              ),
+          },
+          {
+            path: 'notifications',
+            loadChildren: () =>
+              import('src/app/pages/account/notifications/notifications.module').then(
+                (m) => m.NotificationsModule,
+              ),
+          },
+        ],
       },
+
+      // ── KOIN Life ─────────────────────────────────────────────────
       {
-        path: 'organization/employees',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'organization:employees', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/pages/organization/employees/employees.module').then(
-            m => m.EmployeesModule,
-          ),
+        path: 'koin-life',
+        children: [
+          {
+            path: '',
+            redirectTo: 'reports',
+            pathMatch: 'full',
+          },
+          {
+            path: 'customers',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'koin-life:customers', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/shared/modules/customer-management/customer-management.module').then(
+                (m) => m.CustomerManagementModule,
+              ),
+          },
+          {
+            path: 'reports',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'koin-life:report', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/pages/koin-life/reports/reports.module').then((m) => m.ReportsModule),
+          },
+        ],
       },
+
+      // ── KOIN Direct ───────────────────────────────────────────────
       {
-        path: 'account/edit-profile',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/account/profile/edit-profile/edit-profile.module').then(
-            m => m.EditProfileModule,
-          ),
+        path: 'koin-direct',
+        children: [
+          {
+            path: '',
+            redirectTo: 'reports',
+            pathMatch: 'full',
+          },
+          {
+            path: 'customers',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'koin-direct:customers', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/shared/modules/customer-management/customer-management.module').then(
+                (m) => m.CustomerManagementModule,
+              ),
+          },
+          {
+            path: 'reports',
+            canActivate: [AuthGuard, PermissionGuard],
+            data: { permission: { module: 'koin-direct:report', access: 'R' } },
+            loadChildren: () =>
+              import('src/app/pages/koin-direct/reports/reports.module').then(
+                (m) => m.ReportsModule,
+              ),
+          },
+        ],
       },
-      {
-        path: 'account/profile',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/account/profile/profile.module').then(m => m.ProfileModule),
-      },
-      {
-        path: 'account/change-password',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/account/change-password/change-password.module').then(
-            m => m.ChangePasswordModule,
-          ),
-      },
-      // doesnt seem like its being used
-      // {
-      //   path: 'properties-management',
-      //   canActivate: [AuthGuard],
-      //   loadChildren: () =>
-      //     import('src/app/pages/properties-management/properties-management.module').then(
-      //       m => m.PropertiesManagementModule,
-      //     ),
-      // },
-      {
-        path: 'account/notifications',
-        canActivate: [AuthGuard],
-        loadChildren: () =>
-          import('src/app/pages/account/notifications/notifications.module').then(
-            m => m.NotificationsModule,
-          ),
-      },
-      {
-        path: 'organization/settings',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'organization:settings', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/pages/organization/settings/settings.module').then(m => m.SettingsModule),
-      },
-      {
-        path: 'organization/tipping',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'organization:tipping', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/pages/organization/tipping/tipping.module').then(m => m.TippingModule),
-      },
-      // i think this is now obsolete since we will be having a finance portal
+
+      // ── Legacy ────────────────────────────────────────────────────
       {
         path: 'settlement',
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('src/app/pages/legacy/settlement/settlement.module').then(m => m.SettlementModule),
-      },
-      {
-        path: 'koin-direct/customers',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'koin-direct:customers', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/shared/modules/customer-management/customer-management.module').then(
-            m => m.CustomerManagementModule,
+          import('src/app/pages/legacy/settlement/settlement.module').then(
+            (m) => m.SettlementModule,
           ),
-      },
-      {
-        path: 'koin-life/customers',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'koin-life:customers', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/shared/modules/customer-management/customer-management.module').then(
-            m => m.CustomerManagementModule,
-          ),
-      },
-      {
-        path: 'koin-direct/reports',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'koin-direct:report', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/pages/koin-direct/reports/reports.module').then(m => m.ReportsModule),
-      },
-      {
-        path: 'koin-life/reports',
-        canActivate: [AuthGuard, PermissionGuard],
-        data: { permission: { module: 'koin-life:report', access: 'R' } },
-        loadChildren: () =>
-          import('src/app/pages/koin-life/reports/reports.module').then(m => m.ReportsModule),
       },
     ],
   },
+
+  // ── Auth (unauthenticated) ──────────────────────────────────────
   {
     path: 'auth',
     component: LayoutAuthComponent,
     children: [
       {
         path: '',
-        loadChildren: () => import('src/app/pages/auth/auth.module').then(m => m.AuthModule),
+        loadChildren: () => import('src/app/pages/auth/auth.module').then((m) => m.AuthModule),
       },
     ],
   },
