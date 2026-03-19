@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core'
-import { HttpClient, HttpHeaders } from '@angular/common/http'
 import {
-  HttpRequest,
-  HttpHandler,
-  HttpEvent,
-  HttpInterceptor,
   HttpErrorResponse,
+  HttpEvent,
+  HttpHandler,
+  HttpInterceptor,
+  HttpRequest,
 } from '@angular/common/http'
 import { Observable } from 'rxjs'
 import { tap } from 'rxjs/operators'
@@ -14,7 +13,10 @@ import { LocalService } from './local.service'
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  constructor(private router: Router, private localService: LocalService) {}
+  constructor(
+    private router: Router,
+    private localService: LocalService,
+  ) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let userInfo = this.localService.getJsonValue('userInfo')
@@ -32,12 +34,11 @@ export class AuthInterceptor implements HttpInterceptor {
         () => {},
         (err: any) => {
           if (err instanceof HttpErrorResponse) {
-            // console.log(err.error.message !== 'Invalid session.')
-            let msg = err.error
+            const msg = err.error
+            const errorStatus = err.status
             if (
-              (msg.message !== 'Invalid session. Please specify session.' &&
-                msg.message !== 'Invalid session.') ||
-              err.url.includes('GetUserDetailsById')
+              (errorStatus !== 401 && !msg?.message?.includes('Invalid session')) ||
+              err?.url?.includes('GetUserDetailsById')
             ) {
               return
             } else {
