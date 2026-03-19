@@ -221,26 +221,65 @@ docker run -p 80:80 konnect-kontrol-panel
 
 ## 🧪 Testing
 
+The project uses **Karma** as the test runner and **Jasmine** as the testing framework. Test files live alongside the source code they cover using the `*.spec.ts` naming convention.
+
+### Running Tests
+
 ```bash
-# Run unit tests
+# Run all tests in headless mode (single run, no browser window — ideal for CI or quick checks)
+yarn test:ci
+
+# Run all tests in watch mode (opens a Chrome window, re-runs on file changes)
 yarn test
 
-# Run e2e tests  
-yarn e2e
+# Run tests for a specific file or directory
+yarn ng test --no-watch --browsers=ChromeHeadless --include='src/app/pages/koin-life/reports/**/*.spec.ts'
 
-# Lint code
-yarn tslint
+# Run a single spec file
+yarn ng test --no-watch --browsers=ChromeHeadless --include='src/app/pages/koin-life/reports/report-data-transform.service.spec.ts'
 ```
+
+### Writing Tests
+
+Test files should be co-located with the code they test:
+
+```
+src/app/pages/koin-life/reports/
+├── reports.component.ts
+├── reports.component.spec.ts          ← component test
+├── report-data-transform.service.ts
+├── report-data-transform.service.spec.ts  ← service test
+└── dynamic-report-table/
+    ├── dynamic-report-table.component.ts
+    ├── dynamic-report-table.component.spec.ts
+    └── report-header/
+        ├── report-header.component.ts
+        └── report-header.component.spec.ts
+```
+
+**Key conventions:**
+- Use `NO_ERRORS_SCHEMA` or template overrides when testing components that import heavy ng-zorro modules to avoid deep dependency issues.
+- Use `jasmine.createSpyObj` to mock injected services.
+- Use `provideNoopAnimations()` when a component under test uses ng-zorro modules that depend on Angular animations (e.g., `NzSelectModule`).
+- For standalone components, use `TestBed.overrideComponent()` to replace `imports` and `template` when the real template pulls in unregistered icons or complex dependencies.
+
+### Test Configuration
+
+| File | Purpose |
+|------|---------|
+| `src/karma.conf.js` | Karma runner configuration (browsers, reporters, plugins) |
+| `src/tsconfig.spec.json` | TypeScript config for test compilation |
+| `src/test.ts` | Test environment bootstrap (initializes Angular testing module) |
 
 ---
 
 ## 📚 Key Technologies
 
-- **Angular 11** - Frontend framework
-- **NgRx** - State management
-- **ng-zorro-antd** - UI component library
+- **Angular 20** - Frontend framework
+- **NgRx 20** - State management
+- **ng-zorro-antd 20** - UI component library
+- **Karma + Jasmine** - Unit testing
 - **Chart.js** - Data visualization
-- **Angular Material** - Additional UI components
 - **RxJS** - Reactive programming
 
 ---
