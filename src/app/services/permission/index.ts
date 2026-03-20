@@ -114,7 +114,7 @@ export class Permission implements OnInit {
   }
 
   flattenModulePermission(allPermissions: Record<string, string[]>, modules: ModuleLike[]) {
-    modules.forEach(module => {
+    modules.forEach((module) => {
       if (module.status == ModuleStatus.Active) {
         allPermissions[module.moduleName] = module.rolePermissions
           ? module.rolePermissions.split(PERMISSION_DELIMITER)
@@ -130,11 +130,11 @@ export class Permission implements OnInit {
     if (this.localService.getJsonValue('userInfo')) {
       this.session = JSON.parse(this.localService.getJsonValue('userInfo'))
     }
-    this.menuService.getMenuData().subscribe(menuData => {
+    this.menuService.getMenuData().subscribe((menuData) => {
       this.menuData = menuData
     })
     this.allAccess = {}
-    this.menuData.forEach(access => {
+    this.menuData.forEach((access) => {
       if (this.session && this.session.data.programsPermissions) {
         this.flattenModulePermission(
           this.allAccess,
@@ -152,9 +152,9 @@ export class Permission implements OnInit {
 
     // Support multiple module names separated by '|'
     if (typeof module === 'string' && module.includes('|')) {
-      const modules = module.split('|').map(m => m.trim())
+      const modules = module.split('|').map((m) => m.trim())
       return modules.some(
-        m => typeof this.allAccess[m] != 'undefined' && this.allAccess[m].indexOf(access) >= 0,
+        (m) => typeof this.allAccess[m] != 'undefined' && this.allAccess[m].indexOf(access) >= 0,
       )
     }
     return true
@@ -182,7 +182,7 @@ export class Permission implements OnInit {
         }
 
         if (module.subModules && Array.isArray(module.subModules)) {
-          module.subModules.forEach(sub => flattenModule(sub, category))
+          module.subModules.forEach((sub) => flattenModule(sub, category))
         }
       }
     }
@@ -213,7 +213,7 @@ export class Permission implements OnInit {
 
     // Extract the first segment after the hash (if present)
     const segment = urlSegments.find(
-      s => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
+      (s) => s && ['organization', 'account', 'koin-direct', 'koin-life'].includes(s),
     )
     return segment || 'organization'
   }
@@ -232,7 +232,7 @@ export class Permission implements OnInit {
     if (Object.keys(this.flattenedMenuAccess).length === 0) return false
 
     // Check if any module belongs to this category
-    return Object.values(this.flattenedMenuAccess).some(entry => entry.category === categoryKey)
+    return Object.values(this.flattenedMenuAccess).some((entry) => entry.category === categoryKey)
   }
 
   hasAccessToMenu(module: ModuleKey, access: AccessKey, category?: string): boolean {
@@ -243,8 +243,8 @@ export class Permission implements OnInit {
 
     // Support multiple module names separated by '|'
     if (typeof module === 'string' && module.includes('|')) {
-      const modules = module.split('|').map(m => m.trim())
-      return modules.some(m => this.hasAccessToMenu(m, access, category))
+      const modules = module.split('|').map((m) => m.trim())
+      return modules.some((m) => this.hasAccessToMenu(m, access, category))
     }
 
     // If module already contains category prefix (format: 'category:module'), use it as-is
@@ -268,6 +268,27 @@ export class Permission implements OnInit {
       entry = this.flattenedMenuAccess[alternateKey]
       if (entry && entry.permissions.indexOf(access) >= 0) {
         return true
+      }
+    }
+
+    // Koin Life and Koin Direct each expose a Customers area; the API may attach `customers` /
+    // `players` to only one program after normalization. If the composite key for one program is
+    // missing, allow the other program's customers/players permission to satisfy the check so both
+    // menu entries stay aligned when the role effectively grants customer access.
+    if (key === 'koin-direct:customers' || key === 'koin-direct:players') {
+      for (const lifeKey of ['koin-life:customers', 'koin-life:players']) {
+        const lifeEntry = this.flattenedMenuAccess[lifeKey]
+        if (lifeEntry && lifeEntry.permissions.indexOf(access) >= 0) {
+          return true
+        }
+      }
+    }
+    if (key === 'koin-life:customers' || key === 'koin-life:players') {
+      for (const directKey of ['koin-direct:customers', 'koin-direct:players']) {
+        const directEntry = this.flattenedMenuAccess[directKey]
+        if (directEntry && directEntry.permissions.indexOf(access) >= 0) {
+          return true
+        }
       }
     }
 
@@ -328,7 +349,7 @@ export class Permission implements OnInit {
         return false
       }
 
-      return module.subModules.some(sub => {
+      return module.subModules.some((sub) => {
         if (sub.status !== ModuleStatus.Active) {
           return false
         }
@@ -380,17 +401,20 @@ export class Permission implements OnInit {
 
     const buildSettings = (data: any[], loginType: string) => {
       const filtered = data.filter(
-        d => d.lS_LOGIN_TYPE === loginType || d.lS_CODE === 'ALLOW_SELF_WHITELIST',
+        (d) => d.lS_LOGIN_TYPE === loginType || d.lS_CODE === 'ALLOW_SELF_WHITELIST',
       )
-      return filtered.reduce((acc, d) => {
-        acc[d.lS_CODE] = d.lS_VALUE
-        return acc
-      }, {} as Record<string, any>)
+      return filtered.reduce(
+        (acc, d) => {
+          acc[d.lS_CODE] = d.lS_VALUE
+          return acc
+        },
+        {} as Record<string, any>,
+      )
     }
 
     const loadAuthSettings = (loginType: string) => {
       this.settingService.getAuthSettings().subscribe({
-        next: d => {
+        next: (d) => {
           const newSettings = buildSettings(d.data, loginType)
           this.localService.setJsonValue('settings', JSON.stringify(newSettings))
           applySettings(newSettings)
@@ -411,16 +435,16 @@ export class Permission implements OnInit {
     }
 
     this.settingService.getLoginType().subscribe({
-      next: state => {
+      next: (state) => {
         const data = state?.data
         if (!Array.isArray(data)) return
 
-        const loginTypeItem = data.find(d => d.pas_code === 'LOGIN')
+        const loginTypeItem = data.find((d) => d.pas_code === 'LOGIN')
         const loginType = loginTypeItem?.pas_value || ''
         if (loginType) this.localService.setJsonValue('login_type', loginType)
 
         const getValue = (code: string, fallback: string) => {
-          const val = data.find(d => d.pas_code === code)?.pas_value
+          const val = data.find((d) => d.pas_code === code)?.pas_value
           return val && val !== '00:00:00' && val !== 'Invalid date' ? val : fallback
         }
 
