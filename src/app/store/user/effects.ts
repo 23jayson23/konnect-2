@@ -184,6 +184,20 @@ export class UserEffects implements OnInitEffects {
             return new UserActions.LogoutSuccessful('')
           }),
           catchError((error) => {
+            //TODO: Temporary local logout handler if backend isn't successful (500)
+            console.error('Logout API failed:', error)
+
+            // Even though the server call failed, clean up the client so the
+            // user isn't stuck in a half-logged-in state.
+            const rememberedEmail = localStorage.getItem('rememberedEmail')
+            this.localService.clearToken()
+            this.storageService.wipeKey()
+            if (rememberedEmail) {
+              localStorage.setItem('rememberedEmail', rememberedEmail)
+            }
+
+            this.router.navigate(['/auth/login'])
+            this.notification.warning('Logged Out', 'Session ended locally.')
             return from([{ type: UserActions.LOGOUT_UNSUCCESSFUL }])
           }),
         )

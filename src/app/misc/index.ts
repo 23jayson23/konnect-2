@@ -6,7 +6,10 @@ import { Store } from '@ngrx/store'
   providedIn: 'root',
 })
 export class MiscFunctions {
-  landingPage = '/organization/dashboard'
+  /**
+   * Default route after login when no `returnUrl` query/local value is present (aligned with `app-routing` root redirect).
+   */
+  landingPage = '/koin-life/reports'
   useDefaultReportDate = false
   dateToday = new Date().toISOString().split('T')[0]
   defaultReportStartDate = this.useDefaultReportDate ? this.dateToday : '1970-1-1'

@@ -384,7 +384,6 @@ export class CustomHttpService {
       let dateTimerInterval = parseFloat(timer) * 60 * 1000
       let lastTime = new Date().getTime()
       this.localService.setJsonValue('session_expiry', lastTime + dateTimerInterval)
-      this.localService.setJsonValue('log_time', lastTime)
     }
   }
 }

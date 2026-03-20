@@ -1,0 +1,72 @@
+@if (downloading()) {
+  <div class="loading-container">
+    <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+  </div>
+}
+<div class="row align-items-center mb-3">
+  <div class="d-flex col-md-9 col-xl-10 align-items-center">
+    <button nz-button nzType="link" [routerLink]="backUrl()" class="btn-back">
+      <i nz-icon nzType="arrow-left" nzTheme="outline"></i>
+    </button>
+    <div class="page-title fw-500 text-dark">{{ reportName() }}</div>
+  </div>
+  <div class="col-md-3 col-xl-2 text-right">
+    <button nz-button nz-dropdown nzSize="large" nzType="primary" class="export-btn" [nzDropdownMenu]="menu">
+      <div class="button-inner">
+        Export
+        <svg width="16" height="16" class="ml-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.0625 5.4375L12 1.5L15.9375 5.4375" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 12V1.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16.5 9H18.75C18.9489 9 19.1397 9.079 19.2803 9.22C19.421 9.36 19.5 9.551 19.5 9.75V19.5C19.5 19.699 19.421 19.89 19.2803 20.03C19.1397 20.171 18.9489 20.25 18.75 20.25H5.25C5.051 20.25 4.86 20.171 4.72 20.03C4.579 19.89 4.5 19.699 4.5 19.5V9.75C4.5 9.551 4.579 9.36 4.72 9.22C4.86 9.079 5.051 9 5.25 9H7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </button>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu>
+        <li nz-menu-item (click)="exportCsv.emit()">
+          <a><i nz-icon nzType="file"></i> CSV</a>
+        </li>
+        @if (pdfEnabled()) {
+          <li nz-menu-item (click)="exportPdf.emit()">
+            <a><i nz-icon nzType="file"></i> PDF</a>
+          </li>
+        }
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+  <div class="col-12">
+    <div class="mb-3">
+      <nz-tag style="padding:6px 16px;">
+        <img class="icon mr-2" src="/assets/icons/v3/Tag.svg" alt="Property ID" />
+        <span class="text-dark">{{ propertyId() }}</span>
+      </nz-tag>
+      <nz-tag style="padding:6px 16px;">
+        <img class="icon mr-2" src="/assets/icons/v3/Building.svg" alt="Property Name" />
+        <span class="text-dark">{{ propertyName() }}</span>
+      </nz-tag>
+    </div>
+    @if (showStatistics()) {
+      <div>
+        <div class="stats-card" style="width: 50%;">
+          <div class="stat">
+            <div class="value">{{ statisticsSuccess() | currency }}</div>
+            <div class="label">
+              <span class="dot success"></span> Total Successful Transaction
+            </div>
+          </div>
+        </div>
+        @if (statisticsFailed() > 0) {
+          <div class="stats-card" style="width: 50%;">
+            <div class="stat">
+              <div class="value">{{ statisticsFailed() | currency }}</div>
+              <div class="label">
+                <span class="dot failed"></span> Total Failed Transaction
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
