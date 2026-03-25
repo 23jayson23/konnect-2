@@ -280,6 +280,8 @@ export class Permission implements OnInit {
         const lifeEntry = this.flattenedMenuAccess[lifeKey]
         if (lifeEntry && lifeEntry.permissions.indexOf(access) >= 0) {
           return true
+        } else {
+          return false
         }
       }
     }
