@@ -219,6 +219,7 @@ export class UsersComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.settings = this.permission.loginSettings()
     this.userAdd = this.permission.hasAccessToMenu('organization:users', 'A')
     this.userDel = this.permission.hasAccessToMenu('organization:users', 'D')
     this.userUpd = this.permission.hasAccessToMenu('organization:users', 'E')

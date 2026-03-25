@@ -176,7 +176,7 @@
 <!-- MODALS -->
 <!-- add new user -->
 <nz-modal
-  nzWidth="600"
+  [nzWidth]="600"
   nzVisible="{{ UserModal }}"
   nzTitle="{{ addUserForm.userId ? 'Edit' : 'Add New' }} User"
   (nzOnCancel)="addUserCancel()"
@@ -246,40 +246,22 @@
         </div>
       </nz-form-item>
       <nz-form-item>
-        <div nz-row>
-          <div nz-col nzSpan="23">
-            <span class="text-gray-7">Role</span>
-            <nz-select
-              nzSize="large"
-              nzPlaceHolder="Select Role"
-              [(ngModel)]="addUserForm.rolesId"
-              (ngModelChange)="isUserModified = addUserForm.rolesId != previousValue.rolesId"
-              formControlName="role"
-            >
-              <nz-option
-                *ngFor="let rl of roleList"
-                nzValue="{{ rl.rolesId }}"
-                nzLabel="{{ rl.rolesName }}"
-              ></nz-option>
-            </nz-select>
-          </div>
+        <div nz-row class="w-100">
+          <span class="text-gray-7">Role</span>
+          <nz-select nzSize="large" nzPlaceHolder="Select Role" [(ngModel)]="addUserForm.rolesId"
+            (ngModelChange)="isUserModified = addUserForm.rolesId != previousValue.rolesId" formControlName="role">
+            <nz-option *ngFor="let rl of roleList" nzValue="{{ rl.rolesId }}" nzLabel="{{ rl.rolesName }}"></nz-option>
+          </nz-select>
         </div>
       </nz-form-item>
       <nz-form-item>
-        <div nz-row>
-          <div nz-col nzSpan="23">
-            <span class="text-gray-7">Status</span>
-            <nz-select
-              nzSize="large"
-              nzPlaceHolder="Select Status"
-              [(ngModel)]="addUserForm.status"
-              (ngModelChange)="isUserModified = addUserForm.status != previousValue.status"
-              formControlName="status"
-            >
-              <nz-option nzValue="active" nzLabel="Active"></nz-option>
-              <nz-option nzValue="inactive" nzLabel="Inactive"></nz-option>
-            </nz-select>
-          </div>
+        <div nz-row class="w-100">
+          <span class="text-gray-7">Status</span>
+          <nz-select nzSize="large" nzPlaceHolder="Select Status" [(ngModel)]="addUserForm.status"
+            (ngModelChange)="isUserModified = addUserForm.status != previousValue.status" formControlName="status">
+            <nz-option nzValue="active" nzLabel="Active"></nz-option>
+            <nz-option nzValue="inactive" nzLabel="Inactive"></nz-option>
+          </nz-select>
         </div>
       </nz-form-item>
     </form>
