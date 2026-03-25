@@ -23,3 +23,8 @@
 .ant-layout.ant-layout-has-sider > .ant-layout-content {
   overflow-x: initial !important;
 }
+.ant-layout-sider-children {
+  height: 0 !important;
+  margin-top: -0.1px !important;
+  padding-top: 0.1px !important;
+}
