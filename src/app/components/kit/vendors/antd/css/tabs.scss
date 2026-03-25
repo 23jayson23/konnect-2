@@ -4,7 +4,8 @@
 .ant-tabs-nav .ant-tabs-tab {
   padding-left: 0;
   padding-right: 0;
-  margin-right: rem(50) !important;
+  margin-right: 1rem !important;
+  margin-left: 0 !important;
 
   &:last-child {
     margin-right: 0;

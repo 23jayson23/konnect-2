@@ -11,7 +11,7 @@
               <form nz-form [nzLayout]="'vertical'" role="form" >
                 <nz-form-item>
                   <div nz-row>
-                    <div nz-col nzSpan="8" class="mr-4">
+                    <div nz-col>
                       <span class="text-gray-7 text-uppercase">Timezone</span>
                       <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Timezone" [(ngModel)]="timezone" [ngModelOptions]="{standalone: true}">
                         <nz-option *ngFor="let tz of timezoneList" nzValue="{{tz.stz_utc}};{{tz.stz_name}}" nzLabel="{{tz.stz_time}}"></nz-option>
@@ -35,7 +35,7 @@
               <form nz-form [nzLayout]="'vertical'" role="form" >
                 <h6 h6 class="text-uppercase">Gaming Day</h6>
                 <nz-form-item>
-                  <div nz-row>
+                  <div nz-row style="width: 100%;">
                     <div nz-col nzSpan="8" class="mr-4">
                       <span class="text-gray-7 text-uppercase">Start Time</span>
                       <nz-time-picker [nzAllowEmpty]="false" [nzDisabled]="!edit" [(ngModel)]="cutoff.TimeStart" [ngModelOptions]="{standalone: true}" nzFormat="HH:mm:ss" nzSize="large"></nz-time-picker>
@@ -48,7 +48,7 @@
                   </nz-form-item>
                   <h6 class="text-uppercase">Gaming Week</h6>
                   <nz-form-item>
-                    <div nz-row>
+                      <div nz-row style="width: 100%;">
                       <div nz-col nzSpan="8" class="mr-4">
                         <span class="text-gray-7 text-uppercase">Start Day</span>
                         <nz-select [disabled]="!edit" [disabled]="!edit" nzSize="large" nzPlaceHolder="Select Start Day" [(ngModel)]="cutoff.WeekDayStart" [ngModelOptions]="{standalone: true}">
@@ -62,7 +62,7 @@
                     </div>
                   </nz-form-item>
                   <nz-form-item>
-                  <div nz-row>
+                    <div nz-row style="width: 100%;">
                     <div nz-col nzSpan="8" class="mr-4">
                       <span class="text-gray-7 text-uppercase">End Day</span>
                       <nz-select [disabled]="!edit" nzSize="large" nzPlaceHolder="Select End Day" [(ngModel)]="cutoff.WeekDayEnd" [ngModelOptions]="{standalone: true}">
