@@ -2,9 +2,6 @@
 @import 'src/app/components/mixins.scss';
 
 .ant-modal {
-  &-mask {
-    background: rgba($gray-1, 0.9);
-  }
   &-header {
     border-color: transparent;
   }
