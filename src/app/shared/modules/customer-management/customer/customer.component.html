@@ -19,11 +19,12 @@
     </div>
       </div>
       <!-- TODO: this is not implemented, added based on the figma but we dont have requirements for this right now -->
-      <div class="col text-dark p-4" style="
+      <!-- KNG-9268 = The balance in the current KOD needs to be hidden in the Customer Profile Tab as confirmed by Randy and Lem Mar 26, 2026 -->
+      <!-- <div class="col text-dark p-4" style="
     border-right: 1px solid #E7E7E7;" *ngIf="!isAnonymous">
         <span class="text-gray-7 font-size-12 text-uppercase"> Balance </span> <br>
         <span class="font-weight-bold font-size-24">{{customerBalance | currency}} </span>
-      </div>
+      </div> -->
       <div class="col text-dark p-4">
         <span class="text-gray-7 font-size-12 text-uppercase"> Player Card # </span> <br>
         <span class="font-weight-bold font-size-24">{{isAnonymous?'-': playerCard}} </span>
