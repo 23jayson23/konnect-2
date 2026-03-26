@@ -761,7 +761,6 @@ export class CustomersComponent implements OnInit {
       },
       (error) => {
         this.isDeleteConfirm = false
-        console.log(error.error.message)
         this.notification.error('Error', error.error.message)
         return this.getPlayerList()
       },

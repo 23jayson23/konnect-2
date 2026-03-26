@@ -128,7 +128,6 @@ export class MiscFunctions {
   }
 
   noSymbols(e) {
-    console.log(e.target.value.replace(/[^a-zA-Z0-9 ]/g, ''))
     return e.target.value.replace(/[^a-zA-Z0-9 ]/g, '')
   }
 

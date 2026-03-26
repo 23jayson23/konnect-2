@@ -3609,15 +3609,6 @@ export class CustomerComponent implements OnInit {
     }
   }
 
-  resetDatabyTable() {
-    console.log('')
-  }
-  checkRange() {
-    console.log('')
-  }
-  showError() {
-    console.log('')
-  }
   getPlayerActivity() {
     // let data = {
     //   playerId: this.currentid,

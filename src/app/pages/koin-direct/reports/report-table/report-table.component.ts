@@ -5821,7 +5821,6 @@ export class ReportTableComponent implements OnInit {
           const dataList = action.data.report
           if (dataList && dataList.data) {
             this.JsonTable = dataList.data
-            console.log(dataList.data.slice(-1)[0])
             this.grand_total = dataList.data.slice(-1)[0]
             // if has grand total return true
             this.has_gt = true

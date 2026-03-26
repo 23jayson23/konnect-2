@@ -1720,7 +1720,7 @@
 
 <!--Player Activity History Modal-->
 <nz-modal
-  nzWidth="800"
+  [nzWidth]="800"
   nzVisible="{{ PlayerActivityHistoryModal }}"
   class="fw-600 text-center"
   (nzOnCancel)="CancelPHistory()"
@@ -1834,9 +1834,10 @@
 
 <!--Internal Adjustment Modal-->
 <nz-modal
-  nzWidth="800"
+  [nzWidth]="800"
   nzVisible="{{ InternalAdjustmentModal }}"
   class="fw-600 text-center"
+  [nzFooter]="nzModalFooter"
   (nzOnCancel)="cancelInternalAdjustment()"
 >
   <div *nzModalContent>
@@ -1931,33 +1932,28 @@
           </div>
         </div>
         <nz-divider></nz-divider>
-        <div class="text-center" *nzModalFooter>
-          <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();">
-            Cancel
-          </button>
-          <button
-            nz-button
-            nzType="primary"
-            [disabled]="
-                    patron_amount <= 0 ||
-                    !patron_amount ||
-                    !patron_PaymentType ||
-                    !patron_reason || 
-                    !patron_approved
-                  "
-            (click)="submitInternalAdjustment()"
-          >
-            Submit
-          </button>
-        </div>
         </div>
       </div>
-    </div>
+  </div>
+  <ng-template class="text-center" #nzModalFooter>
+    <button nz-button nzType="default" class="text-gray-7" (click)="cancelInternalAdjustment();">
+      Cancel
+    </button>
+    <button nz-button nzType="primary" [disabled]="
+                      patron_amount <= 0 ||
+                      !patron_amount ||
+                      !patron_PaymentType ||
+                      !patron_reason || 
+                      !patron_approved
+                    " (click)="submitInternalAdjustment()">
+      Submit
+    </button>
+  </ng-template>
 </nz-modal>
 
 <!--Internal Adjustment Confirmation Modal-->
 <nz-modal
-  nzWidth="800"
+  [nzWidth]="800"
   nzVisible="{{ InternalAdjustmentConfirmationModal }}"
   class="fw-600 text-center"
   (nzOnCancel)="cancelInternalAdjustmentConfirmation()"
@@ -1973,7 +1969,7 @@
         <div class="row-internalconfirmation" nz-row>
           <div class="text-gray-7 ml-2" nz-col nzSpan="6">Amount:</div>
           <div class="text-left" nz-col nzSpan="9" nzOffset="8">
-             {{patron_amount | currency:'USD':'symbol':'1.2-2'}}
+             {{tempInputValue | currency:'USD':'symbol':'1.2-2'}}
           </div>
         </div> 
         <nz-divider></nz-divider>
