@@ -92,7 +92,7 @@
               [nzSortFn]="true">{{ column.title }}
           </th>
         </ng-container>
-        <th>Action</th>
+        <th *ngIf="listOfColumn.length > 0">Action</th>
       </tr>
       </thead>
       <tbody>
@@ -105,7 +105,7 @@
         <td>{{ data.lastUpdatedBy }}</td>
         <td>{{ data.enrollmentStatus }}</td>
         <td class="status" [style.color]="statColors[data.status | lowercase]">{{ data.status }}</td>
-        <td>
+        <td *ngIf="listOfColumn.length > 0">
           <nz-space *ngIf="data.enrollmentStatus == 'Enrolled'">
             <a nz-button nzType="link" class="text-dark"
                [routerLink]="getCustomerDetailsUrl(data.accountNumber)"><i nz-icon nzType="eye"
@@ -121,6 +121,7 @@
             ></a>
           </nz-space>
         </td>
+        <!-- AiGen END -->
       </tr>
       </tbody>
     </nz-table>
