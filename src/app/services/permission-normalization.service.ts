@@ -22,8 +22,8 @@ export class PermissionNormalizationService {
     return oldStatus === ModuleStatus.Active
       ? ModuleStatus.Active
       : newStatus === ModuleStatus.Active
-      ? ModuleStatus.Active
-      : ModuleStatus.Inactive
+        ? ModuleStatus.Active
+        : ModuleStatus.Inactive
   }
 
   normalizeRolePermissions(module: any): void {
@@ -46,24 +46,27 @@ export class PermissionNormalizationService {
     newPermissions: string | string[],
   ): string[] {
     const permissions = new Set<string>()
-    ;(typeof oldPermissions === 'string' ? oldPermissions.split('~') : oldPermissions).forEach(p =>
-      permissions.add(p),
+    ;(typeof oldPermissions === 'string' ? oldPermissions.split('~') : oldPermissions).forEach(
+      (p) => permissions.add(p),
     )
-    ;(typeof newPermissions === 'string' ? newPermissions.split('~') : newPermissions).forEach(p =>
-      permissions.add(p),
+    ;(typeof newPermissions === 'string' ? newPermissions.split('~') : newPermissions).forEach(
+      (p) => permissions.add(p),
     )
-    return Array.from(permissions).filter(i => i)
+    return Array.from(permissions).filter((i) => i)
   }
 
   mergeSubmodule(modulesA: ModuleLike[], modulesB: ModuleLike[]): ModuleLike[] {
     if (modulesA.length < modulesB.length) {
       ;[modulesA, modulesB] = [modulesB, modulesA]
     }
-    const mapB = modulesB.reduce((m, item) => {
-      return { ...m, [item.moduleName.toLowerCase()]: item }
-    }, {} as Record<string, ModuleLike>)
+    const mapB = modulesB.reduce(
+      (m, item) => {
+        return { ...m, [item.moduleName.toLowerCase()]: item }
+      },
+      {} as Record<string, ModuleLike>,
+    )
 
-    return modulesA.map(moduleA => {
+    return modulesA.map((moduleA) => {
       const moduleB = mapB[moduleA.moduleName.toLowerCase()]
       return moduleB ? this.mergeModule(moduleA, moduleB) : this.mergeModule({} as any, moduleA)
     })
@@ -89,14 +92,14 @@ export class PermissionNormalizationService {
   }
 
   private findProgramByNames(programs: any[], names: string[]): any {
-    const lowerNames = names.map(n => n.toLowerCase())
-    return programs.find(program => lowerNames.includes(program.programName.toLowerCase()))
+    const lowerNames = names.map((n) => n.toLowerCase())
+    return programs.find((program) => lowerNames.includes(program.programName.toLowerCase()))
   }
 
   private extractNonSpecificModules(modules: ModuleLike[]): ModuleLike[] {
     return modules
-      .filter(item => this.ORG_MODULES.includes(item.moduleName))
-      .map(item => this.mergeModule({} as any, item))
+      .filter((item) => this.ORG_MODULES.includes(item.moduleName))
+      .map((item) => this.mergeModule({} as any, item))
   }
 
   private filterProgramModules(program: any): ModuleLike[] {
@@ -104,7 +107,7 @@ export class PermissionNormalizationService {
       return []
     }
     return (program.modules as ModuleLike[]).filter(
-      item => !this.ORG_MODULES.includes(item.moduleName),
+      (item) => !this.ORG_MODULES.includes(item.moduleName),
     )
   }
 
@@ -137,8 +140,6 @@ export class PermissionNormalizationService {
       [],
     )
 
-    console.log(orgMenu)
-
     const result = [{ modules: orgMenu }]
 
     if (koinLife) {
@@ -156,9 +157,7 @@ export class PermissionNormalizationService {
    * @param moduleList - List of modules to group
    * @returns Object with modules grouped by program
    */
-  groupModulesByProgram(
-    moduleList: any[],
-  ): {
+  groupModulesByProgram(moduleList: any[]): {
     organization: any[]
     'koin-life': any[]
     'koin-direct': any[]
@@ -169,7 +168,7 @@ export class PermissionNormalizationService {
       'koin-direct': [],
     }
 
-    moduleList.forEach(module => {
+    moduleList.forEach((module) => {
       const moduleName = module.moduleName ? module.moduleName.toLowerCase() : ''
       const programName = module.programName ? module.programName.toLowerCase().trim() : ''
       const IS_KOIN_LIFE =

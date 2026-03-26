@@ -12,7 +12,5 @@ export class DialogComponent implements OnInit {
 
   constructor(public modalRef: NzModalRef) {}
 
-  ngOnInit(): void {
-    console.log(this.data)
-  }
+  ngOnInit(): void {}
 }
