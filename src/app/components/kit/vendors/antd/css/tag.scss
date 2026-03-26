@@ -1,6 +1,11 @@
 // Import mixins
 @import 'src/app/components/mixins.scss';
 
+.ant-tag {
+  background-color: #f0edf5;
+  color: #7e7d80;
+}
+
 ////////////////////////////////////////////////////////////////////////////////////////////
 // DARK THEME STYLES
 [data-kit-theme='dark'] {
