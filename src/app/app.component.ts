@@ -127,17 +127,17 @@ export class AppComponent implements OnInit {
     const sessionId = this.localService.getJsonValue('sessionId')
     const hasSession = !!sessionId
 
-    if (!hasSession) {
+    if (!this.settings) {
+      // Session exists but settings cache is missing — re-fetch instead
+      // of destroying the session.
+      this.permission.loginSettings()
+      this.settings = this.permission.settings
+    } else if (!hasSession) {
       this.router.navigate(['/auth/login'])
       this.localService.removeJsonValue('userInfo')
       this.localService.removeJsonValue('sessionId')
       this.localService.clearLoginCache()
       this.localService.removeJsonValue('iv_token')
-    } else if (!this.settings) {
-      // Session exists but settings cache is missing — re-fetch instead
-      // of destroying the session.
-      this.permission.loginSettings()
-      this.settings = this.permission.settings
     }
 
     if (this.settings && this.settings['SESSION_TIMEOUT']) {
